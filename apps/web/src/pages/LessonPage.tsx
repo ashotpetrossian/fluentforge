@@ -1178,6 +1178,80 @@ function GrammarVisual({ visual }: { visual: LessonDefinition['grammar']['visual
     );
   }
 
+  if (visual.kind === 'relative_clauses') {
+    const tonePalette = {
+      blue: { bg: '#EEF3FA', border: '#C6D5EE', fg: '#183B7E' },
+      green: { bg: '#EBF6F0', border: '#B7DFCA', fg: '#157A4B' },
+      amber: { bg: '#FEF5E7', border: '#F0D4A2', fg: '#9A5B06' },
+    } as const;
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="relative-clauses-diagram">
+        <svg
+          viewBox="0 0 700 264"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Defining relative clauses diagram contrasting who for people, which and that for things, and where plus subject and verb for places"
+        >
+          {/* Top 3 connector cards */}
+          {visual.cards.map((card, idx) => {
+            const p = tonePalette[card.tone];
+            const x = 8 + idx * 232;
+            const cx = x + 110;
+            return (
+              <g key={card.tag}>
+                <rect x={x} y="8" width="220" height="110" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+                <rect x={x + 12} y="18" width="196" height="23" rx="6" fill={p.bg} stroke={p.border} strokeWidth="1" />
+                <text x={cx} y="33.5" textAnchor="middle" fill={p.fg} fontSize="10.6" fontWeight="800">
+                  {card.tag}
+                </text>
+                <text x={cx} y="60" textAnchor="middle" fill={p.fg} fontSize="13" fontWeight="800">
+                  {card.connector}
+                </text>
+                <text x={cx} y="82" textAnchor="middle" fill="#141B29" fontSize="10.4" fontWeight="600">
+                  &ldquo;{card.example}&rdquo;
+                </text>
+                <text x={cx} y="104" textAnchor="middle" fill="#4E5B70" fontSize="9.8" fontWeight="600">
+                  {card.note}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Middle Place Test bar */}
+          <rect x="8" y="128" width="684" height="42" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.1" />
+          <rect x="20" y="138" width="132" height="22" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="86" y="153" textAnchor="middle" fill="#183B7E" fontSize="10.2" fontWeight="800">
+            Quick Place Test
+          </text>
+          <text x="166" y="153" fill="#141B29" fontSize="10.8" fontWeight="600">
+            Verb next → which (&ldquo;a room which has windows&rdquo;)   ·   Subject + verb → where (&ldquo;a park where we meet&rdquo;)
+          </text>
+
+          {/* Bottom Watch Out bar (2x2) */}
+          <rect x="8" y="180" width="684" height="76" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="199" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Watch out — common relative clause mix-ups
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = col === 0 ? 22 : 358;
+            const y = row === 0 ? 220 : 242;
+            return (
+              <text key={pair.bad} x={x} y={y} fontSize="10.2" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
   // Past Simple Timeline SVG + Compact Irregular Verbs Table
   return (
     <div className="ffl-stack-lg" data-testid="past-timeline-diagram">

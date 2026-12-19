@@ -249,7 +249,7 @@ function LessonComparisonChart({ lessons }: { lessons: readonly LessonAnalytics[
   ];
 
   const visible = filter === 'all' ? lessons : lessons.filter((l) => l.lessonId === filter);
-  const colors = ['#183B7E', '#157A4B', '#C93B2B', '#9A5B06', '#0E7490', '#6D28D9', '#BE185D', '#0F766E', '#4F46E5', '#0284C7', '#D97706'];
+  const colors = ['#183B7E', '#157A4B', '#C93B2B', '#9A5B06', '#0E7490', '#6D28D9', '#BE185D', '#0F766E', '#4F46E5', '#0284C7', '#D97706', '#65A30D'];
 
   const chartH = 166;
   const topPad = 20;
@@ -401,6 +401,7 @@ function LearningJourneyDiagram({
     if (day === 9) return 'First Conditional';
     if (day === 10) return 'For/Since & Yet';
     if (day === 11) return 'Quantifiers';
+    if (day === 12) return 'Relative Clauses';
     return `Day ${day}`;
   };
 
@@ -449,7 +450,7 @@ function LearningJourneyDiagram({
   ];
 
   const leftX = 56;
-  const rightX = 1504;
+  const rightX = 1604;
   const stepX = rawNodes.length > 1 ? (rightX - leftX) / (rawNodes.length - 1) : 0;
   const nodes = rawNodes.map((n, i) => ({ ...n, x: Math.round(leftX + i * stepX) }));
 
@@ -469,9 +470,9 @@ function LearningJourneyDiagram({
       </div>
 
       <div style={{ overflowX: 'auto' }}>
-        <svg viewBox="0 0 1560 132" style={{ width: '100%', height: 'auto', minWidth: 920, display: 'block' }} role="img" aria-label="CEFR A2 to B1 learning journey roadmap">
+        <svg viewBox="0 0 1660 132" style={{ width: '100%', height: 'auto', minWidth: 920, display: 'block' }} role="img" aria-label="CEFR A2 to B1 learning journey roadmap">
           {/* Full track */}
-          <line x1="56" y1="50" x2="1504" y2="50" stroke="#D7DFEC" strokeWidth="4" strokeLinecap="round" strokeDasharray="6 6" />
+          <line x1="56" y1="50" x2="1604" y2="50" stroke="#D7DFEC" strokeWidth="4" strokeLinecap="round" strokeDasharray="6 6" />
           {/* Completed/Active track */}
           <line x1="56" y1="50" x2={activeX} y2="50" stroke="#183B7E" strokeWidth="4.5" strokeLinecap="round" />
 

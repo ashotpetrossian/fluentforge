@@ -685,6 +685,16 @@ export class AiService {
       'portion',
       'container',
       'leftovers',
+      'mentor',
+      'encourage',
+      'reliable',
+      'generous',
+      'gather',
+      'regularly',
+      'meaningful',
+      'belong',
+      'portrait',
+      'studio',
     ];
 
     let sawRateLimit = false;

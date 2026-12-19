@@ -35,7 +35,7 @@
 | **9** | Done | If the Weather Holds | First Conditional (`If + Present Simple, will / won't + base verb`) | Day 1 + Day 6 |
 | **10** | Done | Settled In, Still Exploring | Present Perfect with `for / since` & `just / already / yet` | Day 5 |
 | **11** | Done | Just Enough on the Table | Countable/Uncountable Nouns & Quantifiers (`some / any / much / many / a few / a little / too / enough`) | Noun-phrase breather |
-| **12** | Planned | People & Places That Matter | Defining Relative Clauses (`who / which / that / where`) | Days 1–4 |
+| **12** | Done | People & Places That Matter | Defining Relative Clauses (`who / which / that / where`) | Days 1–4 |
 | **13** | Planned | How Things Used to Be | Past Habits (`used to / didn't use to` vs. Past Simple & `usually`) | Day 1 + Day 2 |
 | **14** | Planned | What Might Happen Next | Modals of Possibility & Deduction (`might / may / could` vs. `will probably` / `must be` / `can't be`) | Day 6 + Day 9 |
 | **Q2** | Planned | **Week 2 Checkpoint Quiz** | Mixed 24-item review of Days 8–14 | Days 8–14 |

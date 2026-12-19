@@ -908,6 +908,70 @@ describe('Section 5 Goal-Driven Spoken AI Coach Interview (/api/ai/lesson-interv
     const d11b3 = d11Off3.json<LessonInterviewResponse>();
     expect(d11b3.metrics.goalSatisfied).toBe(true);
     expect(d11b3.completed).toBe(true);
-    expect(d11b3.coachReply).toContain('See you next lesson!');
+    expect(d11b3.coachReply).toContain('See you in Day 12!');
+
+    // Day 12 offline interview: catches mentor which / studio where has, checks BOTH who/which & where clauses, closes with "See you next lesson!"
+    const day12History: LessonInterviewTurn[] = [
+      {
+        role: 'coach',
+        text: 'Who is a reliable friend, teacher, or mentor who has encouraged or supported you?',
+      },
+    ];
+    const d12Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-12',
+        history: day12History,
+        learnerReply: 'My older sister is a generous mentor which always encourages me, and she is a reliable friend who listens carefully.',
+      },
+    });
+    expect(d12Off1.statusCode).toBe(200);
+    const d12b1 = d12Off1.json<LessonInterviewResponse>();
+    expect(d12b1.source).toBe('local');
+    expect(d12b1.corrections.some((c) => c.natural.toLowerCase() === 'mentor who')).toBe(true);
+    expect(d12b1.metrics.grammarExtraRequired).toBe(true);
+    expect(d12b1.metrics.grammarExtraMet).toBe(false);
+
+    day12History.push({
+      role: 'learner',
+      text: 'My older sister is a generous mentor who always encourages me, and she is a reliable friend who listens carefully.',
+    });
+    day12History.push({ role: 'coach', text: d12b1.coachReply });
+    const d12Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-12',
+        history: day12History,
+        learnerReply: 'There is a bright corner studio where has tall windows and a quiet park where we gather regularly.',
+      },
+    });
+    const d12b2 = d12Off2.json<LessonInterviewResponse>();
+    expect(d12b2.corrections.some((c) => c.natural.toLowerCase() === 'studio which has')).toBe(true);
+    expect(d12b2.metrics.grammarExtraMet).toBe(true);
+    expect(d12b2.completed).toBe(false);
+
+    day12History.push({
+      role: 'learner',
+      text: 'There is a bright corner studio which has tall windows and a quiet park where we gather regularly.',
+    });
+    day12History.push({ role: 'coach', text: d12b2.coachReply });
+    const d12Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-12',
+        history: day12History,
+        learnerReply: 'I admire neighbors who truly support everyone and places that bring our whole city together where I belong.',
+      },
+    });
+    const d12b3 = d12Off3.json<LessonInterviewResponse>();
+    expect(d12b3.metrics.goalSatisfied).toBe(true);
+    expect(d12b3.completed).toBe(true);
+    expect(d12b3.coachReply).toContain('See you next lesson!');
   });
 });

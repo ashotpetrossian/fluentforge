@@ -12,12 +12,13 @@ import {
   checkPastStoryWriting,
   checkPresentPerfectTimeWriting,
   checkQuantifiersWriting,
+  checkRelativeClausesWriting,
   checkRoutineWriting,
   checkVerbPatternsWriting,
   matchesAny,
   normalize,
 } from '../src/lib/lessonCheck';
-import { DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, LESSONS } from '../src/lessons';
+import { DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, DAY12, LESSONS } from '../src/lessons';
 
 describe('lesson answer checking', () => {
   it('ignores case, punctuation and extra spaces', () => {
@@ -160,11 +161,22 @@ describe('lesson answer checking', () => {
     expect(r.fixes.map((f) => f.to)).toEqual(['too many snacks', 'a little salt', 'warm enough', 'information']);
   });
 
-  it('Day 1 through Day 11 answer keys are self-consistent and have zero grammar or vocabulary overlap across days', () => {
-    expect(LESSONS.map((l) => l.id)).toEqual(['day-1', 'day-2', 'day-3', 'day-4', 'day-5', 'day-6', 'day-7', 'day-8', 'day-9', 'day-10', 'day-11']);
+  it('finds Defining Relative Clause mistakes in Day 12 free writing without counting malformed clauses', () => {
+    const r = checkRelativeClausesWriting(
+      'Rosa is a generous mentor which encourages students, and she is a reliable friend who she listens. It is a bright studio where has tall windows and a quiet park where we gather regularly there. I trust neighbors who support everyone, a room which has warm light, and a café where we belong.',
+    );
+    expect(r.grammarMatches).toEqual(['neighbors who support', 'room which has', 'café where we']);
+    expect(r.grammarMatches).not.toContain('mentor which encourages');
+    expect(r.grammarMatches).not.toContain('studio where has');
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(6);
+    expect(r.fixes.map((f) => f.to)).toEqual(['mentor who', 'studio which has', 'where we gather regularly', 'who listens']);
+  });
+
+  it('Day 1 through Day 12 answer keys are self-consistent and have zero grammar or vocabulary overlap across days', () => {
+    expect(LESSONS.map((l) => l.id)).toEqual(['day-1', 'day-2', 'day-3', 'day-4', 'day-5', 'day-6', 'day-7', 'day-8', 'day-9', 'day-10', 'day-11', 'day-12']);
     const seenGrammar = new Set<string>();
     const seenWords = new Set<string>();
-    for (const lesson of [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11]) {
+    for (const lesson of [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, DAY12]) {
       expect(seenGrammar.has(lesson.grammarTopic.toLowerCase()), `Duplicate grammar topic: ${lesson.grammarTopic}`).toBe(false);
       seenGrammar.add(lesson.grammarTopic.toLowerCase());
       for (const v of lesson.vocab) {

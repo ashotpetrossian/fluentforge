@@ -180,6 +180,19 @@ const DAY11_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
   { label: 'budget', rx: /\bbudgets?\b/i },
 ];
 
+const DAY12_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'mentor', rx: /\bmentors?\b/i },
+  { label: 'encourage', rx: /\bencourag(?:e|es|ed|ing)\b/i },
+  { label: 'trust', rx: /\btrust(?:s|ed|ing)?\b/i },
+  { label: 'reliable', rx: /\breliable\b/i },
+  { label: 'generous', rx: /\bgenerous\b/i },
+  { label: 'gather', rx: /\bgather(?:s|ed|ing)?\b/i },
+  { label: 'regularly', rx: /\bregularly\b/i },
+  { label: 'meaningful', rx: /\bmeaningful\b/i },
+  { label: 'support', rx: /\bsupport(?:s|ed|ing)?\b/i },
+  { label: 'belong', rx: /\bbelong(?:s|ed|ing)?\b/i },
+];
+
 const NON_GERUND_ING =
   '(?:something|nothing|everything|anything|morning|evening|spring|thing|things|ring|king|wing|string|ceiling|wedding|building|clothing|feeling|meaning|beijing)';
 const NON_FUTURE_ING_ADJ =
@@ -262,6 +275,26 @@ const DAY11_RULE_A_RX = new RegExp(
 const DAY11_RULE_B_RX = new RegExp(
   `\\b(?:too\\s+many\\s+(?!${DAY11_UNCOUNTABLE}\\b)[a-z]{2,}|too\\s+much\\s+(?!${DAY11_PLURAL_COUNT}\\b)[a-z]{2,}|enough\\s+(?!${DAY11_ENOUGH_ADJ}\\b)[a-z]{2,}|${DAY11_ENOUGH_ADJ}\\s+enough)\\b`,
   'i',
+);
+
+const DAY12_PERSON_NOUNS =
+  '(?:person|people|friend|friends|mentor|mentors|teacher|teachers|neighbor|neighbors|student|students|painter|painters|writer|writers|colleague|colleagues|someone|somebody|anyone|everybody|everyone|man|woman|doctor|coach|boss|parent|parents|mother|father|sister|brother|artist|artists|musician|musicians|volunteer|volunteers|resident|residents)';
+const DAY12_PLACE_NOUNS =
+  '(?:place|places|spot|spots|room|rooms|studio|studios|park|parks|caf[eé]|caf[eé]s|shop|shops|city|cities|town|towns|street|streets|corner|corners|bench|benches|seat|seats|building|buildings|library|museum|garden|neighborhood|home|house|apartment|restaurant|school|office|gym|beach|lake|market|square|hall|club|center)';
+const DAY12_THING_ONLY_NOUNS =
+  '(?:book|books|picture|pictures|portrait|portraits|thing|things|song|songs|movie|movies|story|stories|box|table|tables|chair|chairs|bench|benches|seat|seats|studio|room|park|caf[eé]|shop|city|town|advice|feedback|painting|paintings)';
+const DAY12_PLACE_VERB = '(?:is|are|was|were|has|have|opens?|closes?|looks?|sells?|serves?|offers?|gives?|brings?|makes?|feels?)';
+const DAY12_REL_WHO_WHICH_THAT_RX = new RegExp(
+  `\\b(?:(?:${DAY12_PERSON_NOUNS})\\s+who\\s+(?!(?:he|she)\\s+(?:is|was|has|always|never|usually|often|really|truly|helps|listens|encourages|supports|gives|works|lives|makes|teaches|runs)\\b)[a-z]{2,}|(?!(?:${DAY12_PERSON_NOUNS})\\b)[a-z]{2,}\\s+which\\s+[a-z]{2,}|(?:${DAY12_PERSON_NOUNS}|${DAY12_PLACE_NOUNS}|${DAY12_THING_ONLY_NOUNS}|one|something|anything|everything|nothing|work|music|food|time|way|idea|group|team|event|class)\\s+that\\s+[a-z]{2,})\\b`,
+  'gi',
+);
+const DAY12_REL_WHERE_RX = new RegExp(
+  `\\b(?:${DAY12_PLACE_NOUNS})\\s+where\\s+(?!${DAY12_PLACE_VERB}\\b)(?!(?:[a-z'’]+\\s+){1,5}there\\b)[a-z]{2,}\\b`,
+  'gi',
+);
+const DAY12_REL_ALL_RX = new RegExp(
+  `(?:${DAY12_REL_WHO_WHICH_THAT_RX.source}|${DAY12_REL_WHERE_RX.source})`,
+  'gi',
 );
 
 function thirdPersonPresent(base: string): string {
@@ -574,7 +607,23 @@ export const INTERVIEW_CONFIGS: Record<LessonId, LessonInterviewConfig> = {
     vocabHints: ['ingredient', 'grocery', 'portion', 'flavor', 'snack', 'prepare', 'balanced', 'waste', 'container', 'budget'],
     turnsTarget: 3,
     maxTurns: 5,
-    closingSignOff: 'Great work today! See you next lesson!',
+    closingSignOff: 'Great work today! See you in Day 12!',
+  },
+  'day-12': {
+    lessonId: 'day-12',
+    day: 12,
+    topicTitle: 'People Who Support You & Places Where You Belong',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about a mentor, friend, or neighbor who supports the learner and a favorite place where they gather or relax, guiding them to use at least 3 Defining Relative Clauses — including BOTH a person/thing clause (who / which / that) AND a place clause (where + subject + verb) — plus at least 2 Day 12 vocabulary words.',
+    grammarLabel: 'Defining Relative Clauses (who / which / that / where)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Use BOTH a person/thing relative clause (who / which / that) AND a place clause with "where" + subject + verb (e.g., "a café where we gather").',
+    vocabTarget: 2,
+    vocabHints: ['mentor', 'encourage', 'trust', 'reliable', 'generous', 'gather', 'regularly', 'meaningful', 'support', 'belong'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Wonderful work today! See you next lesson!',
   },
 };
 
@@ -664,11 +713,18 @@ export function evaluateInterviewProgress(
     grammarUsed = [...new Set(found)];
     grammarExtraMet = DAY10_FOR_SINCE_RX.test(combined) && DAY10_STATUS_RX.test(combined);
     vocabUsed = DAY10_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
-  } else {
+  } else if (lessonId === 'day-11') {
     const found = (combined.match(DAY11_QUANT_RX) ?? []).map((w) => w.toLowerCase().replace(/\s+/g, ' ').trim());
     grammarUsed = [...new Set(found)];
     grammarExtraMet = DAY11_RULE_A_RX.test(combined) && DAY11_RULE_B_RX.test(combined);
     vocabUsed = DAY11_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else {
+    const found = (combined.match(DAY12_REL_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\s+/g, ' ').trim());
+    grammarUsed = [...new Set(found)];
+    const hasRuleA = new RegExp(DAY12_REL_WHO_WHICH_THAT_RX.source, 'i').test(combined);
+    const hasRuleB = new RegExp(DAY12_REL_WHERE_RX.source, 'i').test(combined);
+    grammarExtraMet = hasRuleA && hasRuleB;
+    vocabUsed = DAY12_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
   }
 
   const grammarMet = grammarUsed.length >= cfg.grammarTarget && (!cfg.grammarExtraRequired || grammarExtraMet);
@@ -1026,7 +1082,7 @@ export function detectLessonMistakes(
         push(m[0], `${m[1]} ${m[2] ?? ''}${fixed}`.replace(/\s+/g, ' ').trim(), `After have / has, use the past participle "${fixed}" (Rule A).`);
       }
     }
-  } else {
+  } else if (lessonId === 'day-11') {
     const muchPlural = new RegExp(`\\b(too\\s+much|how\\s+much|much)\\s+(${DAY11_PLURAL_COUNT})\\b`, 'gi');
     for (const m of latestReply.matchAll(muchPlural)) {
       const fixedQ = m[1]!.replace(/much/i, 'many');
@@ -1055,6 +1111,32 @@ export function detectLessonMistakes(
     for (const m of latestReply.matchAll(pluralUncount)) {
       const singular = m[1]!.slice(0, -1);
       push(m[0], singular, `"${singular}" is uncountable in English — do not add "-s" (Rule A).`);
+    }
+  } else {
+    const personWhich = new RegExp(`\\b(${DAY12_PERSON_NOUNS})\\s+which\\b`, 'gi');
+    for (const m of latestReply.matchAll(personWhich)) {
+      push(m[0], `${m[1]} who`, `Use "who" (or "that") for people like "${m[1]}", not "which" (Rule A).`);
+    }
+    const thingWho = new RegExp(`\\b(${DAY12_THING_ONLY_NOUNS})\\s+who\\b`, 'gi');
+    for (const m of latestReply.matchAll(thingWho)) {
+      push(m[0], `${m[1]} which`, `Use "which" (or "that") for things and places like "${m[1]}", not "who" (Rule A).`);
+    }
+    const whereVerb = new RegExp(`\\b(${DAY12_PLACE_NOUNS})\\s+where\\s+(${DAY12_PLACE_VERB})\\b`, 'gi');
+    for (const m of latestReply.matchAll(whereVerb)) {
+      push(
+        m[0],
+        `${m[1]} which ${m[2]}`,
+        `Use "which" (or "that") directly before a verb ("${m[2]}"); use "where" before a subject + verb (Rule B).`,
+      );
+    }
+    const whereThere = /\b(where\s+[a-z][a-z'’\s]{2,35}?)\s+there\b/gi;
+    for (const m of latestReply.matchAll(whereThere)) {
+      push(m[0], m[1]!.trim(), 'Never add "there" inside a "where"-clause — "where" already means "in/at that place" (Rule B).');
+    }
+    const doubleSubjWho =
+      /\b(who)\s+(he|she)\s+(is|was|has|always|never|usually|often|really|truly|helps|listens|encourages|supports|gives|works|lives|makes|teaches|runs)\b/gi;
+    for (const m of latestReply.matchAll(doubleSubjWho)) {
+      push(m[0], `${m[1]} ${m[3]}`, `Do not repeat "${m[2]}" after "who" — "who" is already the subject (Rule A).`);
     }
   }
 
@@ -1205,7 +1287,9 @@ export function buildOfflineInterviewResponse(params: {
                           ? `used ${metrics.grammarUsed.length} First Conditional result${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
                           : params.lessonId === 'day-10'
                             ? `used ${metrics.grammarUsed.length} Present Perfect form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
-                            : `used ${metrics.grammarUsed.length} quantifier phrase${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`,
+                            : params.lessonId === 'day-11'
+                              ? `used ${metrics.grammarUsed.length} quantifier phrase${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                              : `used ${metrics.grammarUsed.length} relative clause${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`,
       );
     }
     if (metrics.vocabUsed.length > 0) {
@@ -1239,7 +1323,9 @@ export function buildOfflineInterviewResponse(params: {
                           ? '"If the forecast stays clear on Saturday, we’ll hike the trail early and use our backup plan if it rains."'
                           : params.lessonId === 'day-10'
                             ? '"I have lived here for four years, and I have already settled in, though I haven’t visited every landmark yet."'
-                            : '"I buy a few fresh vegetables and a little oil, avoid too many snacks, and always cook enough food for leftovers."',
+                            : params.lessonId === 'day-11'
+                              ? '"I buy a few fresh vegetables and a little oil, avoid too many snacks, and always cook enough food for leftovers."'
+                              : '"I have a generous mentor who encourages me, and we meet at a sunny park where everyone feels they belong."',
       metrics,
       completed: true,
       closingNote: metrics.goalSatisfied
@@ -1273,7 +1359,9 @@ export function buildOfflineInterviewResponse(params: {
                           ? 'Good start! Try answering in a full sentence with "If + Present Simple, I’ll…" — what will you do this weekend if the weather is nice?'
                           : params.lessonId === 'day-10'
                             ? 'Good start! Try answering in a full sentence with "I have lived / worked ... for / since ..." — how long have you been in your city or job?'
-                            : 'Good start! Try answering in a full sentence using "a few", "a little", "some", or "too much / enough" — what groceries do you usually buy?',
+                            : params.lessonId === 'day-11'
+                              ? 'Good start! Try answering in a full sentence using "a few", "a little", "some", or "too much / enough" — what groceries do you usually buy?'
+                              : 'Good start! Try answering in a full sentence with "who", "which", or "where" — who is a person who really supports you?',
       corrections: [...params.localCorrections],
       suggestion:
         params.lessonId === 'day-1'
@@ -1296,7 +1384,9 @@ export function buildOfflineInterviewResponse(params: {
                           ? 'Try: "If the forecast looks sunny, I’ll pack my backpack and hike a new trail."'
                           : params.lessonId === 'day-10'
                             ? 'Try: "I have lived in my city for three years, and I have already found a cozy café nearby."'
-                            : 'Try: "I usually buy a few fresh vegetables, some eggs, and a little cooking oil so I don’t waste food."',
+                            : params.lessonId === 'day-11'
+                              ? 'Try: "I usually buy a few fresh vegetables, some eggs, and a little cooking oil so I don’t waste food."'
+                              : 'Try: "My older sister is a reliable mentor who always encourages me and gives meaningful advice."',
       metrics,
       completed: false,
       closingNote: null,
@@ -1611,20 +1701,49 @@ export function buildOfflineInterviewResponse(params: {
     };
   }
 
-  // Day 11 deterministic follow-up guided by missing Countable/Uncountable & too/enough metrics
+  if (params.lessonId === 'day-11') {
+    // Day 11 deterministic follow-up guided by missing Countable/Uncountable & too/enough metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `When you prepare snacks or meals around ${interest}, do you ever buy too many items or add too much salt—and do you usually have enough time to cook?`
+        : 'When you prepare dinner on busy nights, do you ever make too much food or buy too many snacks—and do you usually have enough time to cook?';
+      suggestion = 'Try: "I try not to buy too many snacks, and I make sure I have enough time for a balanced dinner."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'How do you keep your grocery budget balanced and avoid food waste—do you use glass containers for extra portions?';
+      suggestion = 'Try: "I keep a few clean containers for extra portions so I stay on budget and stop waste."';
+    } else {
+      nextQuestion = 'What simple ingredients give your favorite meal great flavor without needing too much butter or sugar?';
+      suggestion = 'Try: "A little cooking oil, some fresh vegetables, and a few lemons give my soup rich flavor."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  // Day 12 deterministic follow-up guided by missing Defining Relative Clauses (who / which / that / where) metrics
   let nextQuestion: string;
   let suggestion: string;
   if (!metrics.grammarExtraMet) {
     nextQuestion = interest
-      ? `When you prepare snacks or meals around ${interest}, do you ever buy too many items or add too much salt—and do you usually have enough time to cook?`
-      : 'When you prepare dinner on busy nights, do you ever make too much food or buy too many snacks—and do you usually have enough time to cook?';
-    suggestion = 'Try: "I try not to buy too many snacks, and I make sure I have enough time for a balanced dinner."';
+      ? `Tell me about a favorite spot in your city connected to ${interest}—a café, park, or studio where you gather regularly or feel you belong!`
+      : 'Now tell me about a favorite spot in your city—a park, café, or room where you gather regularly or feel you belong!';
+    suggestion = 'Try: "There is a quiet river park where my friends gather regularly on Sunday afternoons."';
   } else if (!metrics.vocabMet) {
-    nextQuestion = 'How do you keep your grocery budget balanced and avoid food waste—do you use glass containers for extra portions?';
-    suggestion = 'Try: "I keep a few clean containers for extra portions so I stay on budget and stop waste."';
+    nextQuestion = 'What makes a friend or mentor truly reliable and generous—is there meaningful advice that you still trust today?';
+    suggestion = 'Try: "A reliable mentor is someone who gives meaningful support and encourages you during hard weeks."';
   } else {
-    nextQuestion = 'What simple ingredients give your favorite meal great flavor without needing too much butter or sugar?';
-    suggestion = 'Try: "A little cooking oil, some fresh vegetables, and a few lemons give my soup rich flavor."';
+    nextQuestion = 'Is there a small object, book, or favorite corner which has special memories for you and your friends?';
+    suggestion = 'Try: "There is a bright corner studio which has tall windows and brings our whole group together."';
   }
 
   return {

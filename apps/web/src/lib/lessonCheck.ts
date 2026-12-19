@@ -194,6 +194,19 @@ const DAY11_VOCAB_PATTERNS: RegExp[] = [
   /\bbudgets?\b/i,
 ];
 
+const DAY12_VOCAB_PATTERNS: RegExp[] = [
+  /\bmentors?\b/i,
+  /\bencourag(?:e|es|ed|ing)\b/i,
+  /\btrust(?:s|ed|ing)?\b/i,
+  /\breliable\b/i,
+  /\bgenerous\b/i,
+  /\bgather(?:s|ed|ing)?\b/i,
+  /\bregularly\b/i,
+  /\bmeaningful\b/i,
+  /\bsupport(?:s|ed|ing)?\b/i,
+  /\bbelong(?:s|ed|ing)?\b/i,
+];
+
 const NON_GERUND_ING =
   '(?:something|nothing|everything|anything|morning|evening|spring|thing|things|ring|king|wing|string|ceiling|wedding|building|clothing|feeling|meaning|beijing)';
 const NON_FUTURE_ING_ADJ =
@@ -227,6 +240,26 @@ const DAY11_QUANT_RX = new RegExp(
 const DAY11_RULE_B_RX = new RegExp(
   `\\b(?:too\\s+many\\s+(?!${DAY11_UNCOUNTABLE}\\b)[a-z]{2,}|too\\s+much\\s+(?!${DAY11_PLURAL_COUNT}\\b)[a-z]{2,}|enough\\s+(?!${DAY11_ENOUGH_ADJ}\\b)[a-z]{2,}|${DAY11_ENOUGH_ADJ}\\s+enough)\\b`,
   'i',
+);
+
+const DAY12_PERSON_NOUNS =
+  '(?:person|people|friend|friends|mentor|mentors|teacher|teachers|neighbor|neighbors|student|students|painter|painters|writer|writers|colleague|colleagues|someone|somebody|anyone|everybody|everyone|man|woman|doctor|coach|boss|parent|parents|mother|father|sister|brother|artist|artists|musician|musicians|volunteer|volunteers|resident|residents)';
+const DAY12_PLACE_NOUNS =
+  '(?:place|places|spot|spots|room|rooms|studio|studios|park|parks|caf[eé]|caf[eé]s|shop|shops|city|cities|town|towns|street|streets|corner|corners|bench|benches|seat|seats|building|buildings|library|museum|garden|neighborhood|home|house|apartment|restaurant|school|office|gym|beach|lake|market|square|hall|club|center)';
+const DAY12_THING_ONLY_NOUNS =
+  '(?:book|books|picture|pictures|portrait|portraits|thing|things|song|songs|movie|movies|story|stories|box|table|tables|chair|chairs|bench|benches|seat|seats|studio|room|park|caf[eé]|shop|city|town|advice|feedback|painting|paintings)';
+const DAY12_PLACE_VERB = '(?:is|are|was|were|has|have|opens?|closes?|looks?|sells?|serves?|offers?|gives?|brings?|makes?|feels?)';
+const DAY12_REL_WHO_WHICH_THAT_RX = new RegExp(
+  `\\b(?:(?:${DAY12_PERSON_NOUNS})\\s+who\\s+(?!(?:he|she)\\s+(?:is|was|has|always|never|usually|often|really|truly|helps|listens|encourages|supports|gives|works|lives|makes|teaches|runs)\\b)[a-z]{2,}|(?!(?:${DAY12_PERSON_NOUNS})\\b)[a-z]{2,}\\s+which\\s+[a-z]{2,}|(?:${DAY12_PERSON_NOUNS}|${DAY12_PLACE_NOUNS}|${DAY12_THING_ONLY_NOUNS}|one|something|anything|everything|nothing|work|music|food|time|way|idea|group|team|event|class)\\s+that\\s+[a-z]{2,})\\b`,
+  'gi',
+);
+const DAY12_REL_WHERE_RX = new RegExp(
+  `\\b(?:${DAY12_PLACE_NOUNS})\\s+where\\s+(?!${DAY12_PLACE_VERB}\\b)(?!(?:[a-z'’]+\\s+){1,5}there\\b)[a-z]{2,}\\b`,
+  'gi',
+);
+const DAY12_REL_ALL_RX = new RegExp(
+  `(?:${DAY12_REL_WHO_WHICH_THAT_RX.source}|${DAY12_REL_WHERE_RX.source})`,
+  'gi',
 );
 
 function thirdPersonPresent(base: string): string {
@@ -1119,6 +1152,72 @@ export function checkQuantifiersWriting(text: string): WritingCheck {
   return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
 }
 
+/** Offline checker for Day 12 AI Work: checks Defining Relative Clauses (who / which / that / where) and vocabulary. */
+export function checkRelativeClausesWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY12_REL_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\s+/g, ' ').trim());
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY12_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const personWhich = new RegExp(`\\b(${DAY12_PERSON_NOUNS})\\s+which\\b`, 'gi');
+  for (const m of text.matchAll(personWhich)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} who`,
+      why: `Use "who" (or "that") for people like "${m[1]}", not "which" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const thingWho = new RegExp(`\\b(${DAY12_THING_ONLY_NOUNS})\\s+who\\b`, 'gi');
+  for (const m of text.matchAll(thingWho)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} which`,
+      why: `Use "which" (or "that") for things and places like "${m[1]}", not "who" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const whereVerb = new RegExp(`\\b(${DAY12_PLACE_NOUNS})\\s+where\\s+(${DAY12_PLACE_VERB})\\b`, 'gi');
+  for (const m of text.matchAll(whereVerb)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} which ${m[2]}`,
+      why: `Use "which" (or "that") directly before a verb ("${m[2]}"); use "where" before a subject + verb (Rule B).`,
+      rule: 'B',
+    });
+  }
+  const whereThere = /\b(where\s+[a-z][a-z'’\s]{2,35}?)\s+there\b/gi;
+  for (const m of text.matchAll(whereThere)) {
+    fixes.push({
+      from: m[0],
+      to: m[1]!.trim(),
+      why: 'Never add "there" inside a "where"-clause — "where" already means "in/at that place" (Rule B).',
+      rule: 'B',
+    });
+  }
+  const doubleSubjWho =
+    /\b(who)\s+(he|she)\s+(is|was|has|always|never|usually|often|really|truly|helps|listens|encourages|supports|gives|works|lives|makes|teaches|runs)\b/gi;
+  for (const m of text.matchAll(doubleSubjWho)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${m[3]}`,
+      why: `Do not repeat "${m[2]}" after "who" — "who" is already the subject (Rule A).`,
+      rule: 'A',
+    });
+  }
+
+  const hasWhere = new RegExp(DAY12_REL_WHERE_RX.source, 'i').test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Add more defining relative clauses using "who" (people), "which / that" (things), and "where" (places).';
+  else if (!hasWhere) nextTip = 'Include a place clause with "where" + subject + verb (e.g., "a quiet park where we gather regularly").';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "mentor", "encourage", "reliable", "generous", "gather", or "belong".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} describing why this person or place matters to you.`;
+  else nextTip = 'Great relative clauses! Remember: who for people, which/that for things, and where + subject + verb for places (never adding "there").';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
 export function checkLessonWriting(lessonId: LessonId, text: string): WritingCheck {
   if (lessonId === 'day-2') return checkPastStoryWriting(text);
   if (lessonId === 'day-3') return checkFuturePlansWriting(text);
@@ -1130,5 +1229,6 @@ export function checkLessonWriting(lessonId: LessonId, text: string): WritingChe
   if (lessonId === 'day-9') return checkFirstConditionalWriting(text);
   if (lessonId === 'day-10') return checkPresentPerfectTimeWriting(text);
   if (lessonId === 'day-11') return checkQuantifiersWriting(text);
+  if (lessonId === 'day-12') return checkRelativeClausesWriting(text);
   return checkRoutineWriting(text);
 }

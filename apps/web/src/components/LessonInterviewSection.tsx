@@ -118,7 +118,8 @@ function defaultMetrics(lesson: LessonDefinition): LessonInterviewMetrics {
     lesson.id === 'day-8' ||
     lesson.id === 'day-9' ||
     lesson.id === 'day-10' ||
-    lesson.id === 'day-11';
+    lesson.id === 'day-11' ||
+    lesson.id === 'day-12';
   return {
     turnsCompleted: 0,
     turnsTarget: lesson.aiTask.turnsTarget,
@@ -180,7 +181,17 @@ export function LessonInterviewSection({
   const blobCacheRef = useRef<Map<string, string>>(new Map());
   const speechGenRef = useRef(0);
   const transcribeGenRef = useRef(0);
+  const submitGenRef = useRef(0);
+  const replyTextRef = useRef('');
+  const busyRef = useRef(false);
+  const completedRef = useRef(false);
+  const submitReplyRef = useRef<(overrideText?: string, opts?: { voiceNoteAfter?: string }) => Promise<void>>(
+    async () => {},
+  );
   const recRef = useRef<SpeechRecognitionLike | null>(null);
+  const browserStopIntentRef = useRef<'idle' | 'send' | 'cancel'>('idle');
+  const browserInterimRef = useRef('');
+  const browserBaseTextRef = useRef('');
   const mediaRecRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const recChunksRef = useRef<Blob[]>([]);
@@ -191,6 +202,12 @@ export function LessonInterviewSection({
   const canMediaRecord = useMemo(() => supportsMediaRecorder(), []);
   const canSpeak = canMediaRecord || Boolean(speechRecCtor);
   const listeningMic = recordMode !== 'none';
+
+  const updateReplyText = useCallback((next: string | ((prev: string) => string)) => {
+    const value = typeof next === 'function' ? next(replyTextRef.current) : next;
+    replyTextRef.current = value;
+    setReplyText(value);
+  }, []);
 
   const releaseRecorder = useCallback(() => {
     if (recTimerRef.current !== null) {
@@ -207,7 +224,7 @@ export function LessonInterviewSection({
   }, []);
 
   const stopAnyMic = useCallback(
-    (cancel = true) => {
+    (cancel = true, restoreBrowserDraft = false) => {
       if (cancel) transcribeGenRef.current += 1;
       if (mediaRecRef.current && mediaRecRef.current.state !== 'inactive') {
         recCanceledRef.current = cancel;
@@ -220,17 +237,40 @@ export function LessonInterviewSection({
         releaseRecorder();
       }
       if (recRef.current) {
-        try {
-          recRef.current.stop();
-        } catch {
-          /* ignore */
+        browserStopIntentRef.current = cancel ? 'cancel' : 'send';
+        if (cancel) {
+          browserInterimRef.current = '';
+          if (restoreBrowserDraft) {
+            updateReplyText(browserBaseTextRef.current);
+          }
         }
-        recRef.current = null;
+        const activeRec = recRef.current;
+        try {
+          activeRec.stop();
+        } catch {
+          if (recRef.current === activeRec) recRef.current = null;
+          setRecordMode('none');
+          setInterimSpeech('');
+          if (!cancel) {
+            const combined = [replyTextRef.current.trim(), browserInterimRef.current.trim()].filter(Boolean).join(' ').trim();
+            browserInterimRef.current = '';
+            browserStopIntentRef.current = 'idle';
+            if (combined) {
+              void submitReplyRef.current(combined, { voiceNoteAfter: 'Voice reply sent automatically.' });
+            }
+          }
+        }
+        if (cancel) {
+          recRef.current = null;
+          setRecordMode('none');
+          setInterimSpeech('');
+        }
+      } else {
+        setRecordMode('none');
+        setInterimSpeech('');
       }
-      setRecordMode('none');
-      setInterimSpeech('');
     },
-    [releaseRecorder],
+    [releaseRecorder, updateReplyText],
   );
 
   const stopCoachVoice = useCallback(() => {
@@ -249,7 +289,10 @@ export function LessonInterviewSection({
   useOnOtherAudio('coach', stopCoachVoice);
 
   useEffect(() => {
-    setReplyText('');
+    submitGenRef.current += 1;
+    busyRef.current = false;
+    setBusy(false);
+    updateReplyText('');
     setPendingLearnerText(null);
     setErrMsg(null);
     setVoiceNote(null);
@@ -259,10 +302,11 @@ export function LessonInterviewSection({
     stopCoachVoice();
     stopAnyMic(true);
     return () => {
+      submitGenRef.current += 1;
       stopCoachVoice();
       stopAnyMic(true);
     };
-  }, [lesson.id, stopCoachVoice, stopAnyMic]);
+  }, [lesson.id, stopCoachVoice, stopAnyMic, updateReplyText]);
 
   useEffect(() => {
     const cache = blobCacheRef.current;
@@ -285,7 +329,7 @@ export function LessonInterviewSection({
 
   const speakMessage = useCallback(
     async (msgId: string, text: string, staticUrl?: string | null, allowBrowserFallback = false) => {
-      setVoiceNote(null);
+      if (allowBrowserFallback) setVoiceNote(null);
       if (speakingId === msgId) {
         stopCoachVoice();
         return;
@@ -373,7 +417,12 @@ export function LessonInterviewSection({
     rec.lang = 'en-US';
     rec.continuous = true;
     rec.interimResults = true;
+    browserBaseTextRef.current = replyTextRef.current;
+    browserInterimRef.current = '';
+    browserStopIntentRef.current = 'idle';
+
     rec.onresult = (ev) => {
+      if (browserStopIntentRef.current === 'cancel') return;
       const finals: string[] = [];
       const interims: string[] = [];
       for (let i = ev.resultIndex; i < ev.results.length; i++) {
@@ -385,11 +434,16 @@ export function LessonInterviewSection({
       }
       if (finals.length > 0) {
         const added = finals.join(' ');
-        setReplyText((prev) => (prev.trim() ? `${prev.trim()} ${added}` : added));
+        updateReplyText((prev) => (prev.trim() ? `${prev.trim()} ${added}` : added));
       }
-      setInterimSpeech(interims.join(' '));
+      const nextInterim = interims.join(' ');
+      browserInterimRef.current = nextInterim;
+      setInterimSpeech(nextInterim);
     };
     rec.onerror = (ev) => {
+      if (recRef.current === rec) recRef.current = null;
+      browserStopIntentRef.current = 'idle';
+      browserInterimRef.current = '';
       setRecordMode('none');
       setInterimSpeech('');
       const code = ev?.error ?? '';
@@ -402,14 +456,31 @@ export function LessonInterviewSection({
       }
     };
     rec.onend = () => {
+      if (recRef.current === rec) recRef.current = null;
       setRecordMode('none');
       setInterimSpeech('');
+      const intent = browserStopIntentRef.current;
+      browserStopIntentRef.current = 'idle';
+      const tail = browserInterimRef.current.trim();
+      browserInterimRef.current = '';
+
+      if (intent === 'send') {
+        const combined = [replyTextRef.current.trim(), tail].filter(Boolean).join(' ').trim();
+        if (combined) {
+          void submitReplyRef.current(combined, { voiceNoteAfter: 'Voice reply sent automatically.' });
+        } else {
+          setVoiceNote("Didn't hear clear speech — click Speak again or type your answer below.");
+        }
+      } else if (intent === 'idle' && tail) {
+        updateReplyText((prev) => (prev.trim() ? `${prev.trim()} ${tail}` : tail));
+      }
     };
     recRef.current = rec;
     setRecordMode('browser');
     try {
       rec.start();
     } catch {
+      recRef.current = null;
       setRecordMode('none');
       setVoiceNote('Could not start the microphone — please type your answer below.');
     }
@@ -418,7 +489,7 @@ export function LessonInterviewSection({
   const toggleMic = async () => {
     if (!canSpeak || busy || transcribing) return;
 
-    // Stopping an active recording -> either transcribe via Gemini or finish browser speech
+    // Stopping an active recording -> transcribe (if Gemini) and auto-send to the AI coach
     if (listeningMic) {
       if (mediaRecRef.current && mediaRecRef.current.state !== 'inactive') {
         recCanceledRef.current = false;
@@ -461,7 +532,7 @@ export function LessonInterviewSection({
 
           const blob = new Blob(chunks, { type: finalMime });
           if (blob.size < 400) {
-            setVoiceNote('Recording was too short — click Speak, say your full answer, then click Stop & Transcribe.');
+            setVoiceNote('Recording was too short — click Speak, say your full answer, then click Stop & Send.');
             return;
           }
 
@@ -471,10 +542,14 @@ export function LessonInterviewSection({
             .transcribeAudio(blob, { lessonId: lesson.id })
             .then((res) => {
               if (gen !== transcribeGenRef.current) return;
-              if (res.transcript.trim()) {
-                const spoken = res.transcript.trim();
-                setReplyText((prev) => (prev.trim() ? `${prev.trim()} ${spoken}` : spoken));
-                setVoiceNote('Transcribed with Gemini — review your answer and press Send.');
+              const spoken = res.transcript.trim();
+              if (spoken) {
+                const existing = replyTextRef.current.trim();
+                const combined = existing ? `${existing} ${spoken}` : spoken;
+                setTranscribing(false);
+                void submitReplyRef.current(combined, {
+                  voiceNoteAfter: 'Transcribed with Gemini and sent automatically.',
+                });
               } else if (res.source === 'local') {
                 setVoiceNote(
                   res.offlineReason === 'rate_limited'
@@ -529,16 +604,21 @@ export function LessonInterviewSection({
     startBrowserSpeechFallback();
   };
 
-  const handleSend = async () => {
-    const clean = replyText.trim();
-    if (!clean || busy || transcribing || completed) return;
+  const submitReply = async (overrideText?: string, opts?: { voiceNoteAfter?: string }) => {
+    const isAutoSend = overrideText !== undefined;
+    const clean = (isAutoSend ? overrideText : replyTextRef.current).trim();
+    if (!clean || busyRef.current || completedRef.current) return;
+    if (!isAutoSend && transcribing) return;
+
     stopCoachVoice();
-    if (listeningMic) stopAnyMic(true);
+    if (!isAutoSend && listeningMic) stopAnyMic(true);
+    const reqGen = ++submitGenRef.current;
+    busyRef.current = true;
     setBusy(true);
     setErrMsg(null);
-    setVoiceNote(null);
+    setVoiceNote(opts?.voiceNoteAfter ?? null);
     setPendingLearnerText(clean);
-    setReplyText('');
+    updateReplyText('');
     window.setTimeout(() => feedEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 40);
 
     const history: LessonInterviewTurn[] = messages.map((m) => ({ role: m.role, text: m.text }));
@@ -548,6 +628,7 @@ export function LessonInterviewSection({
         history,
         learnerReply: clean,
       });
+      if (reqGen !== submitGenRef.current) return;
 
       const learnerMsg: InterviewMessage = {
         id: `${lesson.id}-l-${messages.length}`,
@@ -599,8 +680,10 @@ export function LessonInterviewSection({
         void speakMessage(coachMsgId, res.coachReply, null, false);
       }
     } catch (err) {
+      if (reqGen !== submitGenRef.current) return;
       setPendingLearnerText(null);
-      setReplyText(clean);
+      updateReplyText(clean);
+      setVoiceNote(null);
       const isTimeout = err instanceof Error && (err.name === 'TimeoutError' || err.name === 'AbortError');
       setErrMsg(
         isTimeout
@@ -608,14 +691,29 @@ export function LessonInterviewSection({
           : `${errorMessage(err)} Click Send Answer to try again.`,
       );
     } finally {
-      setBusy(false);
+      if (reqGen === submitGenRef.current) {
+        busyRef.current = false;
+        setBusy(false);
+      }
     }
   };
 
+  useEffect(() => {
+    completedRef.current = completed;
+  }, [completed]);
+
+  useEffect(() => {
+    submitReplyRef.current = submitReply;
+  });
+
   const handleReset = () => {
+    submitGenRef.current += 1;
+    busyRef.current = false;
+    setBusy(false);
+    setPendingLearnerText(null);
     stopCoachVoice();
     stopAnyMic(true);
-    setReplyText('');
+    updateReplyText('');
     setErrMsg(null);
     setVoiceNote(null);
     onUpdate(null);
@@ -698,9 +796,13 @@ export function LessonInterviewSection({
                                 ? metrics.grammarExtraMet
                                   ? ' · for/since & yet ✓'
                                   : ' · add for/since & just/already/yet'
-                                : metrics.grammarExtraMet
-                                  ? ' · too/enough ✓'
-                                  : ' · add too/enough'
+                                : lesson.id === 'day-11'
+                                  ? metrics.grammarExtraMet
+                                    ? ' · too/enough ✓'
+                                    : ' · add too/enough'
+                                  : metrics.grammarExtraMet
+                                    ? ' · who/which & where ✓'
+                                    : ' · add who/which & where'
               : ''}
           </span>
           <span className={`ffl-metric-pill${metrics.vocabMet ? ' met' : ''}`} data-testid="metric-vocab">
@@ -885,7 +987,7 @@ export function LessonInterviewSection({
                   type="button"
                   className="ffl-chip"
                   style={{ fontWeight: 500, fontSize: '0.84rem' }}
-                  onClick={() => setReplyText((prev) => (prev.trim() ? `${prev.trim()} ${starter}` : starter))}
+                  onClick={() => updateReplyText((prev) => (prev.trim() ? `${prev.trim()} ${starter}` : starter))}
                 >
                   {starter}
                 </button>
@@ -907,14 +1009,14 @@ export function LessonInterviewSection({
             className="ffl-inp ffl-composer-input"
             value={replyText}
             disabled={busy || transcribing}
-            onChange={(e) => setReplyText(e.target.value)}
+            onChange={(e) => updateReplyText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
-                void handleSend();
+                void submitReply();
               }
             }}
-            placeholder={transcribing ? 'Transcribing your voice with Gemini…' : lesson.aiTask.placeholder}
+            placeholder={transcribing ? 'Transcribing your voice and sending to the coach…' : lesson.aiTask.placeholder}
             data-testid="interview-input"
           />
 
@@ -924,9 +1026,11 @@ export function LessonInterviewSection({
             </div>
           )}
 
-          {recordMode === 'gemini' && (
+          {listeningMic && (
             <div className="ffl-meta" style={{ fontWeight: 500, color: 'var(--ff-coral)' }} data-testid="interview-rec-status">
-              Recording ({fmtRecClock(recordSeconds)}) — pause as long as you need, then click Stop &amp; Transcribe.
+              {recordMode === 'gemini'
+                ? `Recording (${fmtRecClock(recordSeconds)}) — pause as long as you need, then click Stop & Send to reply automatically.`
+                : 'Listening — speak your answer, then click Stop & Send to reply automatically.'}
             </div>
           )}
 
@@ -938,14 +1042,14 @@ export function LessonInterviewSection({
 
           <div className="ffl-row" style={{ justifyContent: 'space-between' }}>
             <span className="ffl-meta" style={{ fontWeight: 400 }}>
-              Press Enter to send · Aim for 1–2 full sentences
+              Click Speak → Stop &amp; Send for hands-free replies, or type and press Enter
             </span>
             <div className="ffl-row">
-              {recordMode === 'gemini' && (
+              {listeningMic && (
                 <button
                   type="button"
                   className="ff-btn ff-btn-sm"
-                  onClick={() => stopAnyMic(true)}
+                  onClick={() => stopAnyMic(true, true)}
                   data-testid="interview-mic-cancel"
                 >
                   Cancel
@@ -962,11 +1066,11 @@ export function LessonInterviewSection({
                   {listeningMic ? <span className="ffl-rec-dot" aria-hidden="true" /> : ICON_MIC}
                   <span>
                     {transcribing
-                      ? 'Transcribing…'
+                      ? 'Transcribing & sending…'
                       : recordMode === 'gemini'
-                        ? `Stop & Transcribe (${fmtRecClock(recordSeconds)})`
+                        ? `Stop & Send (${fmtRecClock(recordSeconds)})`
                         : recordMode === 'browser'
-                          ? 'Stop Speaking'
+                          ? 'Stop & Send'
                           : 'Speak'}
                   </span>
                 </button>
@@ -975,7 +1079,7 @@ export function LessonInterviewSection({
                 type="button"
                 className="ff-btn ff-btn-primary"
                 disabled={busy || transcribing || listeningMic || replyText.trim().length < 1}
-                onClick={() => void handleSend()}
+                onClick={() => void submitReply()}
                 data-testid="interview-send"
               >
                 {busy ? 'Coach is replying…' : 'Send Answer'}

@@ -150,6 +150,17 @@ export interface LessonGrammar {
         countableExamples: readonly string[];
         uncountableExamples: readonly string[];
         watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'relative_clauses';
+        cards: readonly {
+          tag: string;
+          connector: string;
+          example: string;
+          note: string;
+          tone: 'blue' | 'green' | 'amber';
+        }[];
+        watchOut: readonly { bad: string; good: string }[];
       };
   rules: Record<Rule, GrammarRuleBox>;
   notes: readonly { lead: string; body: string }[];
