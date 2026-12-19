@@ -884,6 +884,300 @@ function GrammarVisual({ visual }: { visual: LessonDefinition['grammar']['visual
     );
   }
 
+  if (visual.kind === 'past_interruption') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="past-interruption-diagram">
+        <svg
+          viewBox="0 0 700 228"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Past Continuous timeline showing a longer background action with was or were plus verb-ing interrupted by a sudden Past Simple event"
+        >
+          {/* Main timeline panel */}
+          <rect x="8" y="8" width="684" height="134" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          {/* Base timeline arrow */}
+          <line x1="28" y1="68" x2="660" y2="68" stroke="#B5C4DC" strokeWidth="2.5" strokeLinecap="round" />
+          <polygon points="658,62 672,68 658,74" fill="#B5C4DC" />
+          {/* Longer background action bar (Past Continuous) */}
+          <rect x="52" y="52" width="468" height="32" rx="16" fill="#EEF3FA" stroke="#183B7E" strokeWidth="2" />
+          <text x="286" y="34" textAnchor="middle" fill="#183B7E" fontSize="11.5" fontWeight="800">
+            Rule A · Longer Background Action (was / were + verb-ing)
+          </text>
+          <text x="194" y="72" textAnchor="middle" fill="#183B7E" fontSize="11" fontWeight="700">
+            {visual.backgroundExample}
+          </text>
+          {/* Sudden interrupting event marker (Past Simple) */}
+          <line x1="372" y1="46" x2="372" y2="104" stroke="#C93B2B" strokeWidth="2.5" strokeDasharray="4 3" />
+          <circle cx="372" cy="68" r="8" fill="#C93B2B" stroke="#FFFFFF" strokeWidth="2" />
+          <rect x="218" y="102" width="308" height="28" rx="8" fill="#FDEEEB" stroke="#F3C0B9" strokeWidth="1.1" />
+          <text x="372" y="120" textAnchor="middle" fill="#C93B2B" fontSize="10.8" fontWeight="800">
+            Rule B · Sudden Event: {visual.eventExample}
+          </text>
+          {/* NOW vertical marker */}
+          <line x1="606" y1="36" x2="606" y2="102" stroke="#7B8798" strokeWidth="2" strokeDasharray="4 3" />
+          <circle cx="606" cy="68" r="5" fill="#7B8798" />
+          <text x="606" y="28" textAnchor="middle" fill="#4E5B70" fontSize="11" fontWeight="800">
+            NOW
+          </text>
+
+          {/* Bottom two-column While vs When cards */}
+          <rect x="8" y="152" width="334" height="68" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="162" width="176" height="22" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="108" y="177" textAnchor="middle" fill="#183B7E" fontSize="10.4" fontWeight="800">
+            while + Past Continuous
+          </text>
+          <text x="22" y="205" fill="#141B29" fontSize="10.8" fontWeight="600">
+            {visual.whileExample}
+          </text>
+
+          <rect x="358" y="152" width="334" height="68" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="162" width="150" height="22" rx="6" fill="#FDEEEB" stroke="#F3C0B9" strokeWidth="1" />
+          <text x="445" y="177" textAnchor="middle" fill="#C93B2B" fontSize="10.4" fontWeight="800">
+            when + Past Simple
+          </text>
+          <text x="372" y="205" fill="#141B29" fontSize="10.8" fontWeight="600">
+            {visual.whenExample}
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'first_conditional') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="first-conditional-diagram">
+        <svg
+          viewBox="0 0 700 248"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="First Conditional diagram showing Rule A If plus Present Simple leading to Rule B will or won't plus base verb, plus common mix-ups"
+        >
+          {/* Left box: Rule A Condition */}
+          <rect x="8" y="8" width="308" height="106" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="20" width="284" height="26" rx="7" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="162" y="37" textAnchor="middle" fill="#183B7E" fontSize="11" fontWeight="800">
+            Rule A · Condition (If + Present Simple)
+          </text>
+          <text x="162" y="70" textAnchor="middle" fill="#141B29" fontSize="13.5" fontWeight="700">
+            &ldquo;{visual.conditionExample}&rdquo;
+          </text>
+          <text x="162" y="96" textAnchor="middle" fill="#4E5B70" fontSize="10.4" fontWeight="600">
+            Never put &quot;will&quot; or &quot;won&rsquo;t&quot; inside the if-clause
+          </text>
+
+          {/* Center arrow */}
+          <line x1="322" y1="61" x2="366" y2="61" stroke="#183B7E" strokeWidth="3" strokeLinecap="round" />
+          <polygon points="364,54 378,61 364,68" fill="#183B7E" />
+
+          {/* Right box: Rule B Likely Result */}
+          <rect x="384" y="8" width="308" height="106" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="396" y="20" width="284" height="26" rx="7" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="538" y="37" textAnchor="middle" fill="#157A4B" fontSize="11" fontWeight="800">
+            Rule B · Result (will / won&rsquo;t + base verb)
+          </text>
+          <text x="538" y="70" textAnchor="middle" fill="#141B29" fontSize="13.5" fontWeight="700">
+            &ldquo;{visual.resultExample}&rdquo;
+          </text>
+          <text x="538" y="96" textAnchor="middle" fill="#4E5B70" fontSize="10.4" fontWeight="600">
+            Comma after if-clause when If comes first
+          </text>
+
+          {/* Middle Flipped Order bar */}
+          <rect x="8" y="124" width="684" height="44" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.1" />
+          <rect x="20" y="135" width="138" height="22" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="89" y="150" textAnchor="middle" fill="#183B7E" fontSize="10.2" fontWeight="800">
+            Flipped · No comma
+          </text>
+          <text x="174" y="150" fill="#141B29" fontSize="11.2" fontWeight="600">
+            &ldquo;{visual.flippedExample}&rdquo;
+          </text>
+
+          {/* Bottom Watch Out bar (2x2) */}
+          <rect x="8" y="178" width="684" height="62" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="195" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Watch out — common First Conditional mix-ups
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = col === 0 ? 22 : 366;
+            const y = row === 0 ? 213 : 231;
+            return (
+              <text key={pair.bad} x={x} y={y} fontSize="10.3" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'present_perfect_time') {
+    const tonePalette = {
+      blue: { bg: '#EEF3FA', border: '#C6D5EE', fg: '#183B7E' },
+      green: { bg: '#EBF6F0', border: '#B7DFCA', fg: '#157A4B' },
+      amber: { bg: '#FEF5E7', border: '#F0D4A2', fg: '#9A5B06' },
+    } as const;
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="present-perfect-time-diagram">
+        <svg
+          viewBox="0 0 700 264"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Present Perfect diagram contrasting for with a length of time, since with a starting point, and placement of just, already, and yet"
+        >
+          {/* Left card: Rule A FOR + Length of Time */}
+          <rect x="8" y="8" width="334" height="108" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="18" width="310" height="24" rx="7" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="175" y="34" textAnchor="middle" fill="#183B7E" fontSize="11" fontWeight="800">
+            Rule A · FOR + Length of Time
+          </text>
+          <text x="175" y="61" textAnchor="middle" fill="#141B29" fontSize="11.5" fontWeight="700">
+            {visual.forItems.join('  ·  ')}
+          </text>
+          <line x1="48" y1="80" x2="302" y2="80" stroke="#183B7E" strokeWidth="3" strokeLinecap="round" />
+          <line x1="48" y1="73" x2="48" y2="87" stroke="#183B7E" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="302" y1="73" x2="302" y2="87" stroke="#183B7E" strokeWidth="2.5" strokeLinecap="round" />
+          <text x="175" y="103" textAnchor="middle" fill="#4E5B70" fontSize="10.2" fontWeight="600">
+            Count how long it has lasted up to NOW
+          </text>
+
+          {/* Right card: Rule A SINCE + Starting Point */}
+          <rect x="358" y="8" width="334" height="108" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="18" width="310" height="24" rx="7" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="525" y="34" textAnchor="middle" fill="#157A4B" fontSize="11" fontWeight="800">
+            Rule A · SINCE + Starting Point
+          </text>
+          <text x="525" y="61" textAnchor="middle" fill="#141B29" fontSize="11.5" fontWeight="700">
+            {visual.sinceItems.join('  ·  ')}
+          </text>
+          <line x1="406" y1="80" x2="642" y2="80" stroke="#157A4B" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="406" cy="80" r="6" fill="#157A4B" />
+          <polygon points="638,74 652,80 638,86" fill="#157A4B" />
+          <text x="525" y="103" textAnchor="middle" fill="#4E5B70" fontSize="10.2" fontWeight="600">
+            Exact start point in the past → STILL true NOW
+          </text>
+
+          {/* Bottom box: Rule B just / already / yet */}
+          <rect x="8" y="126" width="684" height="130" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <text x="22" y="146" fill="#183B7E" fontSize="10.6" fontWeight="800">
+            Rule B · Recent Updates &amp; Checklists — where to put just, already &amp; yet
+          </text>
+          {visual.statusRows.map((row, idx) => {
+            const p = tonePalette[row.tone];
+            const y = 158 + idx * 31;
+            return (
+              <g key={row.tag}>
+                <rect x="22" y={y} width="72" height="23" rx="6" fill={p.bg} stroke={p.border} strokeWidth="1" />
+                <text x="58" y={y + 15.5} textAnchor="middle" fill={p.fg} fontSize="10.8" fontWeight="800">
+                  {row.tag}
+                </text>
+                <text x="108" y={y + 15.5} fill="#4E5B70" fontSize="10.4" fontWeight="700">
+                  {row.placement}
+                </text>
+                <text x="278" y={y + 15.5} fill="#141B29" fontSize="11" fontWeight="600">
+                  &ldquo;{row.example}&rdquo;
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'quantifiers_scale') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="quantifiers-scale-diagram">
+        <svg
+          viewBox="0 0 700 266"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Quantifiers diagram contrasting countable plural nouns with uncountable nouns, some and any, and enough word order"
+        >
+          {/* Left card: Countable Plural */}
+          <rect x="8" y="8" width="334" height="106" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="18" width="310" height="24" rx="7" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="175" y="34" textAnchor="middle" fill="#183B7E" fontSize="11" fontWeight="800">
+            Rule A · Countable Plural (1, 2, 3…)
+          </text>
+          <text x="175" y="60" textAnchor="middle" fill="#183B7E" fontSize="12.5" fontWeight="800">
+            many  ·  a few  ·  too many
+          </text>
+          <text x="175" y="81" textAnchor="middle" fill="#141B29" fontSize="10.8" fontWeight="600">
+            {visual.countableExamples.join('  ·  ')}
+          </text>
+          <text x="175" y="101" textAnchor="middle" fill="#4E5B70" fontSize="10" fontWeight="600">
+            Plural nouns you can count (eggs, bags, containers)
+          </text>
+
+          {/* Right card: Uncountable */}
+          <rect x="358" y="8" width="334" height="106" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="18" width="310" height="24" rx="7" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="525" y="34" textAnchor="middle" fill="#157A4B" fontSize="11" fontWeight="800">
+            Rule A · Uncountable (No -s, no a/an)
+          </text>
+          <text x="525" y="60" textAnchor="middle" fill="#157A4B" fontSize="12.5" fontWeight="800">
+            much  ·  a little  ·  too much
+          </text>
+          <text x="525" y="81" textAnchor="middle" fill="#141B29" fontSize="10.8" fontWeight="600">
+            {visual.uncountableExamples.join('  ·  ')}
+          </text>
+          <text x="525" y="101" textAnchor="middle" fill="#4E5B70" fontSize="10" fontWeight="600">
+            Liquids, powders &amp; mass nouns (rice, salt, time, money)
+          </text>
+
+          {/* Middle bar: some & any (work with BOTH) */}
+          <rect x="8" y="124" width="684" height="42" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.1" />
+          <rect x="20" y="134" width="128" height="22" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="84" y="149" textAnchor="middle" fill="#183B7E" fontSize="10.2" fontWeight="800">
+            BOTH · some / any
+          </text>
+          <text x="162" y="149" fill="#141B29" fontSize="10.8" fontWeight="600">
+            Positive → some (&ldquo;some eggs / rice&rdquo;)   ·   Negatives &amp; ? → any (&ldquo;not any space / any ingredients?&rdquo;)
+          </text>
+
+          {/* Bottom card: Rule B enough placement + watch out */}
+          <rect x="8" y="176" width="684" height="82" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="195" fill="#9A5B06" fontSize="10.3" fontWeight="800">
+            Rule B · Word order with &ldquo;enough&rdquo; &amp; common mix-ups
+          </text>
+          <rect x="22" y="204" width="106" height="21" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="75" y="218.5" textAnchor="middle" fill="#183B7E" fontSize="10.2" fontWeight="800">
+            enough + NOUN
+          </text>
+          <text x="138" y="218.5" fill="#141B29" fontSize="10.8" fontWeight="600">
+            enough food · enough containers
+          </text>
+          <rect x="358" y="204" width="128" height="21" rx="6" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="422" y="218.5" textAnchor="middle" fill="#157A4B" fontSize="10.2" fontWeight="800">
+            ADJECTIVE + enough
+          </text>
+          <text x="496" y="218.5" fill="#141B29" fontSize="10.8" fontWeight="600">
+            warm enough · big enough
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const xs = [22, 266, 476];
+            return (
+              <text key={pair.bad} x={xs[idx] ?? 22} y="246" fontSize="10.1" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
   // Past Simple Timeline SVG + Compact Irregular Verbs Table
   return (
     <div className="ffl-stack-lg" data-testid="past-timeline-diagram">

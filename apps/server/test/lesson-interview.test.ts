@@ -661,6 +661,253 @@ describe('Section 5 Goal-Driven Spoken AI Coach Interview (/api/ai/lesson-interv
     const d7b3 = d7Off3.json<LessonInterviewResponse>();
     expect(d7b3.metrics.goalSatisfied).toBe(true);
     expect(d7b3.completed).toBe(true);
-    expect(d7b3.coachReply).toContain('See you next lesson!');
+    expect(d7b3.coachReply).toContain('See you in Day 8!');
+
+    // Day 8 offline interview: catches we was / was walk, checks when/while metric, closes with "See you next lesson!"
+    const day8History: LessonInterviewTurn[] = [
+      { role: 'coach', text: 'What were you doing when something unexpected suddenly happened?' },
+    ];
+    const d8Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-8',
+        history: day8History,
+        learnerReply: 'Last August I was walk home from work, and a big storm suddenly started.',
+      },
+    });
+    expect(d8Off1.statusCode).toBe(200);
+    const d8b1 = d8Off1.json<LessonInterviewResponse>();
+    expect(d8b1.source).toBe('local');
+    expect(d8b1.corrections.some((c) => c.natural.toLowerCase() === 'was walking')).toBe(true);
+    expect(d8b1.metrics.grammarExtraRequired).toBe(true);
+    expect(d8b1.metrics.grammarExtraMet).toBe(false);
+
+    day8History.push({ role: 'learner', text: 'Last August I was walking home from work, and a big storm suddenly started.' });
+    day8History.push({ role: 'coach', text: d8b1.coachReply });
+    const d8Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-8',
+        history: day8History,
+        learnerReply: 'While we was waiting under a bus shelter, a kind stranger offered me an umbrella.',
+      },
+    });
+    const d8b2 = d8Off2.json<LessonInterviewResponse>();
+    expect(d8b2.corrections.some((c) => c.natural.toLowerCase() === 'we were')).toBe(true);
+    expect(d8b2.metrics.grammarExtraMet).toBe(true);
+    expect(d8b2.completed).toBe(false);
+
+    day8History.push({ role: 'learner', text: 'While we were waiting under a bus shelter, a kind stranger offered me an umbrella.' });
+    day8History.push({ role: 'coach', text: d8b2.coachReply });
+    const d8Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-8',
+        history: day8History,
+        learnerReply: 'Later a neighbor was sharing hot tea by candle light, and everyone was laughing together—I felt so grateful.',
+      },
+    });
+    const d8b3 = d8Off3.json<LessonInterviewResponse>();
+    expect(d8b3.metrics.goalSatisfied).toBe(true);
+    expect(d8b3.completed).toBe(true);
+    expect(d8b3.coachReply).toContain('See you in Day 9!');
+
+    // Day 9 offline interview: catches if + will / will to, checks if-clause metric, closes with "See you next lesson!"
+    const day9History: LessonInterviewTurn[] = [
+      {
+        role: 'coach',
+        text: 'If the weather forecast looks sunny this weekend, what will you do—and what will your backup plan be if it rains?',
+      },
+    ];
+    const d9Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-9',
+        history: day9History,
+        learnerReply: 'This Saturday I will to pack my backpack with water and sunscreen so I will enjoy the canyon trail.',
+      },
+    });
+    expect(d9Off1.statusCode).toBe(200);
+    const d9b1 = d9Off1.json<LessonInterviewResponse>();
+    expect(d9b1.source).toBe('local');
+    expect(d9b1.corrections.some((c) => c.natural.toLowerCase() === 'will pack')).toBe(true);
+    expect(d9b1.metrics.grammarExtraRequired).toBe(true);
+    expect(d9b1.metrics.grammarExtraMet).toBe(false);
+
+    day9History.push({
+      role: 'learner',
+      text: 'This Saturday I will pack my backpack with water and sunscreen so I will enjoy the canyon trail.',
+    });
+    day9History.push({ role: 'coach', text: d9b1.coachReply });
+    const d9Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-9',
+        history: day9History,
+        learnerReply: 'If it will rain in the afternoon, we will use our backup plan and visit the nature center.',
+      },
+    });
+    const d9b2 = d9Off2.json<LessonInterviewResponse>();
+    expect(d9b2.corrections.some((c) => c.natural.toLowerCase() === 'if it rains')).toBe(true);
+    expect(d9b2.metrics.grammarExtraMet).toBe(true);
+    expect(d9b2.completed).toBe(false);
+
+    day9History.push({
+      role: 'learner',
+      text: 'If it rains in the afternoon, we will use our backup plan and visit the nature center.',
+    });
+    day9History.push({ role: 'coach', text: d9b2.coachReply });
+    const d9Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-9',
+        history: day9History,
+        learnerReply: 'I will remind my friends to check the forecast early so we will get plenty of cool daylight.',
+      },
+    });
+    const d9b3 = d9Off3.json<LessonInterviewResponse>();
+    expect(d9b3.metrics.goalSatisfied).toBe(true);
+    expect(d9b3.completed).toBe(true);
+    expect(d9b3.coachReply).toContain('See you in Day 10!');
+
+    // Day 10 offline interview: catches since + duration / for + starting point, checks BOTH for/since & just/already/yet, closes with "See you next lesson!"
+    const day10History: LessonInterviewTurn[] = [
+      {
+        role: 'coach',
+        text: 'How long have you lived in your current city or home—and does it feel familiar and cozy yet?',
+      },
+    ];
+    const d10Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-10',
+        history: day10History,
+        learnerReply: 'I have lived in Madison since four years, and my cozy street feels very familiar now.',
+      },
+    });
+    expect(d10Off1.statusCode).toBe(200);
+    const d10b1 = d10Off1.json<LessonInterviewResponse>();
+    expect(d10b1.source).toBe('local');
+    expect(d10b1.corrections.some((c) => c.natural.toLowerCase() === 'for four years')).toBe(true);
+    expect(d10b1.metrics.grammarExtraRequired).toBe(true);
+    expect(d10b1.metrics.grammarExtraMet).toBe(false);
+
+    day10History.push({
+      role: 'learner',
+      text: 'I have lived in Madison for four years, and my cozy street feels very familiar now.',
+    });
+    day10History.push({ role: 'coach', text: d10b1.coachReply });
+    const d10Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-10',
+        history: day10History,
+        learnerReply: 'I have worked with my colleagues for 2021, and we have already improved our main website.',
+      },
+    });
+    const d10b2 = d10Off2.json<LessonInterviewResponse>();
+    expect(d10b2.corrections.some((c) => c.natural.toLowerCase() === 'since 2021')).toBe(true);
+    expect(d10b2.metrics.grammarExtraMet).toBe(true);
+    expect(d10b2.completed).toBe(false);
+
+    day10History.push({
+      role: 'learner',
+      text: 'I have worked with my colleagues since 2021, and we have already improved our main website.',
+    });
+    day10History.push({ role: 'coach', text: d10b2.coachReply });
+    const d10Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-10',
+        history: day10History,
+        learnerReply: "We have just delivered an order to a customer, and I haven't seen every landmark yet.",
+      },
+    });
+    const d10b3 = d10Off3.json<LessonInterviewResponse>();
+    expect(d10b3.metrics.goalSatisfied).toBe(true);
+    expect(d10b3.completed).toBe(true);
+    expect(d10b3.coachReply).toContain('See you in Day 11!');
+
+    // Day 11 offline interview: catches too much snacks / a few salt, checks BOTH Rule A & Rule B quantifiers, closes with "See you next lesson!"
+    const day11History: LessonInterviewTurn[] = [
+      {
+        role: 'coach',
+        text: 'When you shop for groceries for the week, what do you usually buy—and do you ever end up with too much food or too many snacks?',
+      },
+    ];
+    const d11Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-11',
+        history: day11History,
+        learnerReply: 'I usually buy a few fresh vegetables and too much snacks when I shop for groceries.',
+      },
+    });
+    expect(d11Off1.statusCode).toBe(200);
+    const d11b1 = d11Off1.json<LessonInterviewResponse>();
+    expect(d11b1.source).toBe('local');
+    expect(d11b1.corrections.some((c) => c.natural.toLowerCase() === 'too many snacks')).toBe(true);
+    expect(d11b1.metrics.grammarExtraRequired).toBe(true);
+    expect(d11b1.metrics.grammarExtraMet).toBe(false);
+
+    day11History.push({
+      role: 'learner',
+      text: 'I usually buy a few fresh vegetables and avoid too many snacks when I shop for groceries.',
+    });
+    day11History.push({ role: 'coach', text: d11b1.coachReply });
+    const d11Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-11',
+        history: day11History,
+        learnerReply: 'I add a few salt to the soup, and the bowl is warm enough for two portions with enough food left.',
+      },
+    });
+    const d11b2 = d11Off2.json<LessonInterviewResponse>();
+    expect(d11b2.corrections.some((c) => c.natural.toLowerCase() === 'a little salt')).toBe(true);
+    expect(d11b2.metrics.grammarExtraMet).toBe(true);
+    expect(d11b2.completed).toBe(false);
+
+    day11History.push({
+      role: 'learner',
+      text: 'I add a little salt to the soup, and the bowl is warm enough for two portions with enough food left.',
+    });
+    day11History.push({ role: 'coach', text: d11b2.coachReply });
+    const d11Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-11',
+        history: day11History,
+        learnerReply: 'We keep a few clean glass containers so we do not waste any ingredients and stay on budget.',
+      },
+    });
+    const d11b3 = d11Off3.json<LessonInterviewResponse>();
+    expect(d11b3.metrics.goalSatisfied).toBe(true);
+    expect(d11b3.completed).toBe(true);
+    expect(d11b3.coachReply).toContain('See you next lesson!');
   });
 });

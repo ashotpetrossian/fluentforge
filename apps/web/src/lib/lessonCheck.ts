@@ -142,10 +142,103 @@ const DAY7_VOCAB_PATTERNS: RegExp[] = [
   /\bhandmade\b/i,
 ];
 
+const DAY8_VOCAB_PATTERNS: RegExp[] = [
+  /\bstorms?\b/i,
+  /\bsuddenly\b/i,
+  /\bpower\b/i,
+  /\bflashlights?\b/i,
+  /\bcandles?\b/i,
+  /\bneighbors?\b/i,
+  /\bstrangers?\b/i,
+  /\bumbrellas?\b/i,
+  /\bshelters?\b/i,
+  /\bgrateful\b/i,
+];
+
+const DAY9_VOCAB_PATTERNS: RegExp[] = [
+  /\bforecasts?\b/i,
+  /\btrails?\b/i,
+  /\bbackpacks?\b/i,
+  /\bsunscreen\b/i,
+  /\bdaylight\b/i,
+  /\bbackups?\b/i,
+  /\btents?\b/i,
+  /\bvolunteers?\b/i,
+  /\bremind(?:s|ed|ing)?\b/i,
+  /\borganiz(?:e|es|ed|ing)\b/i,
+];
+
+const DAY10_VOCAB_PATTERNS: RegExp[] = [
+  /\bsettl(?:e|es|ed|ing) in\b/i,
+  /\bfamiliar\b/i,
+  /\bcozy\b/i,
+  /\brecently\b/i,
+  /\bcolleagues?\b/i,
+  /\bcustomers?\b/i,
+  /\bdeliver(?:s|ed|ing)?\b/i,
+  /\bimprov(?:e|es|ed|ing)\b/i,
+  /\brepair(?:s|ed|ing)?\b/i,
+  /\bcelebrat(?:e|es|ed|ing)\b/i,
+];
+
+const DAY11_VOCAB_PATTERNS: RegExp[] = [
+  /\bingredients?\b/i,
+  /\bgrocer(?:y|ies)\b/i,
+  /\bportions?\b/i,
+  /\bflavors?\b/i,
+  /\bsnacks?\b/i,
+  /\bprepar(?:e|es|ed|ing)\b/i,
+  /\bbalanced\b/i,
+  /\bwast(?:e|es|ed|ing)\b/i,
+  /\bcontainers?\b/i,
+  /\bbudgets?\b/i,
+];
+
 const NON_GERUND_ING =
   '(?:something|nothing|everything|anything|morning|evening|spring|thing|things|ring|king|wing|string|ceiling|wedding|building|clothing|feeling|meaning|beijing)';
 const NON_FUTURE_ING_ADJ =
   '(?:exciting|amazing|relaxing|boring|interesting|surprising|tiring|confusing|disappointing|worrying|annoying|challenging|rewarding|encouraging|missing|willing|following|looking)';
+
+const PAST_CONT_RX = new RegExp(
+  `\\b(?:(?:(?<!\\b(?:we|they|you|didn['’]t|did not)\\s+)(?:wasn['’]t|was not|was)|(?<!\\b(?:i|he|she|it|didn['’]t|did not)\\s+)(?:weren['’]t|were not|were))\\s+(?:still\\s+|just\\s+|also\\s+|really\\s+|not\\s+|always\\s+)?(?!going\\s+to\\b|${NON_GERUND_ING}\\b|${NON_FUTURE_ING_ADJ}\\b)[a-z]{2,}ing|(?:was\\s+(?:i|he|she|it)|were\\s+(?:you|we|they))\\s+(?:still\\s+)?(?!going\\s+to\\b|${NON_GERUND_ING}\\b|${NON_FUTURE_ING_ADJ}\\b)[a-z]{2,}ing)\\b`,
+  'gi',
+);
+
+const FIRST_COND_WILL_RX =
+  /(?<!\bif\s+(?:i|you|we|they|he|she|it|everyone|anyone|rain|the weather)\s+)(?<!\b(?:don['’]t|doesn['’]t|do not|does not)\s+)(?:\b(?:won['’]t|will not|will)\b|['’]ll)\s+(?!to\b)(?:also\s+|still\s+|definitely\s+|probably\s+)?[a-z]{2,}\b/gi;
+
+const DAY10_DURATION_UNIT = '(?:minutes?|hours?|days?|weeks?|months?|years?|decades?)';
+const DAY10_DURATION_NUM = '(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|several|many|a\\s+few|a\\s+couple\\s+of|\\d+)';
+const DAY10_FOR_SINCE_RX = new RegExp(
+  `\\b(?:for\\s+(?:a\\s+long\\s+time|a\\s+while|ages|${DAY10_DURATION_NUM}\\s+${DAY10_DURATION_UNIT})|since\\s+(?!${DAY10_DURATION_NUM}\\s+${DAY10_DURATION_UNIT}\\b)(?:19\\d\\d|20\\d\\d|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|last\\b|yesterday\\b|childhood\\b|college\\b|school\\b|i\\b|we\\b|he\\b|she\\b|they\\b|the\\b))\\b`,
+  'i',
+);
+
+const DAY11_UNCOUNTABLE =
+  '(?:water|salt|sugar|butter|oil|cooking\\s+oil|olive\\s+oil|milk|rice|pasta|bread|soup|broth|food|money|time|space|waste|flavor|information|advice|furniture|luggage|coffee|tea|juice|cheese|meat|fruit|produce|flour|honey|pepper|traffic|homework|music|weather|help|planning|energy)';
+const DAY11_PLURAL_COUNT =
+  '(?:apples|eggs|snacks|vegetables|lemons|tomatoes|onions|potatoes|bananas|oranges|carrots|beans|ingredients|portions|containers|bags|bottles|bowls|cups|plates|meals|groceries|people|students|friends|dishes|cookies|cakes|sandwiches|items|things|hours|minutes|days|dollars|questions|ideas)';
+const DAY11_ENOUGH_ADJ =
+  '(?:warm|hot|cold|cool|big|small|large|fresh|sweet|salty|spicy|rich|healthy|simple|clean|fast|quick|easy|good|strong|old|long|tall|high|cheap|light|heavy|full|ready|quiet|bright|soft|hard|tasty|delicious|balanced)';
+const DAY11_QUANT_RX = new RegExp(
+  `\\b(?:(?:too\\s+many|how\\s+many|a\\s+few|many)\\s+(?!${DAY11_UNCOUNTABLE}\\b)[a-z]{2,}|(?:too\\s+much|how\\s+much|a\\s+little|much)\\s+(?!${DAY11_PLURAL_COUNT}\\b)[a-z]{2,}|(?:some|any|a\\s+lot\\s+of)\\s+[a-z]{2,}|enough\\s+(?!${DAY11_ENOUGH_ADJ}\\b)[a-z]{2,}|${DAY11_ENOUGH_ADJ}\\s+enough)\\b`,
+  'gi',
+);
+const DAY11_RULE_B_RX = new RegExp(
+  `\\b(?:too\\s+many\\s+(?!${DAY11_UNCOUNTABLE}\\b)[a-z]{2,}|too\\s+much\\s+(?!${DAY11_PLURAL_COUNT}\\b)[a-z]{2,}|enough\\s+(?!${DAY11_ENOUGH_ADJ}\\b)[a-z]{2,}|${DAY11_ENOUGH_ADJ}\\s+enough)\\b`,
+  'i',
+);
+
+function thirdPersonPresent(base: string): string {
+  const b = base.toLowerCase();
+  if (b === 'have') return 'has';
+  if (b === 'go') return 'goes';
+  if (b === 'do') return 'does';
+  if (b === 'be') return 'is';
+  if (/(?:s|sh|ch|x|z|o)$/.test(b)) return `${b}es`;
+  if (/[^aeiou]y$/.test(b)) return `${b.slice(0, -1)}ies`;
+  return `${b}s`;
+}
 
 const VERB_ING_PATTERN_RX = new RegExp(
   `\\b(?:enjoys?|enjoyed|finish(?:es|ed)?|avoids?|avoided|keeps?|kept|minds?|minded|suggests?|suggested|practi[cs](?:es?|ed)|miss(?:es|ed)?)\\s+(?!${NON_GERUND_ING}\\b)[a-z]{2,}ing\\b`,
@@ -717,6 +810,315 @@ export function checkVerbPatternsWriting(text: string): WritingCheck {
   return { sentences, grammarMatches: patterns, frequencyWords: patterns, vocabularyCount, fixes, nextTip };
 }
 
+/** Offline checker for Day 8 AI Work: checks Past Continuous forms, when/while clauses, agreement/verb-ing fixes, and vocabulary. */
+export function checkPastContinuousWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(PAST_CONT_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'"));
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY8_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const pluralWas = /\b(we|they|you)\s+(wasn['’]t|was not|was)\b/gi;
+  for (const m of text.matchAll(pluralWas)) {
+    const isNeg = /n['’]t|not/i.test(m[2]!);
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${isNeg ? "weren't" : 'were'}`,
+      why: `With "${m[1]}", use "${isNeg ? "weren't" : 'were'}" instead of "${m[2]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const singularWere = /(?<!\bif\s+)\b(I|he|she|it)\s+(weren['’]t|were not|were)\b/gi;
+  for (const m of text.matchAll(singularWere)) {
+    const isNeg = /n['’]t|not/i.test(m[2]!);
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${isNeg ? "wasn't" : 'was'}`,
+      why: `With "${m[1]}", use "${isNeg ? "wasn't" : 'was'}" instead of "${m[2]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const beBaseVerb =
+    /\b(wasn['’]t|weren['’]t|was|were)\s+(walk|wait|cook|read|sleep|watch|listen|work|talk|drive|run|sit|stand|rain|close|eat|drink|carry|study|play|write|clean|shop|chat|look|laugh|hold|turn)\b/gi;
+  for (const m of text.matchAll(beBaseVerb)) {
+    const gerund = baseToGerund(m[2]!);
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${gerund}`,
+      why: `Use verb-ing ("${gerund}") after ${m[1]} for an action in progress (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const didntBe = /\bdidn['’]t\s+(was|were)\b/gi;
+  for (const m of text.matchAll(didntBe)) {
+    const fixed = m[1]!.toLowerCase() === 'were' ? "weren't" : "wasn't";
+    fixes.push({
+      from: m[0],
+      to: fixed,
+      why: `Use "${fixed}" directly for Past Continuous negatives, never "didn't ${m[1]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+
+  const hasWhenWhile = /\b(when|while)\b/i.test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Add more Past Continuous forms with "was / were + verb-ing" (e.g., was walking, were waiting, was listening).';
+  else if (!hasWhenWhile) nextTip = 'Connect a background action and a sudden event with "when" or "while" (e.g., "While I was walking home, a storm suddenly started").';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "storm", "suddenly", "power", "flashlight", "neighbor", or "grateful".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} explaining what people around you were doing.`;
+  else nextTip = 'Vivid story! Try adding one negative Past Continuous detail like "Nobody was checking a phone anymore."';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
+/** Offline checker for Day 9 AI Work: checks First Conditional (if + Present Simple, will / won't + base verb) and vocabulary. */
+export function checkFirstConditionalWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(FIRST_COND_WILL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").trim());
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY9_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const ifWill = /\bif\s+(I|you|we|they|he|she|it|everyone|anyone|rain|the weather)\s+(?:will|['’]ll)\s+([a-z]{2,})\b/gi;
+  for (const m of text.matchAll(ifWill)) {
+    const subj = m[1]!;
+    const lowerSubj = subj.toLowerCase();
+    const is3sg =
+      lowerSubj === 'he' ||
+      lowerSubj === 'she' ||
+      lowerSubj === 'it' ||
+      lowerSubj === 'everyone' ||
+      lowerSubj === 'anyone' ||
+      lowerSubj === 'rain' ||
+      lowerSubj === 'the weather';
+    const verb = is3sg ? thirdPersonPresent(m[2]!) : m[2]!.toLowerCase();
+    fixes.push({
+      from: m[0],
+      to: `if ${subj} ${verb}`,
+      why: 'Never use "will" inside an if-clause — use Present Simple (Rule A).',
+      rule: 'A',
+    });
+  }
+  const ifWont = /\bif\s+(I|you|we|they|he|she|it|everyone|anyone|the weather)\s+(?:won['’]t|will not)\s+([a-z]{2,})\b/gi;
+  for (const m of text.matchAll(ifWont)) {
+    const subj = m[1]!;
+    const lowerSubj = subj.toLowerCase();
+    const is3sg =
+      lowerSubj === 'he' ||
+      lowerSubj === 'she' ||
+      lowerSubj === 'it' ||
+      lowerSubj === 'everyone' ||
+      lowerSubj === 'anyone' ||
+      lowerSubj === 'the weather';
+    const aux = is3sg ? "doesn't" : "don't";
+    fixes.push({
+      from: m[0],
+      to: `if ${subj} ${aux} ${m[2]!.toLowerCase()}`,
+      why: `Use Present Simple ("${aux}") inside an if-clause, never "won't" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const willTo = /(?:\b(won['’]t|will not|will)\b|(['’]ll))\s+to\s+([a-z]{2,})\b/gi;
+  for (const m of text.matchAll(willTo)) {
+    const aux = m[1] ?? m[2]!;
+    fixes.push({
+      from: m[0],
+      to: `${aux} ${m[3]}`,
+      why: `Never put "to" after ${aux} — use the base verb directly (Rule B).`,
+      rule: 'B',
+    });
+  }
+  const dontWill = /\b(don['’]t|doesn['’]t|do not|does not)\s+will\b/gi;
+  for (const m of text.matchAll(dontWill)) {
+    fixes.push({
+      from: m[0],
+      to: "won't",
+      why: 'Form the negative future result directly as "won\'t" (or "will not"), never "don\'t will" (Rule B).',
+      rule: 'B',
+    });
+  }
+
+  const hasIf = /\bif\b/i.test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Add more future results with "will / won’t / ’ll + base verb" (e.g., we’ll leave early, it won’t fail).';
+  else if (!hasIf) nextTip = 'Include an "if"-clause in Present Simple (e.g., "If the forecast stays clear, we’ll hike the trail").';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "forecast", "trail", "backpack", "sunscreen", "backup", or "volunteer".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} explaining your indoor backup plan.`;
+  else nextTip = 'Great First Conditional! Try flipping one sentence so the result comes first with no comma ("We’ll stay inside if it rains.").';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
+/** Offline checker for Day 10 AI Work: checks Present Perfect with for/since and just/already/yet, plus vocabulary. */
+export function checkPresentPerfectTimeWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const day10PerfRx = new RegExp(
+    `\\b(?:(?:have|has|['’]ve|['’]s)\\s+(?:just\\s+|already\\s+|also\\s+|really\\s+|recently\\s+)?(?:${PP_PARTICIPLES})\\b|(?:haven['’]t|hasn['’]t|have not|has not)\\s+(?:really\\s+)?(?:${PP_PARTICIPLES})\\b|(?:have|has)\\s+(?:you|we|they|he|she|it|i)\\s+(?:${PP_PARTICIPLES})\\b)`,
+    'gi',
+  );
+  const found = (text.match(day10PerfRx) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").trim());
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY10_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const sinceDuration = new RegExp(
+    `\\bsince\\s+(a\\s+long\\s+time|a\\s+while|${DAY10_DURATION_NUM}\\s+${DAY10_DURATION_UNIT})\\b`,
+    'gi',
+  );
+  for (const m of text.matchAll(sinceDuration)) {
+    fixes.push({
+      from: m[0],
+      to: `for ${m[1]}`,
+      why: `Use "for" (not "since") with a length of time like "${m[1]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const forPoint =
+    /\bfor\s+(19\d\d|20\d\d|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|last\s+(?:year|month|week|summer|winter|spring|fall)|yesterday)\b/gi;
+  for (const m of text.matchAll(forPoint)) {
+    fixes.push({
+      from: m[0],
+      to: `since ${m[1]}`,
+      why: `Use "since" (not "for") with a starting point like "${m[1]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const presSimpleDuration =
+    /\b(I|you|we|they|he|she)\s+(live|lives|work|works|know|knows|own|owns|study|studies)\b(?=[^.!?]{0,45}\b(?:since\s+(?:19\d\d|20\d\d|january|february|march|april|may|june|july|august|september|october|november|december|last\b|yesterday\b)|for\s+(?:a\s+long\s+time|(?:two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:months?|years?)))\b)/gi;
+  const v3Map: Record<string, string> = {
+    live: 'lived',
+    lives: 'lived',
+    work: 'worked',
+    works: 'worked',
+    know: 'known',
+    knows: 'known',
+    own: 'owned',
+    owns: 'owned',
+    study: 'studied',
+    studies: 'studied',
+  };
+  for (const m of text.matchAll(presSimpleDuration)) {
+    const subj = m[1]!;
+    const aux = subj.toLowerCase() === 'he' || subj.toLowerCase() === 'she' ? 'has' : 'have';
+    const v3 = v3Map[m[2]!.toLowerCase()] ?? m[2]!;
+    fixes.push({
+      from: m[0],
+      to: `${subj} ${aux} ${v3}`,
+      why: `Use Present Perfect ("${aux} ${v3}") — not Present Simple — for actions started in the past and still true now (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const negAlready = /\b(haven['’]t|hasn['’]t|have not|has not)\s+already\s+([a-z]{2,})\b/gi;
+  for (const m of text.matchAll(negAlready)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${m[2]} ... yet`,
+      why: 'Use "yet" at the end of negative sentences, not "already" (Rule B).',
+      rule: 'B',
+    });
+  }
+  const qYetMid = /\b(have|has)\s+(I|you|we|they|he|she|it)\s+yet\s+([a-z]{2,})\b/gi;
+  for (const m of text.matchAll(qYetMid)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${m[2]} ${m[3]} ... yet`,
+      why: 'Put "yet" at the very end of the question (Rule B).',
+      rule: 'B',
+    });
+  }
+
+  const hasForSince = DAY10_FOR_SINCE_RX.test(text);
+  const hasStatus = /\b(just|already|yet)\b/i.test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Add more Present Perfect verbs (have lived, have worked, has just repaired, haven’t visited yet).';
+  else if (!hasForSince) nextTip = 'Add a duration phrase with "for" (for three years) or "since" (since 2022).';
+  else if (!hasStatus) nextTip = 'Add an update word like "just", "already", or "yet" (e.g., "I haven’t seen every landmark yet.").';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "settle in", "cozy", "familiar", "colleague", or "improve".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} about what you have already finished or still plan to do.`;
+  else nextTip = 'Great Present Perfect updates! Remember: "for" + length of time, "since" + starting point, and "yet" at the end.';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
+/** Offline checker for Day 11 AI Work: checks countable/uncountable quantifiers, too/enough placement, and vocabulary. */
+export function checkQuantifiersWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY11_QUANT_RX) ?? []).map((w) => w.toLowerCase().replace(/\s+/g, ' ').trim());
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY11_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const muchPlural = new RegExp(`\\b(too\\s+much|how\\s+much|much)\\s+(${DAY11_PLURAL_COUNT})\\b`, 'gi');
+  for (const m of text.matchAll(muchPlural)) {
+    const fixedQ = m[1]!.replace(/much/i, 'many');
+    const isToo = /^too/i.test(m[1]!);
+    fixes.push({
+      from: m[0],
+      to: `${fixedQ} ${m[2]}`,
+      why: `Use "${fixedQ}" with countable plural nouns like "${m[2]}" (Rule ${isToo ? 'B' : 'A'}).`,
+      rule: isToo ? 'B' : 'A',
+    });
+  }
+  const littlePlural = new RegExp(`\\ba\\s+little\\s+(${DAY11_PLURAL_COUNT})\\b`, 'gi');
+  for (const m of text.matchAll(littlePlural)) {
+    fixes.push({
+      from: m[0],
+      to: `a few ${m[1]}`,
+      why: `Use "a few" (not "a little") with countable plural nouns like "${m[1]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const manyUncount = new RegExp(`\\b(too\\s+many|how\\s+many|many)\\s+(${DAY11_UNCOUNTABLE})\\b`, 'gi');
+  for (const m of text.matchAll(manyUncount)) {
+    const fixedQ = m[1]!.replace(/many/i, 'much');
+    const isToo = /^too/i.test(m[1]!);
+    fixes.push({
+      from: m[0],
+      to: `${fixedQ} ${m[2]}`,
+      why: `Use "${fixedQ}" with uncountable nouns like "${m[2]}" (Rule ${isToo ? 'B' : 'A'}).`,
+      rule: isToo ? 'B' : 'A',
+    });
+  }
+  const fewUncount = new RegExp(`\\ba\\s+few\\s+(${DAY11_UNCOUNTABLE})\\b`, 'gi');
+  for (const m of text.matchAll(fewUncount)) {
+    fixes.push({
+      from: m[0],
+      to: `a little ${m[1]}`,
+      why: `Use "a little" (not "a few") with uncountable nouns like "${m[1]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const enoughBeforeAdj = new RegExp(`\\benough\\s+(${DAY11_ENOUGH_ADJ})\\b`, 'gi');
+  for (const m of text.matchAll(enoughBeforeAdj)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} enough`,
+      why: `Put "enough" AFTER an adjective ("${m[1]} enough"), and BEFORE a noun (Rule B).`,
+      rule: 'B',
+    });
+  }
+  const pluralUncount = /\b(informations|advices|furnitures|luggages|homeworks|breads|rices|pastas|salts|sugars|butters)\b/gi;
+  for (const m of text.matchAll(pluralUncount)) {
+    const singular = m[1]!.slice(0, -1);
+    fixes.push({
+      from: m[0],
+      to: singular,
+      why: `"${singular}" is uncountable in English — do not add "-s" (Rule A).`,
+      rule: 'A',
+    });
+  }
+
+  const hasRuleB = DAY11_RULE_B_RX.test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Add more quantifiers like "a few vegetables", "a little salt", "some rice", or "enough containers".';
+  else if (!hasRuleB) nextTip = 'Add a Rule B phrase using "too much", "too many", or "enough" (e.g., "too many snacks" or "warm enough").';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "grocery", "ingredient", "portion", "flavor", "container", or "budget".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} explaining how you avoid food waste.`;
+  else nextTip = 'Great quantifiers! Remember: a few / too many + countable plurals, a little / too much + uncountables, and adjective + enough.';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
 export function checkLessonWriting(lessonId: LessonId, text: string): WritingCheck {
   if (lessonId === 'day-2') return checkPastStoryWriting(text);
   if (lessonId === 'day-3') return checkFuturePlansWriting(text);
@@ -724,5 +1126,9 @@ export function checkLessonWriting(lessonId: LessonId, text: string): WritingChe
   if (lessonId === 'day-5') return checkExperienceWriting(text);
   if (lessonId === 'day-6') return checkModalsWriting(text);
   if (lessonId === 'day-7') return checkVerbPatternsWriting(text);
+  if (lessonId === 'day-8') return checkPastContinuousWriting(text);
+  if (lessonId === 'day-9') return checkFirstConditionalWriting(text);
+  if (lessonId === 'day-10') return checkPresentPerfectTimeWriting(text);
+  if (lessonId === 'day-11') return checkQuantifiersWriting(text);
   return checkRoutineWriting(text);
 }

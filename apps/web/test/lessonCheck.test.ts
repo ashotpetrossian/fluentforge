@@ -5,15 +5,19 @@ import { describe, expect, it } from 'vitest';
 import {
   checkComparisonWriting,
   checkExperienceWriting,
+  checkFirstConditionalWriting,
   checkFuturePlansWriting,
   checkModalsWriting,
+  checkPastContinuousWriting,
   checkPastStoryWriting,
+  checkPresentPerfectTimeWriting,
+  checkQuantifiersWriting,
   checkRoutineWriting,
   checkVerbPatternsWriting,
   matchesAny,
   normalize,
 } from '../src/lib/lessonCheck';
-import { DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, LESSONS } from '../src/lessons';
+import { DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, LESSONS } from '../src/lessons';
 
 describe('lesson answer checking', () => {
   it('ignores case, punctuation and extra spaces', () => {
@@ -106,11 +110,61 @@ describe('lesson answer checking', () => {
     expect(matchesAny('This cafe has the best coffee on the block.', ['This café has the best coffee on the block.'])).toBe(true);
   });
 
-  it('Day 1 through Day 7 answer keys are self-consistent and have zero grammar or vocabulary overlap across days', () => {
-    expect(LESSONS.map((l) => l.id)).toEqual(['day-1', 'day-2', 'day-3', 'day-4', 'day-5', 'day-6', 'day-7']);
+  it('finds Past Continuous mistakes in Day 8 free writing without flagging "if I were" or counting malformed forms', () => {
+    const r = checkPastContinuousWriting(
+      "We was waiting for the storm to pass. I was walk home with an umbrella when the power suddenly went out. They didn't were carrying a flashlight, while a neighbor was bringing hot tea and we were laughing. If I were there, I would help.",
+    );
+    expect(r.grammarMatches).toEqual(['was bringing', 'were laughing']);
+    expect(r.grammarMatches).not.toContain('was waiting');
+    expect(r.grammarMatches).not.toContain('were carrying');
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(4);
+    expect(r.fixes.map((f) => f.to)).toEqual(['We were', 'was walking', "weren't"]);
+  });
+
+  it('finds First Conditional mistakes in Day 9 free writing without counting malformed will forms', () => {
+    const r = checkFirstConditionalWriting(
+      "If it will rain on Saturday, we will to pack our backup gear in the backpack. If she won't check the forecast, the sound don't will work. If everyone brings sunscreen, we will hike the canyon trail during cool daylight and won't feel tired.",
+    );
+    expect(r.grammarMatches).toEqual(['will hike', "won't feel"]);
+    expect(r.grammarMatches).not.toContain('will rain');
+    expect(r.grammarMatches).not.toContain('will to');
+    expect(r.grammarMatches).not.toContain('will work');
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(5);
+    expect(r.fixes.map((f) => f.to)).toEqual(['if it rains', "if she doesn't check", 'will pack', "won't"]);
+  });
+
+  it('finds Present Perfect for/since & just/already/yet mistakes in Day 10 free writing', () => {
+    const r = checkPresentPerfectTimeWriting(
+      "I live in Madison since 2022, and I have owned my cozy flower shop since four years. Omar has worked at the hotel for 2021. We haven't already painted the lobby, and have you yet repaired the stairs? My colleague and I have just delivered flowers and have improved our website recently.",
+    );
+    expect(r.grammarMatches.length).toBeGreaterThanOrEqual(4);
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(5);
+    expect(r.fixes.map((f) => f.to)).toEqual([
+      'for four years',
+      'since 2021',
+      'I have lived',
+      "haven't painted ... yet",
+      'have you repaired ... yet',
+    ]);
+  });
+
+  it('finds Countable/Uncountable & Quantifier mistakes in Day 11 free writing without counting malformed pairs', () => {
+    const r = checkQuantifiersWriting(
+      'I never buy too much snacks, and I avoid a few salt. This bowl is enough warm for two portions. I buy a few fresh vegetables, a little cooking oil, and keep enough containers so we avoid food waste and stay on budget. Avoid informations too.',
+    );
+    expect(r.grammarMatches).toEqual(['a few fresh', 'a little cooking', 'enough containers']);
+    expect(r.grammarMatches).not.toContain('too much snacks');
+    expect(r.grammarMatches).not.toContain('a few salt');
+    expect(r.grammarMatches).not.toContain('enough warm');
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(5);
+    expect(r.fixes.map((f) => f.to)).toEqual(['too many snacks', 'a little salt', 'warm enough', 'information']);
+  });
+
+  it('Day 1 through Day 11 answer keys are self-consistent and have zero grammar or vocabulary overlap across days', () => {
+    expect(LESSONS.map((l) => l.id)).toEqual(['day-1', 'day-2', 'day-3', 'day-4', 'day-5', 'day-6', 'day-7', 'day-8', 'day-9', 'day-10', 'day-11']);
     const seenGrammar = new Set<string>();
     const seenWords = new Set<string>();
-    for (const lesson of [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7]) {
+    for (const lesson of [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11]) {
       expect(seenGrammar.has(lesson.grammarTopic.toLowerCase()), `Duplicate grammar topic: ${lesson.grammarTopic}`).toBe(false);
       seenGrammar.add(lesson.grammarTopic.toLowerCase());
       for (const v of lesson.vocab) {

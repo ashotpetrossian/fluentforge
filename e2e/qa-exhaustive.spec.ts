@@ -135,6 +135,74 @@ const DAY7_AUDIO_URLS = [
   '/audio/day7/coach_open.mp3',
 ] as const;
 
+const DAY8_AUDIO_URLS = [
+  '/audio/day8/v0.mp3',
+  '/audio/day8/v1.mp3',
+  '/audio/day8/v2.mp3',
+  '/audio/day8/v3.mp3',
+  '/audio/day8/v4.mp3',
+  '/audio/day8/v5.mp3',
+  '/audio/day8/v6.mp3',
+  '/audio/day8/v7.mp3',
+  '/audio/day8/v8.mp3',
+  '/audio/day8/v9.mp3',
+  '/audio/day8/intro.mp3',
+  '/audio/day8/amina.mp3',
+  '/audio/day8/mateo.mp3',
+  '/audio/day8/coach_open.mp3',
+] as const;
+
+const DAY9_AUDIO_URLS = [
+  '/audio/day9/v0.mp3',
+  '/audio/day9/v1.mp3',
+  '/audio/day9/v2.mp3',
+  '/audio/day9/v3.mp3',
+  '/audio/day9/v4.mp3',
+  '/audio/day9/v5.mp3',
+  '/audio/day9/v6.mp3',
+  '/audio/day9/v7.mp3',
+  '/audio/day9/v8.mp3',
+  '/audio/day9/v9.mp3',
+  '/audio/day9/intro.mp3',
+  '/audio/day9/chloe.mp3',
+  '/audio/day9/tariq.mp3',
+  '/audio/day9/coach_open.mp3',
+] as const;
+
+const DAY10_AUDIO_URLS = [
+  '/audio/day10/v0.mp3',
+  '/audio/day10/v1.mp3',
+  '/audio/day10/v2.mp3',
+  '/audio/day10/v3.mp3',
+  '/audio/day10/v4.mp3',
+  '/audio/day10/v5.mp3',
+  '/audio/day10/v6.mp3',
+  '/audio/day10/v7.mp3',
+  '/audio/day10/v8.mp3',
+  '/audio/day10/v9.mp3',
+  '/audio/day10/intro.mp3',
+  '/audio/day10/grace.mp3',
+  '/audio/day10/omar.mp3',
+  '/audio/day10/coach_open.mp3',
+] as const;
+
+const DAY11_AUDIO_URLS = [
+  '/audio/day11/v0.mp3',
+  '/audio/day11/v1.mp3',
+  '/audio/day11/v2.mp3',
+  '/audio/day11/v3.mp3',
+  '/audio/day11/v4.mp3',
+  '/audio/day11/v5.mp3',
+  '/audio/day11/v6.mp3',
+  '/audio/day11/v7.mp3',
+  '/audio/day11/v8.mp3',
+  '/audio/day11/v9.mp3',
+  '/audio/day11/intro.mp3',
+  '/audio/day11/yuki.mp3',
+  '/audio/day11/rafael.mp3',
+  '/audio/day11/coach_open.mp3',
+] as const;
+
 const DAY1_EXERCISES = {
   match: ['early bird', 'night owl', 'take a nap', 'stay up late', 'sleepy', 'energy'],
   tf: [true, false, true, false, false],
@@ -349,6 +417,130 @@ const DAY7_EXERCISES = {
     { wrong: ['Kenji', 'to build', 'decided', 'a wooden shelf', 'for his home'], right: ['Kenji', 'decided', 'to build', 'a wooden shelf', 'for his home'], rule: 'B', end: '.' },
     { wrong: ['I', 'mind', 'don’t', 'getting', 'soil', 'on my hands'], right: ['I', 'don’t', 'mind', 'getting', 'soil', 'on my hands'], rule: 'A', end: '.' },
     { wrong: ['What skill', 'like', 'would you', 'to learn', 'this year'], right: ['What skill', 'would you', 'like', 'to learn', 'this year'], rule: 'B', end: '?' },
+  ],
+} as const;
+
+const DAY8_EXERCISES = {
+  match: ['suddenly', 'flashlight', 'neighbor', 'stranger', 'shelter', 'grateful'],
+  tf: [false, true, true, false, true],
+  mc: [1, 0],
+  notice: ['A', 'B', 'A', 'B'] as const,
+  pick: [
+    { answer: 0, rule: 'B' },
+    { answer: 1, rule: 'A' },
+    { answer: 0, rule: 'B' },
+    { answer: 1, rule: 'A' },
+    { answer: 1, rule: 'A' },
+  ] as const,
+  rewrite: [
+    'We were waiting for the storm to pass.',
+    'Amina was closing her bookstore when thunder shook the street.',
+    'I was listening to music when my umbrella broke.',
+    "They weren't carrying a flashlight in the dark.",
+    'While Mateo was running to the bus shelter, a stranger waved.',
+    'We were drinking hot chocolate and talking on the porch.',
+  ],
+  verbForm: ['was closing', 'went out', 'were looking', 'broke', 'were waiting', 'were drinking'],
+  questions: ['doing', 'Was Amina working', 'walking', 'were the customers doing', 'running'],
+  vocabGaps: ['flashlight', 'suddenly', 'neighbor', 'shelter', 'stranger', 'grateful'],
+  order: [
+    { wrong: ['Amina', 'the power', 'was closing', 'her bookstore', 'when', 'went out'], right: ['Amina', 'was closing', 'her bookstore', 'when', 'the power', 'went out'], rule: 'B', end: '.' },
+    { wrong: ['While', 'were waiting', 'we', 'a neighbor', 'brought', 'hot tea'], right: ['While', 'we', 'were waiting', 'a neighbor', 'brought', 'hot tea'], rule: 'A', end: '.' },
+    { wrong: ['Mateo', 'home', 'was walking', 'and', 'listening', 'to music'], right: ['Mateo', 'was walking', 'home', 'and', 'listening', 'to music'], rule: 'A', end: '.' },
+    { wrong: ['What', 'doing', 'were you', 'when', 'the lights', 'went out'], right: ['What', 'were you', 'doing', 'when', 'the lights', 'went out'], rule: 'A', end: '?' },
+  ],
+} as const;
+
+const DAY9_EXERCISES = {
+  match: ['forecast', 'backpack', 'daylight', 'backup', 'volunteer', 'remind'],
+  tf: [true, false, true, false, true],
+  mc: [1, 0],
+  notice: ['A', 'B', 'A', 'B'] as const,
+  pick: [
+    { answer: 1, rule: 'A' },
+    { answer: 0, rule: 'B' },
+    { answer: 0, rule: 'B' },
+    { answer: 1, rule: 'A' },
+    { answer: 0, rule: 'A' },
+  ] as const,
+  rewrite: [
+    'If the sky stays clear, we will leave at seven.',
+    'If you check the speakers twice, the sound will work.',
+    'Chloe will share an extra bottle if anyone forgets water.',
+    "If Tariq doesn't remind the team, they will forget the banner.",
+    "The concert won't stop if rain starts in the afternoon.",
+    "If we don't pack a light layer, we will feel cold on the trail.",
+  ],
+  verbForm: ['looks', 'will set up', 'gets', "won't fail", 'forgets', 'will have'],
+  questions: ['will you do', 'starts', 'stays', 'will set up', 'packs'],
+  vocabGaps: ['forecast', 'backpack', 'daylight', 'backup', 'volunteer', 'remind'],
+  order: [
+    { wrong: ['If', 'stays clear,', 'the sky', 'we will leave', 'at seven'], right: ['If', 'the sky', 'stays clear,', 'we will leave', 'at seven'], rule: 'A', end: '.' },
+    { wrong: ['We will use', 'if', 'our backup plan', 'a storm', 'rolls in'], right: ['We will use', 'our backup plan', 'if', 'a storm', 'rolls in'], rule: 'B', end: '.' },
+    { wrong: ['If', 'starts,', 'rain', 'we will move', 'into the hall'], right: ['If', 'rain', 'starts,', 'we will move', 'into the hall'], rule: 'A', end: '.' },
+    { wrong: ['What', 'if', 'will you do', 'anyone', 'forgets water'], right: ['What', 'will you do', 'if', 'anyone', 'forgets water'], rule: 'B', end: '?' },
+  ],
+} as const;
+
+const DAY10_EXERCISES = {
+  match: ['settle in', 'familiar', 'cozy', 'colleague', 'deliver', 'repair'],
+  tf: [true, false, true, false, true],
+  mc: [1, 0],
+  notice: ['A', 'B', 'A', 'B'] as const,
+  pick: [
+    { answer: 1, rule: 'A' },
+    { answer: 0, rule: 'A' },
+    { answer: 0, rule: 'B' },
+    { answer: 1, rule: 'B' },
+    { answer: 0, rule: 'B' },
+  ] as const,
+  rewrite: [
+    'Grace has lived in Madison for four years.',
+    'Omar has worked at the hotel since 2021.',
+    'I have known many of my customers for a long time.',
+    "We haven't planted the spring flowers yet.",
+    'Have you seen the famous city landmarks yet?',
+    'Grace has owned her cozy flower shop since April 2023.',
+  ],
+  verbForm: ['has lived', 'since', 'have just delivered', 'for', 'has already painted', 'yet'],
+  questions: ['has Grace lived', 'has Omar worked', 'Has Grace cleaned', 'yet', 'have you known'],
+  vocabGaps: ['settle in', 'cozy', 'colleague', 'deliver', 'repair', 'celebrate'],
+  order: [
+    { wrong: ['I', 'in Madison', 'have lived', 'for four years'], right: ['I', 'have lived', 'in Madison', 'for four years'], rule: 'A', end: '.' },
+    { wrong: ['We', 'already', 'have', 'painted', 'the front lobby'], right: ['We', 'have', 'already', 'painted', 'the front lobby'], rule: 'B', end: '.' },
+    { wrong: ['Omar', 'at this hotel', 'has worked', 'since 2021'], right: ['Omar', 'has worked', 'at this hotel', 'since 2021'], rule: 'A', end: '.' },
+    { wrong: ['Have', 'yet', 'you', 'visited', 'every square'], right: ['Have', 'you', 'visited', 'every square', 'yet'], rule: 'B', end: '?' },
+  ],
+} as const;
+
+const DAY11_EXERCISES = {
+  match: ['ingredient', 'portion', 'flavor', 'snack', 'container', 'budget'],
+  tf: [true, false, true, false, true],
+  mc: [1, 0],
+  notice: ['A', 'B', 'A', 'B'] as const,
+  pick: [
+    { answer: 1, rule: 'B' },
+    { answer: 0, rule: 'A' },
+    { answer: 1, rule: 'B' },
+    { answer: 0, rule: 'A' },
+    { answer: 0, rule: 'A' },
+  ] as const,
+  rewrite: [
+    'Yuki never buys too many snacks at the store.',
+    'Please add a little salt to the vegetable broth.',
+    'This simple soup feels warm enough on a cold evening.',
+    'Many people cook too much pasta for dinner.',
+    'Rafael keeps a few glass containers on the table.',
+    'How much money does a little planning save?',
+  ],
+  verbForm: ['a few', 'a little', 'too much', 'any', 'too many', 'big enough'],
+  questions: ['How many', 'How much', 'any', 'enough containers', 'warm enough'],
+  vocabGaps: ['ingredient', 'portion', 'flavor', 'waste', 'container', 'budget'],
+  order: [
+    { wrong: ['Yuki', 'a few', 'picks up', 'fresh vegetables', 'and a little oil'], right: ['Yuki', 'picks up', 'a few', 'fresh vegetables', 'and a little oil'], rule: 'A', end: '.' },
+    { wrong: ['I', 'too many', 'never buy', 'snacks', 'at the market'], right: ['I', 'never buy', 'too many', 'snacks', 'at the market'], rule: 'B', end: '.' },
+    { wrong: ['There', 'enough food', 'is always', 'left', 'for lunch'], right: ['There', 'is always', 'enough food', 'left', 'for lunch'], rule: 'B', end: '.' },
+    { wrong: ['How many', 'should', 'portions', 'we', 'cook'], right: ['How many', 'portions', 'should', 'we', 'cook'], rule: 'A', end: '?' },
   ],
 } as const;
 
@@ -2078,12 +2270,13 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await page.getByTestId('interview-send').click();
     await expect(page.getByTestId('metric-goal-met')).toBeVisible({ timeout: 25000 });
     await expect(page.getByTestId('interview-complete-card')).toBeVisible();
-    await expect(page.getByTestId('interview-feed')).toContainText('See you next lesson!');
+    await expect(page.getByTestId('interview-feed')).toContainText('See you in Day 8!');
     await maybeShot(page, '06l-day7-interview-complete');
 
     await expect(page.getByTestId('day-complete-banner')).toBeVisible();
     await expect(page.getByTestId('day-complete-banner')).toContainText('Day 7 complete');
-    await expect(page.getByTestId('day-complete-banner').getByRole('link', { name: 'Continue to Day 8' })).toHaveCount(0);
+    await expect(page.getByTestId('open-week-1-quiz-banner')).toBeVisible();
+    await expect(page.getByTestId('day-complete-banner').getByRole('link', { name: 'Continue to Day 8' })).toBeVisible();
     await expect(page.getByTestId('save-status')).toContainText('Saved on this laptop', { timeout: 5000 });
 
     // Reload persistence check
@@ -2099,6 +2292,670 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await guard.assertClean();
   });
 
+  test('05g. Day 8 Audio (5 speeds, click-to-seek, 10 vocab clips) & Complete Walkthrough (Sections 1-5, Past Interruption SVG, Exercises A-F, AI Interview & Reload)', async ({
+    page,
+  }) => {
+    const guard = await attachAuditGuards(page);
+    await selectLearner(page, 'Alex');
+
+    // Verify Week 2 group renders on Course Home with Day 8 card
+    await expect(page.getByTestId('week-2-group')).toBeVisible();
+    await expect(page.getByTestId('day8-card')).toContainText('When the Lights Went Out');
+
+    // Open Day 8 via Day 7's completion banner link ("Continue to Day 8")
+    await page.getByTestId('open-day-7').click();
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await page.getByRole('link', { name: 'Continue to Day 8' }).click();
+    await expect(page.getByTestId('day-player-page')).toHaveAttribute('data-lesson-id', 'day-8');
+
+    // Wait for real non-zero total duration on Day 8 audio
+    await expect
+      .poll(async () => parseAudioTime((await page.getByTestId('audio-time').textContent()) ?? '').total, {
+        timeout: 10000,
+        message: 'Day 8 audio-time never loaded a non-zero total duration',
+      })
+      .toBeGreaterThan(30);
+
+    await page.getByTestId('toggle-text').click();
+    await expect(page.getByTestId('reading-text')).toContainText('Amina Diallo');
+    await expect(page.getByTestId('reading-text')).toContainText('Mateo Vargas');
+
+    // Audio controls: Play -> 5 speeds -> click-to-seek -> Stop
+    await page.getByTestId('audio-play').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    for (const speed of ['0.5', '0.85', '1.2', '1.5', '1']) {
+      await page.getByTestId(`audio-speed-${speed}`).click();
+      await expect(page.getByTestId(`audio-speed-${speed}`)).toHaveClass(/on/);
+      await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    }
+    const seekBox = await page.getByTestId('audio-seek').boundingBox();
+    expect(seekBox).toBeTruthy();
+    await page.mouse.click(seekBox!.x + seekBox!.width * 0.72, seekBox!.y + seekBox!.height / 2);
+    await expect(page.getByTestId('audio-chapter-2')).toHaveClass(/on/);
+    await expect(page.locator('[data-testid="reading-text"] .ffl-para').nth(2)).toHaveClass(/playing/);
+    await page.getByTestId('audio-stop').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Play');
+
+    // Save 2 Day 8 vocabulary words + match all 6 pairs
+    await page.getByTestId('word-save-0').click();
+    await page.getByTestId('word-save-9').click();
+    for (const w of DAY8_EXERCISES.match) {
+      await page.getByTestId(`match-word-${w}`).click();
+      await page.getByTestId(`match-meaning-${w}`).click();
+      await expect(page.getByTestId(`match-word-${w}`)).toBeDisabled();
+    }
+    await page.getByTestId('finish-1').click();
+
+    // Listen & Read T/F + MC
+    for (let i = 0; i < DAY8_EXERCISES.tf.length; i++) {
+      const right = DAY8_EXERCISES.tf[i]!;
+      await page.getByTestId(`tf-${i}-${!right ? 'true' : 'false'}`).click();
+      await page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`).click();
+      await expect(page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`)).toHaveClass(/right/);
+    }
+    for (let i = 0; i < DAY8_EXERCISES.mc.length; i++) {
+      const rightIdx = DAY8_EXERCISES.mc[i]!;
+      await page.getByTestId(`mc-${i}-${rightIdx}`).click();
+      await expect(page.getByTestId(`mc-${i}-${rightIdx}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-2').click();
+
+    // Section 3: Past Interruption SVG diagram + highlight + Notice
+    await expect(page.getByTestId('past-interruption-diagram')).toBeVisible();
+    await expect(page.getByTestId('past-interruption-diagram')).toContainText('Rule A · Longer Background Action');
+    await expect(page.getByTestId('past-interruption-diagram')).toContainText('while + Past Continuous');
+    await expect(page.getByTestId('past-interruption-diagram')).toContainText('when + Past Simple');
+    await page.getByTestId('past-interruption-diagram').scrollIntoViewIfNeeded();
+    await maybeShot(page, '06m-day8-grammar');
+
+    await page.getByTestId('highlight-adverbs').click();
+    expect(await page.locator('[data-testid="reading-text"] mark.ffl-adv').count()).toBeGreaterThan(8);
+    await page.getByTestId('highlight-adverbs').click();
+
+    for (let i = 0; i < DAY8_EXERCISES.notice.length; i++) {
+      await page.getByTestId(`notice-${i}-${DAY8_EXERCISES.notice[i]!}`).click();
+      await expect(page.getByTestId(`notice-${i}-${DAY8_EXERCISES.notice[i]!}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-3').click();
+
+    // Section 4: Exercises A-F
+    for (let i = 0; i < DAY8_EXERCISES.pick.length; i++) {
+      const item = DAY8_EXERCISES.pick[i]!;
+      const wrongIdx = item.answer === 0 ? 1 : 0;
+      await page.getByTestId(`pick-${i}-${wrongIdx}`).click();
+      await expect(page.getByTestId(`rule-${item.rule}`)).toHaveClass(/flag/);
+      await page.getByTestId(`pick-${i}-${item.answer}`).click();
+    }
+    for (let i = 0; i < DAY8_EXERCISES.rewrite.length; i++) {
+      await page.getByTestId(`typed-rw-${i}`).fill(DAY8_EXERCISES.rewrite[i]!);
+    }
+    await page.getByTestId('check-rw').click();
+    await expect(page.getByTestId('score-rw')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY8_EXERCISES.verbForm.length; i++) {
+      await page.getByTestId(`typed-vf-${i}`).fill(DAY8_EXERCISES.verbForm[i]!);
+    }
+    await page.getByTestId('check-vf').click();
+    await expect(page.getByTestId('score-vf')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY8_EXERCISES.questions.length; i++) {
+      await page.getByTestId(`typed-q-${i}`).fill(DAY8_EXERCISES.questions[i]!);
+    }
+    await page.getByTestId('check-q').click();
+    await expect(page.getByTestId('score-q')).toHaveText('5 / 5 correct');
+
+    for (let i = 0; i < DAY8_EXERCISES.vocabGaps.length; i++) {
+      await page.getByTestId(`typed-e2-${i}`).fill(DAY8_EXERCISES.vocabGaps[i]!);
+    }
+    await page.getByTestId('check-e2').click();
+    await expect(page.getByTestId('score-e2')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY8_EXERCISES.order.length; i++) {
+      for (const w of DAY8_EXERCISES.order[i]!.right) {
+        await page.getByTestId(`order-${i}-${w}`).click();
+      }
+    }
+    await page.getByTestId('finish-4').click();
+
+    // Section 5: Spoken Goal-Driven AI Coach Interview (Day 8 Past Continuous vs. Past Simple)
+    await expect(page.getByTestId('interview-topic')).toContainText('An Unexpected Moment & What You Were Doing');
+    await page.getByTestId('interview-listen-0').click();
+    await page.waitForTimeout(200);
+    await page.getByTestId('interview-listen-0').click();
+
+    await page.getByTestId('interview-input').fill('last august i was walk home from work and a storm suddenly started');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('interview-correction').first()).toContainText('was walking', { timeout: 25000 });
+    await expect(page.getByTestId('metric-turns')).toContainText('1 / 3');
+
+    await page.getByTestId('interview-input').fill('while we was waiting under a bus shelter cold rain was falling hard and a kind stranger offered me an umbrella');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('metric-grammar')).toContainText('when/while ✓', { timeout: 25000 });
+
+    await page.getByTestId('interview-input').fill('later a neighbor was sharing hot tea by candle light and everyone was laughing—i felt so grateful');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('metric-goal-met')).toBeVisible({ timeout: 25000 });
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+    await expect(page.getByTestId('interview-feed')).toContainText('See you in Day 9!');
+    await maybeShot(page, '06n-day8-interview-complete');
+
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await expect(page.getByTestId('day-complete-banner')).toContainText('Day 8 complete');
+    await expect(page.getByTestId('day-complete-banner').getByRole('link', { name: 'Continue to Day 9' })).toBeVisible();
+    await expect(page.getByTestId('save-status')).toContainText('Saved on this laptop', { timeout: 5000 });
+
+    // Reload persistence check
+    await page.reload();
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Day 8');
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Finished');
+    await page.getByTestId('select-saved-profile').first().click();
+    await expect(page.getByTestId('day8-card')).toContainText('5 of 5 sections done');
+    await page.getByTestId('open-day-8').click();
+    await expect(page.getByTestId('typed-rw-5')).toHaveValue('We were drinking hot chocolate and talking on the porch.');
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+
+    await guard.assertClean();
+  });
+
+  test('05h. Day 9 Audio (5 speeds, click-to-seek, 10 vocab clips) & Complete Walkthrough (Sections 1-5, First Conditional SVG, Exercises A-F, AI Interview & Reload)', async ({
+    page,
+  }) => {
+    const guard = await attachAuditGuards(page);
+    await selectLearner(page, 'Alex');
+
+    // Verify Week 2 group renders on Course Home with Day 9 card
+    await expect(page.getByTestId('week-2-group')).toBeVisible();
+    await expect(page.getByTestId('day9-card')).toContainText('If the Weather Holds');
+
+    // Open Day 9 via Day 8's completion banner link ("Continue to Day 9")
+    await page.getByTestId('open-day-8').click();
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await page.getByRole('link', { name: 'Continue to Day 9' }).click();
+    await expect(page.getByTestId('day-player-page')).toHaveAttribute('data-lesson-id', 'day-9');
+
+    // Wait for real non-zero total duration on Day 9 audio
+    await expect
+      .poll(async () => parseAudioTime((await page.getByTestId('audio-time').textContent()) ?? '').total, {
+        timeout: 10000,
+        message: 'Day 9 audio-time never loaded a non-zero total duration',
+      })
+      .toBeGreaterThan(30);
+
+    await page.getByTestId('toggle-text').click();
+    await expect(page.getByTestId('reading-text')).toContainText('Chloe Bennett');
+    await expect(page.getByTestId('reading-text')).toContainText('Tariq Mansour');
+
+    // Audio controls: Play -> 5 speeds -> click-to-seek -> Stop
+    await page.getByTestId('audio-play').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    for (const speed of ['0.5', '0.85', '1.2', '1.5', '1']) {
+      await page.getByTestId(`audio-speed-${speed}`).click();
+      await expect(page.getByTestId(`audio-speed-${speed}`)).toHaveClass(/on/);
+      await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    }
+    const seekBox = await page.getByTestId('audio-seek').boundingBox();
+    expect(seekBox).toBeTruthy();
+    await page.mouse.click(seekBox!.x + seekBox!.width * 0.72, seekBox!.y + seekBox!.height / 2);
+    await expect(page.getByTestId('audio-chapter-2')).toHaveClass(/on/);
+    await expect(page.locator('[data-testid="reading-text"] .ffl-para').nth(2)).toHaveClass(/playing/);
+    await page.getByTestId('audio-stop').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Play');
+
+    // Save 2 Day 9 vocabulary words ("forecast" + "organize") + match all 6 pairs
+    await page.getByTestId('word-save-0').click();
+    await page.getByTestId('word-save-9').click();
+    for (const w of DAY9_EXERCISES.match) {
+      await page.getByTestId(`match-word-${w}`).click();
+      await page.getByTestId(`match-meaning-${w}`).click();
+      await expect(page.getByTestId(`match-word-${w}`)).toBeDisabled();
+    }
+    await page.getByTestId('finish-1').click();
+
+    // Listen & Read T/F + MC
+    for (let i = 0; i < DAY9_EXERCISES.tf.length; i++) {
+      const right = DAY9_EXERCISES.tf[i]!;
+      await page.getByTestId(`tf-${i}-${!right ? 'true' : 'false'}`).click();
+      await page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`).click();
+      await expect(page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`)).toHaveClass(/right/);
+    }
+    for (let i = 0; i < DAY9_EXERCISES.mc.length; i++) {
+      const rightIdx = DAY9_EXERCISES.mc[i]!;
+      await page.getByTestId(`mc-${i}-${rightIdx}`).click();
+      await expect(page.getByTestId(`mc-${i}-${rightIdx}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-2').click();
+
+    // Section 3: First Conditional SVG diagram + highlight + Notice
+    await expect(page.getByTestId('first-conditional-diagram')).toBeVisible();
+    await expect(page.getByTestId('first-conditional-diagram')).toContainText('Rule A · Condition (If + Present Simple)');
+    await expect(page.getByTestId('first-conditional-diagram')).toContainText('Rule B · Result');
+    await expect(page.getByTestId('first-conditional-diagram')).toContainText('Flipped · No comma');
+    await page.getByTestId('first-conditional-diagram').scrollIntoViewIfNeeded();
+    await maybeShot(page, '06o-day9-grammar');
+
+    await page.getByTestId('highlight-adverbs').click();
+    expect(await page.locator('[data-testid="reading-text"] mark.ffl-adv').count()).toBeGreaterThan(8);
+    await page.getByTestId('highlight-adverbs').click();
+
+    for (let i = 0; i < DAY9_EXERCISES.notice.length; i++) {
+      await page.getByTestId(`notice-${i}-${DAY9_EXERCISES.notice[i]!}`).click();
+      await expect(page.getByTestId(`notice-${i}-${DAY9_EXERCISES.notice[i]!}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-3').click();
+
+    // Section 4: Exercises A-F
+    for (let i = 0; i < DAY9_EXERCISES.pick.length; i++) {
+      const item = DAY9_EXERCISES.pick[i]!;
+      const wrongIdx = item.answer === 0 ? 1 : 0;
+      await page.getByTestId(`pick-${i}-${wrongIdx}`).click();
+      await expect(page.getByTestId(`rule-${item.rule}`)).toHaveClass(/flag/);
+      await page.getByTestId(`pick-${i}-${item.answer}`).click();
+    }
+    for (let i = 0; i < DAY9_EXERCISES.rewrite.length; i++) {
+      await page.getByTestId(`typed-rw-${i}`).fill(DAY9_EXERCISES.rewrite[i]!);
+    }
+    await page.getByTestId('check-rw').click();
+    await expect(page.getByTestId('score-rw')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY9_EXERCISES.verbForm.length; i++) {
+      await page.getByTestId(`typed-vf-${i}`).fill(DAY9_EXERCISES.verbForm[i]!);
+    }
+    await page.getByTestId('check-vf').click();
+    await expect(page.getByTestId('score-vf')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY9_EXERCISES.questions.length; i++) {
+      await page.getByTestId(`typed-q-${i}`).fill(DAY9_EXERCISES.questions[i]!);
+    }
+    await page.getByTestId('check-q').click();
+    await expect(page.getByTestId('score-q')).toHaveText('5 / 5 correct');
+
+    for (let i = 0; i < DAY9_EXERCISES.vocabGaps.length; i++) {
+      await page.getByTestId(`typed-e2-${i}`).fill(DAY9_EXERCISES.vocabGaps[i]!);
+    }
+    await page.getByTestId('check-e2').click();
+    await expect(page.getByTestId('score-e2')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY9_EXERCISES.order.length; i++) {
+      for (const w of DAY9_EXERCISES.order[i]!.right) {
+        await page.getByTestId(`order-${i}-${w}`).click();
+      }
+    }
+    await page.getByTestId('finish-4').click();
+
+    // Section 5: Spoken Goal-Driven AI Coach Interview (Day 9 First Conditional)
+    await expect(page.getByTestId('interview-topic')).toContainText('Weekend Plans, Choices & Backup Plans');
+    await page.getByTestId('interview-listen-0').click();
+    await page.waitForTimeout(200);
+    await page.getByTestId('interview-listen-0').click();
+
+    await page.getByTestId('interview-input').fill('this saturday i will to pack my backpack with water and sunscreen so i will enjoy the canyon trail');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('interview-correction').first()).toContainText('will pack', { timeout: 25000 });
+    await expect(page.getByTestId('metric-turns')).toContainText('1 / 3');
+
+    await page.getByTestId('interview-input').fill('if it will rain in the afternoon, we will use our backup plan and visit the nature center');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('interview-correction').nth(1)).toContainText('if it rains', { timeout: 25000 });
+    await expect(page.getByTestId('metric-grammar')).toContainText('if-clause ✓');
+
+    await page.getByTestId('interview-input').fill('i will remind my friends to check the forecast early so we will get plenty of cool daylight');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('metric-goal-met')).toBeVisible({ timeout: 25000 });
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+    await expect(page.getByTestId('interview-feed')).toContainText('See you in Day 10!');
+    await maybeShot(page, '06p-day9-interview-complete');
+
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await expect(page.getByTestId('day-complete-banner')).toContainText('Day 9 complete');
+    await expect(page.getByTestId('day-complete-banner').getByRole('link', { name: 'Continue to Day 10' })).toBeVisible();
+    await expect(page.getByTestId('save-status')).toContainText('Saved on this laptop', { timeout: 5000 });
+
+    // Reload persistence check
+    await page.reload();
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Day 9');
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Finished');
+    await page.getByTestId('select-saved-profile').first().click();
+    await expect(page.getByTestId('day9-card')).toContainText('5 of 5 sections done');
+    await page.getByTestId('open-day-9').click();
+    await expect(page.getByTestId('typed-rw-5')).toHaveValue("If we don't pack a light layer, we will feel cold on the trail.");
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+
+    await guard.assertClean();
+  });
+
+  test('05i. Day 10 Audio (5 speeds, click-to-seek, 10 vocab clips) & Complete Walkthrough (Sections 1-5, Present Perfect Time SVG, Exercises A-F, AI Interview & Reload)', async ({
+    page,
+  }) => {
+    const guard = await attachAuditGuards(page);
+    await selectLearner(page, 'Alex');
+
+    // Verify Week 2 group renders on Course Home with Day 10 card
+    await expect(page.getByTestId('week-2-group')).toBeVisible();
+    await expect(page.getByTestId('day10-card')).toContainText('Settled In, Still Exploring');
+
+    // Open Day 10 via Day 9's completion banner link ("Continue to Day 10")
+    await page.getByTestId('open-day-9').click();
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await page.getByRole('link', { name: 'Continue to Day 10' }).click();
+    await expect(page.getByTestId('day-player-page')).toHaveAttribute('data-lesson-id', 'day-10');
+
+    // Wait for real non-zero total duration on Day 10 audio
+    await expect
+      .poll(async () => parseAudioTime((await page.getByTestId('audio-time').textContent()) ?? '').total, {
+        timeout: 10000,
+        message: 'Day 10 audio-time never loaded a non-zero total duration',
+      })
+      .toBeGreaterThan(30);
+
+    await page.getByTestId('toggle-text').click();
+    await expect(page.getByTestId('reading-text')).toContainText('Grace Chen');
+    await expect(page.getByTestId('reading-text')).toContainText('Omar Haddad');
+
+    // Audio controls: Play -> 5 speeds -> click-to-seek -> Stop
+    await page.getByTestId('audio-play').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    for (const speed of ['0.5', '0.85', '1.2', '1.5', '1']) {
+      await page.getByTestId(`audio-speed-${speed}`).click();
+      await expect(page.getByTestId(`audio-speed-${speed}`)).toHaveClass(/on/);
+      await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    }
+    const seekBox = await page.getByTestId('audio-seek').boundingBox();
+    expect(seekBox).toBeTruthy();
+    await page.mouse.click(seekBox!.x + seekBox!.width * 0.72, seekBox!.y + seekBox!.height / 2);
+    await expect(page.getByTestId('audio-chapter-2')).toHaveClass(/on/);
+    await expect(page.locator('[data-testid="reading-text"] .ffl-para').nth(2)).toHaveClass(/playing/);
+    await page.getByTestId('audio-stop').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Play');
+
+    // Save 2 Day 10 vocabulary words ("settle in" + "celebrate") + match all 6 pairs
+    await page.getByTestId('word-save-0').click();
+    await page.getByTestId('word-save-9').click();
+    for (const w of DAY10_EXERCISES.match) {
+      await page.getByTestId(`match-word-${w}`).click();
+      await page.getByTestId(`match-meaning-${w}`).click();
+      await expect(page.getByTestId(`match-word-${w}`)).toBeDisabled();
+    }
+    await page.getByTestId('finish-1').click();
+
+    // Listen & Read T/F + MC
+    for (let i = 0; i < DAY10_EXERCISES.tf.length; i++) {
+      const right = DAY10_EXERCISES.tf[i]!;
+      await page.getByTestId(`tf-${i}-${!right ? 'true' : 'false'}`).click();
+      await page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`).click();
+      await expect(page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`)).toHaveClass(/right/);
+    }
+    for (let i = 0; i < DAY10_EXERCISES.mc.length; i++) {
+      const rightIdx = DAY10_EXERCISES.mc[i]!;
+      await page.getByTestId(`mc-${i}-${rightIdx}`).click();
+      await expect(page.getByTestId(`mc-${i}-${rightIdx}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-2').click();
+
+    // Section 3: Present Perfect Time SVG diagram + highlight + Notice
+    await expect(page.getByTestId('present-perfect-time-diagram')).toBeVisible();
+    await expect(page.getByTestId('present-perfect-time-diagram')).toContainText('Rule A · FOR + Length of Time');
+    await expect(page.getByTestId('present-perfect-time-diagram')).toContainText('Rule A · SINCE + Starting Point');
+    await expect(page.getByTestId('present-perfect-time-diagram')).toContainText('Rule B · Recent Updates & Checklists');
+    await page.getByTestId('present-perfect-time-diagram').scrollIntoViewIfNeeded();
+    await maybeShot(page, '06q-day10-grammar');
+
+    await page.getByTestId('highlight-adverbs').click();
+    expect(await page.locator('[data-testid="reading-text"] mark.ffl-adv').count()).toBeGreaterThan(8);
+    await page.getByTestId('highlight-adverbs').click();
+
+    for (let i = 0; i < DAY10_EXERCISES.notice.length; i++) {
+      await page.getByTestId(`notice-${i}-${DAY10_EXERCISES.notice[i]!}`).click();
+      await expect(page.getByTestId(`notice-${i}-${DAY10_EXERCISES.notice[i]!}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-3').click();
+
+    // Section 4: Exercises A-F
+    for (let i = 0; i < DAY10_EXERCISES.pick.length; i++) {
+      const item = DAY10_EXERCISES.pick[i]!;
+      const wrongIdx = item.answer === 0 ? 1 : 0;
+      await page.getByTestId(`pick-${i}-${wrongIdx}`).click();
+      await expect(page.getByTestId(`rule-${item.rule}`)).toHaveClass(/flag/);
+      await page.getByTestId(`pick-${i}-${item.answer}`).click();
+    }
+    for (let i = 0; i < DAY10_EXERCISES.rewrite.length; i++) {
+      await page.getByTestId(`typed-rw-${i}`).fill(DAY10_EXERCISES.rewrite[i]!);
+    }
+    await page.getByTestId('check-rw').click();
+    await expect(page.getByTestId('score-rw')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY10_EXERCISES.verbForm.length; i++) {
+      await page.getByTestId(`typed-vf-${i}`).fill(DAY10_EXERCISES.verbForm[i]!);
+    }
+    await page.getByTestId('check-vf').click();
+    await expect(page.getByTestId('score-vf')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY10_EXERCISES.questions.length; i++) {
+      await page.getByTestId(`typed-q-${i}`).fill(DAY10_EXERCISES.questions[i]!);
+    }
+    await page.getByTestId('check-q').click();
+    await expect(page.getByTestId('score-q')).toHaveText('5 / 5 correct');
+
+    for (let i = 0; i < DAY10_EXERCISES.vocabGaps.length; i++) {
+      await page.getByTestId(`typed-e2-${i}`).fill(DAY10_EXERCISES.vocabGaps[i]!);
+    }
+    await page.getByTestId('check-e2').click();
+    await expect(page.getByTestId('score-e2')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY10_EXERCISES.order.length; i++) {
+      for (const w of DAY10_EXERCISES.order[i]!.right) {
+        await page.getByTestId(`order-${i}-${w}`).click();
+      }
+    }
+    await page.getByTestId('finish-4').click();
+
+    // Section 5: Spoken Goal-Driven AI Coach Interview (Day 10 Present Perfect: for/since & just/already/yet)
+    await expect(page.getByTestId('interview-topic')).toContainText('Your City, Your Work & Recent Progress');
+    await page.getByTestId('interview-listen-0').click();
+    await page.waitForTimeout(200);
+    await page.getByTestId('interview-listen-0').click();
+
+    await page.getByTestId('interview-input').fill('i have lived in madison since four years, and my cozy street feels very familiar now');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('interview-correction').first()).toContainText('for four years', { timeout: 25000 });
+    await expect(page.getByTestId('metric-turns')).toContainText('1 / 3');
+
+    await page.getByTestId('interview-input').fill('i have worked with my colleagues for 2021 and have lived here for four years, and we have already improved our website');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('interview-correction').nth(1)).toContainText('since 2021', { timeout: 25000 });
+    await expect(page.getByTestId('metric-grammar')).toContainText('for/since & yet ✓');
+
+    await page.getByTestId('interview-input').fill("we have just delivered an order to a customer, and i haven't seen every landmark yet");
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('metric-goal-met')).toBeVisible({ timeout: 25000 });
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+    await expect(page.getByTestId('interview-feed')).toContainText('See you in Day 11!');
+    await maybeShot(page, '06r-day10-interview-complete');
+
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await expect(page.getByTestId('day-complete-banner')).toContainText('Day 10 complete');
+    await expect(page.getByTestId('day-complete-banner').getByRole('link', { name: 'Continue to Day 11' })).toBeVisible();
+    await expect(page.getByTestId('save-status')).toContainText('Saved on this laptop', { timeout: 5000 });
+
+    // Reload persistence check
+    await page.reload();
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Day 10');
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Finished');
+    await page.getByTestId('select-saved-profile').first().click();
+    await expect(page.getByTestId('day10-card')).toContainText('5 of 5 sections done');
+    await page.getByTestId('open-day-10').click();
+    await expect(page.getByTestId('typed-rw-5')).toHaveValue('Grace has owned her cozy flower shop since April 2023.');
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+
+    await guard.assertClean();
+  });
+
+  test('05j. Day 11 Audio (5 speeds, click-to-seek, 10 vocab clips) & Complete Walkthrough (Sections 1-5, Quantifiers Scale SVG, Exercises A-F, AI Interview & Reload)', async ({
+    page,
+  }) => {
+    const guard = await attachAuditGuards(page);
+    await selectLearner(page, 'Alex');
+
+    // Verify Week 2 group renders on Course Home with Day 11 card
+    await expect(page.getByTestId('week-2-group')).toBeVisible();
+    await expect(page.getByTestId('day11-card')).toContainText('Just Enough on the Table');
+
+    // Open Day 11 via Day 10's completion banner link ("Continue to Day 11")
+    await page.getByTestId('open-day-10').click();
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await page.getByRole('link', { name: 'Continue to Day 11' }).click();
+    await expect(page.getByTestId('day-player-page')).toHaveAttribute('data-lesson-id', 'day-11');
+
+    // Wait for real non-zero total duration on Day 11 audio
+    await expect
+      .poll(async () => parseAudioTime((await page.getByTestId('audio-time').textContent()) ?? '').total, {
+        timeout: 10000,
+        message: 'Day 11 audio-time never loaded a non-zero total duration',
+      })
+      .toBeGreaterThan(30);
+
+    await page.getByTestId('toggle-text').click();
+    await expect(page.getByTestId('reading-text')).toContainText('Yuki Takahashi');
+    await expect(page.getByTestId('reading-text')).toContainText('Rafael Gomes');
+
+    // Audio controls: Play -> 5 speeds -> click-to-seek -> Stop
+    await page.getByTestId('audio-play').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    for (const speed of ['0.5', '0.85', '1.2', '1.5', '1']) {
+      await page.getByTestId(`audio-speed-${speed}`).click();
+      await expect(page.getByTestId(`audio-speed-${speed}`)).toHaveClass(/on/);
+      await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    }
+    const seekBox = await page.getByTestId('audio-seek').boundingBox();
+    expect(seekBox).toBeTruthy();
+    await page.mouse.click(seekBox!.x + seekBox!.width * 0.72, seekBox!.y + seekBox!.height / 2);
+    await expect(page.getByTestId('audio-chapter-2')).toHaveClass(/on/);
+    await expect(page.locator('[data-testid="reading-text"] .ffl-para').nth(2)).toHaveClass(/playing/);
+    await page.getByTestId('audio-stop').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Play');
+
+    // Save 2 Day 11 vocabulary words ("ingredient" + "budget") + match all 6 pairs
+    await page.getByTestId('word-save-0').click();
+    await page.getByTestId('word-save-9').click();
+    for (const w of DAY11_EXERCISES.match) {
+      await page.getByTestId(`match-word-${w}`).click();
+      await page.getByTestId(`match-meaning-${w}`).click();
+      await expect(page.getByTestId(`match-word-${w}`)).toBeDisabled();
+    }
+    await page.getByTestId('finish-1').click();
+
+    // Listen & Read T/F + MC
+    for (let i = 0; i < DAY11_EXERCISES.tf.length; i++) {
+      const right = DAY11_EXERCISES.tf[i]!;
+      await page.getByTestId(`tf-${i}-${!right ? 'true' : 'false'}`).click();
+      await page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`).click();
+      await expect(page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`)).toHaveClass(/right/);
+    }
+    for (let i = 0; i < DAY11_EXERCISES.mc.length; i++) {
+      const rightIdx = DAY11_EXERCISES.mc[i]!;
+      await page.getByTestId(`mc-${i}-${rightIdx}`).click();
+      await expect(page.getByTestId(`mc-${i}-${rightIdx}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-2').click();
+
+    // Section 3: Quantifiers Scale SVG diagram + highlight + Notice
+    await expect(page.getByTestId('quantifiers-scale-diagram')).toBeVisible();
+    await expect(page.getByTestId('quantifiers-scale-diagram')).toContainText('Rule A · Countable Plural');
+    await expect(page.getByTestId('quantifiers-scale-diagram')).toContainText('Rule A · Uncountable');
+    await expect(page.getByTestId('quantifiers-scale-diagram')).toContainText('enough + NOUN');
+    await expect(page.getByTestId('quantifiers-scale-diagram')).toContainText('ADJECTIVE + enough');
+    await page.getByTestId('quantifiers-scale-diagram').scrollIntoViewIfNeeded();
+    await maybeShot(page, '06s-day11-grammar');
+
+    await page.getByTestId('highlight-adverbs').click();
+    expect(await page.locator('[data-testid="reading-text"] mark.ffl-adv').count()).toBeGreaterThan(10);
+    await page.getByTestId('highlight-adverbs').click();
+
+    for (let i = 0; i < DAY11_EXERCISES.notice.length; i++) {
+      await page.getByTestId(`notice-${i}-${DAY11_EXERCISES.notice[i]!}`).click();
+      await expect(page.getByTestId(`notice-${i}-${DAY11_EXERCISES.notice[i]!}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-3').click();
+
+    // Section 4: Exercises A-F
+    for (let i = 0; i < DAY11_EXERCISES.pick.length; i++) {
+      const item = DAY11_EXERCISES.pick[i]!;
+      const wrongIdx = item.answer === 0 ? 1 : 0;
+      await page.getByTestId(`pick-${i}-${wrongIdx}`).click();
+      await expect(page.getByTestId(`rule-${item.rule}`)).toHaveClass(/flag/);
+      await page.getByTestId(`pick-${i}-${item.answer}`).click();
+    }
+    for (let i = 0; i < DAY11_EXERCISES.rewrite.length; i++) {
+      await page.getByTestId(`typed-rw-${i}`).fill(DAY11_EXERCISES.rewrite[i]!);
+    }
+    await page.getByTestId('check-rw').click();
+    await expect(page.getByTestId('score-rw')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY11_EXERCISES.verbForm.length; i++) {
+      await page.getByTestId(`typed-vf-${i}`).fill(DAY11_EXERCISES.verbForm[i]!);
+    }
+    await page.getByTestId('check-vf').click();
+    await expect(page.getByTestId('score-vf')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY11_EXERCISES.questions.length; i++) {
+      await page.getByTestId(`typed-q-${i}`).fill(DAY11_EXERCISES.questions[i]!);
+    }
+    await page.getByTestId('check-q').click();
+    await expect(page.getByTestId('score-q')).toHaveText('5 / 5 correct');
+
+    for (let i = 0; i < DAY11_EXERCISES.vocabGaps.length; i++) {
+      await page.getByTestId(`typed-e2-${i}`).fill(DAY11_EXERCISES.vocabGaps[i]!);
+    }
+    await page.getByTestId('check-e2').click();
+    await expect(page.getByTestId('score-e2')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY11_EXERCISES.order.length; i++) {
+      for (const w of DAY11_EXERCISES.order[i]!.right) {
+        await page.getByTestId(`order-${i}-${w}`).click();
+      }
+    }
+    await page.getByTestId('finish-4').click();
+
+    // Section 5: Spoken Goal-Driven AI Coach Interview (Day 11 Countable/Uncountable & Quantifiers)
+    await expect(page.getByTestId('interview-topic')).toContainText('Grocery Shopping, Meals & Smart Portions');
+    await page.getByTestId('interview-listen-0').click();
+    await page.waitForTimeout(200);
+    await page.getByTestId('interview-listen-0').click();
+
+    await page.getByTestId('interview-input').fill('i usually buy a few fresh vegetables and too much snacks when i shop for groceries');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('interview-correction').first()).toContainText('too many snacks', { timeout: 25000 });
+    await expect(page.getByTestId('metric-turns')).toContainText('1 / 3');
+
+    await page.getByTestId('interview-input').fill('i add a few salt to the soup, and the bowl is warm enough for two portions with enough food left');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('interview-correction').nth(1)).toContainText('a little salt', { timeout: 25000 });
+    await expect(page.getByTestId('metric-grammar')).toContainText('too/enough ✓');
+
+    await page.getByTestId('interview-input').fill('we keep a few clean glass containers so we do not waste any ingredients and stay on budget');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('metric-goal-met')).toBeVisible({ timeout: 25000 });
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+    await expect(page.getByTestId('interview-feed')).toContainText('See you next lesson!');
+    await maybeShot(page, '06t-day11-interview-complete');
+
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await expect(page.getByTestId('day-complete-banner')).toContainText('Day 11 complete');
+    await expect(page.getByTestId('day-complete-banner').getByRole('link', { name: 'Continue to Day 12' })).toHaveCount(0);
+    await expect(page.getByTestId('save-status')).toContainText('Saved on this laptop', { timeout: 5000 });
+
+    // Reload persistence check
+    await page.reload();
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Day 11');
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Finished');
+    await page.getByTestId('select-saved-profile').first().click();
+    await expect(page.getByTestId('day11-card')).toContainText('5 of 5 sections done');
+    await page.getByTestId('open-day-11').click();
+    await expect(page.getByTestId('typed-rw-5')).toHaveValue('How much money does a little planning save?');
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+
+    await guard.assertClean();
+  });
+
   test('06. Profile (/profile) — active-learner-pill, ALL 5 radar vertices, ALL 3 bar filters, SVG Journey links (no session reset!), & Word Notebook', async ({
     page,
   }) => {
@@ -2109,12 +2966,12 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await page.getByTestId('active-learner-pill').click();
     await expect(page.getByTestId('profile-page')).toBeVisible();
     await expect(page.getByTestId('profile-mastery-ring')).toContainText('100%');
-    await expect(page.getByTestId('metric-sections')).toContainText('35 / 35');
+    await expect(page.getByTestId('metric-sections')).toContainText('55 / 55');
     await expect(page.getByTestId('metric-accuracy')).toHaveText('100%');
-    await expect(page.getByTestId('metric-words')).toHaveText('14');
+    await expect(page.getByTestId('metric-words')).toHaveText('22');
 
     const answeredText = (await page.getByTestId('metric-answered').textContent()) ?? '0';
-    expect(Number(answeredText.trim())).toBeGreaterThanOrEqual(315);
+    expect(Number(answeredText.trim())).toBeGreaterThanOrEqual(495);
 
     // Click ALL 5 radar chart vertices and verify radar-detail updates for each
     const radar = page.getByTestId('profile-radar-chart');
@@ -2162,11 +3019,27 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await expect(page.getByTestId('chart-filter-day-7')).toHaveClass(/on/);
     expect(await barChart.locator('svg rect').count()).toBe(5);
 
+    await page.getByTestId('chart-filter-day-8').click();
+    await expect(page.getByTestId('chart-filter-day-8')).toHaveClass(/on/);
+    expect(await barChart.locator('svg rect').count()).toBe(5);
+
+    await page.getByTestId('chart-filter-day-9').click();
+    await expect(page.getByTestId('chart-filter-day-9')).toHaveClass(/on/);
+    expect(await barChart.locator('svg rect').count()).toBe(5);
+
+    await page.getByTestId('chart-filter-day-10').click();
+    await expect(page.getByTestId('chart-filter-day-10')).toHaveClass(/on/);
+    expect(await barChart.locator('svg rect').count()).toBe(5);
+
+    await page.getByTestId('chart-filter-day-11').click();
+    await expect(page.getByTestId('chart-filter-day-11')).toHaveClass(/on/);
+    expect(await barChart.locator('svg rect').count()).toBe(5);
+
     await page.getByTestId('chart-filter-all').click();
     await expect(page.getByTestId('chart-filter-all')).toHaveClass(/on/);
-    expect(await barChart.locator('svg rect').count()).toBe(35);
+    expect(await barChart.locator('svg rect').count()).toBe(55);
 
-    // Lesson breakdown rows + Word Notebook from Day 1 through Day 7
+    // Lesson breakdown rows + Word Notebook from Day 1 through Day 11
     await expect(page.getByTestId('profile-lesson-day-1')).toContainText('5/5');
     await expect(page.getByTestId('profile-lesson-day-2')).toContainText('5/5');
     await expect(page.getByTestId('profile-lesson-day-3')).toContainText('5/5');
@@ -2174,6 +3047,10 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await expect(page.getByTestId('profile-lesson-day-5')).toContainText('5/5');
     await expect(page.getByTestId('profile-lesson-day-6')).toContainText('5/5');
     await expect(page.getByTestId('profile-lesson-day-7')).toContainText('5/5');
+    await expect(page.getByTestId('profile-lesson-day-8')).toContainText('5/5');
+    await expect(page.getByTestId('profile-lesson-day-9')).toContainText('5/5');
+    await expect(page.getByTestId('profile-lesson-day-10')).toContainText('5/5');
+    await expect(page.getByTestId('profile-lesson-day-11')).toContainText('5/5');
     const notebook = page.getByTestId('profile-word-notebook');
     await expect(notebook).toContainText('wake up');
     await expect(notebook).toContainText('night owl');
@@ -2189,14 +3066,22 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await expect(notebook).toContainText('helmet');
     await expect(notebook).toContainText('hobby');
     await expect(notebook).toContainText('handmade');
+    await expect(notebook).toContainText('storm');
+    await expect(notebook).toContainText('grateful');
+    await expect(notebook).toContainText('forecast');
+    await expect(notebook).toContainText('organize');
+    await expect(notebook).toContainText('settle in');
+    await expect(notebook).toContainText('celebrate');
+    await expect(notebook).toContainText('ingredient');
+    await expect(notebook).toContainText('budget');
     await maybeShot(page, '07-profile-complete', true);
 
-    // Click SVG Journey Day 7 link and verify in-app navigation without resetting session!
+    // Click SVG Journey Day 11 link and verify in-app navigation without resetting session!
     const journey = page.getByTestId('profile-journey-diagram');
-    const day7Node = journey.locator('[aria-label="Open Day 7"]');
-    await day7Node.scrollIntoViewIfNeeded();
-    await day7Node.click();
-    await expect(page.getByTestId('day-player-page')).toHaveAttribute('data-lesson-id', 'day-7');
+    const day11Node = journey.locator('[aria-label="Open Day 11"]');
+    await day11Node.scrollIntoViewIfNeeded();
+    await day11Node.click();
+    await expect(page.getByTestId('day-player-page')).toHaveAttribute('data-lesson-id', 'day-11');
     await page.getByTestId('active-learner-pill').click();
     await expect(page.getByTestId('profile-page')).toBeVisible();
 
@@ -2301,7 +3186,7 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     expect(exportedJson.format).toBe('fluentforge-backup');
     expect(exportedJson).not.toHaveProperty('apiKeys');
     expect(exportedJson).not.toHaveProperty('sessions');
-    expect(Array.isArray(exportedJson.fsrsCards) ? exportedJson.fsrsCards.length : 0).toBe(14);
+    expect(Array.isArray(exportedJson.fsrsCards) ? exportedJson.fsrsCards.length : 0).toBe(22);
 
     // QA Defect Probe: Does the backup JSON export Day 1 & Day 2 coursebook lesson progress?
     const hasLessonDataInBackup =
@@ -2424,7 +3309,7 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     // Shared Gemini key means Sam opens Course Home directly without Key Setup
     await expect(page.getByTestId('dashboard-page')).toBeVisible();
     await expect(page.getByTestId('active-learner-pill')).toContainText('Sam');
-    await expect(page.getByTestId('dashboard-page')).toContainText('0 / 35');
+    await expect(page.getByTestId('dashboard-page')).toContainText('0 / 55');
     await expect(page.getByTestId('day1-card')).toContainText('0 of 5 sections done');
     await expect(page.getByTestId('day2-card')).toContainText('0 of 5 sections done');
     await expect(page.getByTestId('day3-card')).toContainText('0 of 5 sections done');
@@ -2432,11 +3317,15 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await expect(page.getByTestId('day5-card')).toContainText('0 of 5 sections done');
     await expect(page.getByTestId('day6-card')).toContainText('0 of 5 sections done');
     await expect(page.getByTestId('day7-card')).toContainText('0 of 5 sections done');
+    await expect(page.getByTestId('day8-card')).toContainText('0 of 5 sections done');
+    await expect(page.getByTestId('day9-card')).toContainText('0 of 5 sections done');
+    await expect(page.getByTestId('day10-card')).toContainText('0 of 5 sections done');
+    await expect(page.getByTestId('day11-card')).toContainText('0 of 5 sections done');
 
-    // Sam's Profile: 0/35 sections, 0 Word Notebook cards, zero leakage from Alex
+    // Sam's Profile: 0/55 sections, 0 Word Notebook cards, zero leakage from Alex
     await page.getByTestId('active-learner-pill').click();
     await expect(page.getByTestId('profile-page')).toBeVisible();
-    await expect(page.getByTestId('metric-sections')).toContainText('0 / 35');
+    await expect(page.getByTestId('metric-sections')).toContainText('0 / 55');
     await expect(page.getByTestId('metric-words')).toHaveText('0');
     await expect(page.getByTestId('metric-answered')).toHaveText('0');
     await expect(page.getByTestId('metric-accuracy')).toHaveText('—');
@@ -2493,18 +3382,18 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await alexCard.getByTestId('select-saved-profile').click();
     await expect(page.getByTestId('dashboard-page')).toBeVisible();
     await page.getByTestId('active-learner-pill').click();
-    await expect(page.getByTestId('metric-sections')).toContainText('35 / 35');
-    await expect(page.getByTestId('metric-words')).toHaveText('14');
+    await expect(page.getByTestId('metric-sections')).toContainText('55 / 55');
+    await expect(page.getByTestId('metric-words')).toHaveText('22');
 
     await guard.assertClean();
   });
 
-  test('10. All 98 Day 1-7 audio assets return HTTP 200, audio/*, >1KB, decode duration > 0, and advance in Chromium (plus global rate-limit probe)', async ({
+  test('10. All 154 Day 1-11 audio assets return HTTP 200, audio/*, >1KB, decode duration > 0, and advance in Chromium (plus global rate-limit probe)', async ({
     page,
     request,
   }) => {
     const guard = await attachAuditGuards(page);
-    const allAudio = [...DAY1_AUDIO_URLS, ...DAY2_AUDIO_URLS, ...DAY3_AUDIO_URLS, ...DAY4_AUDIO_URLS, ...DAY5_AUDIO_URLS, ...DAY6_AUDIO_URLS, ...DAY7_AUDIO_URLS];
+    const allAudio = [...DAY1_AUDIO_URLS, ...DAY2_AUDIO_URLS, ...DAY3_AUDIO_URLS, ...DAY4_AUDIO_URLS, ...DAY5_AUDIO_URLS, ...DAY6_AUDIO_URLS, ...DAY7_AUDIO_URLS, ...DAY8_AUDIO_URLS, ...DAY9_AUDIO_URLS, ...DAY10_AUDIO_URLS, ...DAY11_AUDIO_URLS];
 
     // Check remaining global rate-limit budget (exposed by @fastify/rate-limit) — static audio files should NOT consume API quota!
     const probe = await request.get('/api/health');

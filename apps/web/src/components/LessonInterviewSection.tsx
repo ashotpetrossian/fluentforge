@@ -114,7 +114,11 @@ function defaultMetrics(lesson: LessonDefinition): LessonInterviewMetrics {
     lesson.id === 'day-4' ||
     lesson.id === 'day-5' ||
     lesson.id === 'day-6' ||
-    lesson.id === 'day-7';
+    lesson.id === 'day-7' ||
+    lesson.id === 'day-8' ||
+    lesson.id === 'day-9' ||
+    lesson.id === 'day-10' ||
+    lesson.id === 'day-11';
   return {
     turnsCompleted: 0,
     turnsTarget: lesson.aiTask.turnsTarget,
@@ -678,9 +682,25 @@ export function LessonInterviewSection({
                         ? metrics.grammarExtraMet
                           ? ' · advice & rules ✓'
                           : ' · use should & have to/must'
-                        : metrics.grammarExtraMet
-                          ? ' · -ing & to ✓'
-                          : ' · use both -ing & to'
+                        : lesson.id === 'day-7'
+                          ? metrics.grammarExtraMet
+                            ? ' · -ing & to ✓'
+                            : ' · use both -ing & to'
+                          : lesson.id === 'day-8'
+                            ? metrics.grammarExtraMet
+                              ? ' · when/while ✓'
+                              : ' · add when/while'
+                            : lesson.id === 'day-9'
+                              ? metrics.grammarExtraMet
+                                ? ' · if-clause ✓'
+                                : ' · add if-clause'
+                              : lesson.id === 'day-10'
+                                ? metrics.grammarExtraMet
+                                  ? ' · for/since & yet ✓'
+                                  : ' · add for/since & just/already/yet'
+                                : metrics.grammarExtraMet
+                                  ? ' · too/enough ✓'
+                                  : ' · add too/enough'
               : ''}
           </span>
           <span className={`ffl-metric-pill${metrics.vocabMet ? ' met' : ''}`} data-testid="metric-vocab">

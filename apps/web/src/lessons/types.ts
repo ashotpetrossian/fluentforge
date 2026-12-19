@@ -119,6 +119,37 @@ export interface LessonGrammar {
         ingVerbs: readonly string[];
         toVerbs: readonly string[];
         watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'past_interruption';
+        backgroundExample: string;
+        eventExample: string;
+        whileExample: string;
+        whenExample: string;
+      }
+    | {
+        kind: 'first_conditional';
+        conditionExample: string;
+        resultExample: string;
+        flippedExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'present_perfect_time';
+        forItems: readonly string[];
+        sinceItems: readonly string[];
+        statusRows: readonly {
+          tag: string;
+          placement: string;
+          example: string;
+          tone: 'blue' | 'green' | 'amber';
+        }[];
+      }
+    | {
+        kind: 'quantifiers_scale';
+        countableExamples: readonly string[];
+        uncountableExamples: readonly string[];
+        watchOut: readonly { bad: string; good: string }[];
       };
   rules: Record<Rule, GrammarRuleBox>;
   notes: readonly { lead: string; body: string }[];

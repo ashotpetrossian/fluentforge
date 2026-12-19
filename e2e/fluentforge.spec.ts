@@ -246,12 +246,20 @@ test.describe.serial('FluentForge E2E — Profile Charts, Day 1 & Day 2', () => 
     await expect(page.getByTestId('profile-lesson-day-5')).toBeVisible();
     await expect(page.getByTestId('profile-lesson-day-6')).toBeVisible();
     await expect(page.getByTestId('profile-lesson-day-7')).toBeVisible();
-    await expect(page.getByTestId('metric-sections')).toContainText('6 / 35');
+    await expect(page.getByTestId('profile-lesson-day-8')).toBeVisible();
+    await expect(page.getByTestId('profile-lesson-day-9')).toBeVisible();
+    await expect(page.getByTestId('profile-lesson-day-10')).toBeVisible();
+    await expect(page.getByTestId('profile-lesson-day-11')).toBeVisible();
+    await expect(page.getByTestId('metric-sections')).toContainText('6 / 55');
     await expect(page.getByTestId('metric-words')).toHaveText('2');
     await expect(page.getByTestId('profile-word-notebook')).toContainText('night owl');
     await expect(page.getByTestId('profile-word-notebook')).toContainText('book a flight');
 
     // Interactive chart filter buttons work
+    await page.getByTestId('chart-filter-day-11').click();
+    await page.getByTestId('chart-filter-day-10').click();
+    await page.getByTestId('chart-filter-day-9').click();
+    await page.getByTestId('chart-filter-day-8').click();
     await page.getByTestId('chart-filter-day-7').click();
     await page.getByTestId('chart-filter-day-6').click();
     await page.getByTestId('chart-filter-day-5').click();

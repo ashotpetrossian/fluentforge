@@ -128,6 +128,58 @@ const DAY7_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
   { label: 'handmade', rx: /\bhandmade\b/i },
 ];
 
+const DAY8_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'storm', rx: /\bstorms?\b/i },
+  { label: 'suddenly', rx: /\bsuddenly\b/i },
+  { label: 'power', rx: /\bpower\b/i },
+  { label: 'flashlight', rx: /\bflashlights?\b/i },
+  { label: 'candle', rx: /\bcandles?\b/i },
+  { label: 'neighbor', rx: /\bneighbors?\b/i },
+  { label: 'stranger', rx: /\bstrangers?\b/i },
+  { label: 'umbrella', rx: /\bumbrellas?\b/i },
+  { label: 'shelter', rx: /\bshelters?\b/i },
+  { label: 'grateful', rx: /\bgrateful\b/i },
+];
+
+const DAY9_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'forecast', rx: /\bforecasts?\b/i },
+  { label: 'trail', rx: /\btrails?\b/i },
+  { label: 'backpack', rx: /\bbackpacks?\b/i },
+  { label: 'sunscreen', rx: /\bsunscreen\b/i },
+  { label: 'daylight', rx: /\bdaylight\b/i },
+  { label: 'backup', rx: /\bbackups?\b/i },
+  { label: 'tent', rx: /\btents?\b/i },
+  { label: 'volunteer', rx: /\bvolunteers?\b/i },
+  { label: 'remind', rx: /\bremind(?:s|ed|ing)?\b/i },
+  { label: 'organize', rx: /\borganiz(?:e|es|ed|ing)\b/i },
+];
+
+const DAY10_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'settle in', rx: /\bsettl(?:e|es|ed|ing) in\b/i },
+  { label: 'familiar', rx: /\bfamiliar\b/i },
+  { label: 'cozy', rx: /\bcozy\b/i },
+  { label: 'recently', rx: /\brecently\b/i },
+  { label: 'colleague', rx: /\bcolleagues?\b/i },
+  { label: 'customer', rx: /\bcustomers?\b/i },
+  { label: 'deliver', rx: /\bdeliver(?:s|ed|ing)?\b/i },
+  { label: 'improve', rx: /\bimprov(?:e|es|ed|ing)\b/i },
+  { label: 'repair', rx: /\brepair(?:s|ed|ing)?\b/i },
+  { label: 'celebrate', rx: /\bcelebrat(?:e|es|ed|ing)\b/i },
+];
+
+const DAY11_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'ingredient', rx: /\bingredients?\b/i },
+  { label: 'grocery', rx: /\bgrocer(?:y|ies)\b/i },
+  { label: 'portion', rx: /\bportions?\b/i },
+  { label: 'flavor', rx: /\bflavors?\b/i },
+  { label: 'snack', rx: /\bsnacks?\b/i },
+  { label: 'prepare', rx: /\bprepar(?:e|es|ed|ing)\b/i },
+  { label: 'balanced', rx: /\bbalanced\b/i },
+  { label: 'waste', rx: /\bwast(?:e|es|ed|ing)\b/i },
+  { label: 'container', rx: /\bcontainers?\b/i },
+  { label: 'budget', rx: /\bbudgets?\b/i },
+];
+
 const NON_GERUND_ING =
   '(?:something|nothing|everything|anything|morning|evening|spring|thing|things|ring|king|wing|string|ceiling|wedding|building|clothing|feeling|meaning|beijing)';
 const NON_FUTURE_ING_ADJ =
@@ -172,6 +224,56 @@ const DAY7_PATTERN_RX = new RegExp(
   `\\b(?:(?:enjoys?|enjoyed|finish(?:es|ed)?|avoids?|avoided|keeps?|kept|minds?|minded|suggests?|suggested|practi[cs](?:es?|ed)|miss(?:es|ed)?)\\s+(?!${NON_GERUND_ING}\\b)[a-z]{2,}ing|(?:decides?|decided|hopes?|hoped|hoping|plans?|planned|planning|wants?|wanted|learns?|learned|learning|promises?|promised|offers?|offered|would\\s+(?:really\\s+)?(?:like|love)|['’]d\\s+(?:really\\s+)?(?:like|love))\\s+to\\s+[a-z]{2,})\\b`,
   'gi',
 );
+const DAY8_PAST_CONT_RX = new RegExp(
+  `\\b(?:(?:(?<!\\b(?:we|they|you|didn['’]t|did not)\\s+)(?:wasn['’]t|was not|was)|(?<!\\b(?:i|he|she|it|didn['’]t|did not)\\s+)(?:weren['’]t|were not|were))\\s+(?:still\\s+|just\\s+|also\\s+|really\\s+|not\\s+|always\\s+)?(?!going\\s+to\\b|${NON_GERUND_ING}\\b|${NON_FUTURE_ING_ADJ}\\b)[a-z]{2,}ing|(?:was\\s+(?:i|he|she|it)|were\\s+(?:you|we|they))\\s+(?:still\\s+)?(?!going\\s+to\\b|${NON_GERUND_ING}\\b|${NON_FUTURE_ING_ADJ}\\b)[a-z]{2,}ing)\\b`,
+  'gi',
+);
+const DAY8_WHEN_WHILE_RX = /\b(when|while)\b/i;
+const DAY9_WILL_RX =
+  /(?<!\bif\s+(?:i|you|we|they|he|she|it|everyone|anyone|rain|the weather)\s+)(?<!\b(?:don['’]t|doesn['’]t|do not|does not)\s+)(?:\b(?:won['’]t|will not|will)\b|['’]ll)\s+(?!to\b)(?:also\s+|still\s+|definitely\s+|probably\s+)?[a-z]{2,}\b/gi;
+const DAY9_IF_RX = /\bif\b/i;
+
+const DAY10_PERF_RX = new RegExp(
+  `\\b(?:(?:have|has|['’]ve|['’]s)\\s+(?:just\\s+|already\\s+|also\\s+|really\\s+|recently\\s+)?(?:${DAY5_PARTICIPLES})\\b|(?:haven['’]t|hasn['’]t|have not|has not)\\s+(?:really\\s+)?(?:${DAY5_PARTICIPLES})\\b|(?:have|has)\\s+(?:you|we|they|he|she|it|i)\\s+(?:${DAY5_PARTICIPLES})\\b)`,
+  'gi',
+);
+const DAY10_DURATION_UNIT = '(?:minutes?|hours?|days?|weeks?|months?|years?|decades?)';
+const DAY10_DURATION_NUM = '(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|several|many|a\\s+few|a\\s+couple\\s+of|\\d+)';
+const DAY10_FOR_SINCE_RX = new RegExp(
+  `\\b(?:for\\s+(?:a\\s+long\\s+time|a\\s+while|ages|${DAY10_DURATION_NUM}\\s+${DAY10_DURATION_UNIT})|since\\s+(?!${DAY10_DURATION_NUM}\\s+${DAY10_DURATION_UNIT}\\b)(?:19\\d\\d|20\\d\\d|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|last\\b|yesterday\\b|childhood\\b|college\\b|school\\b|i\\b|we\\b|he\\b|she\\b|they\\b|the\\b))\\b`,
+  'i',
+);
+const DAY10_STATUS_RX = /\b(just|already|yet)\b/i;
+
+const DAY11_UNCOUNTABLE =
+  '(?:water|salt|sugar|butter|oil|cooking\\s+oil|olive\\s+oil|milk|rice|pasta|bread|soup|broth|food|money|time|space|waste|flavor|information|advice|furniture|luggage|coffee|tea|juice|cheese|meat|fruit|produce|flour|honey|pepper|traffic|homework|music|weather|help|planning|energy)';
+const DAY11_PLURAL_COUNT =
+  '(?:apples|eggs|snacks|vegetables|lemons|tomatoes|onions|potatoes|bananas|oranges|carrots|beans|ingredients|portions|containers|bags|bottles|bowls|cups|plates|meals|groceries|people|students|friends|dishes|cookies|cakes|sandwiches|items|things|hours|minutes|days|dollars|questions|ideas)';
+const DAY11_ENOUGH_ADJ =
+  '(?:warm|hot|cold|cool|big|small|large|fresh|sweet|salty|spicy|rich|healthy|simple|clean|fast|quick|easy|good|strong|old|long|tall|high|cheap|light|heavy|full|ready|quiet|bright|soft|hard|tasty|delicious|balanced)';
+const DAY11_QUANT_RX = new RegExp(
+  `\\b(?:(?:too\\s+many|how\\s+many|a\\s+few|many)\\s+(?!${DAY11_UNCOUNTABLE}\\b)[a-z]{2,}|(?:too\\s+much|how\\s+much|a\\s+little|much)\\s+(?!${DAY11_PLURAL_COUNT}\\b)[a-z]{2,}|(?:some|any|a\\s+lot\\s+of)\\s+[a-z]{2,}|enough\\s+(?!${DAY11_ENOUGH_ADJ}\\b)[a-z]{2,}|${DAY11_ENOUGH_ADJ}\\s+enough)\\b`,
+  'gi',
+);
+const DAY11_RULE_A_RX = new RegExp(
+  `\\b(?:(?:how\\s+many|a\\s+few|(?<!too\\s+)many)\\s+(?!${DAY11_UNCOUNTABLE}\\b)[a-z]{2,}|(?:how\\s+much|a\\s+little|(?<!too\\s+)much)\\s+(?!${DAY11_PLURAL_COUNT}\\b)[a-z]{2,}|(?:some|any|a\\s+lot\\s+of)\\s+[a-z]{2,})\\b`,
+  'i',
+);
+const DAY11_RULE_B_RX = new RegExp(
+  `\\b(?:too\\s+many\\s+(?!${DAY11_UNCOUNTABLE}\\b)[a-z]{2,}|too\\s+much\\s+(?!${DAY11_PLURAL_COUNT}\\b)[a-z]{2,}|enough\\s+(?!${DAY11_ENOUGH_ADJ}\\b)[a-z]{2,}|${DAY11_ENOUGH_ADJ}\\s+enough)\\b`,
+  'i',
+);
+
+function thirdPersonPresent(base: string): string {
+  const b = base.toLowerCase();
+  if (b === 'have') return 'has';
+  if (b === 'go') return 'goes';
+  if (b === 'do') return 'does';
+  if (b === 'be') return 'is';
+  if (/(?:s|sh|ch|x|z|o)$/.test(b)) return `${b}es`;
+  if (/[^aeiou]y$/.test(b)) return `${b.slice(0, -1)}ies`;
+  return `${b}s`;
+}
 
 function baseToGerund(base: string): string {
   const b = base.toLowerCase();
@@ -408,7 +510,71 @@ export const INTERVIEW_CONFIGS: Record<LessonId, LessonInterviewConfig> = {
     vocabHints: ['hobby', 'creative', 'community', 'garden', 'relaxing', 'skill', 'tool', 'measure', 'wooden', 'handmade'],
     turnsTarget: 3,
     maxTurns: 5,
-    closingSignOff: 'Brilliant work today! See you next lesson!',
+    closingSignOff: 'Brilliant work today! See you in Day 8!',
+  },
+  'day-8': {
+    lessonId: 'day-8',
+    day: 8,
+    topicTitle: 'An Unexpected Moment & What You Were Doing',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about a sudden surprise, storm, or unexpected moment, guiding the learner to use at least 3 Past Continuous forms (was / were + verb-ing), connect at least one with "when" or "while" + Past Simple, and use at least 2 Day 8 vocabulary words.',
+    grammarLabel: 'Past Continuous forms (was / were + verb-ing) with when / while',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Connect a background action and a sudden event using "when" or "while" (for example: "While I was walking home, a storm suddenly started").',
+    vocabTarget: 2,
+    vocabHints: ['storm', 'suddenly', 'power', 'flashlight', 'candle', 'neighbor', 'stranger', 'umbrella', 'shelter', 'grateful'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Awesome work today! See you in Day 9!',
+  },
+  'day-9': {
+    lessonId: 'day-9',
+    day: 9,
+    topicTitle: 'Weekend Plans, Choices & Backup Plans',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about an upcoming weekend outing or event and its backup plans, guiding the learner to use at least 3 future result forms (will / won’t / ’ll + base verb), at least 1 real "if"-clause in Present Simple, and at least 2 Day 9 vocabulary words.',
+    grammarLabel: 'First Conditional (If + Present Simple, will / won’t + base verb)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Include an "if"-clause in Present Simple (for example: "If it rains on Saturday, we’ll use our backup plan").',
+    vocabTarget: 2,
+    vocabHints: ['forecast', 'trail', 'backpack', 'sunscreen', 'daylight', 'backup', 'tent', 'volunteer', 'remind', 'organize'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Fantastic work today! See you in Day 10!',
+  },
+  'day-10': {
+    lessonId: 'day-10',
+    day: 10,
+    topicTitle: 'Your City, Your Work & Recent Progress',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about how long the learner has lived in their city or worked/studied on a project, plus what they have just/already done or have not done yet, guiding them to use at least 3 Present Perfect forms (have / has + V3), both a duration marker (for / since) AND a progress word (just / already / yet), and at least 2 Day 10 vocabulary words.',
+    grammarLabel: 'Present Perfect with for / since & just / already / yet',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Use BOTH a duration phrase (for / since) and an update word (just / already / yet).',
+    vocabTarget: 2,
+    vocabHints: ['settle in', 'familiar', 'cozy', 'recently', 'colleague', 'customer', 'deliver', 'improve', 'repair', 'celebrate'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Wonderful work today! See you in Day 11!',
+  },
+  'day-11': {
+    lessonId: 'day-11',
+    day: 11,
+    topicTitle: 'Grocery Shopping, Meals & Smart Portions',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about grocery shopping, cooking meals, and avoiding food waste, guiding the learner to use at least 3 valid quantifiers — including BOTH a countable/uncountable quantifier (a few, a little, many, much, some, any) AND an amount/excess phrase (too much, too many, or enough) — plus at least 2 Day 11 vocabulary words.',
+    grammarLabel: 'quantifiers (a few / a little / many / much / some / any & too / enough)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Use BOTH a countable/uncountable quantifier (a few, a little, some, any, many, much) AND "too much / too many" or "enough".',
+    vocabTarget: 2,
+    vocabHints: ['ingredient', 'grocery', 'portion', 'flavor', 'snack', 'prepare', 'balanced', 'waste', 'container', 'budget'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Great work today! See you next lesson!',
   },
 };
 
@@ -478,11 +644,31 @@ export function evaluateInterviewProgress(
     grammarUsed = [...new Set(found)];
     grammarExtraMet = DAY6_ADVICE_RX.test(combined) && DAY6_OBLIGATION_RX.test(combined);
     vocabUsed = DAY6_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
-  } else {
+  } else if (lessonId === 'day-7') {
     const found = (combined.match(DAY7_PATTERN_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'"));
     grammarUsed = [...new Set(found)];
     grammarExtraMet = DAY7_ING_RX.test(combined) && DAY7_TO_RX.test(combined);
     vocabUsed = DAY7_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-8') {
+    const found = (combined.match(DAY8_PAST_CONT_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'"));
+    grammarUsed = [...new Set(found)];
+    grammarExtraMet = DAY8_WHEN_WHILE_RX.test(combined);
+    vocabUsed = DAY8_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-9') {
+    const found = (combined.match(DAY9_WILL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").trim());
+    grammarUsed = [...new Set(found)];
+    grammarExtraMet = DAY9_IF_RX.test(combined);
+    vocabUsed = DAY9_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-10') {
+    const found = (combined.match(DAY10_PERF_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").trim());
+    grammarUsed = [...new Set(found)];
+    grammarExtraMet = DAY10_FOR_SINCE_RX.test(combined) && DAY10_STATUS_RX.test(combined);
+    vocabUsed = DAY10_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else {
+    const found = (combined.match(DAY11_QUANT_RX) ?? []).map((w) => w.toLowerCase().replace(/\s+/g, ' ').trim());
+    grammarUsed = [...new Set(found)];
+    grammarExtraMet = DAY11_RULE_A_RX.test(combined) && DAY11_RULE_B_RX.test(combined);
+    vocabUsed = DAY11_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
   }
 
   const grammarMet = grammarUsed.length >= cfg.grammarTarget && (!cfg.grammarExtraRequired || grammarExtraMet);
@@ -724,7 +910,7 @@ export function detectLessonMistakes(
     for (const m of latestReply.matchAll(doesntHasTo)) {
       push(m[0], `${m[1]} have to`, 'After doesn’t / don’t, always use the base form "have to" (Rule B).');
     }
-  } else {
+  } else if (lessonId === 'day-7') {
     const ingVerbWithTo =
       /\b(enjoys?|enjoyed|finish(?:es|ed)?|avoids?|avoided|keeps?|kept|minds?|minded|suggests?|suggested|practi[cs](?:es?|ed))\s+to\s+([a-z]{2,})\b/gi;
     for (const m of latestReply.matchAll(ingVerbWithTo)) {
@@ -738,6 +924,137 @@ export function detectLessonMistakes(
     for (const m of latestReply.matchAll(toVerbWithIng)) {
       const base = gerundToBase(m[2]!);
       push(m[0], `${m[1]} to ${base}`, `After "${m[1]}", use "to ${base}" instead of "${m[2]}" (Rule B).`);
+    }
+  } else if (lessonId === 'day-8') {
+    const pluralWas = /\b(we|they|you)\s+(wasn['’]t|was not|was)\b/gi;
+    for (const m of latestReply.matchAll(pluralWas)) {
+      const isNeg = /n['’]t|not/i.test(m[2]!);
+      push(m[0], `${m[1]} ${isNeg ? "weren't" : 'were'}`, `With "${m[1]}", use "${isNeg ? "weren't" : 'were'}" instead of "${m[2]}" (Rule A).`);
+    }
+    const singularWere = /(?<!\bif\s+)\b(I|he|she|it)\s+(weren['’]t|were not|were)\b/gi;
+    for (const m of latestReply.matchAll(singularWere)) {
+      const isNeg = /n['’]t|not/i.test(m[2]!);
+      push(m[0], `${m[1]} ${isNeg ? "wasn't" : 'was'}`, `With "${m[1]}", use "${isNeg ? "wasn't" : 'was'}" instead of "${m[2]}" (Rule A).`);
+    }
+    const beBaseVerb =
+      /\b(wasn['’]t|weren['’]t|was|were)\s+(walk|wait|cook|read|sleep|watch|listen|work|talk|drive|run|sit|stand|rain|close|eat|drink|carry|study|play|write|clean|shop|chat|look|laugh|hold|turn)\b/gi;
+    for (const m of latestReply.matchAll(beBaseVerb)) {
+      const gerund = baseToGerund(m[2]!);
+      push(m[0], `${m[1]} ${gerund}`, `Use verb-ing ("${gerund}") after ${m[1]} for an action in progress (Rule A).`);
+    }
+    const didntBe = /\bdidn['’]t\s+(was|were)\b/gi;
+    for (const m of latestReply.matchAll(didntBe)) {
+      const fixed = m[1]!.toLowerCase() === 'were' ? "weren't" : "wasn't";
+      push(m[0], fixed, `Use "${fixed}" directly for Past Continuous negatives, never "didn't ${m[1]}" (Rule A).`);
+    }
+  } else if (lessonId === 'day-9') {
+    const ifWill = /\bif\s+(I|you|we|they|he|she|it|everyone|anyone|rain|the weather)\s+(?:will|['’]ll)\s+([a-z]{2,})\b/gi;
+    for (const m of latestReply.matchAll(ifWill)) {
+      const subj = m[1]!;
+      const lowerSubj = subj.toLowerCase();
+      const is3sg = lowerSubj === 'he' || lowerSubj === 'she' || lowerSubj === 'it' || lowerSubj === 'everyone' || lowerSubj === 'anyone' || lowerSubj === 'rain' || lowerSubj === 'the weather';
+      const verb = is3sg ? thirdPersonPresent(m[2]!) : m[2]!.toLowerCase();
+      push(m[0], `if ${subj} ${verb}`, 'Never use "will" inside an if-clause — use Present Simple (Rule A).');
+    }
+    const ifWont = /\bif\s+(I|you|we|they|he|she|it|everyone|anyone|the weather)\s+(?:won['’]t|will not)\s+([a-z]{2,})\b/gi;
+    for (const m of latestReply.matchAll(ifWont)) {
+      const subj = m[1]!;
+      const lowerSubj = subj.toLowerCase();
+      const is3sg = lowerSubj === 'he' || lowerSubj === 'she' || lowerSubj === 'it' || lowerSubj === 'everyone' || lowerSubj === 'anyone' || lowerSubj === 'the weather';
+      const aux = is3sg ? "doesn't" : "don't";
+      push(m[0], `if ${subj} ${aux} ${m[2]!.toLowerCase()}`, `Use Present Simple ("${aux}") inside an if-clause, never "won't" (Rule A).`);
+    }
+    const willTo = /(?:\b(won['’]t|will not|will)\b|(['’]ll))\s+to\s+([a-z]{2,})\b/gi;
+    for (const m of latestReply.matchAll(willTo)) {
+      const aux = m[1] ?? m[2]!;
+      push(m[0], `${aux} ${m[3]}`, `Never put "to" after ${aux} — use the base verb directly (Rule B).`);
+    }
+    const dontWill = /\b(don['’]t|doesn['’]t|do not|does not)\s+will\b/gi;
+    for (const m of latestReply.matchAll(dontWill)) {
+      push(m[0], "won't", 'Form the negative future result directly as "won\'t" (or "will not"), never "don\'t will" (Rule B).');
+    }
+  } else if (lessonId === 'day-10') {
+    const sinceDuration = new RegExp(
+      `\\bsince\\s+(a\\s+long\\s+time|a\\s+while|${DAY10_DURATION_NUM}\\s+${DAY10_DURATION_UNIT})\\b`,
+      'gi',
+    );
+    for (const m of latestReply.matchAll(sinceDuration)) {
+      push(m[0], `for ${m[1]}`, `Use "for" (not "since") with a length of time like "${m[1]}" (Rule A).`);
+    }
+    const forPoint =
+      /\bfor\s+(19\d\d|20\d\d|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|last\s+(?:year|month|week|summer|winter|spring|fall)|yesterday)\b/gi;
+    for (const m of latestReply.matchAll(forPoint)) {
+      push(m[0], `since ${m[1]}`, `Use "since" (not "for") with a starting point like "${m[1]}" (Rule A).`);
+    }
+    const presSimpleDuration =
+      /\b(I|you|we|they|he|she)\s+(live|lives|work|works|know|knows|own|owns|study|studies)\b(?=[^.!?]{0,45}\b(?:since\s+(?:19\d\d|20\d\d|january|february|march|april|may|june|july|august|september|october|november|december|last\b|yesterday\b)|for\s+(?:a\s+long\s+time|(?:two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:months?|years?)))\b)/gi;
+    const v3Map: Record<string, string> = {
+      live: 'lived',
+      lives: 'lived',
+      work: 'worked',
+      works: 'worked',
+      know: 'known',
+      knows: 'known',
+      own: 'owned',
+      owns: 'owned',
+      study: 'studied',
+      studies: 'studied',
+    };
+    for (const m of latestReply.matchAll(presSimpleDuration)) {
+      const subj = m[1]!;
+      const aux = subj.toLowerCase() === 'he' || subj.toLowerCase() === 'she' ? 'has' : 'have';
+      const v3 = v3Map[m[2]!.toLowerCase()] ?? m[2]!;
+      push(
+        m[0],
+        `${subj} ${aux} ${v3}`,
+        `Use Present Perfect ("${aux} ${v3}") — not Present Simple — for something that started in the past and is still true now (Rule A).`,
+      );
+    }
+    const negAlready = /\b(haven['’]t|hasn['’]t|have not|has not)\s+already\s+([a-z]{2,})\b/gi;
+    for (const m of latestReply.matchAll(negAlready)) {
+      push(m[0], `${m[1]} ${m[2]} ... yet`, 'Use "yet" at the end of negative sentences, not "already" (Rule B).');
+    }
+    const qYetMid = /\b(have|has)\s+(I|you|we|they|he|she|it)\s+yet\s+([a-z]{2,})\b/gi;
+    for (const m of latestReply.matchAll(qYetMid)) {
+      push(m[0], `${m[1]} ${m[2]} ${m[3]} ... yet`, 'Put "yet" at the very end of the question (Rule B).');
+    }
+    const badPerfV3 = /\b(have|has|haven['’]t|hasn['’]t|['’]ve)\s+(just\s+|already\s+)?(knew|saw|did|went|wrote)\b/gi;
+    const fixV3: Record<string, string> = { knew: 'known', saw: 'seen', did: 'done', went: 'been', wrote: 'written' };
+    for (const m of latestReply.matchAll(badPerfV3)) {
+      const fixed = fixV3[m[3]!.toLowerCase()];
+      if (fixed) {
+        push(m[0], `${m[1]} ${m[2] ?? ''}${fixed}`.replace(/\s+/g, ' ').trim(), `After have / has, use the past participle "${fixed}" (Rule A).`);
+      }
+    }
+  } else {
+    const muchPlural = new RegExp(`\\b(too\\s+much|how\\s+much|much)\\s+(${DAY11_PLURAL_COUNT})\\b`, 'gi');
+    for (const m of latestReply.matchAll(muchPlural)) {
+      const fixedQ = m[1]!.replace(/much/i, 'many');
+      const isToo = /^too/i.test(m[1]!);
+      push(m[0], `${fixedQ} ${m[2]}`, `Use "${fixedQ}" with countable plural nouns like "${m[2]}" (Rule ${isToo ? 'B' : 'A'}).`);
+    }
+    const littlePlural = new RegExp(`\\ba\\s+little\\s+(${DAY11_PLURAL_COUNT})\\b`, 'gi');
+    for (const m of latestReply.matchAll(littlePlural)) {
+      push(m[0], `a few ${m[1]}`, `Use "a few" (not "a little") with countable plural nouns like "${m[1]}" (Rule A).`);
+    }
+    const manyUncount = new RegExp(`\\b(too\\s+many|how\\s+many|many)\\s+(${DAY11_UNCOUNTABLE})\\b`, 'gi');
+    for (const m of latestReply.matchAll(manyUncount)) {
+      const fixedQ = m[1]!.replace(/many/i, 'much');
+      const isToo = /^too/i.test(m[1]!);
+      push(m[0], `${fixedQ} ${m[2]}`, `Use "${fixedQ}" with uncountable nouns like "${m[2]}" (Rule ${isToo ? 'B' : 'A'}).`);
+    }
+    const fewUncount = new RegExp(`\\ba\\s+few\\s+(${DAY11_UNCOUNTABLE})\\b`, 'gi');
+    for (const m of latestReply.matchAll(fewUncount)) {
+      push(m[0], `a little ${m[1]}`, `Use "a little" (not "a few") with uncountable nouns like "${m[1]}" (Rule A).`);
+    }
+    const enoughBeforeAdj = new RegExp(`\\benough\\s+(${DAY11_ENOUGH_ADJ})\\b`, 'gi');
+    for (const m of latestReply.matchAll(enoughBeforeAdj)) {
+      push(m[0], `${m[1]} enough`, `Put "enough" AFTER an adjective ("${m[1]} enough"), and BEFORE a noun (Rule B).`);
+    }
+    const pluralUncount = /\b(informations|advices|furnitures|luggages|homeworks|breads|rices|pastas|salts|sugars|butters)\b/gi;
+    for (const m of latestReply.matchAll(pluralUncount)) {
+      const singular = m[1]!.slice(0, -1);
+      push(m[0], singular, `"${singular}" is uncountable in English — do not add "-s" (Rule A).`);
     }
   }
 
@@ -880,7 +1197,15 @@ export function buildOfflineInterviewResponse(params: {
                   ? `used ${metrics.grammarUsed.length} Present Perfect form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
                   : params.lessonId === 'day-6'
                     ? `used ${metrics.grammarUsed.length} modal expression${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
-                    : `used ${metrics.grammarUsed.length} verb pattern${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`,
+                    : params.lessonId === 'day-7'
+                      ? `used ${metrics.grammarUsed.length} verb pattern${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                      : params.lessonId === 'day-8'
+                        ? `used ${metrics.grammarUsed.length} Past Continuous form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                        : params.lessonId === 'day-9'
+                          ? `used ${metrics.grammarUsed.length} First Conditional result${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                          : params.lessonId === 'day-10'
+                            ? `used ${metrics.grammarUsed.length} Present Perfect form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                            : `used ${metrics.grammarUsed.length} quantifier phrase${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`,
       );
     }
     if (metrics.vocabUsed.length > 0) {
@@ -906,7 +1231,15 @@ export function buildOfflineInterviewResponse(params: {
                   ? '"I have tried a new recipe from abroad, and I felt really proud after."'
                   : params.lessonId === 'day-6'
                     ? '"You should stretch every hour for focus, and you don’t have to buy expensive equipment to stay active."'
-                    : '"I enjoy working on a creative hobby, and I would like to learn how to make handmade gifts."',
+                    : params.lessonId === 'day-7'
+                      ? '"I enjoy working on a creative hobby, and I would like to learn how to make handmade gifts."'
+                      : params.lessonId === 'day-8'
+                        ? '"While I was walking home during the storm, a kind neighbor offered me shelter and I felt so grateful."'
+                        : params.lessonId === 'day-9'
+                          ? '"If the forecast stays clear on Saturday, we’ll hike the trail early and use our backup plan if it rains."'
+                          : params.lessonId === 'day-10'
+                            ? '"I have lived here for four years, and I have already settled in, though I haven’t visited every landmark yet."'
+                            : '"I buy a few fresh vegetables and a little oil, avoid too many snacks, and always cook enough food for leftovers."',
       metrics,
       completed: true,
       closingNote: metrics.goalSatisfied
@@ -932,7 +1265,15 @@ export function buildOfflineInterviewResponse(params: {
                   ? 'Good start! Try answering in a full sentence with "I have tried…" or "I have never…" — what is one memorable experience you have had?'
                   : params.lessonId === 'day-6'
                     ? 'Good start! Try answering in a full sentence with "You should…" or "You have to…" — what advice or rule helps you stay healthy and focused?'
-                    : 'Good start! Try answering in a full sentence with "I enjoy + -ing" or "I would like to…" — what creative hobby do you enjoy doing?',
+                    : params.lessonId === 'day-7'
+                      ? 'Good start! Try answering in a full sentence with "I enjoy + -ing" or "I would like to…" — what creative hobby do you enjoy doing?'
+                      : params.lessonId === 'day-8'
+                        ? 'Good start! Try answering in a full sentence with "I was + verb-ing" — what were you doing when a sudden surprise happened?'
+                        : params.lessonId === 'day-9'
+                          ? 'Good start! Try answering in a full sentence with "If + Present Simple, I’ll…" — what will you do this weekend if the weather is nice?'
+                          : params.lessonId === 'day-10'
+                            ? 'Good start! Try answering in a full sentence with "I have lived / worked ... for / since ..." — how long have you been in your city or job?'
+                            : 'Good start! Try answering in a full sentence using "a few", "a little", "some", or "too much / enough" — what groceries do you usually buy?',
       corrections: [...params.localCorrections],
       suggestion:
         params.lessonId === 'day-1'
@@ -947,7 +1288,15 @@ export function buildOfflineInterviewResponse(params: {
                   ? 'Try: "I have tried a new dish from abroad, and it was an unforgettable experience."'
                   : params.lessonId === 'day-6'
                     ? 'Try: "You should stretch every hour, and you shouldn’t stare at a screen without breaks."'
-                    : 'Try: "I enjoy doing a relaxing hobby on weekends, and I hope to learn a new skill."',
+                    : params.lessonId === 'day-7'
+                      ? 'Try: "I enjoy doing a relaxing hobby on weekends, and I hope to learn a new skill."'
+                      : params.lessonId === 'day-8'
+                        ? 'Try: "I was walking home from work when a big storm suddenly started."'
+                        : params.lessonId === 'day-9'
+                          ? 'Try: "If the forecast looks sunny, I’ll pack my backpack and hike a new trail."'
+                          : params.lessonId === 'day-10'
+                            ? 'Try: "I have lived in my city for three years, and I have already found a cozy café nearby."'
+                            : 'Try: "I usually buy a few fresh vegetables, some eggs, and a little cooking oil so I don’t waste food."',
       metrics,
       completed: false,
       closingNote: null,
@@ -1146,20 +1495,136 @@ export function buildOfflineInterviewResponse(params: {
     };
   }
 
-  // Day 7 deterministic follow-up guided by missing Verb Patterns (-ing vs. to) metrics
+  if (params.lessonId === 'day-7') {
+    // Day 7 deterministic follow-up guided by missing Verb Patterns (-ing vs. to) metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Tell me one thing you avoid doing or enjoy doing with ${interest}, and one new skill you hope to learn or plan to try this year.`
+        : 'Tell me one thing you enjoy doing or avoid doing in your free time, and one creative skill you hope to learn or decide to try this year.';
+      suggestion = 'Try: "I enjoy working on a creative hobby, and I hope to learn how to make handmade gifts."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'Would you like to join a local community garden or make something wooden and handmade with simple tools?';
+      suggestion = 'Try: "I would like to join a community garden because planting herbs feels really relaxing."';
+    } else {
+      nextQuestion = 'When you start learning a new skill, do you mind practicing slowly at first, and what project do you plan to finish next?';
+      suggestion = 'Try: "I don’t mind practicing slowly, and I plan to build a small wooden shelf next."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-8') {
+    // Day 8 deterministic follow-up guided by missing Past Continuous & when/while metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Connect the background action and the surprise using "when" or "while" — were you enjoying ${interest} or walking outside when it happened?`
+        : 'Connect what you were doing and the sudden moment using "when" or "while" — what were you doing when the power went out or the storm hit?';
+      suggestion = 'Try: "While I was cooking dinner, the power suddenly went out, so I lit a candle."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'Did a neighbor or a kind stranger help you find shelter, an umbrella, or a flashlight—and did you feel grateful afterward?';
+      suggestion = 'Try: "A kind neighbor lent me a flashlight during the storm, and I felt really grateful."';
+    } else {
+      nextQuestion = 'While you were waiting for things to get back to normal, what were people around you doing?';
+      suggestion = 'Try: "While we were waiting under the shelter, everyone was laughing and talking like old friends."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-9') {
+    // Day 9 deterministic follow-up guided by missing First Conditional (If + Present Simple, will/won't) metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Add an "if"-clause in Present Simple: if the weather changes during your ${interest} plans, what will you do instead?`
+        : 'Add an "if"-clause in Present Simple: if the forecast predicts rain this weekend, what will you do instead?';
+      suggestion = 'Try: "If it rains on Saturday, we’ll switch to our indoor backup plan."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'When you organize an outing or hike a trail, what do you remind friends to pack in their backpack—like sunscreen or a tent?';
+      suggestion = 'Try: "If we hike a long trail, I’ll remind everyone to pack sunscreen and water in their backpack."';
+    } else {
+      nextQuestion = 'What will happen if everyone arrives early during cool daylight, and what won’t you forget to bring?';
+      suggestion = 'Try: "If volunteers arrive early, we’ll set up every tent before noon and we won’t feel rushed."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-10') {
+    // Day 10 deterministic follow-up guided by missing Present Perfect (for/since + just/already/yet) metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Tell me one thing connected to ${interest} that you have already done this week—and one thing you haven’t done yet!`
+        : 'Tell me one task you have just or already finished this week—and one thing you haven’t done yet!';
+      suggestion = 'Try: "I have already cleaned my desk this week, and I haven’t repaired my old chair yet."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'Have you settled in with familiar routines or friendly colleagues recently, or improved something cozy at home?';
+      suggestion = 'Try: "I have recently improved my cozy workspace, and my colleagues have helped me settle in."';
+    } else {
+      nextQuestion = 'What is one milestone you have worked hard on lately, and how do you plan to celebrate once you finish it?';
+      suggestion = 'Try: "We have worked hard since January, so we are going to celebrate with friends next weekend."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  // Day 11 deterministic follow-up guided by missing Countable/Uncountable & too/enough metrics
   let nextQuestion: string;
   let suggestion: string;
   if (!metrics.grammarExtraMet) {
     nextQuestion = interest
-      ? `Tell me one thing you avoid doing or enjoy doing with ${interest}, and one new skill you hope to learn or plan to try this year.`
-      : 'Tell me one thing you enjoy doing or avoid doing in your free time, and one creative skill you hope to learn or decide to try this year.';
-    suggestion = 'Try: "I enjoy working on a creative hobby, and I hope to learn how to make handmade gifts."';
+      ? `When you prepare snacks or meals around ${interest}, do you ever buy too many items or add too much salt—and do you usually have enough time to cook?`
+      : 'When you prepare dinner on busy nights, do you ever make too much food or buy too many snacks—and do you usually have enough time to cook?';
+    suggestion = 'Try: "I try not to buy too many snacks, and I make sure I have enough time for a balanced dinner."';
   } else if (!metrics.vocabMet) {
-    nextQuestion = 'Would you like to join a local community garden or make something wooden and handmade with simple tools?';
-    suggestion = 'Try: "I would like to join a community garden because planting herbs feels really relaxing."';
+    nextQuestion = 'How do you keep your grocery budget balanced and avoid food waste—do you use glass containers for extra portions?';
+    suggestion = 'Try: "I keep a few clean containers for extra portions so I stay on budget and stop waste."';
   } else {
-    nextQuestion = 'When you start learning a new skill, do you mind practicing slowly at first, and what project do you plan to finish next?';
-    suggestion = 'Try: "I don’t mind practicing slowly, and I plan to build a small wooden shelf next."';
+    nextQuestion = 'What simple ingredients give your favorite meal great flavor without needing too much butter or sugar?';
+    suggestion = 'Try: "A little cooking oil, some fresh vegetables, and a few lemons give my soup rich flavor."';
   }
 
   return {
