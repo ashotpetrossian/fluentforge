@@ -120,7 +120,7 @@ describe('High-Accuracy Spoken Audio Transcription (/api/audio/transcribe)', () 
       method: 'POST',
       url: '/api/settings/api-key',
       headers: { cookie, [CSRF_HEADER]: csrfToken },
-      payload: { apiKey: 'AIzaSyTranscribeUnitTestKey1234567890' },
+      payload: { apiKey: 'ff-test-mock-transcribe-key-0001' },
     });
 
     // 3) Primary gemini-3.5-transcribe call receives en-US + Day 3 custom vocabulary

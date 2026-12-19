@@ -207,6 +207,32 @@ const DAY12_VOCAB_PATTERNS: RegExp[] = [
   /\bbelong(?:s|ed|ing)?\b/i,
 ];
 
+const DAY13_VOCAB_PATTERNS: RegExp[] = [
+  /\bchildhood\b/i,
+  /\bhandwritten\b/i,
+  /\bborrow(?:s|ed|ing)?\b/i,
+  /\bcollect(?:s|ed|ing|ions?)?\b/i,
+  /\btraditions?\b/i,
+  /\bgenerations?\b/i,
+  /\bdiar(?:y|ies)\b/i,
+  /\bradios?\b/i,
+  /\bpatient(?:ly)?\b/i,
+  /\bdigital(?:ly)?\b/i,
+];
+
+const DAY14_VOCAB_PATTERNS: RegExp[] = [
+  /\bclues?\b/i,
+  /\buncertain\b/i,
+  /\bdelay(?:s|ed|ing)?\b/i,
+  /\bnotic(?:e|es|ed|ing)\b/i,
+  /\bempty\b/i,
+  /\blocked\b/i,
+  /\bprobably\b/i,
+  /\bguess(?:es|ed|ing)?\b/i,
+  /\bexplain(?:s|ed|ing)?\b/i,
+  /\bconfirm(?:s|ed|ing)?\b/i,
+];
+
 const NON_GERUND_ING =
   '(?:something|nothing|everything|anything|morning|evening|spring|thing|things|ring|king|wing|string|ceiling|wedding|building|clothing|feeling|meaning|beijing)';
 const NON_FUTURE_ING_ADJ =
@@ -261,6 +287,82 @@ const DAY12_REL_ALL_RX = new RegExp(
   `(?:${DAY12_REL_WHO_WHICH_THAT_RX.source}|${DAY12_REL_WHERE_RX.source})`,
   'gi',
 );
+
+const DAY13_PAST_AFTER_USED_TO =
+  '(?:walked|went|played|had|did|ate|drank|lived|collected|bought|mailed|listened|borrowed|kept|sent|wrote|watched|spent|worked|studied|visited|drove|stayed|talked|met|made)';
+const DAY13_PAST_TO_BASE: Record<string, string> = {
+  walked: 'walk',
+  went: 'go',
+  played: 'play',
+  had: 'have',
+  did: 'do',
+  ate: 'eat',
+  drank: 'drink',
+  lived: 'live',
+  collected: 'collect',
+  bought: 'buy',
+  mailed: 'mail',
+  listened: 'listen',
+  borrowed: 'borrow',
+  kept: 'keep',
+  sent: 'send',
+  wrote: 'write',
+  watched: 'watch',
+  spent: 'spend',
+  worked: 'work',
+  studied: 'study',
+  visited: 'visit',
+  drove: 'drive',
+  stayed: 'stay',
+  talked: 'talk',
+  met: 'meet',
+  made: 'make',
+};
+const DAY13_USED_TO_RX = new RegExp(
+  `(?<!\\b(?:didn['’]t|did\\s+not)\\s+)(?<!\\bdid\\s+[a-z]+\\s+)\\bused\\s+to\\s+(?!${DAY13_PAST_AFTER_USED_TO}\\b|[a-z]{3,}ing\\b)[a-z]{2,}\\b`,
+  'gi',
+);
+const DAY13_NEG_Q_USE_TO_RX = new RegExp(
+  `\\b(?:(?:didn['’]t|did\\s+not)\\s+use\\s+to|did\\s+(?:i|you|we|they|he|she|it|[a-z]+)\\s+use\\s+to)\\s+(?!${DAY13_PAST_AFTER_USED_TO}\\b)[a-z]{2,}\\b`,
+  'gi',
+);
+const DAY13_USUALLY_RX = /\busually\s+[a-z]{2,}\b/gi;
+const DAY13_ALL_RX = new RegExp(
+  `(?:${DAY13_USED_TO_RX.source}|${DAY13_NEG_Q_USE_TO_RX.source}|${DAY13_USUALLY_RX.source})`,
+  'gi',
+);
+
+const DAY14_WRONG_MODAL_FOLLOWERS =
+  '(?:to|being|leaves|opens|returns|reaches|arrives|works|stays|comes|goes|gets|makes|takes|knows|looks|waits|closes|starts|happens)';
+const DAY14_S_TO_BASE: Record<string, string> = {
+  leaves: 'leave',
+  opens: 'open',
+  returns: 'return',
+  reaches: 'reach',
+  arrives: 'arrive',
+  works: 'work',
+  stays: 'stay',
+  comes: 'come',
+  goes: 'go',
+  gets: 'get',
+  makes: 'make',
+  takes: 'take',
+  knows: 'know',
+  looks: 'look',
+  waits: 'wait',
+  closes: 'close',
+  starts: 'start',
+  happens: 'happen',
+};
+const DAY14_POSSIBILITY_RX = new RegExp(
+  `\\b(?:might\\s+not|may\\s+not|might|may|could)\\s+(?!${DAY14_WRONG_MODAL_FOLLOWERS}\\b)(?:also\\s+|still\\s+|just\\s+|probably\\s+)?[a-z]{2,}\\b`,
+  'gi',
+);
+const DAY14_DEDUCTION_RX = new RegExp(
+  `\\b(?:must|can['’]t|cannot)\\s+(?!${DAY14_WRONG_MODAL_FOLLOWERS}\\b)(?:still\\s+|just\\s+|really\\s+|definitely\\s+)?(?:be|have|know|live|work|mean|feel|need|want|seem|sound|look)\\b`,
+  'gi',
+);
+const DAY14_ALL_RX = new RegExp(`(?:${DAY14_POSSIBILITY_RX.source}|${DAY14_DEDUCTION_RX.source})`, 'gi');
 
 function thirdPersonPresent(base: string): string {
   const b = base.toLowerCase();
@@ -1218,6 +1320,124 @@ export function checkRelativeClausesWriting(text: string): WritingCheck {
   return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
 }
 
+/** Offline checker for Day 13 AI Work: checks Past Habits (used to / didn't use to vs. usually) and vocabulary. */
+export function checkPastHabitsWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY13_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY13_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const didntUsedTo = /\b(didn['’]t|did\s+not)\s+used\s+to\b/gi;
+  for (const m of text.matchAll(didntUsedTo)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} use to`,
+      why: 'Drop the "-d" after didn’t / did not — write "didn’t use to" (Rule A).',
+      rule: 'A',
+    });
+  }
+  const didSubjUsedTo = /\b(did)\s+(I|you|we|they|he|she|it|[a-z]+)\s+used\s+to\b/gi;
+  for (const m of text.matchAll(didSubjUsedTo)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${m[2]} use to`,
+      why: 'Drop the "-d" in questions with Did — write "Did ... use to" (Rule A).',
+      rule: 'A',
+    });
+  }
+  const nowUseTo = /\b(now|today|these\s+days)(,?\s+)(I|you|we|they|he|she)\s+use\s+to\b/gi;
+  for (const m of text.matchAll(nowUseTo)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]}${m[2]}${m[3]} usually`,
+      why: 'Never use "use to" for present habits — use "usually" + Present Simple (Rule B).',
+      rule: 'B',
+    });
+  }
+  const usedToPast = new RegExp(`\\bused\\s+to\\s+(${DAY13_PAST_AFTER_USED_TO})\\b`, 'gi');
+  for (const m of text.matchAll(usedToPast)) {
+    const base = DAY13_PAST_TO_BASE[m[1]!.toLowerCase()] ?? m[1]!;
+    fixes.push({
+      from: m[0],
+      to: `used to ${base}`,
+      why: `After "used to", always use the base verb "${base}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+
+  const hasContrast =
+    new RegExp(DAY13_NEG_Q_USE_TO_RX.source, 'i').test(text) || new RegExp(DAY13_USUALLY_RX.source, 'i').test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Add more past-habit forms like "used to borrow", "didn’t use to have", or "now I usually listen".';
+  else if (!hasContrast) nextTip = 'Add a contrast using "didn’t use to + verb" or a present habit with "usually" (e.g., "Today I usually stream music").';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "childhood", "handwritten", "borrow", "collect", "tradition", or "digital".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} comparing life then and now.`;
+  else nextTip = 'Great past-habit contrast! Remember: used to + base verb, didn’t use to (no -d), and "usually" for today.';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
+/** Offline checker for Day 14 AI Work: checks Modals of Possibility & Deduction (might / may / could vs. must be / can't be) and vocabulary. */
+export function checkPossibilityModalsWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY14_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY14_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const mustntBe = /\b(mustn['’]t|must\s+not)\s+be\b/gi;
+  for (const m of text.matchAll(mustntBe)) {
+    fixes.push({
+      from: m[0],
+      to: "can't be",
+      why: 'For logical impossibility, use "can’t be" — never "mustn’t be" (Rule B).',
+      rule: 'B',
+    });
+  }
+  const modalTo = /\b(might|may|could|must|can['’]t|cannot)(\s+not)?\s+to\s+([a-z]{2,})\b/gi;
+  for (const m of text.matchAll(modalTo)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]}${m[2] ?? ''} ${m[3]}`.replace(/\s+/g, ' ').trim(),
+      why: `Never put "to" after "${m[1]}" — follow it directly with the bare verb "${m[3]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const modalBeing = /\b(might|may|could|must|can['’]t|cannot)(\s+not)?\s+being\b/gi;
+  for (const m of text.matchAll(modalBeing)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]}${m[2] ?? ''} be`.replace(/\s+/g, ' ').trim(),
+      why: `Use the bare verb "be" after "${m[1]}", not "being" (Rule B).`,
+      rule: 'B',
+    });
+  }
+  const modalS = new RegExp(
+    `\\b(might|may|could|must|can['’]t|cannot)(\\s+not)?\\s+(${Object.keys(DAY14_S_TO_BASE).join('|')})\\b`,
+    'gi',
+  );
+  for (const m of text.matchAll(modalS)) {
+    const base = DAY14_S_TO_BASE[m[3]!.toLowerCase()] ?? m[3]!;
+    fixes.push({
+      from: m[0],
+      to: `${m[1]}${m[2] ?? ''} ${base}`.replace(/\s+/g, ' ').trim(),
+      why: `After "${m[1]}", always use the bare base verb "${base}" without "-s" (Rule A).`,
+      rule: 'A',
+    });
+  }
+
+  const hasDeduction = new RegExp(DAY14_DEDUCTION_RX.source, 'i').test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Add more possibility and deduction modals like "might leave", "could return", "must be", or "can’t be".';
+  else if (!hasDeduction) nextTip = 'Include a strong logical deduction with "must be" or "can’t be" based on a clue (e.g., "There must be a delay").';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "clue", "uncertain", "delay", "empty", "locked", or "confirm".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} explaining what clues led to your guess.`;
+  else nextTip = 'Great possibility and deduction modals! Remember: might/may/could for ~50% sure, must be for 95% sure, and can’t be for impossible.';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
 export function checkLessonWriting(lessonId: LessonId, text: string): WritingCheck {
   if (lessonId === 'day-2') return checkPastStoryWriting(text);
   if (lessonId === 'day-3') return checkFuturePlansWriting(text);
@@ -1230,5 +1450,7 @@ export function checkLessonWriting(lessonId: LessonId, text: string): WritingChe
   if (lessonId === 'day-10') return checkPresentPerfectTimeWriting(text);
   if (lessonId === 'day-11') return checkQuantifiersWriting(text);
   if (lessonId === 'day-12') return checkRelativeClausesWriting(text);
+  if (lessonId === 'day-13') return checkPastHabitsWriting(text);
+  if (lessonId === 'day-14') return checkPossibilityModalsWriting(text);
   return checkRoutineWriting(text);
 }

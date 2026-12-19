@@ -193,6 +193,32 @@ const DAY12_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
   { label: 'belong', rx: /\bbelong(?:s|ed|ing)?\b/i },
 ];
 
+const DAY13_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'childhood', rx: /\bchildhood\b/i },
+  { label: 'handwritten', rx: /\bhandwritten\b/i },
+  { label: 'borrow', rx: /\bborrow(?:s|ed|ing)?\b/i },
+  { label: 'collect', rx: /\bcollect(?:s|ed|ing|ions?)?\b/i },
+  { label: 'tradition', rx: /\btraditions?\b/i },
+  { label: 'generation', rx: /\bgenerations?\b/i },
+  { label: 'diary', rx: /\bdiar(?:y|ies)\b/i },
+  { label: 'radio', rx: /\bradios?\b/i },
+  { label: 'patient', rx: /\bpatient(?:ly)?\b/i },
+  { label: 'digital', rx: /\bdigital(?:ly)?\b/i },
+];
+
+const DAY14_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'clue', rx: /\bclues?\b/i },
+  { label: 'uncertain', rx: /\buncertain\b/i },
+  { label: 'delay', rx: /\bdelay(?:s|ed|ing)?\b/i },
+  { label: 'notice', rx: /\bnotic(?:e|es|ed|ing)\b/i },
+  { label: 'empty', rx: /\bempty\b/i },
+  { label: 'locked', rx: /\blocked\b/i },
+  { label: 'probably', rx: /\bprobably\b/i },
+  { label: 'guess', rx: /\bguess(?:es|ed|ing)?\b/i },
+  { label: 'explain', rx: /\bexplain(?:s|ed|ing)?\b/i },
+  { label: 'confirm', rx: /\bconfirm(?:s|ed|ing)?\b/i },
+];
+
 const NON_GERUND_ING =
   '(?:something|nothing|everything|anything|morning|evening|spring|thing|things|ring|king|wing|string|ceiling|wedding|building|clothing|feeling|meaning|beijing)';
 const NON_FUTURE_ING_ADJ =
@@ -296,6 +322,82 @@ const DAY12_REL_ALL_RX = new RegExp(
   `(?:${DAY12_REL_WHO_WHICH_THAT_RX.source}|${DAY12_REL_WHERE_RX.source})`,
   'gi',
 );
+
+const DAY13_PAST_AFTER_USED_TO =
+  '(?:walked|went|played|had|did|ate|drank|lived|collected|bought|mailed|listened|borrowed|kept|sent|wrote|watched|spent|worked|studied|visited|drove|stayed|talked|met|made)';
+const DAY13_PAST_TO_BASE: Record<string, string> = {
+  walked: 'walk',
+  went: 'go',
+  played: 'play',
+  had: 'have',
+  did: 'do',
+  ate: 'eat',
+  drank: 'drink',
+  lived: 'live',
+  collected: 'collect',
+  bought: 'buy',
+  mailed: 'mail',
+  listened: 'listen',
+  borrowed: 'borrow',
+  kept: 'keep',
+  sent: 'send',
+  wrote: 'write',
+  watched: 'watch',
+  spent: 'spend',
+  worked: 'work',
+  studied: 'study',
+  visited: 'visit',
+  drove: 'drive',
+  stayed: 'stay',
+  talked: 'talk',
+  met: 'meet',
+  made: 'make',
+};
+const DAY13_USED_TO_RX = new RegExp(
+  `(?<!\\b(?:didn['’]t|did\\s+not)\\s+)(?<!\\bdid\\s+[a-z]+\\s+)\\bused\\s+to\\s+(?!${DAY13_PAST_AFTER_USED_TO}\\b|[a-z]{3,}ing\\b)[a-z]{2,}\\b`,
+  'gi',
+);
+const DAY13_NEG_Q_USE_TO_RX = new RegExp(
+  `\\b(?:(?:didn['’]t|did\\s+not)\\s+use\\s+to|did\\s+(?:i|you|we|they|he|she|it|[a-z]+)\\s+use\\s+to)\\s+(?!${DAY13_PAST_AFTER_USED_TO}\\b)[a-z]{2,}\\b`,
+  'gi',
+);
+const DAY13_USUALLY_RX = /\busually\s+[a-z]{2,}\b/gi;
+const DAY13_ALL_RX = new RegExp(
+  `(?:${DAY13_USED_TO_RX.source}|${DAY13_NEG_Q_USE_TO_RX.source}|${DAY13_USUALLY_RX.source})`,
+  'gi',
+);
+
+const DAY14_WRONG_MODAL_FOLLOWERS =
+  '(?:to|being|leaves|opens|returns|reaches|arrives|works|stays|comes|goes|gets|makes|takes|knows|looks|waits|closes|starts|happens)';
+const DAY14_S_TO_BASE: Record<string, string> = {
+  leaves: 'leave',
+  opens: 'open',
+  returns: 'return',
+  reaches: 'reach',
+  arrives: 'arrive',
+  works: 'work',
+  stays: 'stay',
+  comes: 'come',
+  goes: 'go',
+  gets: 'get',
+  makes: 'make',
+  takes: 'take',
+  knows: 'know',
+  looks: 'look',
+  waits: 'wait',
+  closes: 'close',
+  starts: 'start',
+  happens: 'happen',
+};
+const DAY14_POSSIBILITY_RX = new RegExp(
+  `\\b(?:might\\s+not|may\\s+not|might|may|could)\\s+(?!${DAY14_WRONG_MODAL_FOLLOWERS}\\b)(?:also\\s+|still\\s+|just\\s+|probably\\s+)?[a-z]{2,}\\b`,
+  'gi',
+);
+const DAY14_DEDUCTION_RX = new RegExp(
+  `\\b(?:must|can['’]t|cannot)\\s+(?!${DAY14_WRONG_MODAL_FOLLOWERS}\\b)(?:still\\s+|just\\s+|really\\s+|definitely\\s+)?(?:be|have|know|live|work|mean|feel|need|want|seem|sound|look)\\b`,
+  'gi',
+);
+const DAY14_ALL_RX = new RegExp(`(?:${DAY14_POSSIBILITY_RX.source}|${DAY14_DEDUCTION_RX.source})`, 'gi');
 
 function thirdPersonPresent(base: string): string {
   const b = base.toLowerCase();
@@ -623,7 +725,41 @@ export const INTERVIEW_CONFIGS: Record<LessonId, LessonInterviewConfig> = {
     vocabHints: ['mentor', 'encourage', 'trust', 'reliable', 'generous', 'gather', 'regularly', 'meaningful', 'support', 'belong'],
     turnsTarget: 3,
     maxTurns: 5,
-    closingSignOff: 'Wonderful work today! See you next lesson!',
+    closingSignOff: 'Wonderful work today! See you in Day 13!',
+  },
+  'day-13': {
+    lessonId: 'day-13',
+    day: 13,
+    topicTitle: 'How Your Daily Life Used to Be vs. Today',
+    goalDescription:
+      'Have a natural 3–5 turn conversation comparing a childhood routine or past habit with what the learner usually does today, guiding them to use at least 3 Past Habit / Contrast forms — including BOTH Rule A (used to + base verb) AND Rule B (didn’t use to or a present-day contrast with usually) — plus at least 2 Day 13 vocabulary words.',
+    grammarLabel: 'Past Habits (used to / didn’t use to / usually)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint:
+      'Use BOTH Rule A ("used to + base verb") AND Rule B ("didn’t use to + base verb" or a present contrast with "usually").',
+    vocabTarget: 2,
+    vocabHints: ['childhood', 'handwritten', 'borrow', 'collect', 'tradition', 'generation', 'diary', 'radio', 'patient', 'digital'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Great work today! See you in Day 14!',
+  },
+  'day-14': {
+    lessonId: 'day-14',
+    day: 14,
+    topicTitle: 'Reading Everyday Clues & Guessing What Might Happen',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about everyday clues and uncertain situations (such as a locked shop or a sudden delay), guiding them to use at least 3 Modals of Possibility & Deduction — including BOTH Rule A (might / may / could) AND Rule B (must be / can’t be) — plus at least 2 Day 14 vocabulary words.',
+    grammarLabel: 'Modals of Possibility & Deduction (might / may / could / must be / can’t be)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint:
+      'Use BOTH Rule A (uncertain possibility: "might / may / could + verb") AND Rule B (logical deduction: "must be / can’t be").',
+    vocabTarget: 2,
+    vocabHints: ['clue', 'uncertain', 'delay', 'notice', 'empty', 'locked', 'probably', 'guess', 'explain', 'confirm'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Fantastic work finishing Week 2! See you next lesson!',
   },
 };
 
@@ -718,13 +854,28 @@ export function evaluateInterviewProgress(
     grammarUsed = [...new Set(found)];
     grammarExtraMet = DAY11_RULE_A_RX.test(combined) && DAY11_RULE_B_RX.test(combined);
     vocabUsed = DAY11_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
-  } else {
+  } else if (lessonId === 'day-12') {
     const found = (combined.match(DAY12_REL_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\s+/g, ' ').trim());
     grammarUsed = [...new Set(found)];
     const hasRuleA = new RegExp(DAY12_REL_WHO_WHICH_THAT_RX.source, 'i').test(combined);
     const hasRuleB = new RegExp(DAY12_REL_WHERE_RX.source, 'i').test(combined);
     grammarExtraMet = hasRuleA && hasRuleB;
     vocabUsed = DAY12_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-13') {
+    const found = (combined.match(DAY13_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
+    grammarUsed = [...new Set(found)];
+    const hasUsedTo = new RegExp(DAY13_USED_TO_RX.source, 'i').test(combined);
+    const hasContrast =
+      new RegExp(DAY13_NEG_Q_USE_TO_RX.source, 'i').test(combined) || new RegExp(DAY13_USUALLY_RX.source, 'i').test(combined);
+    grammarExtraMet = hasUsedTo && hasContrast;
+    vocabUsed = DAY13_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else {
+    const found = (combined.match(DAY14_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
+    grammarUsed = [...new Set(found)];
+    const hasPossibility = new RegExp(DAY14_POSSIBILITY_RX.source, 'i').test(combined);
+    const hasDeduction = new RegExp(DAY14_DEDUCTION_RX.source, 'i').test(combined);
+    grammarExtraMet = hasPossibility && hasDeduction;
+    vocabUsed = DAY14_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
   }
 
   const grammarMet = grammarUsed.length >= cfg.grammarTarget && (!cfg.grammarExtraRequired || grammarExtraMet);
@@ -1112,7 +1263,7 @@ export function detectLessonMistakes(
       const singular = m[1]!.slice(0, -1);
       push(m[0], singular, `"${singular}" is uncountable in English — do not add "-s" (Rule A).`);
     }
-  } else {
+  } else if (lessonId === 'day-12') {
     const personWhich = new RegExp(`\\b(${DAY12_PERSON_NOUNS})\\s+which\\b`, 'gi');
     for (const m of latestReply.matchAll(personWhich)) {
       push(m[0], `${m[1]} who`, `Use "who" (or "that") for people like "${m[1]}", not "which" (Rule A).`);
@@ -1137,6 +1288,57 @@ export function detectLessonMistakes(
       /\b(who)\s+(he|she)\s+(is|was|has|always|never|usually|often|really|truly|helps|listens|encourages|supports|gives|works|lives|makes|teaches|runs)\b/gi;
     for (const m of latestReply.matchAll(doubleSubjWho)) {
       push(m[0], `${m[1]} ${m[3]}`, `Do not repeat "${m[2]}" after "who" — "who" is already the subject (Rule A).`);
+    }
+  } else if (lessonId === 'day-13') {
+    const didntUsedTo = /\b(didn['’]t|did\s+not)\s+used\s+to\b/gi;
+    for (const m of latestReply.matchAll(didntUsedTo)) {
+      push(m[0], `${m[1]} use to`, 'Drop the "-d" after didn’t / did not — write "didn’t use to" (Rule A).');
+    }
+    const didSubjUsedTo = /\b(did)\s+(I|you|we|they|he|she|it|[a-z]+)\s+used\s+to\b/gi;
+    for (const m of latestReply.matchAll(didSubjUsedTo)) {
+      push(m[0], `${m[1]} ${m[2]} use to`, 'Drop the "-d" in questions with Did — write "Did ... use to" (Rule A).');
+    }
+    const nowUseTo = /\b(now|today|these\s+days)(,?\s+)(I|you|we|they|he|she)\s+use\s+to\b/gi;
+    for (const m of latestReply.matchAll(nowUseTo)) {
+      push(m[0], `${m[1]}${m[2]}${m[3]} usually`, 'Never use "use to" for present habits — use "usually" + Present Simple (Rule B).');
+    }
+    const usedToPast = new RegExp(`\\bused\\s+to\\s+(${DAY13_PAST_AFTER_USED_TO})\\b`, 'gi');
+    for (const m of latestReply.matchAll(usedToPast)) {
+      const base = DAY13_PAST_TO_BASE[m[1]!.toLowerCase()] ?? m[1]!;
+      push(m[0], `used to ${base}`, `After "used to", always use the base verb "${base}" (Rule A).`);
+    }
+  } else {
+    const mustntBe = /\b(mustn['’]t|must\s+not)\s+be\b/gi;
+    for (const m of latestReply.matchAll(mustntBe)) {
+      push(m[0], "can't be", 'For logical impossibility, use "can’t be" — never "mustn’t be" (Rule B).');
+    }
+    const modalTo = /\b(might|may|could|must|can['’]t|cannot)(\s+not)?\s+to\s+([a-z]{2,})\b/gi;
+    for (const m of latestReply.matchAll(modalTo)) {
+      push(
+        m[0],
+        `${m[1]}${m[2] ?? ''} ${m[3]}`.replace(/\s+/g, ' ').trim(),
+        `Never put "to" after "${m[1]}" — follow it directly with the bare verb "${m[3]}" (Rule A).`,
+      );
+    }
+    const modalBeing = /\b(might|may|could|must|can['’]t|cannot)(\s+not)?\s+being\b/gi;
+    for (const m of latestReply.matchAll(modalBeing)) {
+      push(
+        m[0],
+        `${m[1]}${m[2] ?? ''} be`.replace(/\s+/g, ' ').trim(),
+        `Use the bare verb "be" after "${m[1]}", not "being" (Rule B).`,
+      );
+    }
+    const modalS = new RegExp(
+      `\\b(might|may|could|must|can['’]t|cannot)(\\s+not)?\\s+(${Object.keys(DAY14_S_TO_BASE).join('|')})\\b`,
+      'gi',
+    );
+    for (const m of latestReply.matchAll(modalS)) {
+      const base = DAY14_S_TO_BASE[m[3]!.toLowerCase()] ?? m[3]!;
+      push(
+        m[0],
+        `${m[1]}${m[2] ?? ''} ${base}`.replace(/\s+/g, ' ').trim(),
+        `After "${m[1]}", always use the bare base verb "${base}" without "-s" (Rule A).`,
+      );
     }
   }
 
@@ -1289,7 +1491,11 @@ export function buildOfflineInterviewResponse(params: {
                             ? `used ${metrics.grammarUsed.length} Present Perfect form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
                             : params.lessonId === 'day-11'
                               ? `used ${metrics.grammarUsed.length} quantifier phrase${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
-                              : `used ${metrics.grammarUsed.length} relative clause${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`,
+                              : params.lessonId === 'day-12'
+                                ? `used ${metrics.grammarUsed.length} relative clause${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                                : params.lessonId === 'day-13'
+                                  ? `used ${metrics.grammarUsed.length} past-habit form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                                  : `used ${metrics.grammarUsed.length} possibility/deduction modal${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`,
       );
     }
     if (metrics.vocabUsed.length > 0) {
@@ -1325,7 +1531,11 @@ export function buildOfflineInterviewResponse(params: {
                             ? '"I have lived here for four years, and I have already settled in, though I haven’t visited every landmark yet."'
                             : params.lessonId === 'day-11'
                               ? '"I buy a few fresh vegetables and a little oil, avoid too many snacks, and always cook enough food for leftovers."'
-                              : '"I have a generous mentor who encourages me, and we meet at a sunny park where everyone feels they belong."',
+                              : params.lessonId === 'day-12'
+                                ? '"I have a generous mentor who encourages me, and we meet at a sunny park where everyone feels they belong."'
+                                : params.lessonId === 'day-13'
+                                  ? '"During my childhood, we didn’t use to stream songs, so I used to listen to the radio—now I usually use digital playlists."'
+                                  : '"The gate is locked, so the boat can’t be boarding yet—there must be a fog delay and we might leave in ten minutes."',
       metrics,
       completed: true,
       closingNote: metrics.goalSatisfied
@@ -1361,7 +1571,11 @@ export function buildOfflineInterviewResponse(params: {
                             ? 'Good start! Try answering in a full sentence with "I have lived / worked ... for / since ..." — how long have you been in your city or job?'
                             : params.lessonId === 'day-11'
                               ? 'Good start! Try answering in a full sentence using "a few", "a little", "some", or "too much / enough" — what groceries do you usually buy?'
-                              : 'Good start! Try answering in a full sentence with "who", "which", or "where" — who is a person who really supports you?',
+                              : params.lessonId === 'day-12'
+                                ? 'Good start! Try answering in a full sentence with "who", "which", or "where" — who is a person who really supports you?'
+                                : params.lessonId === 'day-13'
+                                  ? 'Good start! Try answering in a full sentence with "I used to…" or "We didn’t use to…" — what did you use to do during your childhood?'
+                                  : 'Good start! Try answering in a full sentence with "might / could" or "must be / can’t be" — what do you think is happening when a café is dark and locked?',
       corrections: [...params.localCorrections],
       suggestion:
         params.lessonId === 'day-1'
@@ -1386,7 +1600,11 @@ export function buildOfflineInterviewResponse(params: {
                             ? 'Try: "I have lived in my city for three years, and I have already found a cozy café nearby."'
                             : params.lessonId === 'day-11'
                               ? 'Try: "I usually buy a few fresh vegetables, some eggs, and a little cooking oil so I don’t waste food."'
-                              : 'Try: "My older sister is a reliable mentor who always encourages me and gives meaningful advice."',
+                              : params.lessonId === 'day-12'
+                                ? 'Try: "My older sister is a reliable mentor who always encourages me and gives meaningful advice."'
+                                : params.lessonId === 'day-13'
+                                  ? 'Try: "During my childhood, I used to borrow books from the library, and now I usually read digital ones."'
+                                  : 'Try: "The lights are off and the door is locked, so it can’t be open yet—they might be on a short break."',
       metrics,
       completed: false,
       closingNote: null,
@@ -1730,20 +1948,78 @@ export function buildOfflineInterviewResponse(params: {
     };
   }
 
-  // Day 12 deterministic follow-up guided by missing Defining Relative Clauses (who / which / that / where) metrics
+  if (params.lessonId === 'day-12') {
+    // Day 12 deterministic follow-up guided by missing Defining Relative Clauses (who / which / that / where) metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Tell me about a favorite spot in your city connected to ${interest}—a café, park, or studio where you gather regularly or feel you belong!`
+        : 'Now tell me about a favorite spot in your city—a park, café, or room where you gather regularly or feel you belong!';
+      suggestion = 'Try: "There is a quiet river park where my friends gather regularly on Sunday afternoons."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'What makes a friend or mentor truly reliable and generous—is there meaningful advice that you still trust today?';
+      suggestion = 'Try: "A reliable mentor is someone who gives meaningful support and encourages you during hard weeks."';
+    } else {
+      nextQuestion = 'Is there a small object, book, or favorite corner which has special memories for you and your friends?';
+      suggestion = 'Try: "There is a bright corner studio which has tall windows and brings our whole group together."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-13') {
+    // Day 13 deterministic follow-up guided by missing Past Habits (used to / didn't use to vs. usually) metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `What didn’t your family use to have when you enjoyed ${interest} years ago—and what do you usually do instead today?`
+        : 'What didn’t your family use to have during your childhood—and what do you usually do instead today?';
+      suggestion = 'Try: "We didn’t use to have fast internet, so I used to borrow books—now I usually read digital articles."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'Did you use to keep a paper diary, collect anything special, or keep a handwritten family tradition alive?';
+      suggestion = 'Try: "I used to collect old radio albums and send handwritten letters, which taught me to be patient."';
+    } else {
+      nextQuestion = 'Do you think the younger generation is missing any simple tradition from how things used to be?';
+      suggestion = 'Try: "I used to spend hours at the library, and I hope every generation keeps that peaceful tradition."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  // Day 14 deterministic follow-up guided by missing Modals of Possibility & Deduction (might / may / could vs. must be / can't be)
   let nextQuestion: string;
   let suggestion: string;
   if (!metrics.grammarExtraMet) {
     nextQuestion = interest
-      ? `Tell me about a favorite spot in your city connected to ${interest}—a café, park, or studio where you gather regularly or feel you belong!`
-      : 'Now tell me about a favorite spot in your city—a park, café, or room where you gather regularly or feel you belong!';
-    suggestion = 'Try: "There is a quiet river park where my friends gather regularly on Sunday afternoons."';
+      ? `Think about a moment connected to ${interest} when a clue made you 95% sure—what did you realize must be true or can’t be true?`
+      : 'Now look at the clues: if a train station is suddenly crowded and silent, what must be happening—and what can’t be true?';
+    suggestion = 'Try: "There must be a sudden weather delay, so our train can’t be at the platform yet."';
   } else if (!metrics.vocabMet) {
-    nextQuestion = 'What makes a friend or mentor truly reliable and generous—is there meaningful advice that you still trust today?';
-    suggestion = 'Try: "A reliable mentor is someone who gives meaningful support and encourages you during hard weeks."';
+    nextQuestion = 'When a schedule feels uncertain and you notice an unexpected delay, how do you guess what happened and confirm the new time?';
+    suggestion = 'Try: "When I notice a delay, I check for a clue, guess we may not arrive early, and confirm updates online."';
   } else {
-    nextQuestion = 'Is there a small object, book, or favorite corner which has special memories for you and your friends?';
-    suggestion = 'Try: "There is a bright corner studio which has tall windows and brings our whole group together."';
+    nextQuestion = 'If a friend forgets a warm coat in an empty room, where might they be right now—and could they return soon?';
+    suggestion = 'Try: "They must be nearby in the building—they might be downstairs and could probably return in five minutes."';
   }
 
   return {

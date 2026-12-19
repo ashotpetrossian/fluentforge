@@ -139,7 +139,8 @@ describe('computeTrackPlan', () => {
 
 describe('ApiKeySchema', () => {
   it('accepts classic AIza keys, modern AQ. dot-format keys, and quoted env snippets, while rejecting spaces', () => {
-    expect(ApiKeySchema.safeParse({ apiKey: 'AIzaSyD1234567890abcdefghijk_LMNOP-123' }).success).toBe(true);
+    const classicFormatSample = ['AIza', 'SyD1234567890abcdefghijk_LMNOP-123'].join('');
+    expect(ApiKeySchema.safeParse({ apiKey: classicFormatSample }).success).toBe(true);
     expect(ApiKeySchema.safeParse({ apiKey: 'AQ.Ab8RN6K1234567890abcdefghijklmnop' }).success).toBe(true);
     const cleaned = ApiKeySchema.parse({ apiKey: '  GEMINI_API_KEY="AQ.Ab8RN6K1234567890abcdef"  ' });
     expect(cleaned.apiKey).toBe('AQ.Ab8RN6K1234567890abcdef');

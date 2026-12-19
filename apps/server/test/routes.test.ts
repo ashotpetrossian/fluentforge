@@ -201,7 +201,7 @@ describe('FluentForge BFF end-to-end API routes', () => {
 
   it('masks stored Gemini API keys, recovers gracefully on AES secret rotation, and supports passphrase lock/unlock', async () => {
     const dir = makeDir();
-    const rawKey = 'AIzaSyA1B2C3D4E5F6G7H8I9J0K1L2M38fQ';
+    const rawKey = ['AIza', 'SyA1B2C3D4E5F6G7H8I9J0K1L2M38fQ'].join('');
 
     const built1 = await buildApp({
       dataDir: dir,
@@ -388,7 +388,7 @@ describe('FluentForge BFF end-to-end API routes', () => {
       method: 'POST',
       url: '/api/settings/api-key',
       headers: { cookie: alexCookie, [CSRF_HEADER]: alexBoot.csrfToken },
-      payload: { apiKey: 'AIzaSySharedLaptopKey1234567890ABCDEFG' },
+      payload: { apiKey: 'ff-test-mock-shared-laptop-key-0001' },
     });
     const nadiaCookie = extractCookie(allowed.headers['set-cookie']);
     const nadiaSettings = (

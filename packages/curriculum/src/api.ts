@@ -10,6 +10,9 @@
 import { z } from 'zod';
 import { GameIdSchema, IntentSchema, type Day, type GameBlock, type GameId, type Intent, type Lens } from './schemas';
 
+// Keep Zod strictly CSP-safe (no `new Function` JIT probe under strict `script-src 'self'`).
+z.config({ jitless: true });
+
 export const CSRF_HEADER = 'x-csrf-token';
 export const SESSION_COOKIE = 'ff_session';
 export const DEFAULT_AI_DAILY_BUDGET = 250;
@@ -401,7 +404,22 @@ export const TtsRequestSchema = z.object({ text: z.string().trim().min(1).max(60
 // Coursebook lesson autosave (REQ-03): every answer and draft is saved to SQLite
 // ---------------------------------------------------------------------------
 
-export const LESSON_IDS = ['day-1', 'day-2', 'day-3', 'day-4', 'day-5', 'day-6', 'day-7', 'day-8', 'day-9', 'day-10', 'day-11', 'day-12'] as const;
+export const LESSON_IDS = [
+  'day-1',
+  'day-2',
+  'day-3',
+  'day-4',
+  'day-5',
+  'day-6',
+  'day-7',
+  'day-8',
+  'day-9',
+  'day-10',
+  'day-11',
+  'day-12',
+  'day-13',
+  'day-14',
+] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 export const LESSON_SECTION_COUNT = 5;
 export const MAX_LESSON_STATE_CHARS = 64_000;

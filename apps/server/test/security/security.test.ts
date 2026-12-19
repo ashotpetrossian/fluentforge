@@ -130,7 +130,7 @@ describe('Gate 3 Security Checks — Hardened Localhost BFF', () => {
       { url: '/api/coach/analyze', payload: { text: 'hello' } },
       { url: '/api/progress/step', payload: { day: 1, step: 'warmup' } },
       { url: '/api/vault/capture', payload: { wrong: 'a', right: 'b' } },
-      { url: '/api/settings/api-key', payload: { apiKey: 'AIzaSyFakeKey12345678901234567890' } },
+      { url: '/api/settings/api-key', payload: { apiKey: 'ff-test-mock-csrf-key-0001' } },
       { url: '/api/auth/logout', payload: {} },
     ];
 
@@ -255,7 +255,7 @@ describe('Gate 3 Security Checks — Hardened Localhost BFF', () => {
 
   it('never exports api_keys or sessions and rejects backup imports attempting to inject them', async () => {
     const { built, cookie, csrfToken } = await bootFreshApp();
-    const secretApiKey = 'AIzaSyTopSecretNeverExportMe123456789';
+    const secretApiKey = 'ff-test-mock-never-export-secret-0001';
 
     await built.app.inject({
       method: 'POST',

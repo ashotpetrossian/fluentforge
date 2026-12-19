@@ -800,9 +800,17 @@ export function LessonInterviewSection({
                                   ? metrics.grammarExtraMet
                                     ? ' · too/enough ✓'
                                     : ' · add too/enough'
-                                  : metrics.grammarExtraMet
-                                    ? ' · who/which & where ✓'
-                                    : ' · add who/which & where'
+                                  : lesson.id === 'day-12'
+                                    ? metrics.grammarExtraMet
+                                      ? ' · who/which & where ✓'
+                                      : ' · add who/which & where'
+                                    : lesson.id === 'day-13'
+                                      ? metrics.grammarExtraMet
+                                        ? ' · used to & contrast ✓'
+                                        : ' · add didn’t use to / usually'
+                                      : metrics.grammarExtraMet
+                                        ? ' · might & must/can’t ✓'
+                                        : ' · add must be / can’t be'
               : ''}
           </span>
           <span className={`ffl-metric-pill${metrics.vocabMet ? ' met' : ''}`} data-testid="metric-vocab">

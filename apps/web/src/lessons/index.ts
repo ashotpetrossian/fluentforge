@@ -11,6 +11,8 @@ import { DAY9 } from './day9';
 import { DAY10 } from './day10';
 import { DAY11 } from './day11';
 import { DAY12 } from './day12';
+import { DAY13 } from './day13';
+import { DAY14 } from './day14';
 import type { LessonDefinition } from './types';
 
 export * from './types';
@@ -26,8 +28,25 @@ export { DAY9 } from './day9';
 export { DAY10 } from './day10';
 export { DAY11 } from './day11';
 export { DAY12 } from './day12';
+export { DAY13 } from './day13';
+export { DAY14 } from './day14';
 
-export const LESSONS: readonly LessonDefinition[] = [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, DAY12];
+export const LESSONS: readonly LessonDefinition[] = [
+  DAY1,
+  DAY2,
+  DAY3,
+  DAY4,
+  DAY5,
+  DAY6,
+  DAY7,
+  DAY8,
+  DAY9,
+  DAY10,
+  DAY11,
+  DAY12,
+  DAY13,
+  DAY14,
+];
 export const SECTION_COUNT = 5;
 
 export function getLessonByDay(day: number): LessonDefinition | null {

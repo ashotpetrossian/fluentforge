@@ -1252,6 +1252,173 @@ function GrammarVisual({ visual }: { visual: LessonDefinition['grammar']['visual
     );
   }
 
+  if (visual.kind === 'past_habits') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="past-habits-diagram">
+        <svg
+          viewBox="0 0 700 264"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Past habits timeline contrasting used to and didn't use to for changed past habits against usually for present habits and Past Simple for single events"
+        >
+          {/* Left card: Rule A Past Habits */}
+          <rect x="8" y="8" width="334" height="162" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="18" width="310" height="24" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="175" y="34" textAnchor="middle" fill="#183B7E" fontSize="10.8" fontWeight="800">
+            Rule A · Past Habits (No Longer True)
+          </text>
+          {/* Mini timeline dots */}
+          <line x1="36" y1="60" x2="220" y2="60" stroke="#183B7E" strokeWidth="2.5" strokeLinecap="round" />
+          {[52, 92, 132, 172].map((cx) => (
+            <circle key={cx} cx={cx} cy="60" r="4.5" fill="#183B7E" />
+          ))}
+          <line x1="234" y1="49" x2="234" y2="71" stroke="#C93B2B" strokeWidth="2" strokeDasharray="3 3" />
+          <text x="278" y="64" textAnchor="middle" fill="#4E5B70" fontSize="9.8" fontWeight="700">
+            STOPPED
+          </text>
+          {visual.pastExamples.map((ex, i) => (
+            <text key={ex} x="24" y={92 + i * 24} fill="#141B29" fontSize="10.5" fontWeight="600">
+              <tspan fill="#183B7E" fontWeight="800">
+                {i === 0 ? '+ ' : i === 1 ? '− ' : '? '}
+              </tspan>
+              &ldquo;{ex}&rdquo;
+            </text>
+          ))}
+
+          {/* Right card: Rule B Contrasts */}
+          <rect x="358" y="8" width="334" height="162" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="18" width="310" height="24" rx="6" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="525" y="34" textAnchor="middle" fill="#157A4B" fontSize="10.8" fontWeight="800">
+            Rule B · Do NOT Use &ldquo;used to&rdquo; Here!
+          </text>
+
+          <rect x="370" y="52" width="310" height="50" rx="8" fill="#FAFBF9" stroke="#DCE5F2" strokeWidth="1" />
+          <text x="382" y="70" fill="#157A4B" fontSize="10.2" fontWeight="800">
+            Present Habit → usually + Present Simple
+          </text>
+          <text x="382" y="90" fill="#141B29" fontSize="10.4" fontWeight="600">
+            &ldquo;{visual.presentExample}&rdquo;
+          </text>
+
+          <rect x="370" y="110" width="310" height="50" rx="8" fill="#FAFBF9" stroke="#DCE5F2" strokeWidth="1" />
+          <text x="382" y="128" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            One Single Past Event → Past Simple
+          </text>
+          <text x="382" y="148" fill="#141B29" fontSize="10.4" fontWeight="600">
+            &ldquo;{visual.singlePastExample}&rdquo;
+          </text>
+
+          {/* Bottom Watch Out bar (2x2) */}
+          <rect x="8" y="180" width="684" height="76" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="199" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Watch out — spelling &amp; contrast traps
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = col === 0 ? 22 : 358;
+            const y = row === 0 ? 220 : 242;
+            return (
+              <text key={pair.bad} x={x} y={y} fontSize="10.2" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'possibility_deduction') {
+    const tonePalette = {
+      red: { bg: '#FCECEB', border: '#EBB8B4', fg: '#C93B2B' },
+      blue: { bg: '#EEF3FA', border: '#C6D5EE', fg: '#183B7E' },
+      green: { bg: '#EBF6F0', border: '#B7DFCA', fg: '#157A4B' },
+    } as const;
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="possibility-deduction-diagram">
+        <svg
+          viewBox="0 0 700 278"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Certainty scale showing can't be at 0 percent impossible, might may could at 50 percent possible, and must be at 95 percent almost sure"
+        >
+          {/* Top Certainty Scale Track */}
+          <defs>
+            <linearGradient id="ff-certainty-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#C93B2B" />
+              <stop offset="50%" stopColor="#183B7E" />
+              <stop offset="100%" stopColor="#157A4B" />
+            </linearGradient>
+          </defs>
+          <rect x="44" y="20" width="612" height="8" rx="4" fill="url(#ff-certainty-grad)" fillOpacity="0.88" />
+          {[
+            { cx: 118, color: '#C93B2B', label: '0% Impossible' },
+            { cx: 350, color: '#183B7E', label: '~50% Possible' },
+            { cx: 582, color: '#157A4B', label: '95% Almost Sure' },
+          ].map((pt) => (
+            <g key={pt.label}>
+              <circle cx={pt.cx} cy="24" r="7.5" fill={pt.color} stroke="#FFFFFF" strokeWidth="2.5" />
+              <text x={pt.cx} y="44" textAnchor="middle" fill={pt.color} fontSize="10.4" fontWeight="800">
+                {pt.label}
+              </text>
+            </g>
+          ))}
+
+          {/* 3 Certainty Level Cards */}
+          {visual.levels.map((lv, idx) => {
+            const p = tonePalette[lv.tone];
+            const x = 8 + idx * 232;
+            const cx = x + 110;
+            return (
+              <g key={lv.tag}>
+                <rect x={x} y="56" width="220" height="122" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+                <rect x={x + 12} y="66" width="196" height="23" rx="6" fill={p.bg} stroke={p.border} strokeWidth="1" />
+                <text x={cx} y="81.5" textAnchor="middle" fill={p.fg} fontSize="10.5" fontWeight="800">
+                  {lv.tag}
+                </text>
+                <text x={cx} y="109" textAnchor="middle" fill={p.fg} fontSize="12.6" fontWeight="800">
+                  {lv.forms}
+                </text>
+                <text x={cx} y="133" textAnchor="middle" fill="#141B29" fontSize="10.4" fontWeight="600">
+                  &ldquo;{lv.example}&rdquo;
+                </text>
+                <text x={cx} y="158" textAnchor="middle" fill="#4E5B70" fontSize="9.8" fontWeight="600">
+                  {lv.note}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Bottom Watch Out bar (2x2) */}
+          <rect x="8" y="190" width="684" height="78" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="210" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Watch out — common possibility &amp; deduction mix-ups
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = col === 0 ? 22 : 358;
+            const y = row === 0 ? 232 : 254;
+            return (
+              <text key={pair.bad} x={x} y={y} fontSize="10.2" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
   // Past Simple Timeline SVG + Compact Irregular Verbs Table
   return (
     <div className="ffl-stack-lg" data-testid="past-timeline-diagram">

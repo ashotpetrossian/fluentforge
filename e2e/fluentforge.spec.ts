@@ -70,7 +70,7 @@ test.describe.serial('FluentForge E2E — Profile Charts, Day 1 & Day 2', () => 
 
     // KEY-01: the course does not open until a key is saved and tested
     await expect(page.getByTestId('key-setup-page')).toBeVisible();
-    await page.getByTestId('key-setup-input').fill('AIzaSyTEST_e2e_placeholder_key_000000000');
+    await page.getByTestId('key-setup-input').fill('ff-e2e-placeholder-test-key-000001');
     await page.getByTestId('key-setup-save').click();
     await expect(page.getByTestId('key-setup-success')).toBeVisible();
     await page.getByTestId('key-setup-continue').click();
@@ -251,12 +251,16 @@ test.describe.serial('FluentForge E2E — Profile Charts, Day 1 & Day 2', () => 
     await expect(page.getByTestId('profile-lesson-day-10')).toBeVisible();
     await expect(page.getByTestId('profile-lesson-day-11')).toBeVisible();
     await expect(page.getByTestId('profile-lesson-day-12')).toBeVisible();
-    await expect(page.getByTestId('metric-sections')).toContainText('6 / 60');
+    await expect(page.getByTestId('profile-lesson-day-13')).toBeVisible();
+    await expect(page.getByTestId('profile-lesson-day-14')).toBeVisible();
+    await expect(page.getByTestId('metric-sections')).toContainText('6 / 70');
     await expect(page.getByTestId('metric-words')).toHaveText('2');
     await expect(page.getByTestId('profile-word-notebook')).toContainText('night owl');
     await expect(page.getByTestId('profile-word-notebook')).toContainText('book a flight');
 
     // Interactive chart filter buttons work
+    await page.getByTestId('chart-filter-day-14').click();
+    await page.getByTestId('chart-filter-day-13').click();
     await page.getByTestId('chart-filter-day-12').click();
     await page.getByTestId('chart-filter-day-11').click();
     await page.getByTestId('chart-filter-day-10').click();

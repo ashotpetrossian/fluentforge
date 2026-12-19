@@ -9,7 +9,9 @@ import {
   checkFuturePlansWriting,
   checkModalsWriting,
   checkPastContinuousWriting,
+  checkPastHabitsWriting,
   checkPastStoryWriting,
+  checkPossibilityModalsWriting,
   checkPresentPerfectTimeWriting,
   checkQuantifiersWriting,
   checkRelativeClausesWriting,
@@ -18,7 +20,7 @@ import {
   matchesAny,
   normalize,
 } from '../src/lib/lessonCheck';
-import { DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, DAY12, LESSONS } from '../src/lessons';
+import { DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, DAY12, DAY13, DAY14, LESSONS } from '../src/lessons';
 
 describe('lesson answer checking', () => {
   it('ignores case, punctuation and extra spaces', () => {
@@ -172,11 +174,48 @@ describe('lesson answer checking', () => {
     expect(r.fixes.map((f) => f.to)).toEqual(['mentor who', 'studio which has', 'where we gather regularly', 'who listens']);
   });
 
-  it('Day 1 through Day 12 answer keys are self-consistent and have zero grammar or vocabulary overlap across days', () => {
-    expect(LESSONS.map((l) => l.id)).toEqual(['day-1', 'day-2', 'day-3', 'day-4', 'day-5', 'day-6', 'day-7', 'day-8', 'day-9', 'day-10', 'day-11', 'day-12']);
+  it('finds Past Habit mistakes in Day 13 free writing without counting malformed forms', () => {
+    const r = checkPastHabitsWriting(
+      "During my childhood, my family didn't used to have internet, and we used to walked to the bookstore. Did you used to keep a diary? Now I use to stream digital playlists. Back then I used to borrow books, we didn't use to stream songs, and today I usually listen to the radio.",
+    );
+    expect(r.grammarMatches).toEqual(['used to borrow', "didn't use to stream", 'usually listen']);
+    expect(r.grammarMatches).not.toContain('used to walked');
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(5);
+    expect(r.fixes.map((f) => f.to)).toEqual(["didn't use to", 'Did you use to', 'Now I usually', 'used to walk']);
+  });
+
+  it('finds Possibility & Deduction modal mistakes in Day 14 free writing without counting malformed forms', () => {
+    const r = checkPossibilityModalsWriting(
+      "The gate is locked, so the boat mustn't be here yet, and my train might to leave early. The crew could opens another boat, and she must being nearby. Because of the delay clue, there must be heavy fog, they can't be far away, and they might return soon to confirm.",
+    );
+    expect(r.grammarMatches).toEqual(['must be', "can't be", 'might return']);
+    expect(r.grammarMatches).not.toContain('might to');
+    expect(r.grammarMatches).not.toContain('could opens');
+    expect(r.grammarMatches).not.toContain('must being');
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(4);
+    expect(r.fixes.map((f) => f.to)).toEqual(["can't be", 'might leave', 'must be', 'could open']);
+  });
+
+  it('Day 1 through Day 14 answer keys are self-consistent and have zero grammar or vocabulary overlap across days', () => {
+    expect(LESSONS.map((l) => l.id)).toEqual([
+      'day-1',
+      'day-2',
+      'day-3',
+      'day-4',
+      'day-5',
+      'day-6',
+      'day-7',
+      'day-8',
+      'day-9',
+      'day-10',
+      'day-11',
+      'day-12',
+      'day-13',
+      'day-14',
+    ]);
     const seenGrammar = new Set<string>();
     const seenWords = new Set<string>();
-    for (const lesson of [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, DAY12]) {
+    for (const lesson of [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, DAY12, DAY13, DAY14]) {
       expect(seenGrammar.has(lesson.grammarTopic.toLowerCase()), `Duplicate grammar topic: ${lesson.grammarTopic}`).toBe(false);
       seenGrammar.add(lesson.grammarTopic.toLowerCase());
       for (const v of lesson.vocab) {

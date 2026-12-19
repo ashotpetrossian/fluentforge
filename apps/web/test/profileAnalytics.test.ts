@@ -19,11 +19,13 @@ describe('profile analytics engine', () => {
       { lessonId: 'day-10', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
       { lessonId: 'day-11', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
       { lessonId: 'day-12', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
+      { lessonId: 'day-13', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
+      { lessonId: 'day-14', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
     ];
     const res = computeProfileAnalytics(LESSONS, empty);
     expect(res.overallCompletionPct).toBe(0);
     expect(res.totalSectionsDone).toBe(0);
-    expect(res.totalSectionsAvailable).toBe(60);
+    expect(res.totalSectionsAvailable).toBe(70);
     expect(res.overallAccuracyPct).toBeNull();
     expect(res.skills).toHaveLength(5);
     expect(res.skills.every((s) => s.pct === 0)).toBe(true);
@@ -62,7 +64,7 @@ describe('profile analytics engine', () => {
     ];
     const res = computeProfileAnalytics(LESSONS, saved);
     expect(res.totalSectionsDone).toBe(6);
-    expect(res.overallCompletionPct).toBe(10);
+    expect(res.overallCompletionPct).toBe(9);
     expect(res.lessonsCompleted).toBe(1);
     expect(res.overallAccuracyPct).toBeGreaterThan(90);
     expect(res.lessons[0]?.finished).toBe(true);
@@ -70,7 +72,7 @@ describe('profile analytics engine', () => {
     expect(res.lessons[0]?.pillarPcts.writing).toBe(100);
     expect(res.lessons[1]?.started).toBe(true);
     expect(res.lessons[1]?.finished).toBe(false);
-    expect(res.skills.find((s) => s.key === 'reading')?.pct).toBeGreaterThanOrEqual(9);
+    expect(res.skills.find((s) => s.key === 'reading')?.pct).toBeGreaterThanOrEqual(8);
   });
 
   it('scores Section 5 AI Coach interview metrics accurately on the 5-skill radar', () => {
@@ -110,7 +112,7 @@ describe('profile analytics engine', () => {
     const res = computeProfileAnalytics(LESSONS, saved);
     expect(res.lessons[0]?.pillarPcts.writing).toBe(100);
     expect(res.lessons[1]?.pillarPcts.writing).toBe(0);
-    expect(res.skills.find((s) => s.key === 'writing')?.pct).toBe(8);
+    expect(res.skills.find((s) => s.key === 'writing')?.pct).toBe(7);
   });
 
   it('computes Weekly Checkpoint Quiz analytics cleanly for new and completed quizzes', () => {

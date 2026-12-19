@@ -133,7 +133,7 @@ describe('Free-Tier Model Allowlist & 429 Cascade', () => {
     const built = await buildApp({
       dataDir: makeTempDir(),
       curriculum: null,
-      geminiApiKey: 'AIzaSyFakeFreeTierKeyForUnitTesting12345',
+      geminiApiKey: 'ff-test-mock-free-tier-key-0001',
       aiClientFactory: () => mockClient,
     });
     apps.push(built);
@@ -210,7 +210,7 @@ describe('Free-Tier Model Allowlist & 429 Cascade', () => {
     const built = await buildApp({
       dataDir: makeTempDir(),
       curriculum: null,
-      geminiApiKey: 'AIzaSyFakeFreeTierKeyForUnitTesting99999',
+      geminiApiKey: 'ff-test-mock-free-tier-key-0002',
       aiClientFactory: () => always429,
     });
     apps.push(built);
@@ -262,7 +262,7 @@ describe('Free-Tier Model Allowlist & 429 Cascade', () => {
     const built = await buildApp({
       dataDir: makeTempDir(),
       curriculum: null,
-      geminiApiKey: 'AIzaSyFakeFreeTierKeyForTtsTesting123456',
+      geminiApiKey: 'ff-test-mock-tts-key-0003',
       aiClientFactory: () => ttsClient,
     });
     apps.push(built);
@@ -425,7 +425,7 @@ describe('Free-Tier Model Allowlist & 429 Cascade', () => {
       method: 'POST',
       url: '/api/settings/api-key',
       headers: { cookie, [CSRF_HEADER]: csrfToken },
-      payload: { apiKey: 'AIzaSyChatTutorMockKeyForTesting1234567' },
+      payload: { apiKey: 'ff-test-mock-chat-tutor-key-0004' },
     });
 
     const onlineRes = await built.app.inject({

@@ -161,6 +161,25 @@ export interface LessonGrammar {
           tone: 'blue' | 'green' | 'amber';
         }[];
         watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'past_habits';
+        pastExamples: readonly string[];
+        presentExample: string;
+        singlePastExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'possibility_deduction';
+        levels: readonly {
+          pct: string;
+          tag: string;
+          forms: string;
+          example: string;
+          note: string;
+          tone: 'red' | 'blue' | 'green';
+        }[];
+        watchOut: readonly { bad: string; good: string }[];
       };
   rules: Record<Rule, GrammarRuleBox>;
   notes: readonly { lead: string; body: string }[];

@@ -9,6 +9,9 @@
  */
 import { z } from 'zod';
 
+// Keep Zod strictly CSP-safe (no `new Function` JIT probe under strict `script-src 'self'`).
+z.config({ jitless: true });
+
 // ---------------------------------------------------------------------------
 // Canonical enums
 // ---------------------------------------------------------------------------

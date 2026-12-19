@@ -220,6 +220,40 @@ const DAY12_AUDIO_URLS = [
   '/audio/day12/coach_open.mp3',
 ] as const;
 
+const DAY13_AUDIO_URLS = [
+  '/audio/day13/v0.mp3',
+  '/audio/day13/v1.mp3',
+  '/audio/day13/v2.mp3',
+  '/audio/day13/v3.mp3',
+  '/audio/day13/v4.mp3',
+  '/audio/day13/v5.mp3',
+  '/audio/day13/v6.mp3',
+  '/audio/day13/v7.mp3',
+  '/audio/day13/v8.mp3',
+  '/audio/day13/v9.mp3',
+  '/audio/day13/intro.mp3',
+  '/audio/day13/tessa.mp3',
+  '/audio/day13/mateo.mp3',
+  '/audio/day13/coach_open.mp3',
+] as const;
+
+const DAY14_AUDIO_URLS = [
+  '/audio/day14/v0.mp3',
+  '/audio/day14/v1.mp3',
+  '/audio/day14/v2.mp3',
+  '/audio/day14/v3.mp3',
+  '/audio/day14/v4.mp3',
+  '/audio/day14/v5.mp3',
+  '/audio/day14/v6.mp3',
+  '/audio/day14/v7.mp3',
+  '/audio/day14/v8.mp3',
+  '/audio/day14/v9.mp3',
+  '/audio/day14/intro.mp3',
+  '/audio/day14/nora.mp3',
+  '/audio/day14/daniel.mp3',
+  '/audio/day14/coach_open.mp3',
+] as const;
+
 const DAY1_EXERCISES = {
   match: ['early bird', 'night owl', 'take a nap', 'stay up late', 'sleepy', 'energy'],
   tf: [true, false, true, false, false],
@@ -592,6 +626,68 @@ const DAY12_EXERCISES = {
   ],
 } as const;
 
+const DAY13_EXERCISES = {
+  match: ['childhood', 'handwritten', 'borrow', 'collect', 'tradition', 'patient'],
+  tf: [false, true, true, false, true],
+  mc: [0, 1],
+  notice: ['A', 'B', 'A', 'B'] as const,
+  pick: [
+    { answer: 1, rule: 'A' },
+    { answer: 0, rule: 'B' },
+    { answer: 1, rule: 'A' },
+    { answer: 0, rule: 'B' },
+    { answer: 0, rule: 'A' },
+  ] as const,
+  rewrite: [
+    "My family didn't use to have fast internet at home.",
+    'Now I usually listen to digital playlists at work.',
+    'Did you use to keep a paper diary in your childhood?',
+    'Last winter, Tessa mailed her cousin one holiday card.',
+    'Every Saturday, we used to walk to the corner bookstore.',
+    "My friends didn't use to stream songs online.",
+  ],
+  verbForm: ['used to borrow', "didn't use to have", 'usually messages', 'mailed', 'used to spend', 'bought'],
+  questions: ['did you use to walk', 'Did your family use to have', 'did Mateo use to collect', 'do you usually listen', 'Did you use to keep'],
+  vocabGaps: ['childhood', 'handwritten', 'borrow', 'collect', 'tradition', 'patient'],
+  order: [
+    { wrong: ['used to', 'My brother and I', 'borrow books', 'every Saturday'], right: ['My brother and I', 'used to', 'borrow books', 'every Saturday'], rule: 'A', end: '.' },
+    { wrong: ['didn’t use to', 'My family', 'fast internet', 'have'], right: ['My family', 'didn’t use to', 'have', 'fast internet'], rule: 'A', end: '.' },
+    { wrong: ['Did you', 'collect', 'use to', 'vinyl records'], right: ['Did you', 'use to', 'collect', 'vinyl records'], rule: 'A', end: '?' },
+    { wrong: ['usually', 'Today I', 'digital playlists', 'listen to'], right: ['Today I', 'usually', 'listen to', 'digital playlists'], rule: 'B', end: '.' },
+  ],
+} as const;
+
+const DAY14_EXERCISES = {
+  match: ['clue', 'uncertain', 'delay', 'empty', 'locked', 'confirm'],
+  tf: [true, false, true, false, true],
+  mc: [1, 0],
+  notice: ['A', 'B', 'B', 'A'] as const,
+  pick: [
+    { answer: 1, rule: 'B' },
+    { answer: 0, rule: 'A' },
+    { answer: 0, rule: 'B' },
+    { answer: 1, rule: 'A' },
+    { answer: 0, rule: 'A' },
+  ] as const,
+  rewrite: [
+    "The boarding gate is locked, so the early ferry can't be here yet.",
+    'My train connection might leave without me in this fog.',
+    'The crew could open a second boat in ten minutes.',
+    'I may not reach my desk before nine today.',
+    'The scarf is still warm, so the student must be nearby.',
+    "They can't be far away from the main gallery yet.",
+  ],
+  verbForm: ['must be', "can't be", 'might leave', 'may not reach', 'must be', 'could return'],
+  questions: ['might', 'could', "can't be", 'must be', 'might'],
+  vocabGaps: ['clue', 'uncertain', 'delay', 'empty', 'locked', 'confirm'],
+  order: [
+    { wrong: ['must be', 'There', 'a weather delay', 'in this fog'], right: ['There', 'must be', 'a weather delay', 'in this fog'], rule: 'B', end: '.' },
+    { wrong: ['can’t be', 'The early boat', 'at the dock', 'yet'], right: ['The early boat', 'can’t be', 'at the dock', 'yet'], rule: 'B', end: '.' },
+    { wrong: ['might', 'My train', 'without me', 'leave'], right: ['My train', 'might', 'leave', 'without me'], rule: 'A', end: '.' },
+    { wrong: ['could', 'The visitor', 'before closing time', 'return'], right: ['The visitor', 'could', 'return', 'before closing time'], rule: 'A', end: '.' },
+  ],
+} as const;
+
 async function maybeShot(page: Page, name: string, fullPage = false): Promise<void> {
   const dir = process.env.FF_QA_SHOT_DIR;
   if (!dir) return;
@@ -756,7 +852,7 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
         body: JSON.stringify({ ok: false, message: 'API key not valid (mocked test failure).' }),
       }),
     );
-    await keyInput.fill('AIzaSyTEST_qa_rejected_key_0000000000');
+    await keyInput.fill('ff-qa-rejected-mock-key-000001');
     await page.getByTestId('key-setup-save').click();
     await expect(page.getByTestId('key-setup-test-failed')).toBeVisible();
     await expect(page.getByTestId('key-setup-test-failed')).toContainText('API key not valid (mocked test failure).');
@@ -788,7 +884,7 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
         }),
       }),
     );
-    await keyInput.fill('AIzaSyTEST_qa_valid_key_0000000000000');
+    await keyInput.fill('ff-qa-valid-mock-key-000002');
     await page.getByTestId('key-setup-save').click();
     await expect(page.getByTestId('key-setup-success')).toBeVisible();
     await expect(page.getByTestId('key-setup-success')).toContainText('Hi Alex! Ready to practice?');
@@ -3150,12 +3246,12 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await page.getByTestId('interview-send').click();
     await expect(page.getByTestId('metric-goal-met')).toBeVisible({ timeout: 25000 });
     await expect(page.getByTestId('interview-complete-card')).toBeVisible();
-    await expect(page.getByTestId('interview-feed')).toContainText('See you next lesson!');
+    await expect(page.getByTestId('interview-feed')).toContainText('See you in Day 13!');
     await maybeShot(page, '06v-day12-interview-complete');
 
     await expect(page.getByTestId('day-complete-banner')).toBeVisible();
     await expect(page.getByTestId('day-complete-banner')).toContainText('Day 12 complete');
-    await expect(page.getByTestId('day-complete-banner').getByRole('link', { name: 'Continue to Day 13' })).toHaveCount(0);
+    await expect(page.getByTestId('day-complete-banner').getByRole('link', { name: 'Continue to Day 13' })).toBeVisible();
     await expect(page.getByTestId('save-status')).toContainText('Saved on this laptop', { timeout: 5000 });
 
     // Reload persistence check
@@ -3171,6 +3267,330 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await guard.assertClean();
   });
 
+  test('05l. Day 13 Audio (5 speeds, click-to-seek, 10 vocab clips) & Complete Walkthrough (Sections 1-5, Past Habits SVG, Exercises A-F, AI Interview & Reload)', async ({
+    page,
+  }) => {
+    const guard = await attachAuditGuards(page);
+    await selectLearner(page, 'Alex');
+
+    await expect(page.getByTestId('week-2-group')).toBeVisible();
+    await expect(page.getByTestId('day13-card')).toContainText('How Things Used to Be');
+
+    // Open Day 13 via Day 12's completion banner link ("Continue to Day 13")
+    await page.getByTestId('open-day-12').click();
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await page.getByRole('link', { name: 'Continue to Day 13' }).click();
+    await expect(page.getByTestId('day-player-page')).toHaveAttribute('data-lesson-id', 'day-13');
+
+    await expect
+      .poll(async () => parseAudioTime((await page.getByTestId('audio-time').textContent()) ?? '').total, {
+        timeout: 10000,
+        message: 'Day 13 audio-time never loaded a non-zero total duration',
+      })
+      .toBeGreaterThan(30);
+
+    await page.getByTestId('toggle-text').click();
+    await expect(page.getByTestId('reading-text')).toContainText('Tessa Lindholm');
+    await expect(page.getByTestId('reading-text')).toContainText('Mateo Alvarez');
+
+    await page.getByTestId('audio-play').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    for (const speed of ['0.5', '0.85', '1.2', '1.5', '1']) {
+      await page.getByTestId(`audio-speed-${speed}`).click();
+      await expect(page.getByTestId(`audio-speed-${speed}`)).toHaveClass(/on/);
+      await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    }
+    const seekBox = await page.getByTestId('audio-seek').boundingBox();
+    expect(seekBox).toBeTruthy();
+    await page.mouse.click(seekBox!.x + seekBox!.width * 0.72, seekBox!.y + seekBox!.height / 2);
+    await expect(page.getByTestId('audio-chapter-2')).toHaveClass(/on/);
+    await expect(page.locator('[data-testid="reading-text"] .ffl-para').nth(2)).toHaveClass(/playing/);
+    await page.getByTestId('audio-stop').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Play');
+
+    // Save 2 Day 13 vocabulary words ("childhood" + "digital") + match all 6 pairs
+    await page.getByTestId('word-save-0').click();
+    await page.getByTestId('word-save-9').click();
+    for (const w of DAY13_EXERCISES.match) {
+      await page.getByTestId(`match-word-${w}`).click();
+      await page.getByTestId(`match-meaning-${w}`).click();
+      await expect(page.getByTestId(`match-word-${w}`)).toBeDisabled();
+    }
+    await page.getByTestId('finish-1').click();
+
+    // Listen & Read T/F + MC
+    for (let i = 0; i < DAY13_EXERCISES.tf.length; i++) {
+      const right = DAY13_EXERCISES.tf[i]!;
+      await page.getByTestId(`tf-${i}-${!right ? 'true' : 'false'}`).click();
+      await page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`).click();
+      await expect(page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`)).toHaveClass(/right/);
+    }
+    for (let i = 0; i < DAY13_EXERCISES.mc.length; i++) {
+      const rightIdx = DAY13_EXERCISES.mc[i]!;
+      await page.getByTestId(`mc-${i}-${rightIdx}`).click();
+      await expect(page.getByTestId(`mc-${i}-${rightIdx}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-2').click();
+
+    // Section 3: Past Habits SVG diagram + highlight + Notice
+    await expect(page.getByTestId('past-habits-diagram')).toBeVisible();
+    await expect(page.getByTestId('past-habits-diagram')).toContainText('Rule A · Past Habits');
+    await expect(page.getByTestId('past-habits-diagram')).toContainText('Rule B · Do NOT Use');
+    await page.getByTestId('past-habits-diagram').scrollIntoViewIfNeeded();
+    await maybeShot(page, '06w-day13-grammar');
+
+    await page.getByTestId('highlight-adverbs').click();
+    expect(await page.locator('[data-testid="reading-text"] mark.ffl-adv').count()).toBeGreaterThan(8);
+    await page.getByTestId('highlight-adverbs').click();
+
+    for (let i = 0; i < DAY13_EXERCISES.notice.length; i++) {
+      await page.getByTestId(`notice-${i}-${DAY13_EXERCISES.notice[i]!}`).click();
+      await expect(page.getByTestId(`notice-${i}-${DAY13_EXERCISES.notice[i]!}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-3').click();
+
+    // Section 4: Exercises A-F
+    for (let i = 0; i < DAY13_EXERCISES.pick.length; i++) {
+      const item = DAY13_EXERCISES.pick[i]!;
+      const wrongIdx = item.answer === 0 ? 1 : 0;
+      await page.getByTestId(`pick-${i}-${wrongIdx}`).click();
+      await expect(page.getByTestId(`rule-${item.rule}`)).toHaveClass(/flag/);
+      await page.getByTestId(`pick-${i}-${item.answer}`).click();
+    }
+    for (let i = 0; i < DAY13_EXERCISES.rewrite.length; i++) {
+      await page.getByTestId(`typed-rw-${i}`).fill(DAY13_EXERCISES.rewrite[i]!);
+    }
+    await page.getByTestId('check-rw').click();
+    await expect(page.getByTestId('score-rw')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY13_EXERCISES.verbForm.length; i++) {
+      await page.getByTestId(`typed-vf-${i}`).fill(DAY13_EXERCISES.verbForm[i]!);
+    }
+    await page.getByTestId('check-vf').click();
+    await expect(page.getByTestId('score-vf')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY13_EXERCISES.questions.length; i++) {
+      await page.getByTestId(`typed-q-${i}`).fill(DAY13_EXERCISES.questions[i]!);
+    }
+    await page.getByTestId('check-q').click();
+    await expect(page.getByTestId('score-q')).toHaveText('5 / 5 correct');
+
+    for (let i = 0; i < DAY13_EXERCISES.vocabGaps.length; i++) {
+      await page.getByTestId(`typed-e2-${i}`).fill(DAY13_EXERCISES.vocabGaps[i]!);
+    }
+    await page.getByTestId('check-e2').click();
+    await expect(page.getByTestId('score-e2')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY13_EXERCISES.order.length; i++) {
+      for (const w of DAY13_EXERCISES.order[i]!.right) {
+        await page.getByTestId(`order-${i}-${w}`).click();
+      }
+    }
+    await page.getByTestId('finish-4').click();
+
+    // Section 5: Spoken Goal-Driven AI Coach Interview (Day 13 Past Habits)
+    await expect(page.getByTestId('interview-topic')).toContainText('How Your Daily Life Used to Be vs. Today');
+    await page.getByTestId('interview-listen-0').click();
+    await page.waitForTimeout(200);
+    await page.getByTestId('interview-listen-0').click();
+
+    await page.getByTestId('interview-input').fill("during my childhood my family didn't used to have fast internet, and i used to borrow books from the library");
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('interview-correction').first()).toContainText("didn't use to", { timeout: 25000 });
+    await expect(page.getByTestId('metric-turns')).toContainText('1 / 3');
+
+    await page.getByTestId('interview-input').fill('now i use to stream digital playlists, though we didn’t use to stream songs online back then');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('interview-correction').nth(1)).toContainText('now i usually', { timeout: 25000 });
+    await expect(page.getByTestId('metric-grammar')).toContainText('used to & contrast ✓');
+
+    await page.getByTestId('interview-input').fill('i also used to keep a paper diary and send handwritten letters, which was a patient tradition');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('metric-goal-met')).toBeVisible({ timeout: 25000 });
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+    await expect(page.getByTestId('interview-feed')).toContainText('See you in Day 14!');
+    await maybeShot(page, '06x-day13-interview-complete');
+
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await expect(page.getByTestId('day-complete-banner')).toContainText('Day 13 complete');
+    await expect(page.getByTestId('day-complete-banner').getByRole('link', { name: 'Continue to Day 14' })).toBeVisible();
+    await expect(page.getByTestId('save-status')).toContainText('Saved on this laptop', { timeout: 5000 });
+
+    // Reload persistence check
+    await page.reload();
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Day 13');
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Finished');
+    await page.getByTestId('select-saved-profile').first().click();
+    await expect(page.getByTestId('day13-card')).toContainText('5 of 5 sections done');
+    await page.getByTestId('open-day-13').click();
+    await expect(page.getByTestId('typed-rw-5')).toHaveValue("My friends didn't use to stream songs online.");
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+
+    await guard.assertClean();
+  });
+
+  test('05m. Day 14 Audio (5 speeds, click-to-seek, 10 vocab clips) & Complete Walkthrough (Sections 1-5, Possibility & Deduction SVG, Exercises A-F, AI Interview & Reload)', async ({
+    page,
+  }) => {
+    const guard = await attachAuditGuards(page);
+    await selectLearner(page, 'Alex');
+
+    await expect(page.getByTestId('week-2-group')).toBeVisible();
+    await expect(page.getByTestId('day14-card')).toContainText('What Might Happen Next');
+
+    // Open Day 14 via Day 13's completion banner link ("Continue to Day 14")
+    await page.getByTestId('open-day-13').click();
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await page.getByRole('link', { name: 'Continue to Day 14' }).click();
+    await expect(page.getByTestId('day-player-page')).toHaveAttribute('data-lesson-id', 'day-14');
+
+    await expect
+      .poll(async () => parseAudioTime((await page.getByTestId('audio-time').textContent()) ?? '').total, {
+        timeout: 10000,
+        message: 'Day 14 audio-time never loaded a non-zero total duration',
+      })
+      .toBeGreaterThan(30);
+
+    await page.getByTestId('toggle-text').click();
+    await expect(page.getByTestId('reading-text')).toContainText('Nora Sato');
+    await expect(page.getByTestId('reading-text')).toContainText('Daniel Okafor');
+
+    await page.getByTestId('audio-play').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    for (const speed of ['0.5', '0.85', '1.2', '1.5', '1']) {
+      await page.getByTestId(`audio-speed-${speed}`).click();
+      await expect(page.getByTestId(`audio-speed-${speed}`)).toHaveClass(/on/);
+      await expect(page.getByTestId('audio-play')).toContainText('Pause');
+    }
+    const seekBox = await page.getByTestId('audio-seek').boundingBox();
+    expect(seekBox).toBeTruthy();
+    await page.mouse.click(seekBox!.x + seekBox!.width * 0.72, seekBox!.y + seekBox!.height / 2);
+    await expect(page.getByTestId('audio-chapter-2')).toHaveClass(/on/);
+    await expect(page.locator('[data-testid="reading-text"] .ffl-para').nth(2)).toHaveClass(/playing/);
+    await page.getByTestId('audio-stop').click();
+    await expect(page.getByTestId('audio-play')).toContainText('Play');
+
+    // Save 2 Day 14 vocabulary words ("clue" + "confirm") + match all 6 pairs
+    await page.getByTestId('word-save-0').click();
+    await page.getByTestId('word-save-9').click();
+    for (const w of DAY14_EXERCISES.match) {
+      await page.getByTestId(`match-word-${w}`).click();
+      await page.getByTestId(`match-meaning-${w}`).click();
+      await expect(page.getByTestId(`match-word-${w}`)).toBeDisabled();
+    }
+    await page.getByTestId('finish-1').click();
+
+    // Listen & Read T/F + MC
+    for (let i = 0; i < DAY14_EXERCISES.tf.length; i++) {
+      const right = DAY14_EXERCISES.tf[i]!;
+      await page.getByTestId(`tf-${i}-${!right ? 'true' : 'false'}`).click();
+      await page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`).click();
+      await expect(page.getByTestId(`tf-${i}-${right ? 'true' : 'false'}`)).toHaveClass(/right/);
+    }
+    for (let i = 0; i < DAY14_EXERCISES.mc.length; i++) {
+      const rightIdx = DAY14_EXERCISES.mc[i]!;
+      await page.getByTestId(`mc-${i}-${rightIdx}`).click();
+      await expect(page.getByTestId(`mc-${i}-${rightIdx}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-2').click();
+
+    // Section 3: Possibility & Deduction SVG diagram + highlight + Notice
+    await expect(page.getByTestId('possibility-deduction-diagram')).toBeVisible();
+    await expect(page.getByTestId('possibility-deduction-diagram')).toContainText('0% Impossible');
+    await expect(page.getByTestId('possibility-deduction-diagram')).toContainText('~50% Possible');
+    await expect(page.getByTestId('possibility-deduction-diagram')).toContainText('95% Almost Sure');
+    await page.getByTestId('possibility-deduction-diagram').scrollIntoViewIfNeeded();
+    await maybeShot(page, '06y-day14-grammar');
+
+    await page.getByTestId('highlight-adverbs').click();
+    expect(await page.locator('[data-testid="reading-text"] mark.ffl-adv').count()).toBeGreaterThan(7);
+    await page.getByTestId('highlight-adverbs').click();
+
+    for (let i = 0; i < DAY14_EXERCISES.notice.length; i++) {
+      await page.getByTestId(`notice-${i}-${DAY14_EXERCISES.notice[i]!}`).click();
+      await expect(page.getByTestId(`notice-${i}-${DAY14_EXERCISES.notice[i]!}`)).toHaveClass(/right/);
+    }
+    await page.getByTestId('finish-3').click();
+
+    // Section 4: Exercises A-F
+    for (let i = 0; i < DAY14_EXERCISES.pick.length; i++) {
+      const item = DAY14_EXERCISES.pick[i]!;
+      const wrongIdx = item.answer === 0 ? 1 : 0;
+      await page.getByTestId(`pick-${i}-${wrongIdx}`).click();
+      await expect(page.getByTestId(`rule-${item.rule}`)).toHaveClass(/flag/);
+      await page.getByTestId(`pick-${i}-${item.answer}`).click();
+    }
+    for (let i = 0; i < DAY14_EXERCISES.rewrite.length; i++) {
+      await page.getByTestId(`typed-rw-${i}`).fill(DAY14_EXERCISES.rewrite[i]!);
+    }
+    await page.getByTestId('check-rw').click();
+    await expect(page.getByTestId('score-rw')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY14_EXERCISES.verbForm.length; i++) {
+      await page.getByTestId(`typed-vf-${i}`).fill(DAY14_EXERCISES.verbForm[i]!);
+    }
+    await page.getByTestId('check-vf').click();
+    await expect(page.getByTestId('score-vf')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY14_EXERCISES.questions.length; i++) {
+      await page.getByTestId(`typed-q-${i}`).fill(DAY14_EXERCISES.questions[i]!);
+    }
+    await page.getByTestId('check-q').click();
+    await expect(page.getByTestId('score-q')).toHaveText('5 / 5 correct');
+
+    for (let i = 0; i < DAY14_EXERCISES.vocabGaps.length; i++) {
+      await page.getByTestId(`typed-e2-${i}`).fill(DAY14_EXERCISES.vocabGaps[i]!);
+    }
+    await page.getByTestId('check-e2').click();
+    await expect(page.getByTestId('score-e2')).toHaveText('6 / 6 correct');
+
+    for (let i = 0; i < DAY14_EXERCISES.order.length; i++) {
+      for (const w of DAY14_EXERCISES.order[i]!.right) {
+        await page.getByTestId(`order-${i}-${w}`).click();
+      }
+    }
+    await page.getByTestId('finish-4').click();
+
+    // Section 5: Spoken Goal-Driven AI Coach Interview (Day 14 Modals of Possibility & Deduction)
+    await expect(page.getByTestId('interview-topic')).toContainText('Reading Everyday Clues & Guessing What Might Happen');
+    await page.getByTestId('interview-listen-0').click();
+    await page.waitForTimeout(200);
+    await page.getByTestId('interview-listen-0').click();
+
+    await page.getByTestId('interview-input').fill("the room is empty and locked so they mustn't be open yet, and the owner might leave a clue soon");
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('interview-correction').first()).toContainText("can't be", { timeout: 25000 });
+    await expect(page.getByTestId('metric-turns')).toContainText('1 / 3');
+
+    await page.getByTestId('interview-input').fill('there must be a sudden delivery delay, so the cafe could open in ten minutes once they confirm');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('metric-grammar')).toContainText('might & must/can’t ✓', { timeout: 25000 });
+
+    await page.getByTestId('interview-input').fill('when schedules feel uncertain, i guess we may not arrive early and they can’t be ready yet');
+    await page.getByTestId('interview-send').click();
+    await expect(page.getByTestId('metric-goal-met')).toBeVisible({ timeout: 25000 });
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+    await expect(page.getByTestId('interview-feed')).toContainText('See you next lesson!');
+    await maybeShot(page, '06z-day14-interview-complete');
+
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await expect(page.getByTestId('day-complete-banner')).toContainText('Day 14 complete');
+    await expect(page.getByTestId('day-complete-banner').getByRole('link', { name: 'Continue to Day 15' })).toHaveCount(0);
+    await expect(page.getByTestId('save-status')).toContainText('Saved on this laptop', { timeout: 5000 });
+
+    // Reload persistence check
+    await page.reload();
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Day 14');
+    await expect(page.getByTestId('saved-profile-progress')).toContainText('Finished');
+    await page.getByTestId('select-saved-profile').first().click();
+    await expect(page.getByTestId('day14-card')).toContainText('5 of 5 sections done');
+    await page.getByTestId('open-day-14').click();
+    await expect(page.getByTestId('typed-rw-5')).toHaveValue("They can't be far away from the main gallery yet.");
+    await expect(page.getByTestId('interview-complete-card')).toBeVisible();
+
+    await guard.assertClean();
+  });
+
   test('06. Profile (/profile) — active-learner-pill, ALL 5 radar vertices, ALL 3 bar filters, SVG Journey links (no session reset!), & Word Notebook', async ({
     page,
   }) => {
@@ -3181,12 +3601,12 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await page.getByTestId('active-learner-pill').click();
     await expect(page.getByTestId('profile-page')).toBeVisible();
     await expect(page.getByTestId('profile-mastery-ring')).toContainText('100%');
-    await expect(page.getByTestId('metric-sections')).toContainText('60 / 60');
+    await expect(page.getByTestId('metric-sections')).toContainText('70 / 70');
     await expect(page.getByTestId('metric-accuracy')).toHaveText('100%');
-    await expect(page.getByTestId('metric-words')).toHaveText('24');
+    await expect(page.getByTestId('metric-words')).toHaveText('28');
 
     const answeredText = (await page.getByTestId('metric-answered').textContent()) ?? '0';
-    expect(Number(answeredText.trim())).toBeGreaterThanOrEqual(540);
+    expect(Number(answeredText.trim())).toBeGreaterThanOrEqual(630);
 
     // Click ALL 5 radar chart vertices and verify radar-detail updates for each
     const radar = page.getByTestId('profile-radar-chart');
@@ -3254,11 +3674,19 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await expect(page.getByTestId('chart-filter-day-12')).toHaveClass(/on/);
     expect(await barChart.locator('svg rect').count()).toBe(5);
 
+    await page.getByTestId('chart-filter-day-13').click();
+    await expect(page.getByTestId('chart-filter-day-13')).toHaveClass(/on/);
+    expect(await barChart.locator('svg rect').count()).toBe(5);
+
+    await page.getByTestId('chart-filter-day-14').click();
+    await expect(page.getByTestId('chart-filter-day-14')).toHaveClass(/on/);
+    expect(await barChart.locator('svg rect').count()).toBe(5);
+
     await page.getByTestId('chart-filter-all').click();
     await expect(page.getByTestId('chart-filter-all')).toHaveClass(/on/);
-    expect(await barChart.locator('svg rect').count()).toBe(60);
+    expect(await barChart.locator('svg rect').count()).toBe(70);
 
-    // Lesson breakdown rows + Word Notebook from Day 1 through Day 12
+    // Lesson breakdown rows + Word Notebook from Day 1 through Day 14
     await expect(page.getByTestId('profile-lesson-day-1')).toContainText('5/5');
     await expect(page.getByTestId('profile-lesson-day-2')).toContainText('5/5');
     await expect(page.getByTestId('profile-lesson-day-3')).toContainText('5/5');
@@ -3271,6 +3699,8 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await expect(page.getByTestId('profile-lesson-day-10')).toContainText('5/5');
     await expect(page.getByTestId('profile-lesson-day-11')).toContainText('5/5');
     await expect(page.getByTestId('profile-lesson-day-12')).toContainText('5/5');
+    await expect(page.getByTestId('profile-lesson-day-13')).toContainText('5/5');
+    await expect(page.getByTestId('profile-lesson-day-14')).toContainText('5/5');
     const notebook = page.getByTestId('profile-word-notebook');
     await expect(notebook).toContainText('wake up');
     await expect(notebook).toContainText('night owl');
@@ -3296,14 +3726,18 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await expect(notebook).toContainText('budget');
     await expect(notebook).toContainText('mentor');
     await expect(notebook).toContainText('belong');
+    await expect(notebook).toContainText('childhood');
+    await expect(notebook).toContainText('digital');
+    await expect(notebook).toContainText('clue');
+    await expect(notebook).toContainText('confirm');
     await maybeShot(page, '07-profile-complete', true);
 
-    // Click SVG Journey Day 12 link and verify in-app navigation without resetting session!
+    // Click SVG Journey Day 14 link and verify in-app navigation without resetting session!
     const journey = page.getByTestId('profile-journey-diagram');
-    const day12Node = journey.locator('[aria-label="Open Day 12"]');
-    await day12Node.scrollIntoViewIfNeeded();
-    await day12Node.click();
-    await expect(page.getByTestId('day-player-page')).toHaveAttribute('data-lesson-id', 'day-12');
+    const day14Node = journey.locator('[aria-label="Open Day 14"]');
+    await day14Node.scrollIntoViewIfNeeded();
+    await day14Node.click();
+    await expect(page.getByTestId('day-player-page')).toHaveAttribute('data-lesson-id', 'day-14');
     await page.getByTestId('active-learner-pill').click();
     await expect(page.getByTestId('profile-page')).toBeVisible();
 
@@ -3408,7 +3842,7 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     expect(exportedJson.format).toBe('fluentforge-backup');
     expect(exportedJson).not.toHaveProperty('apiKeys');
     expect(exportedJson).not.toHaveProperty('sessions');
-    expect(Array.isArray(exportedJson.fsrsCards) ? exportedJson.fsrsCards.length : 0).toBe(24);
+    expect(Array.isArray(exportedJson.fsrsCards) ? exportedJson.fsrsCards.length : 0).toBe(28);
 
     // QA Defect Probe: Does the backup JSON export Day 1 & Day 2 coursebook lesson progress?
     const hasLessonDataInBackup =
@@ -3531,7 +3965,7 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     // Shared Gemini key means Sam opens Course Home directly without Key Setup
     await expect(page.getByTestId('dashboard-page')).toBeVisible();
     await expect(page.getByTestId('active-learner-pill')).toContainText('Sam');
-    await expect(page.getByTestId('dashboard-page')).toContainText('0 / 60');
+    await expect(page.getByTestId('dashboard-page')).toContainText('0 / 70');
     await expect(page.getByTestId('day1-card')).toContainText('0 of 5 sections done');
     await expect(page.getByTestId('day2-card')).toContainText('0 of 5 sections done');
     await expect(page.getByTestId('day3-card')).toContainText('0 of 5 sections done');
@@ -3544,11 +3978,13 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await expect(page.getByTestId('day10-card')).toContainText('0 of 5 sections done');
     await expect(page.getByTestId('day11-card')).toContainText('0 of 5 sections done');
     await expect(page.getByTestId('day12-card')).toContainText('0 of 5 sections done');
+    await expect(page.getByTestId('day13-card')).toContainText('0 of 5 sections done');
+    await expect(page.getByTestId('day14-card')).toContainText('0 of 5 sections done');
 
-    // Sam's Profile: 0/60 sections, 0 Word Notebook cards, zero leakage from Alex
+    // Sam's Profile: 0/70 sections, 0 Word Notebook cards, zero leakage from Alex
     await page.getByTestId('active-learner-pill').click();
     await expect(page.getByTestId('profile-page')).toBeVisible();
-    await expect(page.getByTestId('metric-sections')).toContainText('0 / 60');
+    await expect(page.getByTestId('metric-sections')).toContainText('0 / 70');
     await expect(page.getByTestId('metric-words')).toHaveText('0');
     await expect(page.getByTestId('metric-answered')).toHaveText('0');
     await expect(page.getByTestId('metric-accuracy')).toHaveText('—');
@@ -3605,18 +4041,33 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await alexCard.getByTestId('select-saved-profile').click();
     await expect(page.getByTestId('dashboard-page')).toBeVisible();
     await page.getByTestId('active-learner-pill').click();
-    await expect(page.getByTestId('metric-sections')).toContainText('60 / 60');
-    await expect(page.getByTestId('metric-words')).toHaveText('24');
+    await expect(page.getByTestId('metric-sections')).toContainText('70 / 70');
+    await expect(page.getByTestId('metric-words')).toHaveText('28');
 
     await guard.assertClean();
   });
 
-  test('10. All 168 Day 1-12 audio assets return HTTP 200, audio/*, >1KB, decode duration > 0, and advance in Chromium (plus global rate-limit probe)', async ({
+  test('10. All 196 Day 1-14 audio assets return HTTP 200, audio/*, >1KB, decode duration > 0, and advance in Chromium (plus global rate-limit probe)', async ({
     page,
     request,
   }) => {
     const guard = await attachAuditGuards(page);
-    const allAudio = [...DAY1_AUDIO_URLS, ...DAY2_AUDIO_URLS, ...DAY3_AUDIO_URLS, ...DAY4_AUDIO_URLS, ...DAY5_AUDIO_URLS, ...DAY6_AUDIO_URLS, ...DAY7_AUDIO_URLS, ...DAY8_AUDIO_URLS, ...DAY9_AUDIO_URLS, ...DAY10_AUDIO_URLS, ...DAY11_AUDIO_URLS, ...DAY12_AUDIO_URLS];
+    const allAudio = [
+      ...DAY1_AUDIO_URLS,
+      ...DAY2_AUDIO_URLS,
+      ...DAY3_AUDIO_URLS,
+      ...DAY4_AUDIO_URLS,
+      ...DAY5_AUDIO_URLS,
+      ...DAY6_AUDIO_URLS,
+      ...DAY7_AUDIO_URLS,
+      ...DAY8_AUDIO_URLS,
+      ...DAY9_AUDIO_URLS,
+      ...DAY10_AUDIO_URLS,
+      ...DAY11_AUDIO_URLS,
+      ...DAY12_AUDIO_URLS,
+      ...DAY13_AUDIO_URLS,
+      ...DAY14_AUDIO_URLS,
+    ];
 
     // Check remaining global rate-limit budget (exposed by @fastify/rate-limit) — static audio files should NOT consume API quota!
     const probe = await request.get('/api/health');
