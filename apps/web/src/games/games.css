@@ -1,0 +1,1464 @@
+/**
+ * FluentForge Arcade Games Design System (SPEC §3.1, §3.3).
+ * Uses --ff-* design tokens with literal palette fallbacks so games render crisply standalone or inside the app.
+ */
+
+.ff-game {
+  --g-paper: var(--ff-paper, #FAF8F4);
+  --g-card: var(--ff-card, #FFFFFF);
+  --g-border: var(--ff-border, #E7E2D8);
+  --g-ink: var(--ff-ink, #141923);
+  --g-muted: var(--ff-muted, #556070);
+  --g-indigo: var(--ff-indigo, #3B4CCA);
+  --g-coral: var(--ff-coral, #E15241);
+  --g-emerald: var(--ff-emerald, #15803D);
+  --g-cobalt: var(--ff-cobalt, #1D4ED8);
+  --g-amber: var(--ff-amber, #D97706);
+  --g-sans: var(--ff-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --g-mono: var(--ff-font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  --g-accent: var(--ff-game-accent, var(--g-indigo));
+
+  font-family: var(--g-sans);
+  color: var(--g-ink);
+  background: var(--g-paper);
+  border: 1px solid var(--g-border);
+  border-radius: 16px;
+  padding: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+  box-shadow: 0 2px 10px rgba(20, 25, 35, 0.05);
+}
+
+.ff-mono {
+  font-family: var(--g-mono);
+}
+
+/* --------------------------------------------------------------------------
+ * HUD Bar
+ * ------------------------------------------------------------------------*/
+.ff-game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 12px 16px;
+  background: var(--g-card);
+  border: 1px solid var(--g-border);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.ff-game-hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ff-game-accent-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--g-accent);
+  flex-shrink: 0;
+}
+
+.ff-game-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--g-ink);
+}
+
+.ff-game-mode-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--g-muted);
+}
+
+.ff-game-hud-metrics {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ff-game-metric {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--g-paper);
+  border: 1px solid var(--g-border);
+}
+
+.ff-game-metric.is-low {
+  border-color: var(--g-coral);
+  background: rgba(225, 82, 65, 0.1);
+}
+
+.ff-game-metric.is-low .ff-game-metric-value {
+  color: var(--g-coral);
+}
+
+.ff-game-metric-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--g-muted);
+}
+
+.ff-game-metric-value {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--g-ink);
+}
+
+.ff-game-mult-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--g-amber);
+  color: #FFFFFF;
+}
+
+.ff-game-points-pop {
+  position: absolute;
+  top: -12px;
+  right: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--g-emerald);
+  background: #FFFFFF;
+  border: 1px solid rgba(21, 128, 61, 0.3);
+  border-radius: 999px;
+  padding: 1px 6px;
+  pointer-events: none;
+  animation: ff-pop-up 0.85s ease-out forwards;
+}
+
+.ff-game-hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+ * Buttons
+ * ------------------------------------------------------------------------*/
+.ff-game-btn-primary,
+.ff-game-btn-secondary,
+.ff-game-btn-finish,
+.ff-game-btn-ghost {
+  font-family: var(--g-sans);
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-radius: 10px;
+  padding: 9px 16px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ff-game-btn-primary:focus-visible,
+.ff-game-btn-secondary:focus-visible,
+.ff-game-btn-finish:focus-visible,
+.ff-game-btn-ghost:focus-visible,
+.ff-opt-btn:focus-visible,
+.ff-token-btn:focus-visible,
+.ff-chunk-btn:focus-visible {
+  outline: 2px solid var(--g-indigo);
+  outline-offset: 2px;
+}
+
+.ff-game-btn-primary {
+  background: var(--g-indigo);
+  color: #FFFFFF;
+  padding: 11px 22px;
+}
+
+.ff-game-btn-primary:hover:not(:disabled) {
+  background: #2f3eb3;
+  transform: translateY(-1px);
+}
+
+.ff-game-btn-secondary {
+  background: var(--g-card);
+  color: var(--g-ink);
+  border-color: var(--g-border);
+}
+
+.ff-game-btn-secondary:hover:not(:disabled) {
+  border-color: var(--g-ink);
+  background: var(--g-paper);
+}
+
+.ff-game-btn-finish {
+  background: var(--g-paper);
+  color: var(--g-ink);
+  border-color: var(--g-border);
+  padding: 7px 13px;
+  font-size: 0.82rem;
+}
+
+.ff-game-btn-finish:hover {
+  border-color: var(--g-coral);
+  color: var(--g-coral);
+}
+
+.ff-game-btn-ghost {
+  background: transparent;
+  color: var(--g-muted);
+  border-color: var(--g-border);
+  padding: 7px 11px;
+  font-size: 0.8rem;
+}
+
+.ff-game-btn-ghost:hover {
+  color: var(--g-ink);
+  border-color: var(--g-muted);
+}
+
+.ff-game-btn-primary:disabled,
+.ff-game-btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+ * Start & Summary Cards
+ * ------------------------------------------------------------------------*/
+.ff-game-start-card,
+.ff-game-summary-card {
+  background: var(--g-card);
+  border: 1px solid var(--g-border);
+  border-radius: 14px;
+  padding: 26px 28px;
+}
+
+.ff-game-kicker {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--g-accent);
+}
+
+.ff-game-start-heading,
+.ff-game-summary-title {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--g-ink);
+}
+
+.ff-game-start-tagline {
+  margin: 0 0 18px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--g-muted);
+  max-width: 64ch;
+}
+
+.ff-game-controls-box {
+  background: var(--g-paper);
+  border: 1px solid var(--g-border);
+  border-left: 4px solid var(--g-accent);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.ff-game-controls-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--g-muted);
+  margin-bottom: 4px;
+}
+
+.ff-game-controls-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--g-ink);
+  line-height: 1.45;
+}
+
+.ff-game-start-extra,
+.ff-game-summary-extra {
+  margin-bottom: 18px;
+}
+
+.ff-game-start-actions,
+.ff-game-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ff-game-empty-note {
+  margin: 0;
+  color: var(--g-muted);
+  font-size: 0.92rem;
+}
+
+.ff-game-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.ff-game-kpi {
+  background: var(--g-paper);
+  border: 1px solid var(--g-border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.ff-game-kpi-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--g-muted);
+  margin-bottom: 4px;
+}
+
+.ff-game-kpi-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--g-ink);
+}
+
+.ff-game-mistakes-panel {
+  background: var(--g-paper);
+  border: 1px solid var(--g-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.ff-game-mistakes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ff-game-mistakes-head h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.ff-game-mistakes-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--g-card);
+  border: 1px solid var(--g-border);
+  color: var(--g-muted);
+}
+
+.ff-game-clean-msg {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--g-emerald);
+  font-weight: 600;
+}
+
+.ff-game-mistakes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.ff-game-mistake-row {
+  background: var(--g-card);
+  border: 1px solid var(--g-border);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.ff-game-mistake-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ff-game-mistake-wrong {
+  color: var(--g-coral);
+  text-decoration: line-through;
+}
+
+.ff-game-mistake-arrow {
+  color: var(--g-muted);
+}
+
+.ff-game-mistake-right {
+  color: var(--g-emerald);
+}
+
+.ff-game-mistake-note {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--g-muted);
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+ * Playing Stage Shared Primitives
+ * ------------------------------------------------------------------------*/
+.ff-game-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ff-game-progress-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ff-game-progress-track {
+  flex: 1;
+  height: 7px;
+  background: var(--g-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ff-game-progress-fill {
+  height: 100%;
+  background: var(--g-accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.ff-game-progress-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--g-muted);
+}
+
+.ff-stage-card {
+  background: var(--g-card);
+  border: 1px solid var(--g-border);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.ff-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ff-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--g-paper);
+  border: 1px solid var(--g-border);
+  color: var(--g-indigo);
+}
+
+.ff-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ff-opt-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ff-opt-grid.cols-1 {
+  grid-template-columns: 1fr;
+}
+
+.ff-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-family: var(--g-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--g-ink);
+  background: var(--g-paper);
+  border: 1.5px solid var(--g-border);
+  border-radius: 11px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease;
+}
+
+.ff-opt-btn:hover:not(:disabled) {
+  border-color: var(--g-indigo);
+  background: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.ff-opt-btn:disabled {
+  cursor: default;
+}
+
+.ff-opt-btn.is-correct {
+  border-color: var(--g-emerald);
+  background: rgba(21, 128, 61, 0.1);
+  color: var(--g-emerald);
+}
+
+.ff-opt-btn.is-wrong {
+  border-color: var(--g-coral);
+  background: rgba(225, 82, 65, 0.1);
+  color: var(--g-coral);
+}
+
+.ff-key-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-family: var(--g-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--g-card);
+  border: 1px solid var(--g-border);
+  color: var(--g-muted);
+  flex-shrink: 0;
+}
+
+.ff-feedback-banner {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 11px;
+  border: 1px solid var(--g-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ff-feedback-banner.is-ok {
+  background: rgba(21, 128, 61, 0.08);
+  border-color: rgba(21, 128, 61, 0.35);
+}
+
+.ff-feedback-banner.is-bad {
+  background: rgba(225, 82, 65, 0.08);
+  border-color: rgba(225, 82, 65, 0.35);
+}
+
+.ff-feedback-copy {
+  flex: 1;
+  min-width: 220px;
+}
+
+.ff-feedback-title {
+  margin: 0 0 3px;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.ff-feedback-banner.is-ok .ff-feedback-title {
+  color: var(--g-emerald);
+}
+
+.ff-feedback-banner.is-bad .ff-feedback-title {
+  color: var(--g-coral);
+}
+
+.ff-feedback-body {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--g-ink);
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+ * 1. Fossil Hunter — Conveyor Belt
+ * ------------------------------------------------------------------------*/
+.ff-belt-housing {
+  position: relative;
+  overflow: hidden;
+  background: #F4F0E8;
+  border: 2px solid var(--g-border);
+  border-radius: 14px;
+  padding: 20px 16px 26px;
+  margin-bottom: 16px;
+}
+
+.ff-belt-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #DED8CC 0px,
+    #DED8CC 10px,
+    #ECE7DC 10px,
+    #ECE7DC 20px
+  );
+  border-top: 1px solid var(--g-border);
+}
+
+.ff-belt-track.is-moving {
+  animation: ff-belt-scroll 1.6s linear infinite;
+}
+
+.ff-belt-timer-line {
+  height: 4px;
+  background: var(--g-border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.ff-belt-timer-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: var(--g-coral);
+}
+
+.ff-belt-plate {
+  background: var(--g-card);
+  border: 1.5px solid var(--g-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 12px rgba(20, 25, 35, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  will-change: transform;
+}
+
+.ff-token-btn {
+  font-family: var(--g-sans);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--g-ink);
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.ff-token-btn:hover:not(:disabled) {
+  background: rgba(59, 76, 202, 0.08);
+  border-color: rgba(59, 76, 202, 0.35);
+}
+
+.ff-token-btn.is-focused {
+  border-color: var(--g-indigo);
+  background: rgba(59, 76, 202, 0.1);
+}
+
+.ff-token-btn.is-locked-fossil {
+  background: rgba(225, 82, 65, 0.14);
+  border-color: var(--g-coral);
+  color: var(--g-coral);
+  text-decoration: underline wavy var(--g-coral);
+}
+
+.ff-token-btn.is-miss {
+  animation: ff-shake 0.32s ease;
+  background: rgba(225, 82, 65, 0.12);
+  border-color: var(--g-coral);
+}
+
+.ff-repaired-sentence {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--g-emerald);
+  background: rgba(21, 128, 61, 0.08);
+  border: 1px solid rgba(21, 128, 61, 0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Verb Magnet
+ * ------------------------------------------------------------------------*/
+.ff-magnet-arena {
+  position: relative;
+  min-height: 220px;
+  background: linear-gradient(180deg, #FAF8F4 0%, #F2EFE7 100%);
+  border: 1.5px solid var(--g-border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.ff-magnet-dropzone {
+  position: relative;
+  height: 112px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.ff-falling-verb {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: var(--g-card);
+  border: 2px solid var(--g-ink);
+  border-radius: 12px;
+  padding: 10px 22px;
+  box-shadow: 0 6px 16px rgba(20, 25, 35, 0.1);
+  will-change: transform;
+}
+
+.ff-falling-verb-word {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--g-ink);
+}
+
+.ff-falling-verb-hint {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--g-muted);
+}
+
+.ff-magnet-poles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.ff-pole-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-family: var(--g-sans);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.ff-pole-btn.is-ing {
+  background: rgba(21, 128, 61, 0.1);
+  border-color: var(--g-emerald);
+  color: var(--g-emerald);
+}
+
+.ff-pole-btn.is-to {
+  background: rgba(29, 78, 216, 0.1);
+  border-color: var(--g-cobalt);
+  color: var(--g-cobalt);
+}
+
+.ff-pole-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(20, 25, 35, 0.08);
+}
+
+.ff-pole-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.ff-pole-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.ff-gap-sentence {
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  background: var(--g-paper);
+  border: 1px solid var(--g-border);
+  border-radius: 10px;
+}
+
+.ff-gap-slot {
+  display: inline-block;
+  min-width: 72px;
+  text-align: center;
+  padding: 2px 10px;
+  margin: 0 4px;
+  border-radius: 6px;
+  border-bottom: 2.5px solid var(--g-indigo);
+  background: rgba(59, 76, 202, 0.1);
+  color: var(--g-indigo);
+  font-weight: 800;
+}
+
+.ff-bonus-box {
+  background: var(--g-paper);
+  border: 1.5px solid var(--g-amber);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.ff-chunk-tray {
+  min-height: 52px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--g-card);
+  border: 1.5px dashed var(--g-border);
+  border-radius: 10px;
+  margin: 10px 0 14px;
+}
+
+.ff-chunk-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ff-chunk-btn {
+  font-family: var(--g-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: 9px;
+  background: var(--g-card);
+  border: 1.5px solid var(--g-border);
+  color: var(--g-ink);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease;
+}
+
+.ff-chunk-btn:hover:not(:disabled) {
+  border-color: var(--g-indigo);
+  transform: translateY(-1px);
+}
+
+.ff-chunk-btn.is-in-tray {
+  background: rgba(59, 76, 202, 0.1);
+  border-color: var(--g-indigo);
+  color: var(--g-indigo);
+}
+
+.ff-chunk-btn.is-distractor-hit {
+  background: rgba(225, 82, 65, 0.12);
+  border-color: var(--g-coral);
+  color: var(--g-coral);
+  animation: ff-shake 0.32s ease;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Sound-Spelling X-Ray
+ * ------------------------------------------------------------------------*/
+.ff-xray-lightbox {
+  background: #141923;
+  color: #FAF8F4;
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: center;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ff-xray-word {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin: 6px 0 8px;
+}
+
+.ff-xray-tricky {
+  color: #FCD34D;
+  background: rgba(217, 119, 6, 0.28);
+  border-bottom: 3px solid #D97706;
+  border-radius: 4px;
+  padding: 0 3px;
+}
+
+.ff-xray-masked {
+  font-size: 1.65rem;
+  letter-spacing: 0.18em;
+  color: rgba(250, 248, 244, 0.55);
+  margin: 8px 0;
+}
+
+.ff-xray-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  font-size: 0.88rem;
+  color: rgba(250, 248, 244, 0.85);
+}
+
+.ff-xray-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.ff-xray-input {
+  flex: 1;
+  min-width: 220px;
+  font-family: var(--g-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 2px solid var(--g-border);
+  background: var(--g-paper);
+  color: var(--g-ink);
+}
+
+.ff-xray-input:focus {
+  outline: none;
+  border-color: var(--g-indigo);
+  background: #FFFFFF;
+}
+
+.ff-fossil-contrast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: var(--g-card);
+  border: 1px solid var(--g-border);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.ff-fossil-struck {
+  color: var(--g-coral);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Prompt Radar
+ * ------------------------------------------------------------------------*/
+.ff-radar-console {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 16px;
+  align-items: center;
+  background: var(--g-paper);
+  border: 1.5px solid var(--g-border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.ff-radar-dial {
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  border: 2px solid var(--g-cobalt);
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.16) 0%, rgba(29, 78, 216, 0.03) 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.ff-radar-sweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, rgba(29, 78, 216, 0.42), rgba(29, 78, 216, 0) 75deg);
+  animation: ff-radar-spin 2.4s linear infinite;
+}
+
+.ff-radar-dial.is-locked {
+  border-color: var(--g-emerald);
+  background: radial-gradient(circle, rgba(21, 128, 61, 0.18) 0%, rgba(21, 128, 61, 0.04) 70%);
+}
+
+.ff-radar-dial.is-locked .ff-radar-sweep {
+  animation: none;
+  opacity: 0;
+}
+
+.ff-radar-question {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--g-ink);
+}
+
+.ff-signal-mark {
+  background: rgba(217, 119, 6, 0.22);
+  color: var(--g-ink);
+  border-bottom: 2.5px solid var(--g-amber);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.ff-intent-frame-chip {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--g-muted);
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Preposition Bridge — Isometric SVG Route
+ * ------------------------------------------------------------------------*/
+.ff-bridge-canvas {
+  background: var(--g-paper);
+  border: 1.5px solid var(--g-border);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.ff-bridge-svg {
+  display: block;
+  width: 100%;
+  max-height: 195px;
+}
+
+.ff-bridge-traveler {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Minimal Pair Duel
+ * ------------------------------------------------------------------------*/
+.ff-mode-switcher {
+  display: inline-flex;
+  background: var(--g-paper);
+  border: 1px solid var(--g-border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.ff-mode-tab {
+  font-family: var(--g-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--g-muted);
+  cursor: pointer;
+}
+
+.ff-mode-tab.is-active {
+  background: var(--g-indigo);
+  color: #FFFFFF;
+}
+
+.ff-duel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.ff-duel-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px 16px;
+  border-radius: 14px;
+  background: var(--g-paper);
+  border: 2px solid var(--g-border);
+  cursor: pointer;
+  font-family: var(--g-sans);
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.ff-duel-card:hover:not(:disabled) {
+  border-color: var(--g-indigo);
+  background: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.ff-duel-card.is-correct {
+  border-color: var(--g-emerald);
+  background: rgba(21, 128, 61, 0.1);
+}
+
+.ff-duel-card.is-wrong {
+  border-color: var(--g-coral);
+  background: rgba(225, 82, 65, 0.1);
+}
+
+.ff-duel-word {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--g-ink);
+}
+
+.ff-duel-ipa {
+  font-family: var(--g-mono);
+  font-size: 0.92rem;
+  color: var(--g-indigo);
+}
+
+.ff-mic-panel {
+  background: var(--g-paper);
+  border: 1.5px solid var(--g-border);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ff-mic-meter-track {
+  height: 10px;
+  background: var(--g-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ff-mic-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--g-emerald), var(--g-indigo));
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+.ff-cue-box {
+  background: #FFFFFF;
+  border: 1px solid var(--g-border);
+  border-left: 4px solid var(--g-indigo);
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--g-ink);
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Logic Linker Towers
+ * ------------------------------------------------------------------------*/
+.ff-tower-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.ff-tower-column {
+  background: var(--g-paper);
+  border: 1.5px solid var(--g-border);
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ff-tower-column.is-wobble {
+  animation: ff-tower-tilt 0.48s ease;
+  border-color: var(--g-coral);
+}
+
+.ff-tower-block {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 7px 8px;
+  border-radius: 7px;
+  background: rgba(21, 128, 61, 0.14);
+  border: 1px solid rgba(21, 128, 61, 0.4);
+  color: var(--g-emerald);
+}
+
+.ff-tower-foundation {
+  height: 10px;
+  border-radius: 4px;
+  background: var(--g-ink);
+}
+
+.ff-clause-stack {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ff-clause-card {
+  background: var(--g-paper);
+  border: 1.5px solid var(--g-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.ff-clause-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--g-muted);
+  margin-bottom: 4px;
+}
+
+.ff-clause-text {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--g-ink);
+}
+
+.ff-keystone-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px dashed var(--g-indigo);
+  background: rgba(59, 76, 202, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+ * 8. Marketplace Boss — Branching Visual Novel
+ * ------------------------------------------------------------------------*/
+.ff-boss-top {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ff-boss-scene {
+  border: 1px solid var(--g-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ff-boss-meters {
+  display: grid;
+  gap: 10px;
+}
+
+.ff-meter-row {
+  display: grid;
+  gap: 4px;
+}
+
+.ff-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ff-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--g-border);
+  overflow: hidden;
+}
+
+.ff-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.ff-meter-fill.is-clarity {
+  background: var(--g-cobalt);
+}
+
+.ff-meter-fill.is-politeness {
+  background: var(--g-emerald);
+}
+
+.ff-dialogue-box {
+  background: var(--g-paper);
+  border: 1.5px solid var(--g-border);
+  border-left: 4px solid var(--g-indigo);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.ff-speaker-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--g-indigo);
+  margin-bottom: 6px;
+}
+
+.ff-dialogue-line {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.55;
+  color: var(--g-ink);
+  font-weight: 600;
+}
+
+.ff-delta-pills {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ff-delta-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--g-card);
+  border: 1px solid var(--g-border);
+}
+
+.ff-delta-pill.is-pos {
+  color: var(--g-emerald);
+  border-color: rgba(21, 128, 61, 0.35);
+}
+
+.ff-delta-pill.is-neg {
+  color: var(--g-coral);
+  border-color: rgba(225, 82, 65, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+ * Animations & Responsive Rules
+ * ------------------------------------------------------------------------*/
+@keyframes ff-pop-up {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(1);
+  }
+}
+
+@keyframes ff-belt-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 28px 0;
+  }
+}
+
+@keyframes ff-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes ff-radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ff-tower-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.5deg); }
+  65% { transform: rotate(2.2deg); }
+}
+
+@media (max-width: 780px) {
+  .ff-game {
+    padding: 14px;
+  }
+  .ff-game-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ff-opt-grid,
+  .ff-opt-grid.cols-3,
+  .ff-duel-grid,
+  .ff-tower-layout,
+  .ff-boss-top {
+    grid-template-columns: 1fr;
+  }
+  .ff-radar-console {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-belt-track.is-moving,
+  .ff-radar-sweep,
+  .ff-game-points-pop,
+  .ff-token-btn.is-miss,
+  .ff-chunk-btn.is-distractor-hit,
+  .ff-tower-column.is-wobble {
+    animation: none;
+  }
+  .ff-bridge-traveler,
+  .ff-game-progress-fill,
+  .ff-meter-fill,
+  .ff-opt-btn,
+  .ff-duel-card,
+  .ff-pole-btn {
+    transition: none;
+  }
+}

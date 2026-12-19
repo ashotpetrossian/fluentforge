@@ -1,0 +1,2931 @@
+{
+  "week": 6,
+  "phase": 2,
+  "theme": "Polite Requests & Everyday Diplomacy",
+  "grammarFocus": "Polite requests & Indirect Questions (Could you..., Would you mind + -ing..., Do you know where...); modals (should, must, don't have to)",
+  "pronunciationFocus": "Polite rising-falling intonation contours; /dʒ/ & /tʃ/ (change, manager, watch, choose)",
+  "outputDeliverable": "Speak: Wrong Restaurant Order & Seller Escalation roleplay. Write: Diplomatic resolution message",
+  "featuredGame": "marketplace_boss",
+  "days": [
+    {
+      "day": 38,
+      "week": 6,
+      "dayOfWeek": 1,
+      "phase": 2,
+      "kind": "core",
+      "title": "Polite Requests at the Table",
+      "summary": "Fix Q7 fossils with Could you..., I'd like..., Would you mind + -ing, and clean spelling of change.",
+      "objectives": [
+        "Replace blunt imperatives with Could you... and I'd like..., please",
+        "Use Would you mind + verb-ing for extra-polite requests",
+        "Capitalize Excuse me, add a comma, and spell change accurately"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-could-you-request",
+        "p2-excuse-me-capital",
+        "p2-would-you-mind-ing",
+        "p2-id-like-order",
+        "p2-soften-commands",
+        "p2-change-spelling"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w06d1-wu-1",
+            "broken": "excuse me it is not my order, can you cheange please",
+            "fixed": "Excuse me, this isn't what I ordered. Could you change it, please?",
+            "focus": "capital Excuse me · change (no extra e) · Could you",
+            "lensId": "p2-could-you-request"
+          },
+          {
+            "id": "w06d1-wu-2",
+            "broken": "Would you mind to bring a clean fork?",
+            "fixed": "Would you mind bringing a clean fork?",
+            "focus": "Would you mind + -ing",
+            "lensId": "p2-would-you-mind-ing"
+          },
+          {
+            "id": "w06d1-wu-3",
+            "broken": "I whant the bill right now.",
+            "fixed": "Could I have the bill, please?",
+            "focus": "polite ordering: Could I have..., please?",
+            "lensId": "p2-id-like-order"
+          },
+          {
+            "id": "w06d1-wu-4",
+            "broken": "Give me a refund for the cracked carafe.",
+            "fixed": "Could you arrange a refund for the cracked carafe, please?",
+            "focus": "soften commands with Could you + please",
+            "lensId": "p2-soften-commands"
+          }
+        ]
+      },
+      "reading": {
+        "title": "The Wrong Risotto on a Rainy Thursday",
+        "genre": "story",
+        "text": "Rain tapped steadily against the steamed glass of Bistro Verbena in Barcelona's Gràcia district. Tomas Lindqvist folded his umbrella, shook out his coat, and slipped into a corner booth before his evening train back to Girona. Every table was full, and two servers moved briskly between the kitchen pass and the candlelit bar.\n\nWhen the younger waiter paused with a notepad, Tomas smiled. \"Good evening,\" he said. \"I'd like the wild mushroom risotto, please, and could I have a glass of sparkling water with lemon?\"\n\nFifteen minutes later, a steaming ceramic bowl landed in front of him—golden saffron rice crowned with grilled prawns. Tomas looked down. He was allergic to shellfish, and his train departed in fifty minutes. He raised one hand calmly until the server caught his eye.\n\n\"Excuse me, I think there's been a small mix-up,\" Tomas said gently. \"I ordered the wild mushroom risotto, and this has prawns. Would you mind checking with the kitchen? Could you change it for the mushroom dish, please?\"\n\nThe waiter flushed and glanced at his crumpled ticket. \"I'm so sorry about that,\" he replied. \"Table nine ordered the seafood special. I'll ask the chef to fire your risotto right away.\"\n\n\"Thank you—I appreciate it,\" Tomas answered. \"Would you mind bringing the bill together with the food? I'm catching the nine-fifteen train.\"\n\nEight minutes later, the right bowl arrived piping hot beside a crisp paper check and a complimentary saucer of roasted almonds. Calm phrasing had turned an awkward kitchen slip into the warmest moment of a soaking Thursday night.",
+        "collocations": [
+          "steamed glass",
+          "corner booth",
+          "small mix-up",
+          "checking with the kitchen",
+          "piping hot",
+          "complimentary saucer"
+        ],
+        "pattern": {
+          "label": "Polite request frames (I'd like, Could you, Would you mind + -ing)",
+          "examples": [
+            "I'd like the wild mushroom risotto, please",
+            "could I have a glass of sparkling water with lemon?",
+            "Would you mind checking with the kitchen?",
+            "Could you change it for the mushroom dish, please?",
+            "Would you mind bringing the bill together with the food?"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w06d1-rq-1",
+            "prompt": "Why could Tomas not eat the dish the waiter brought first?",
+            "options": [
+              "The rice was cold after waiting at the kitchen pass.",
+              "The dish had grilled prawns, and he is allergic to shellfish.",
+              "He had already eaten before boarding the train."
+            ],
+            "answerIndex": 1,
+            "explanation": "Tomas ordered mushroom risotto because he is allergic to shellfish, not prawns.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d1-rq-2",
+            "prompt": "Why did Tomas ask for the bill together with his meal?",
+            "options": [
+              "He wanted to check for a discount.",
+              "He was catching the nine-fifteen train to Girona.",
+              "The bistro was closing early because of rain."
+            ],
+            "answerIndex": 1,
+            "explanation": "He explained politely that he was catching the nine-fifteen train.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d1-rq-3",
+            "prompt": "How did the restaurant respond to Tomas's calm request?",
+            "options": [
+              "They rushed his mushroom risotto out hot and included complimentary roasted almonds.",
+              "They asked him to switch to table nine instead.",
+              "They told him the kitchen could not cook another bowl in time."
+            ],
+            "answerIndex": 0,
+            "explanation": "His polite phrasing got the dish fired immediately along with complimentary roasted almonds.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d1-rq-4",
+            "prompt": "Which verb form must follow 'Would you mind...'?",
+            "options": [
+              "to + base verb (to check)",
+              "verb + -ing (checking)",
+              "past participle (checked)"
+            ],
+            "answerIndex": 1,
+            "explanation": "Would you mind is always followed by verb + -ing: Would you mind checking / bringing?",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: Polite Request Upgrades (Q7 Repair)",
+        "explanation": "In English customer and dining situations, commands ('Give me...', 'Change this') sound abrupt. Soften requests with three clean frames: (1) Excuse me, + statement + Could you + base verb, please? (2) I'd like / Could I have..., please? (3) Would you mind + verb-ing? Remember: change has no extra e after ch.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w06d1-lab-1",
+            "prompt": "Upgrade 'Give me the vegetarian menu.'",
+            "options": [
+              "Could I have the vegetarian menu, please?",
+              "I want vegetarian menu now.",
+              "You must give vegetarian menu."
+            ],
+            "answer": "Could I have the vegetarian menu, please?",
+            "explanation": "Could I have..., please? sounds warm and natural."
+          },
+          {
+            "id": "w06d1-lab-2",
+            "prompt": "Would you mind ___ the heater down a little?",
+            "options": [
+              "turning",
+              "to turn",
+              "turn"
+            ],
+            "answer": "turning",
+            "explanation": "Would you mind always takes verb + -ing."
+          },
+          {
+            "id": "w06d1-lab-3",
+            "prompt": "Choose the clean Q7 repair.",
+            "options": [
+              "excuse me can you cheange my plate",
+              "Excuse me, this isn't what I ordered. Could you change it, please?",
+              "Excuse me change my order now please."
+            ],
+            "answer": "Excuse me, this isn't what I ordered. Could you change it, please?",
+            "explanation": "Capital Excuse me, comma, correct spelling of change, and Could you + please."
+          },
+          {
+            "id": "w06d1-lab-4",
+            "prompt": "___ the roasted vegetable soup, please.",
+            "options": [
+              "I'd like",
+              "I whant",
+              "Give me"
+            ],
+            "answer": "I'd like",
+            "explanation": "Use I'd like for polite restaurant and café ordering."
+          },
+          {
+            "id": "w06d1-lab-5",
+            "prompt": "Could you ___ our reservation to eight o'clock, please?",
+            "options": [
+              "change",
+              "cheange",
+              "to change"
+            ],
+            "answer": "change",
+            "explanation": "Could you + base verb (no to), and spell change without an extra e."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Dining & Request Repair Belt",
+          "items": [
+            {
+              "id": "w06d1-fh-01",
+              "sentence": "excuse me, I think you brought the wrong salad.",
+              "fossil": "excuse me",
+              "fix": "Excuse me",
+              "options": [
+                "Excuse me",
+                "Excuse Me",
+                "excuse Me"
+              ],
+              "explanation": "Start the sentence with a capital letter: Excuse me.",
+              "lensId": "p2-excuse-me-capital"
+            },
+            {
+              "id": "w06d1-fh-02",
+              "sentence": "Could you cheange this sparkling water for still water, please?",
+              "fossil": "cheange",
+              "fix": "change",
+              "options": [
+                "change",
+                "chainge",
+                "chanje"
+              ],
+              "explanation": "Change is spelled c-h-a-n-g-e with no extra e after ch.",
+              "lensId": "p2-change-spelling"
+            },
+            {
+              "id": "w06d1-fh-03",
+              "sentence": "Would you mind to check whether the soup contains nuts?",
+              "fossil": "to check",
+              "fix": "checking",
+              "options": [
+                "checking",
+                "check",
+                "checked"
+              ],
+              "explanation": "Would you mind takes the -ing form: checking.",
+              "lensId": "p2-would-you-mind-ing"
+            },
+            {
+              "id": "w06d1-fh-04",
+              "sentence": "Bring me the receipt as soon as possible.",
+              "fossil": "Bring me",
+              "fix": "Could you bring me",
+              "options": [
+                "Could you bring me",
+                "You bring me",
+                "Can to bring me"
+              ],
+              "explanation": "Turn blunt commands into polite Could you requests.",
+              "lensId": "p2-soften-commands"
+            },
+            {
+              "id": "w06d1-fh-05",
+              "sentence": "I whant a quiet corner table near the window.",
+              "fossil": "I whant",
+              "fix": "I'd like",
+              "options": [
+                "I'd like",
+                "I want to have a",
+                "Give me"
+              ],
+              "explanation": "Use I'd like for polite requests (and never put h after w in want).",
+              "lensId": "p2-id-like-order"
+            }
+          ]
+        },
+        {
+          "gameId": "verb_magnet",
+          "title": "Polite Verb Magnets",
+          "items": [
+            {
+              "id": "w06d1-vm-01",
+              "verb": "mind",
+              "magnet": "ing",
+              "sentence": "Would you mind ___ (confirm) the table number with the chef?",
+              "answer": "confirming",
+              "bonus": [
+                "Would",
+                "you",
+                "mind",
+                "confirming",
+                "the",
+                "table",
+                "number"
+              ]
+            },
+            {
+              "id": "w06d1-vm-02",
+              "verb": "would like",
+              "magnet": "to",
+              "sentence": "I would like ___ (switch) my seat before the lunch rush.",
+              "answer": "to switch",
+              "bonus": [
+                "I",
+                "would",
+                "like",
+                "to",
+                "switch",
+                "my",
+                "seat"
+              ]
+            },
+            {
+              "id": "w06d1-vm-03",
+              "verb": "mind",
+              "magnet": "ing",
+              "sentence": "Would you mind ___ (pack) the leftover pastry to go?",
+              "answer": "packing"
+            },
+            {
+              "id": "w06d1-vm-04",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "Most guests choose ___ (sit) beside the sunlit courtyard.",
+              "answer": "to sit"
+            },
+            {
+              "id": "w06d1-vm-05",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "Tomas enjoys ___ (dine) at small neighborhood bistros when traveling.",
+              "answer": "dining"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "A café brings you an iced latte with dairy milk instead of your hot oat flat white. Write a 4-sentence polite dialogue showing how you alert the server, explain the mix-up, and request a change.",
+          "minSentences": 4,
+          "checklist": [
+            "Starts with capital Excuse me, + comma",
+            "Uses Could you change..., please?",
+            "Uses Would you mind + -ing",
+            "Zero spelling fossils (change, want)"
+          ],
+          "model": "Excuse me, I think there may be a small mix-up with my drink. I ordered a hot oat flat white, and this looks like an iced latte. Could you change it for the hot oat drink, please? Also, would you mind putting it in a takeaway cup because my meeting starts in ten minutes?"
+        },
+        "speaking": {
+          "prompt": "Roleplay speaking to a waiter who delivered the wrong dish (45 seconds): get their attention warmly, explain the mistake clearly, and ask for a swap plus the bill.",
+          "intent": "polite_request",
+          "seconds": 45,
+          "prep": {
+            "point": "Excuse me, I think there's been a small mix-up with my order.",
+            "reason": "I ordered the grilled vegetables because I don't eat seafood.",
+            "example": "Could you change it for the vegetable plate, please, and would you mind bringing the bill at the same time?",
+            "pointAgain": "Thank you so much—I really appreciate your help."
+          },
+          "ideaSpark": [
+            "Excuse me",
+            "Wrong dish",
+            "Could you change"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-could-you-request",
+          "p2-excuse-me-capital",
+          "p2-would-you-mind-ing",
+          "p2-change-spelling"
+        ],
+        "note": "Say 'Excuse me, could you change this, please?' three times aloud with a relaxed, upward smile on 'please'."
+      }
+    },
+    {
+      "day": 39,
+      "week": 6,
+      "dayOfWeek": 2,
+      "phase": 2,
+      "kind": "core",
+      "title": "De-escalating Tough Messages",
+      "summary": "Calm upset sellers and customers with I'm afraid..., I was wondering if you could..., apologize for, and ask for.",
+      "objectives": [
+        "Soften bad news with I'm afraid... and immediately offer a solution",
+        "Pair apologize for, sorry for + -ing, complain about, and ask for accurately",
+        "Navigate a full Wrong Restaurant Order episode in Marketplace Boss"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p2-im-afraid-softener",
+        "p2-was-wondering-if",
+        "p2-apologize-for",
+        "p2-sorry-for-ing",
+        "p2-complain-about",
+        "p2-ask-for"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w06d2-wu-1",
+            "broken": "We apologize about the cracked glass shipment.",
+            "fixed": "We apologize for the cracked glass shipment.",
+            "focus": "apologize for (not about)",
+            "lensId": "p2-apologize-for"
+          },
+          {
+            "id": "w06d2-wu-2",
+            "broken": "Sorry for keep you waiting on the phone.",
+            "fixed": "Sorry for keeping you waiting on the phone.",
+            "focus": "sorry for + -ing",
+            "lensId": "p2-sorry-for-ing"
+          },
+          {
+            "id": "w06d2-wu-3",
+            "broken": "Two buyers complained on the torn outer carton.",
+            "fixed": "Two buyers complained about the torn outer carton.",
+            "focus": "complain about (not on)",
+            "lensId": "p2-complain-about"
+          },
+          {
+            "id": "w06d2-wu-4",
+            "broken": "The studio asked a partial shipping credit.",
+            "fixed": "The studio asked for a partial shipping credit.",
+            "focus": "ask for + requested item",
+            "lensId": "p2-ask-for"
+          }
+        ]
+      },
+      "reading": {
+        "title": "De-escalating a Damaged Shipment Claim",
+        "genre": "email",
+        "text": "Subject: Re: Order #88412 — Replacement Plan & Carrier Claim\n\nDear Piotr,\n\nThank you for sending the packing photographs so quickly, and sorry for keeping you waiting since yesterday afternoon. We apologize for the stress this courier incident has caused your glassblowing workshop.\n\nI reviewed the delivery log with our warehouse partner in Warsaw this morning. The customer complained about two chipped water pitchers inside parcel #88412 and asked for an immediate refund. Because your inner foam dividers and corner guards followed our written guidelines, I have already opened a formal damage claim with the carrier on your behalf and attached your timestamped studio photos.\n\nI'm afraid we cannot waive the platform fee automatically until the carrier signs the inspection form, which normally takes three working days. However, we will pause any negative rating on your storefront right away, and we can issue a fifty-percent goodwill credit toward your next dispatch label today.\n\nI was wondering if you could send two replacement pitchers by Thursday morning so we can keep the buyer happy. If that schedule feels tight during a busy kiln week, please let me know—we can offer the buyer a full refund without penalizing your seller metrics or slowing down your autumn payout.\n\nAgain, we apologize for the inconvenience and appreciate how carefully your studio packages every order. Could you reply by five o'clock today to tell me which option works best for your kiln schedule?\n\nBest regards,\nKamila Nowak\nSenior Seller Partner Manager",
+        "collocations": [
+          "packing photographs",
+          "delivery log",
+          "on your behalf",
+          "goodwill credit",
+          "seller metrics",
+          "kiln schedule"
+        ],
+        "pattern": {
+          "label": "Diplomatic phrasing & verb-preposition pairs",
+          "examples": [
+            "sorry for keeping you waiting since yesterday afternoon",
+            "We apologize for the stress this courier incident has caused",
+            "The customer complained about two chipped water pitchers",
+            "asked for an immediate refund",
+            "I'm afraid we cannot waive the platform fee automatically",
+            "I was wondering if you could send two replacement pitchers"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w06d2-rq-1",
+            "prompt": "Why did Kamila open a damage claim with the carrier on Piotr's behalf?",
+            "options": [
+              "Because the customer forgot to send photographs.",
+              "Because Piotr's foam dividers followed the marketplace's written packing guidelines.",
+              "Because Warsaw couriers automatically refund every glassware shipment."
+            ],
+            "answerIndex": 1,
+            "explanation": "She checked the photos and saw Piotr's inner foam dividers met written guidelines, proving the workshop packed carefully.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d2-rq-2",
+            "prompt": "How does Kamila soften the bad news about the platform fee?",
+            "options": [
+              "She uses 'I'm afraid...' and immediately offers to pause negative ratings plus give a goodwill credit.",
+              "She tells Piotr to argue directly with the buyer.",
+              "She promises an instant waiver before carrier inspection."
+            ],
+            "answerIndex": 0,
+            "explanation": "She opens the refusal with 'I'm afraid...' and follows right away with two constructive alternatives.",
+            "skill": "pragmatics"
+          },
+          {
+            "id": "w06d2-rq-3",
+            "prompt": "What happens if Piotr cannot ship replacements by Thursday morning?",
+            "options": [
+              "His seller metrics will receive a penalty.",
+              "The platform can refund the buyer without hurting his metrics.",
+              "He must deliver the pitchers in person to Warsaw."
+            ],
+            "answerIndex": 1,
+            "explanation": "Kamila reassures him that they can issue a full refund to the buyer without penalizing his seller metrics.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d2-rq-4",
+            "prompt": "Which preposition correctly completes: 'Two clients complained ___ slow tracking updates'?",
+            "options": [
+              "on",
+              "about",
+              "for"
+            ],
+            "answerIndex": 1,
+            "explanation": "Always use complain about + problem (and complain to + person).",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: Diplomatic Softeners & Prepositions",
+        "explanation": "Pair four high-frequency customer-care verbs with exact prepositions: apologize for (a problem), sorry for + noun/-ing, complain about (an issue), and ask for (what you want). When delivering a refusal or making a big request, cushion the message with I'm afraid... (then add an option) or I was wondering if you could....",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w06d2-lab-1",
+            "prompt": "We apologize ___ the delayed tracking update.",
+            "options": [
+              "for",
+              "about",
+              "on"
+            ],
+            "answer": "for",
+            "explanation": "Apologize for something; apologize to someone."
+          },
+          {
+            "id": "w06d2-lab-2",
+            "prompt": "___ the studio cannot refund custom engravings, but we can offer store credit.",
+            "options": [
+              "I'm afraid",
+              "Impossible that",
+              "No way"
+            ],
+            "answer": "I'm afraid",
+            "explanation": "I'm afraid softens bad news before presenting an alternative."
+          },
+          {
+            "id": "w06d2-lab-3",
+            "prompt": "I was wondering if you ___ send the invoice in PDF format.",
+            "options": [
+              "could",
+              "can to",
+              "must"
+            ],
+            "answer": "could",
+            "explanation": "Big or delicate requests use I was wondering if you could + base verb."
+          },
+          {
+            "id": "w06d2-lab-4",
+            "prompt": "Sorry for ___ so long to verify the customs code.",
+            "options": [
+              "taking",
+              "take",
+              "to take"
+            ],
+            "answer": "taking",
+            "explanation": "For is a preposition, so the following verb takes -ing."
+          },
+          {
+            "id": "w06d2-lab-5",
+            "prompt": "The merchant asked ___ an extra day to re-shoot the product photos.",
+            "options": [
+              "for",
+              "about",
+              "Ø"
+            ],
+            "answer": "for",
+            "explanation": "Ask for + the thing you want to receive."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Episode: Wrong Restaurant Order (Lunch Rush)",
+          "items": [
+            {
+              "id": "w06d2-mb-01",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Marco, bistro waiter",
+              "line": "Here you go—one spicy tuna pasta! Enjoy your lunch.",
+              "choices": [
+                {
+                  "text": "Excuse me, I think there's been a small mix-up. I ordered the roasted tomato pasta—could you change it, please?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Warm, exact, and zero Q7 fossils: capital Excuse me, clear detail, and Could you change it, please?",
+                  "best": true
+                },
+                {
+                  "text": "Hey! Not my order! Take it back and give me tomato.",
+                  "clarity": 1,
+                  "politeness": -2,
+                  "feedback": "The waiter understands, but blunt commands create instant tension."
+                },
+                {
+                  "text": "excuse me can you cheange please",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Missing what you actually ordered, plus Q7 spelling and politeness upgrade needed."
+                }
+              ]
+            },
+            {
+              "id": "w06d2-mb-02",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Marco, bistro waiter",
+              "line": "Oh! I'm so sorry about that. The kitchen is really busy right now—do you mind waiting eight minutes for a fresh plate?",
+              "choices": [
+                {
+                  "text": "No problem at all. Would you mind checking that it has no garlic either?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Gracious tone plus accurate Would you mind + -ing!",
+                  "best": true
+                },
+                {
+                  "text": "Would you mind to check no garlic?",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Polite intent, but Would you mind requires -ing (checking), not to check."
+                },
+                {
+                  "text": "Eight minutes is ridiculous. Hurry up.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Hostile phrasing damages the interaction without speeding up the kitchen."
+                }
+              ]
+            },
+            {
+              "id": "w06d2-mb-03",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Marco, bistro waiter",
+              "line": "Of course—no garlic at all. Can I bring you a complimentary coffee or iced tea while you wait?",
+              "choices": [
+                {
+                  "text": "That's very kind, thank you. I'd like a sparkling water with lemon, please.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Natural gratitude paired with polite I'd like..., please.",
+                  "best": true
+                },
+                {
+                  "text": "I whant iced tea now.",
+                  "clarity": 0,
+                  "politeness": -1,
+                  "feedback": "Abrupt command tone; prefer I'd like... or Could I have..., please?"
+                },
+                {
+                  "text": "Yes, water.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Clear enough, though adding thank you and please elevates your tone."
+                }
+              ]
+            },
+            {
+              "id": "w06d2-mb-04",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Marco, bistro waiter",
+              "line": "Here is your roasted tomato pasta, completely garlic-free. Sorry for keeping you waiting!",
+              "choices": [
+                {
+                  "text": "Don't worry at all—it looks delicious. Would you mind bringing the bill in five minutes so I make my train?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Reassuring, polite, and clear about your timing with Would you mind + -ing.",
+                  "best": true
+                },
+                {
+                  "text": "Finally. Give me the check right now.",
+                  "clarity": 1,
+                  "politeness": -2,
+                  "feedback": "Sarcastic and abrupt after the waiter fixed the mistake warmly."
+                },
+                {
+                  "text": "I was wondering if you give me bill?",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Close! Use I was wondering if you could bring the bill."
+                }
+              ]
+            },
+            {
+              "id": "w06d2-mb-05",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Marco, bistro waiter",
+              "line": "Here is your bill, and we took the sparkling water off as an apology. Have a smooth trip!",
+              "choices": [
+                {
+                  "text": "Thank you so much for handling that so quickly. Have a great afternoon!",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Warm closing that rewards good service.",
+                  "best": true
+                },
+                {
+                  "text": "Okay, bye.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Neutral, though thanking someone specifically leaves a better impression."
+                },
+                {
+                  "text": "You should give me pasta free too.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Aggressive demand after the mix-up was resolved promptly."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Customer Care Preposition Bridge",
+          "items": [
+            {
+              "id": "w06d2-pb-01",
+              "sentence": "We sincerely apologize ___ the confusion on your October statement.",
+              "answer": "for",
+              "options": [
+                "for",
+                "about",
+                "on",
+                "of"
+              ],
+              "explanation": "Apologize for a mistake or problem."
+            },
+            {
+              "id": "w06d2-pb-02",
+              "sentence": "Three shoppers complained ___ the missing assembly screws.",
+              "answer": "about",
+              "options": [
+                "about",
+                "on",
+                "at",
+                "with"
+              ],
+              "explanation": "Complain about an issue; complain to a person."
+            },
+            {
+              "id": "w06d2-pb-03",
+              "sentence": "The buyer politely asked ___ an exchange rather than a refund.",
+              "answer": "for",
+              "options": [
+                "for",
+                "about",
+                "to",
+                "Ø"
+              ],
+              "explanation": "Ask for + the thing requested."
+            },
+            {
+              "id": "w06d2-pb-04",
+              "sentence": "I want to apologize ___ your warehouse manager directly.",
+              "answer": "to",
+              "options": [
+                "to",
+                "for",
+                "at",
+                "with"
+              ],
+              "explanation": "Apologize to a person; apologize for a problem."
+            },
+            {
+              "id": "w06d2-pb-05",
+              "sentence": "Thank you ___ sending the inspection photographs so promptly.",
+              "answer": "for",
+              "options": [
+                "for",
+                "about",
+                "of",
+                "to"
+              ],
+              "explanation": "Thank someone for + noun or -ing."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "A merchant writes angrily because a courier delivered their handmade lamp two days late and the buyer requested a refund. Write a 5-sentence diplomatic resolution email using apologize for, I'm afraid..., and I was wondering if you could...",
+          "minSentences": 5,
+          "checklist": [
+            "Uses apologize for or sorry for + -ing",
+            "Uses I'm afraid... before a limitation + offers an option",
+            "Uses I was wondering if you could...",
+            "Uses complain about or ask for accurately"
+          ],
+          "model": "Dear Elena, sorry for keeping you waiting while I checked the courier scan. We apologize for the frustration this late delivery has caused your workshop. The buyer complained about the two-day delay and asked for a partial shipping refund. I'm afraid we cannot reverse the courier scan until Monday, but we can protect your seller score today and cover the shipping credit from our support budget. I was wondering if you could confirm your dispatch receipt by four o'clock so I can close the claim immediately."
+        },
+        "speaking": {
+          "prompt": "Leave a 60-second voice note for an upset seller whose parcel arrived damaged. Apologize warmly, soften what you cannot do with 'I'm afraid...', and propose one clear next step.",
+          "intent": "polite_request",
+          "seconds": 60,
+          "prep": {
+            "point": "We apologize for the trouble with your customer's shipment today.",
+            "reason": "Your packing photos show you followed our guidelines, so we are filing a carrier claim.",
+            "example": "I'm afraid the carrier needs three days to approve the fee refund, but we can protect your rating immediately and send a label credit.",
+            "pointAgain": "I was wondering if you could let me know by five whether you prefer a replacement or a refund."
+          },
+          "ideaSpark": [
+            "Apologize for",
+            "I'm afraid + option",
+            "I was wondering"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-im-afraid-softener",
+          "p2-was-wondering-if",
+          "p2-apologize-for",
+          "p2-complain-about",
+          "p2-ask-for"
+        ],
+        "note": "Keep this four-pair cheat sheet visible during email drafting: apologize FOR, sorry FOR + -ing, complain ABOUT, ask FOR."
+      }
+    },
+    {
+      "day": 40,
+      "week": 6,
+      "dayOfWeek": 3,
+      "phase": 2,
+      "kind": "core",
+      "title": "Indirect Questions & Warm Intonation",
+      "summary": "Keep statement word order inside Do you know... and Could you tell me if..., drop did, and master polite rising contours.",
+      "objectives": [
+        "Use subject + verb statement order inside indirect questions",
+        "Add if or whether for yes/no indirect questions and drop do/does/did",
+        "Use a gentle rising intonation contour to make requests sound warm"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-indirect-question-order",
+        "p2-indirect-if-whether",
+        "p2-indirect-no-did",
+        "p2-polite-intonation"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w06d3-wu-1",
+            "broken": "Do you know where is the duty manager?",
+            "fixed": "Do you know where the duty manager is?",
+            "focus": "indirect question → subject + verb",
+            "lensId": "p2-indirect-question-order"
+          },
+          {
+            "id": "w06d3-wu-2",
+            "broken": "Could you tell me does this rate include breakfast?",
+            "fixed": "Could you tell me if this rate includes breakfast?",
+            "focus": "yes/no indirect → if/whether + statement",
+            "lensId": "p2-indirect-if-whether"
+          },
+          {
+            "id": "w06d3-wu-3",
+            "broken": "Can you tell me when did the ferry leave?",
+            "fixed": "Can you tell me when the ferry left?",
+            "focus": "drop did → main verb shows past tense",
+            "lensId": "p2-indirect-no-did"
+          }
+        ]
+      },
+      "reading": {
+        "title": "The Invisible Grammar of Hospitality",
+        "genre": "magazine",
+        "text": "At six in the morning in Copenhagen's Christianshavn harbor, ferries hum past brick warehouses while Astrid Holm opens the concierge desk at Hotel Nordlys. Over twelve years in luxury and boutique hospitality, Astrid has trained sixty front-desk associates. Her very first workshop is never about booking software—it is about phrasing and voice melody.\n\n\"Travelers arrive exhausted,\" Astrid explains over black filter coffee. \"When a tired guest hears a sharp direct question like 'Where is your passport?' or 'Why did your card fail?', they immediately feel interrogated. One small structural shift changes the entire temperature of the lobby.\"\n\nIn Astrid's training sessions, staff practice indirect questions until statement word order feels automatic. Instead of asking 'When does the airport train depart?', associates say, 'Could you tell me when the airport train departs?' Instead of 'Did your luggage arrive?', they ask, 'Could you let me know whether your luggage arrived safely?' Dropping do, does, and did inside indirect questions sounds smooth because English speakers expect subject-then-verb once a polite opener appears.\n\nVoice melody matters just as much as grammar. A flat, falling contour can turn even polite words into a cold demand. Astrid teaches new hires to lift their pitch gently near the end of requests—'Could you check the booking reference?'—and then let their voice settle softly when offering reassurance.\n\nShe tells trainees to listen closely whenever a conversation grows tense. \"Grammar opens the door politely,\" she says, \"and warm intonation invites the guest to step inside.\"",
+        "collocations": [
+          "concierge desk",
+          "voice melody",
+          "booking reference",
+          "feel interrogated",
+          "structural shift",
+          "offering reassurance"
+        ],
+        "pattern": {
+          "label": "Indirect questions (statement word order, no do/does/did)",
+          "examples": [
+            "Could you tell me when the airport train departs?",
+            "Could you let me know whether your luggage arrived safely?",
+            "Could you check the booking reference?"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w06d3-rq-1",
+            "prompt": "What is the topic of Astrid's very first workshop for new front-desk staff?",
+            "options": [
+              "Operating the hotel's reservation database",
+              "Polite phrasing and voice melody",
+              "Memorizing Copenhagen ferry timetables"
+            ],
+            "answerIndex": 1,
+            "explanation": "The article notes her very first workshop is about phrasing and voice melody, not booking software.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d3-rq-2",
+            "prompt": "Why does Astrid advise against sharp direct questions for tired travelers?",
+            "options": [
+              "Direct questions can make exhausted guests feel interrogated.",
+              "Direct questions take longer to pronounce.",
+              "Direct questions are grammatically wrong in British hotels."
+            ],
+            "answerIndex": 0,
+            "explanation": "Astrid says sharp direct questions like 'Why did your card fail?' make exhausted travelers feel interrogated.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d3-rq-3",
+            "prompt": "What happens to a polite sentence if the speaker uses a flat, heavy falling tone?",
+            "options": [
+              "It becomes easier for travelers to understand.",
+              "Even polite words can sound like a cold demand.",
+              "It automatically removes the need for 'please'."
+            ],
+            "answerIndex": 1,
+            "explanation": "Astrid warns that a flat, falling contour can turn polite wording into a cold demand.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d3-rq-4",
+            "prompt": "Which indirect question follows Astrid's grammar rule?",
+            "options": [
+              "Do you know where is the ferry terminal?",
+              "Could you tell me when did the courier arrive?",
+              "Do you know when the courier arrived?"
+            ],
+            "answerIndex": 2,
+            "explanation": "Indirect questions drop did and use statement word order: subject (the courier) + verb (arrived).",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Intonation Studio: Polite Rising-Falling Contours",
+        "explanation": "In English politeness, pitch carries half the meaning. Direct commands fall sharply (↘). Polite yes/no requests rise gently at the end (Could you check it? ↗), while helpful statements rise on the main idea and settle warmly down at the finish (I'd be happy to check ↗ that for you ↘). Never keep your pitch flat and heavy.",
+        "tool": "metronome",
+        "contrast": "intonation",
+        "words": [
+          {
+            "word": "apologize",
+            "ipa": "/əˈpɑːlədʒaɪz/",
+            "syllables": [
+              "a",
+              "pol",
+              "o",
+              "gize"
+            ],
+            "stress": "· ● · ·"
+          },
+          {
+            "word": "wondering",
+            "ipa": "/ˈwʌndərɪŋ/",
+            "syllables": [
+              "won",
+              "der",
+              "ing"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "hospitality",
+            "ipa": "/ˌhɑːspɪˈtæləti/",
+            "syllables": [
+              "hos",
+              "pi",
+              "tal",
+              "i",
+              "ty"
+            ],
+            "stress": "· · ● · ·"
+          },
+          {
+            "word": "replacement",
+            "ipa": "/rɪˈpleɪsmənt/",
+            "syllables": [
+              "re",
+              "place",
+              "ment"
+            ],
+            "stress": "· ● ·"
+          },
+          {
+            "word": "reference",
+            "ipa": "/ˈrefərəns/",
+            "syllables": [
+              "ref",
+              "er",
+              "ence"
+            ],
+            "stress": "● · ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w06d3-lab-1",
+            "prompt": "Which ending contour makes 'Could you check the order number?' sound friendliest?",
+            "options": [
+              "Gentle upward rise (↗)",
+              "Hard downward drop (↘)",
+              "Flat monotone"
+            ],
+            "answer": "Gentle upward rise (↗)",
+            "explanation": "Yes/no requests feel open and warm when the pitch lifts gently at the end."
+          },
+          {
+            "id": "w06d3-lab-2",
+            "prompt": "Choose the indirect question with correct word order.",
+            "options": [
+              "Do you know where the pickup counter is?",
+              "Do you know where is the pickup counter?"
+            ],
+            "answer": "Do you know where the pickup counter is?",
+            "explanation": "Statement word order follows Do you know: subject (the pickup counter) + verb (is)."
+          },
+          {
+            "id": "w06d3-lab-3",
+            "prompt": "Turn 'Did the payment go through?' into an indirect question.",
+            "options": [
+              "Could you tell me if the payment went through?",
+              "Could you tell me did the payment go through?"
+            ],
+            "answer": "Could you tell me if the payment went through?",
+            "explanation": "Add if/whether, drop did, and put the main verb in Past Simple (went)."
+          },
+          {
+            "id": "w06d3-lab-4",
+            "prompt": "Where does primary stress fall in 'apologize'?",
+            "options": [
+              "a-POL-o-gize (· ● · ·)",
+              "A-pol-o-gize (● · · ·)",
+              "a-pol-o-GIZE (· · · ●)"
+            ],
+            "answer": "a-POL-o-gize (· ● · ·)",
+            "explanation": "Stress the second syllable: a-POL-o-gize."
+          },
+          {
+            "id": "w06d3-lab-5",
+            "prompt": "Which word starts an indirect yes/no question politely?",
+            "options": [
+              "Could you tell me whether...",
+              "Tell me right now does..."
+            ],
+            "answer": "Could you tell me whether...",
+            "explanation": "Could you tell me if / whether... frames a yes/no question politely."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "prompt_radar",
+          "title": "Indirect Question Builder",
+          "items": [
+            {
+              "id": "w06d3-pr-01",
+              "question": "You need to ask politely: Where is the loading dock?",
+              "intent": "polite_request",
+              "signal": "ask politely",
+              "replyChunks": [
+                "Do you know",
+                "where the loading",
+                "dock is?"
+              ],
+              "distractorChunks": [
+                "where is the",
+                "loading dock?"
+              ]
+            },
+            {
+              "id": "w06d3-pr-02",
+              "question": "You want to check politely: Does the warranty cover glass parts?",
+              "intent": "polite_request",
+              "signal": "check politely",
+              "replyChunks": [
+                "Could you tell me",
+                "if the warranty",
+                "covers glass parts?"
+              ],
+              "distractorChunks": [
+                "does the warranty",
+                "cover glass parts?"
+              ]
+            },
+            {
+              "id": "w06d3-pr-03",
+              "question": "Ask the courier desk politely: When did parcel 409 leave Warsaw?",
+              "intent": "polite_request",
+              "signal": "Ask the courier",
+              "replyChunks": [
+                "Could you tell me",
+                "when parcel 409",
+                "left Warsaw?"
+              ],
+              "distractorChunks": [
+                "when did parcel",
+                "leave Warsaw?"
+              ]
+            },
+            {
+              "id": "w06d3-pr-04",
+              "question": "Ask the hotel concierge politely: Is breakfast included in this room rate?",
+              "intent": "polite_request",
+              "signal": "concierge politely",
+              "replyChunks": [
+                "Could you let me",
+                "know whether breakfast",
+                "is included?"
+              ],
+              "distractorChunks": [
+                "is breakfast",
+                "including?"
+              ]
+            },
+            {
+              "id": "w06d3-pr-05",
+              "question": "Ask your vendor manager politely: Why did the checkout payment fail?",
+              "intent": "polite_request",
+              "signal": "manager politely",
+              "replyChunks": [
+                "I'd like to know",
+                "why the checkout",
+                "payment failed."
+              ],
+              "distractorChunks": [
+                "why did the",
+                "payment fail?"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Voiced /dʒ/ vs Voiceless /tʃ/ Duel",
+          "items": [
+            {
+              "id": "w06d3-mp-01",
+              "contrast": "dj_ch",
+              "target": "batch",
+              "foil": "badge",
+              "targetIpa": "/bætʃ/",
+              "foilIpa": "/bædʒ/",
+              "sentence": "Please inspect the morning batch before loading the van."
+            },
+            {
+              "id": "w06d3-mp-02",
+              "contrast": "dj_ch",
+              "target": "badge",
+              "foil": "batch",
+              "targetIpa": "/bædʒ/",
+              "foilIpa": "/bætʃ/",
+              "sentence": "Every front-desk trainee wears a brass name badge."
+            },
+            {
+              "id": "w06d3-mp-03",
+              "contrast": "dj_ch",
+              "target": "jeep",
+              "foil": "cheap",
+              "targetIpa": "/dʒiːp/",
+              "foilIpa": "/tʃiːp/",
+              "sentence": "The mountain courier drives a sturdy green jeep."
+            },
+            {
+              "id": "w06d3-mp-04",
+              "contrast": "dj_ch",
+              "target": "ridge",
+              "foil": "rich",
+              "targetIpa": "/rɪdʒ/",
+              "foilIpa": "/rɪtʃ/",
+              "sentence": "A cool sea breeze blew over the stone harbor ridge."
+            },
+            {
+              "id": "w06d3-mp-05",
+              "contrast": "dj_ch",
+              "target": "joke",
+              "foil": "choke",
+              "targetIpa": "/dʒoʊk/",
+              "foilIpa": "/tʃoʊk/",
+              "sentence": "A light joke helped calm the nervous conference speaker."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "You are arriving late at a boutique hotel in Copenhagen. Write a 4-sentence email to the concierge using three indirect questions (where, if/whether, and when) with clean statement word order.",
+          "minSentences": 4,
+          "checklist": [
+            "At least one wh- indirect question (subject + verb)",
+            "At least one yes/no indirect question (if or whether)",
+            "Zero do/does/did inside the indirect clause",
+            "Polite greeting and closing"
+          ],
+          "model": "Dear Concierge Team, my flight lands in Copenhagen at ten tonight. Could you tell me whether the late check-in desk stays open past midnight? Do you know where the nearest airport train stop is from your entrance? Also, I'd like to know when breakfast starts tomorrow morning so I can plan my client call. Thank you very much for your help."
+        },
+        "speaking": {
+          "prompt": "Call a vendor support line for 45 seconds and ask three polite indirect questions about a delayed shipment (where it is, whether customs cleared it, and when it left the hub), using a gentle rising tone.",
+          "intent": "polite_request",
+          "seconds": 45,
+          "prep": {
+            "point": "Hello, I'm calling to check politely on order 409.",
+            "reason": "Our buyer has an event tomorrow and needs an exact update.",
+            "example": "Could you tell me where the parcel is right now, whether customs cleared it, and when it left the Warsaw hub?",
+            "pointAgain": "Thank you so much for looking into this for me."
+          },
+          "ideaSpark": [
+            "Where is...",
+            "Whether / If...",
+            "Warm rising tone"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-indirect-question-order",
+          "p2-indirect-if-whether",
+          "p2-indirect-no-did",
+          "p2-polite-intonation"
+        ],
+        "note": "Rewrite three blunt questions from your inbox today using 'Could you tell me...' and read them aloud with a soft lift at the end."
+      }
+    },
+    {
+      "day": 41,
+      "week": 6,
+      "dayOfWeek": 4,
+      "phase": 2,
+      "kind": "core",
+      "title": "Policy Modals & /dʒ/ vs /tʃ/ Clarity",
+      "summary": "Separate don't have to from mustn't, use had to for past obligations, and master /dʒ/ & /tʃ/ in change, manager, watch, and choose.",
+      "objectives": [
+        "Contrast don't have to (not required) with mustn't (forbidden)",
+        "Use modal + base verb (no to) and had to for past obligation",
+        "Articulate and spell /tʃ/ (watch, choose, change) and /dʒ/ (manager, change)"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p2-modal-base-verb",
+        "p2-dont-have-to-mustnt",
+        "p2-had-to-past",
+        "p2-g-before-e-dj",
+        "p2-tch-watch",
+        "p2-choose-double-o"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w06d4-wu-1",
+            "broken": "Sellers should to answer buyer messages within a day.",
+            "fixed": "Sellers should answer buyer messages within a day.",
+            "focus": "modal + base verb (no to)",
+            "lensId": "p2-modal-base-verb"
+          },
+          {
+            "id": "w06d4-wu-2",
+            "broken": "Buyers mustn't print a return label; the courier brings one.",
+            "fixed": "Buyers don't have to print a return label; the courier brings one.",
+            "focus": "not needed → don't have to (not mustn't)",
+            "lensId": "p2-dont-have-to-mustnt"
+          },
+          {
+            "id": "w06d4-wu-3",
+            "broken": "Last Tuesday we must close two drop-off lockers for repairs.",
+            "fixed": "Last Tuesday we had to close two drop-off lockers for repairs.",
+            "focus": "past of must → had to",
+            "lensId": "p2-had-to-past"
+          },
+          {
+            "id": "w06d4-wu-4",
+            "broken": "Shoppers whatch the status bar and chosse pickup lockers.",
+            "fixed": "Shoppers watch the status bar and choose pickup lockers.",
+            "focus": "watch (no h after w) · choose (double o)",
+            "lensId": "p2-choose-double-o"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Rewriting the Marketplace Returns Policy",
+        "genre": "report",
+        "text": "Internal Policy Brief — Singapore Marketplace Operations\nPrepared by: Wei-Lin Tan, Customer Experience Lead\n\nEarlier this spring, our support desk noticed an unexpected spike in return-related chat tickets. When we audited three hundred transcripts, the culprit was not slow shipping—it was our own confusing policy page. Last month, we had to rewrite the entire guide in plain, human English.\n\nOur old wording blurred what is optional with what is strictly forbidden. Customers thought they were breaking a rule whenever they lacked a home printer. Our updated handbook separates those boundaries clearly:\n\n1. What buyers do not need to do: You don't have to own a printer or keep the original outer sleeve. You can choose a QR drop-off code at any neighborhood convenience locker.\n2. What buyers must not do: You mustn't tape directly over the barcode, and you mustn't ship lithium batteries inside unpadded envelopes.\n3. What sellers should do: Merchants should inspect returned items within forty-eight hours and watch their resolution dashboard daily. When a customer asks to change a size, the manager should confirm stock availability before releasing a replacement voucher.\n\nThe early impact has been dramatic. Within three weeks of publishing the revised page, return-policy tickets fell by forty-six percent, and warehouse mis-scans dropped sharply. Clear modals save everyone time. When customers know instantly what they should do, what they don't have to worry about, and what they mustn't pack incorrectly, support teams spend less energy untangling panic and more energy solving genuine edge cases.",
+        "collocations": [
+          "chat tickets",
+          "convenience locker",
+          "resolution dashboard",
+          "replacement voucher",
+          "warehouse mis-scans",
+          "genuine edge cases"
+        ],
+        "pattern": {
+          "label": "Obligation & advice modals (don't have to, mustn't, should, had to)",
+          "examples": [
+            "Last month, we had to rewrite the entire guide",
+            "You don't have to own a printer",
+            "You mustn't tape directly over the barcode",
+            "Merchants should inspect returned items within forty-eight hours",
+            "the manager should confirm stock availability"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w06d4-rq-1",
+            "prompt": "What caused the spike in return-related support tickets this spring?",
+            "options": [
+              "Neighborhood lockers broke down across Singapore.",
+              "The company's own policy page was confusing and blurred optional vs forbidden steps.",
+              "Sellers stopped accepting size exchanges."
+            ],
+            "answerIndex": 1,
+            "explanation": "Auditing three hundred transcripts revealed that unclear policy wording—not shipping speed—caused the ticket spike.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d4-rq-2",
+            "prompt": "Under the new policy, what is optional for buyers?",
+            "options": [
+              "Protecting lithium batteries safely",
+              "Owning a printer or keeping the original outer sleeve",
+              "Keeping the barcode uncovered"
+            ],
+            "answerIndex": 1,
+            "explanation": "Buyers don't have to own a printer or keep the outer sleeve because they can choose a QR drop-off code.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d4-rq-3",
+            "prompt": "Which action is strictly forbidden by the updated policy?",
+            "options": [
+              "Choosing a neighborhood convenience locker",
+              "Taping directly over the barcode",
+              "Requesting a size change"
+            ],
+            "answerIndex": 1,
+            "explanation": "'You mustn't tape directly over the barcode' marks it as forbidden.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d4-rq-4",
+            "prompt": "What does 'You don't have to pay for return pickup' mean?",
+            "options": [
+              "Paying for pickup is illegal.",
+              "Paying for pickup is not necessary (it is free).",
+              "You paid for pickup yesterday."
+            ],
+            "answerIndex": 1,
+            "explanation": "Don't have to expresses zero obligation (not needed); mustn't expresses prohibition (not allowed).",
+            "skill": "vocabulary"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Acoustic Mirror: /tʃ/ (watch, choose) & /dʒ/ (manager, change)",
+        "explanation": "Both /tʃ/ and /dʒ/ start with the tongue tip blocking the ridge behind your top teeth, then releasing cleanly. For /tʃ/ (watch, choose, start of change), keep your throat quiet—pure breath. For /dʒ/ (manager, end of change, package), vibrate your vocal cords! Notice spelling maps: -tch after a short vowel (watch), double o in choose, and soft g before e (manager, change).",
+        "tool": "mouth_mirror",
+        "contrast": "dj_ch",
+        "words": [
+          {
+            "word": "change",
+            "ipa": "/tʃeɪndʒ/",
+            "syllables": [
+              "change"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "manager",
+            "ipa": "/ˈmænɪdʒər/",
+            "syllables": [
+              "man",
+              "a",
+              "ger"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "watch",
+            "ipa": "/wɑːtʃ/",
+            "syllables": [
+              "watch"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "choose",
+            "ipa": "/tʃuːz/",
+            "syllables": [
+              "choose"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "package",
+            "ipa": "/ˈpækɪdʒ/",
+            "syllables": [
+              "pack",
+              "age"
+            ],
+            "stress": "● ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w06d4-lab-1",
+            "prompt": "Which word starts with /tʃ/ and ends with /dʒ/?",
+            "options": [
+              "change",
+              "watch",
+              "manager"
+            ],
+            "answer": "change",
+            "explanation": "Change (/tʃeɪndʒ/) begins with voiceless /tʃ/ and closes with voiced /dʒ/."
+          },
+          {
+            "id": "w06d4-lab-2",
+            "prompt": "How does the letter 'g' sound in 'manager' and 'package'?",
+            "options": [
+              "Soft voiced /dʒ/",
+              "Hard /g/ like 'go'",
+              "Voiceless /tʃ/"
+            ],
+            "answer": "Soft voiced /dʒ/",
+            "explanation": "Before e, the letter g usually produces voiced /dʒ/."
+          },
+          {
+            "id": "w06d4-lab-3",
+            "prompt": "Which spelling is right for the long /uː/ verb meaning 'pick'?",
+            "options": [
+              "chosse",
+              "choose",
+              "chuse"
+            ],
+            "answer": "choose",
+            "explanation": "Choose takes double o for /uː/ and single s: choose /tʃuːz/."
+          },
+          {
+            "id": "w06d4-lab-4",
+            "prompt": "Which spelling has no h after w and ends in -tch?",
+            "options": [
+              "whatch",
+              "watch",
+              "wach"
+            ],
+            "answer": "watch",
+            "explanation": "Watch has no h after w, and short vowel + /tʃ/ takes -tch."
+          },
+          {
+            "id": "w06d4-lab-5",
+            "prompt": "Choose the right modal: Returns are free, so buyers ___ pay shipping.",
+            "options": [
+              "don't have to",
+              "mustn't",
+              "should to"
+            ],
+            "answer": "don't have to",
+            "explanation": "Not necessary → don't have to."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "spell_xray",
+          "title": "/dʒ/ & /tʃ/ Spelling X-Ray",
+          "items": [
+            {
+              "id": "w06d4-sx-01",
+              "word": "change",
+              "ipa": "/tʃeɪndʒ/",
+              "syllables": [
+                "change"
+              ],
+              "trickyLetters": "ch + a + -nge (no extra e)",
+              "commonError": "cheange",
+              "context": "Could we ___ the delivery window to Thursday afternoon?"
+            },
+            {
+              "id": "w06d4-sx-02",
+              "word": "manager",
+              "ipa": "/ˈmænɪdʒər/",
+              "syllables": [
+                "man",
+                "a",
+                "ger"
+              ],
+              "trickyLetters": "a (/æ/) + g before e (/dʒ/)",
+              "commonError": "menager",
+              "context": "The shift ___ approved the replacement voucher immediately."
+            },
+            {
+              "id": "w06d4-sx-03",
+              "word": "watch",
+              "ipa": "/wɑːtʃ/",
+              "syllables": [
+                "watch"
+              ],
+              "trickyLetters": "w (no h) + -tch",
+              "commonError": "whatch",
+              "context": "Sellers should ___ their resolution dashboard every morning."
+            },
+            {
+              "id": "w06d4-sx-04",
+              "word": "choose",
+              "ipa": "/tʃuːz/",
+              "syllables": [
+                "choose"
+              ],
+              "trickyLetters": "oo for /uː/ + single s",
+              "commonError": "chosse",
+              "context": "Customers can ___ a QR drop-off code at any locker."
+            },
+            {
+              "id": "w06d4-sx-05",
+              "word": "package",
+              "ipa": "/ˈpækɪdʒ/",
+              "syllables": [
+                "pack",
+                "age"
+              ],
+              "trickyLetters": "-ck + soft g before e",
+              "commonError": "pakage",
+              "context": "Please seal the return ___ without covering the barcode."
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Policy Modal Bridge",
+          "items": [
+            {
+              "id": "w06d4-pb-01",
+              "sentence": "Drop-off lockers scan QR codes, so you ___ print a paper label.",
+              "answer": "don't have to",
+              "options": [
+                "don't have to",
+                "mustn't",
+                "had to",
+                "should to"
+              ],
+              "explanation": "Printing is not necessary → don't have to."
+            },
+            {
+              "id": "w06d4-pb-02",
+              "sentence": "For flight safety, sellers ___ mail lithium batteries in plain envelopes.",
+              "answer": "mustn't",
+              "options": [
+                "mustn't",
+                "don't have to",
+                "haven't to",
+                "didn't must"
+              ],
+              "explanation": "Forbidden by safety rules → mustn't."
+            },
+            {
+              "id": "w06d4-pb-03",
+              "sentence": "Last Friday, our team ___ pause express shipping during the typhoon.",
+              "answer": "had to",
+              "options": [
+                "had to",
+                "must",
+                "musted",
+                "has to"
+              ],
+              "explanation": "Past obligation uses had to (must has no past form)."
+            },
+            {
+              "id": "w06d4-pb-04",
+              "sentence": "Every account lead ___ review open claims before noon.",
+              "answer": "should",
+              "options": [
+                "should",
+                "should to",
+                "must to",
+                "could to"
+              ],
+              "explanation": "Modals take the bare base verb with no to."
+            },
+            {
+              "id": "w06d4-pb-05",
+              "sentence": "You ___ keep the original gift ribbon; the inner box is enough.",
+              "answer": "don't have to",
+              "options": [
+                "don't have to",
+                "mustn't",
+                "cannot",
+                "shouldn't to"
+              ],
+              "explanation": "Optional, not forbidden → don't have to."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 4-sentence customer help card for a marketplace return locker explaining one thing buyers should do, one thing they don't have to do, one thing they mustn't do, and one past update your team had to make.",
+          "minSentences": 4,
+          "checklist": [
+            "should + base verb (no to)",
+            "don't have to (optional) vs mustn't (forbidden)",
+            "had to for a past obligation",
+            "Clean spelling of change, choose, watch, or manager"
+          ],
+          "model": "Last month, we had to upgrade our return lockers to speed up refunds. When you choose a locker drop-off, you don't have to print a shipping label because the scanner reads your phone code. However, you mustn't tape over the barcode or leave the locker door open. You should watch your app for the drop-off receipt within five minutes."
+        },
+        "speaking": {
+          "prompt": "Explain your team's return or customer-care guidelines in 60 seconds using should, don't have to, mustn't, and had to. Pronounce change, manager, watch, and choose clearly.",
+          "intent": "polite_request",
+          "seconds": 60,
+          "prep": {
+            "point": "Clear return rules make life easier for both buyers and sellers.",
+            "reason": "Most angry tickets start when people confuse optional steps with strict rules.",
+            "example": "Last month we had to simplify our guide: buyers don't have to print a label, they mustn't cover the barcode, and managers should watch claims daily.",
+            "pointAgain": "So simple modals prevent stress before it even starts."
+          },
+          "ideaSpark": [
+            "Don't have to",
+            "Mustn't",
+            "Should / Had to"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-dont-have-to-mustnt",
+          "p2-had-to-past",
+          "p2-modal-base-verb",
+          "p2-g-before-e-dj",
+          "p2-tch-watch",
+          "p2-choose-double-o"
+        ],
+        "note": "Read aloud: 'The manager watched buyers choose how to change their package.' Feel /tʃ/ (breath) vs /dʒ/ (voice)."
+      }
+    },
+    {
+      "day": 42,
+      "week": 6,
+      "dayOfWeek": 5,
+      "phase": 2,
+      "kind": "core",
+      "title": "Turning Complaints Into Trust",
+      "summary": "Combine indirect questions, softeners, and clear modals to resolve seller escalations calmly and decisively.",
+      "objectives": [
+        "Follow the Acknowledge → Clarify → Options ladder during escalations",
+        "Use indirect questions and I'm afraid... without sounding defensive",
+        "Handle a complete Seller Escalation roleplay in Marketplace Boss"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p2-im-afraid-softener",
+        "p2-dont-have-to-mustnt",
+        "p2-indirect-question-order",
+        "p2-complain-about",
+        "p2-apologize-for",
+        "p2-could-you-request"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w06d5-wu-1",
+            "broken": "Your fee refund is impossible right now.",
+            "fixed": "I'm afraid we can't refund the fee today, but we can credit next week's labels.",
+            "focus": "I'm afraid + alternative option",
+            "lensId": "p2-im-afraid-softener"
+          },
+          {
+            "id": "w06d5-wu-2",
+            "broken": "Could you tell me why was the listing paused?",
+            "fixed": "Could you tell me why the listing was paused?",
+            "focus": "indirect question → subject + verb",
+            "lensId": "p2-indirect-question-order"
+          },
+          {
+            "id": "w06d5-wu-3",
+            "broken": "The merchant complained on the sudden account pause.",
+            "fixed": "The merchant complained about the sudden account pause.",
+            "focus": "complain about (not on)",
+            "lensId": "p2-complain-about"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Turning Complaints into Long-Term Loyalty",
+        "genre": "interview",
+        "text": "Dev Patel coaches customer-experience teams across Melbourne's retail and digital marketplace sectors. After fifteen years resolving high-stakes vendor disputes, he believes an angry message is rarely the end of a partnership—it is a turning point.\n\nWhy do smart managers still escalate conflict by accident?\nBecause under pressure, people drop their softening language and start sounding like automated rulebooks. Writing 'You must wait seven days' or 'Your request is impossible' pours fuel on frustration. Even when the policy is firm, your phrasing should show that a real person is listening.\n\nWhat three-step framework do you teach your clients?\nAcknowledge, clarify, offer options. First, thank the merchant and apologize for the friction—even before fault is decided. Saying 'We apologize for the disruption to your weekend launch' costs nothing and lowers defenses immediately. Second, clarify facts with polite indirect questions: 'Could you let me know when the driver collected the cartons?' rather than 'Why didn't you upload the scan?' Third, whenever you deliver a limit, open with 'I'm afraid...' and immediately state what they don't have to worry about and what you can do today.\n\nDoes softer language ever make a manager look weak?\nQuite the opposite. Firm boundaries paired with calm diplomacy signal authority. Last quarter, a ceramics seller complained about a temporary listing pause after a regional courier strike. Instead of arguing, the account lead watched the tracking feed live, lifted the pause within two hours, and asked politely if the seller would mind adding an extra buffer day to holiday estimates. That seller stayed—and doubled their catalog before winter.",
+        "collocations": [
+          "high-stakes vendor disputes",
+          "softening language",
+          "automated rulebooks",
+          "lowers defenses",
+          "firm boundaries",
+          "extra buffer day"
+        ],
+        "pattern": {
+          "label": "Diplomatic escalation toolkit (Acknowledge → Clarify → Options)",
+          "examples": [
+            "We apologize for the disruption to your weekend launch",
+            "Could you let me know when the driver collected the cartons?",
+            "what they don't have to worry about",
+            "a ceramics seller complained about a temporary listing pause"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w06d5-rq-1",
+            "prompt": "Why does Dev say smart managers sometimes worsen a dispute accidentally?",
+            "options": [
+              "They offer too many credits right away.",
+              "Under pressure, they drop softening language and sound like rigid rulebooks.",
+              "They refuse to watch the live tracking feed."
+            ],
+            "answerIndex": 1,
+            "explanation": "Dev explains that under pressure managers drop softeners and sound like automated rulebooks.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d5-rq-2",
+            "prompt": "What is the second step in Dev's three-step framework?",
+            "options": [
+              "Clarify facts using polite indirect questions.",
+              "Close the account until the courier replies.",
+              "Send a copy of the legal contract."
+            ],
+            "answerIndex": 0,
+            "explanation": "Step 2 is clarifying facts with polite indirect questions such as 'Could you let me know when the driver collected the cartons?'",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d5-rq-3",
+            "prompt": "What happened after the account lead resolved the ceramics seller's pause calmly?",
+            "options": [
+              "The seller left the marketplace after the holiday rush.",
+              "The seller remained on the platform and doubled their catalog.",
+              "The courier strike ended the same afternoon."
+            ],
+            "answerIndex": 1,
+            "explanation": "Calm diplomacy kept the seller on the marketplace and they doubled their catalog before winter.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w06d5-rq-4",
+            "prompt": "According to Dev, what does combining firm boundaries with warm diplomacy communicate?",
+            "options": [
+              "Hesitation and weakness",
+              "Calm authority and professionalism",
+              "Willingness to ignore all company rules"
+            ],
+            "answerIndex": 1,
+            "explanation": "He states clearly that firm boundaries paired with calm diplomacy signal authority.",
+            "skill": "inference"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: Acknowledge → Clarify → Options",
+        "explanation": "Resolve tense conversations in three steps: (1) Acknowledge with apologize for or sorry for + -ing; (2) Clarify with an indirect question (Could you tell me when the driver arrived?); (3) State limits using I'm afraid... plus what the partner doesn't have to do and what you can arrange today.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w06d5-lab-1",
+            "prompt": "Step 1 (Acknowledge): We apologize ___ the unexpected pause on your storefront.",
+            "options": [
+              "for",
+              "about",
+              "on"
+            ],
+            "answer": "for",
+            "explanation": "Apologize for + issue."
+          },
+          {
+            "id": "w06d5-lab-2",
+            "prompt": "Step 2 (Clarify): Could you let me know when the courier ___ the cartons?",
+            "options": [
+              "collected",
+              "did collect",
+              "was collect"
+            ],
+            "answer": "collected",
+            "explanation": "Indirect questions drop did and use the past verb directly."
+          },
+          {
+            "id": "w06d5-lab-3",
+            "prompt": "Step 3 (Reassure): Because the strike wasn't your fault, you ___ pay a late penalty.",
+            "options": [
+              "don't have to",
+              "mustn't",
+              "had to"
+            ],
+            "answer": "don't have to",
+            "explanation": "Not required → don't have to."
+          },
+          {
+            "id": "w06d5-lab-4",
+            "prompt": "Step 3 (Soften a limit): ___ we can't backdate the holiday banner, but we can feature your store next Monday.",
+            "options": [
+              "I'm afraid",
+              "Impossible",
+              "You must accept"
+            ],
+            "answer": "I'm afraid",
+            "explanation": "Use I'm afraid before bad news, then pivot to a positive option."
+          },
+          {
+            "id": "w06d5-lab-5",
+            "prompt": "Step 3 (Polite ask): Would you mind ___ one buffer day to your December shipping estimate?",
+            "options": [
+              "adding",
+              "to add",
+              "add"
+            ],
+            "answer": "adding",
+            "explanation": "Would you mind + verb-ing."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Episode: Seller Escalation — The Paused Storefront",
+          "items": [
+            {
+              "id": "w06d5-mb-01",
+              "episode": "vendor_escalation",
+              "speaker": "Soraia, ceramics studio owner",
+              "line": "Why did your system freeze my whole store right before a holiday weekend?! I shipped every single box on time!",
+              "choices": [
+                {
+                  "text": "I completely understand why you're upset, Soraia, and we apologize for the shock. Could you tell me when the courier picked up those boxes?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Textbook Acknowledge + Clarify using a calm indirect question.",
+                  "best": true
+                },
+                {
+                  "text": "Calm down. Why didn't you check your scans? It's an automatic rule.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Telling an upset partner to calm down and blaming them escalates the fight."
+                },
+                {
+                  "text": "We apologize about the freeze. Could you tell me when did the courier pick up?",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Good tone, but two fossils: apologize FOR, and drop did (when the courier picked up)."
+                }
+              ]
+            },
+            {
+              "id": "w06d5-mb-02",
+              "episode": "vendor_escalation",
+              "speaker": "Soraia, ceramics studio owner",
+              "line": "The driver scanned all twenty boxes at my gate at two o'clock yesterday—here is my signed pickup sheet!",
+              "choices": [
+                {
+                  "text": "Thank you for sending that sheet so quickly. I can see the hub had a regional scan delay, so you don't have to worry about any penalty.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clear cause, warm validation, and accurate don't have to.",
+                  "best": true
+                },
+                {
+                  "text": "You mustn't worry about penalty, I fix now.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Use don't have to (not needed) rather than mustn't (forbidden)."
+                },
+                {
+                  "text": "You should to upload that sheet earlier next time.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Blaming the seller plus modal fossil (should + base verb, no to)."
+                }
+              ]
+            },
+            {
+              "id": "w06d5-mb-03",
+              "episode": "vendor_escalation",
+              "speaker": "Soraia, ceramics studio owner",
+              "line": "Can you put my storefront back online immediately and also give me the homepage banner free tonight?",
+              "choices": [
+                {
+                  "text": "I'm unlocking your storefront right now. I'm afraid tonight's homepage banner is already booked, but we can feature your mugs in Monday's newsletter at no cost.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Immediate action + I'm afraid softener + concrete alternative.",
+                  "best": true
+                },
+                {
+                  "text": "No, free banners are impossible. Just be happy your store is back.",
+                  "clarity": 1,
+                  "politeness": -2,
+                  "feedback": "Harsh refusal destroys the goodwill you just built."
+                },
+                {
+                  "text": "Yes, I promise everything free right now.",
+                  "clarity": -2,
+                  "politeness": 1,
+                  "feedback": "Promising an already-booked slot creates a second broken promise."
+                }
+              ]
+            },
+            {
+              "id": "w06d5-mb-04",
+              "episode": "vendor_escalation",
+              "speaker": "Soraia, ceramics studio owner",
+              "line": "Monday's newsletter actually sounds fair. How do we make sure a courier delay doesn't freeze my store again next week?",
+              "choices": [
+                {
+                  "text": "I've tagged your account for the regional hub alert. Would you mind adding one extra buffer day to your holiday delivery estimate until Friday?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Proactive fix plus polite Would you mind + -ing!",
+                  "best": true
+                },
+                {
+                  "text": "Would you mind to add one buffer day?",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Use Would you mind + adding (not to add)."
+                },
+                {
+                  "text": "Just add extra days yourself or it will freeze again.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Threatening tone undermines partnership."
+                }
+              ]
+            },
+            {
+              "id": "w06d5-mb-05",
+              "episode": "vendor_escalation",
+              "speaker": "Soraia, ceramics studio owner",
+              "line": "Done—I just updated the estimate. Thanks for actually picking up the phone and sorting this out.",
+              "choices": [
+                {
+                  "text": "My pleasure, Soraia. I'll email your Monday newsletter preview by noon tomorrow—have a great holiday weekend!",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clear follow-up timeline and warm close.",
+                  "best": true
+                },
+                {
+                  "text": "Okay, ticket closed.",
+                  "clarity": 0,
+                  "politeness": -1,
+                  "feedback": "Cold robotic sign-off."
+                },
+                {
+                  "text": "Wait, do you know where is your next invoice?",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Off-topic and indirect word order error (where your next invoice is)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Diplomacy Linker Towers",
+          "items": [
+            {
+              "id": "w06d5-ll-01",
+              "claim": "The courier missed the evening hub scan during a storm.",
+              "second": "We lifted the storefront pause and protected the seller's score.",
+              "relation": "result",
+              "answer": "therefore",
+              "options": [
+                "therefore",
+                "although",
+                "however"
+              ],
+              "combined": "The courier missed the evening hub scan during a storm; therefore, we lifted the storefront pause and protected the seller's score."
+            },
+            {
+              "id": "w06d5-ll-02",
+              "claim": "Tonight's homepage slot is already fully reserved.",
+              "second": "We can feature your ceramics collection in Monday's newsletter.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "therefore",
+                "as a result"
+              ],
+              "combined": "Tonight's homepage slot is already fully reserved; however, we can feature your ceramics collection in Monday's newsletter."
+            },
+            {
+              "id": "w06d5-ll-03",
+              "claim": "The seller sounded frustrated at the start of the call.",
+              "second": "Calm questions helped us settle the issue in ten minutes.",
+              "relation": "concession",
+              "answer": "although",
+              "options": [
+                "although",
+                "therefore",
+                "so"
+              ],
+              "combined": "Although the seller sounded frustrated at the start of the call, calm questions helped us settle the issue in ten minutes."
+            },
+            {
+              "id": "w06d5-ll-04",
+              "claim": "We rewrote our returns handbook in plain, human English.",
+              "second": "Confusion tickets dropped by forty-six percent within three weeks.",
+              "relation": "result",
+              "answer": "as a result",
+              "options": [
+                "as a result",
+                "although",
+                "however"
+              ],
+              "combined": "We rewrote our returns handbook in plain, human English; as a result, confusion tickets dropped by forty-six percent within three weeks."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence diplomatic resolution message to a seller whose storefront was paused after a courier scan delay. Follow Dev's Acknowledge → Clarify → Options ladder.",
+          "minSentences": 5,
+          "checklist": [
+            "Apologize for the disruption clearly",
+            "One indirect question (no do/does/did)",
+            "I'm afraid... + a positive alternative",
+            "don't have to or Would you mind + -ing"
+          ],
+          "model": "Dear Soraia, thank you for reaching out right away, and we apologize for the disruption to your holiday sales. Could you let me know when the driver collected the cartons so I can attach the timestamp to our hub report? Because the scan delay happened at the regional depot, you don't have to worry about any late-dispatch penalty. I'm afraid tonight's homepage banner is already booked, but we can feature your ceramic mugs in Monday's newsletter at no charge. Would you mind confirming your preferred product photo by four o'clock today?"
+        },
+        "speaking": {
+          "prompt": "Roleplay a 60-second Seller Escalation call: acknowledge the seller's frustration, ask one indirect clarifying question, soften one limit with 'I'm afraid...', and agree on the next step.",
+          "intent": "polite_request",
+          "seconds": 60,
+          "prep": {
+            "point": "We apologize for the sudden pause on your store today.",
+            "reason": "I'm checking the courier log right now so we can lift it cleanly.",
+            "example": "Could you tell me when the driver scanned the boxes? I'm afraid we can't change tonight's banner, but we can protect your score and feature you on Monday.",
+            "pointAgain": "Would you mind sending that pickup photo so I can close this immediately?"
+          },
+          "ideaSpark": [
+            "Acknowledge",
+            "Indirect clarify",
+            "I'm afraid + option"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-im-afraid-softener",
+          "p2-indirect-question-order",
+          "p2-dont-have-to-mustnt",
+          "p2-apologize-for"
+        ],
+        "note": "Check any tough email you send this week against the 3-step ladder: Acknowledge → Clarify → Options."
+      }
+    },
+    {
+      "day": 43,
+      "week": 6,
+      "dayOfWeek": 6,
+      "phase": 2,
+      "kind": "arena",
+      "title": "Week 6 Game Arena: Diplomacy & Hospitality Gauntlet",
+      "summary": "Master a six-scene Wrong Restaurant Order roleplay, hunt diplomacy fossils, and lock polite verb magnets.",
+      "objectives": [
+        "Complete all six scenes of the Wrong Restaurant Order episode with high politeness and clarity",
+        "Eliminate indirect-question, modal, and Q7 spelling fossils rapidly",
+        "Build a personal Diplomatic Resolution Playbook"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p2-could-you-request",
+        "p2-would-you-mind-ing",
+        "p2-indirect-question-order",
+        "p2-indirect-if-whether",
+        "p2-dont-have-to-mustnt",
+        "p2-change-spelling",
+        "p2-im-afraid-softener",
+        "p2-was-wondering-if"
+      ],
+      "warmup": {
+        "title": "Arena Warm-up",
+        "items": [
+          {
+            "id": "w06d6-wu-1",
+            "broken": "excuse me, do you know where is the restroom?",
+            "fixed": "Excuse me, do you know where the restroom is?",
+            "focus": "capital Excuse me · statement order",
+            "lensId": "p2-indirect-question-order"
+          },
+          {
+            "id": "w06d6-wu-2",
+            "broken": "Could you tell me does the set menu include coffee?",
+            "fixed": "Could you tell me if the set menu includes coffee?",
+            "focus": "if/whether + statement verb",
+            "lensId": "p2-indirect-if-whether"
+          },
+          {
+            "id": "w06d6-wu-3",
+            "broken": "Guests mustn't tip separately because service is already included.",
+            "fixed": "Guests don't have to tip separately because service is already included.",
+            "focus": "not needed → don't have to",
+            "lensId": "p2-dont-have-to-mustnt"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Arena Episode: Wrong Restaurant Order (Client Dinner)",
+          "items": [
+            {
+              "id": "w06d6-mb-01",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Nora, dining room host",
+              "line": "Welcome to Brasserie Sol! Do you have a reservation with us tonight?",
+              "choices": [
+                {
+                  "text": "Good evening! Yes, we booked a table for three under Kovács. Could you tell me if a quieter corner booth is available?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Polite greeting plus clean yes/no indirect question (if... is available).",
+                  "best": true
+                },
+                {
+                  "text": "Kovács. Give me a quiet table, not near door.",
+                  "clarity": 1,
+                  "politeness": -2,
+                  "feedback": "Abrupt command tone sets the wrong mood for a client dinner."
+                },
+                {
+                  "text": "Could you tell me is a corner booth available?",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Polite intent, but indirect yes/no questions need if/whether + statement order."
+                }
+              ]
+            },
+            {
+              "id": "w06d6-mb-02",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Hugo, head server",
+              "line": "Are you ready to order, or would you like a few more minutes with the menu?",
+              "choices": [
+                {
+                  "text": "We're ready, thank you. I'd like the grilled sea bass with seasonal greens, and could I have sparkling water for the table, please?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Smooth, natural ordering with I'd like and Could I have..., please.",
+                  "best": true
+                },
+                {
+                  "text": "I whant sea bass and water.",
+                  "clarity": 0,
+                  "politeness": -1,
+                  "feedback": "Too blunt (and watch out for the whant spelling fossil)."
+                },
+                {
+                  "text": "You should to bring sea bass and water fast.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Rude tone plus modal fossil (should + base verb, no to)."
+                }
+              ]
+            },
+            {
+              "id": "w06d6-mb-03",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Hugo, head server",
+              "line": "Here is your roasted duck breast with plum glaze. Enjoy your meal!",
+              "choices": [
+                {
+                  "text": "Excuse me, I think there's been a mix-up—I ordered the grilled sea bass. Could you change it, please?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Calm, specific, and completely fixes Q7!",
+                  "best": true
+                },
+                {
+                  "text": "excuse me it is not my order, can you cheange please",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Classic Q7 fossil: specify the dish, upgrade to Could you, and spell change cleanly."
+                },
+                {
+                  "text": "This is completely wrong! Call your manager right now!",
+                  "clarity": 1,
+                  "politeness": -2,
+                  "feedback": "Escalating loudly embarrasses your guests before giving the server a chance."
+                }
+              ]
+            },
+            {
+              "id": "w06d6-mb-04",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Hugo, head server",
+              "line": "I sincerely apologize for that mix-up—the runner grabbed the wrong plate. Would you like me to bring a warm bread basket while the chef grills your sea bass?",
+              "choices": [
+                {
+                  "text": "Yes, please, that would be lovely. Would you mind bringing my colleague's side salad now so she doesn't have to wait?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Thoughtful, warm, and spot-on Would you mind + -ing!",
+                  "best": true
+                },
+                {
+                  "text": "Would you mind to bring her salad now?",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Remember: Would you mind + bringing (not to bring)."
+                },
+                {
+                  "text": "No bread, just hurry up with the fish.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Snappy tone keeps tension high unnecessarily."
+                }
+              ]
+            },
+            {
+              "id": "w06d6-mb-05",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Hugo, head server",
+              "line": "Thank you for your patience—here is your grilled sea bass, fresh off the grill. May I offer anything else?",
+              "choices": [
+                {
+                  "text": "It looks wonderful, thank you. Could you tell me when the kitchen closes for dessert orders?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Graceful acknowledgement + clean indirect question.",
+                  "best": true
+                },
+                {
+                  "text": "Could you tell me when does the kitchen close?",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Drop 'does' inside indirect questions: when the kitchen closes."
+                },
+                {
+                  "text": "When closes kitchen?",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Broken word order and overly abrupt."
+                }
+              ]
+            },
+            {
+              "id": "w06d6-mb-06",
+              "episode": "wrong_restaurant_order",
+              "speaker": "Hugo, head server",
+              "line": "Here is your check, and our manager took the drinks off your bill as an apology.",
+              "choices": [
+                {
+                  "text": "That's very generous—thank you both for taking such good care of our table. Could you tell me if service is already included?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Gracious close + exact yes/no indirect question (if service is included).",
+                  "best": true
+                },
+                {
+                  "text": "Good. Do we must pay tip?",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Never combine 'do' with 'must'; ask whether service is included."
+                },
+                {
+                  "text": "I was wondering if you can also delete the starter?",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Pushing for extra free items after a generous gesture sounds impolite."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Diplomacy Conveyor Audit",
+          "items": [
+            {
+              "id": "w06d6-fh-01",
+              "sentence": "Do you know where is the returns drop-off locker?",
+              "fossil": "where is the returns drop-off locker",
+              "fix": "where the returns drop-off locker is",
+              "options": [
+                "where the returns drop-off locker is",
+                "where does the returns drop-off locker",
+                "where is located the returns locker"
+              ],
+              "explanation": "Use statement order (subject + verb) inside indirect questions.",
+              "lensId": "p2-indirect-question-order"
+            },
+            {
+              "id": "w06d6-fh-02",
+              "sentence": "Could you tell me when did the customer upload the photo?",
+              "fossil": "when did the customer upload",
+              "fix": "when the customer uploaded",
+              "options": [
+                "when the customer uploaded",
+                "when did the customer uploaded",
+                "when the customer did upload"
+              ],
+              "explanation": "Drop did inside indirect questions and put the main verb in Past Simple.",
+              "lensId": "p2-indirect-no-did"
+            },
+            {
+              "id": "w06d6-fh-03",
+              "sentence": "Every partner lead should to check escalated tickets before lunch.",
+              "fossil": "should to check",
+              "fix": "should check",
+              "options": [
+                "should check",
+                "should checking",
+                "should checked"
+              ],
+              "explanation": "Modals are followed directly by the base verb without to.",
+              "lensId": "p2-modal-base-verb"
+            },
+            {
+              "id": "w06d6-fh-04",
+              "sentence": "You mustn't bring a paper invoice; the digital code is enough.",
+              "fossil": "mustn't",
+              "fix": "don't have to",
+              "options": [
+                "don't have to",
+                "haven't to",
+                "didn't must"
+              ],
+              "explanation": "Not necessary → don't have to; mustn't means forbidden.",
+              "lensId": "p2-dont-have-to-mustnt"
+            },
+            {
+              "id": "w06d6-fh-05",
+              "sentence": "Yesterday afternoon we must call the airport customs desk twice.",
+              "fossil": "must call",
+              "fix": "had to call",
+              "options": [
+                "had to call",
+                "musted call",
+                "have to call"
+              ],
+              "explanation": "Use had to for past obligations.",
+              "lensId": "p2-had-to-past"
+            },
+            {
+              "id": "w06d6-fh-06",
+              "sentence": "We sincerely apologize about the slow reply during the holiday peak.",
+              "fossil": "apologize about",
+              "fix": "apologize for",
+              "options": [
+                "apologize for",
+                "apologize on",
+                "apologize of"
+              ],
+              "explanation": "Always apologize for a problem (and apologize to a person).",
+              "lensId": "p2-apologize-for"
+            }
+          ]
+        },
+        {
+          "gameId": "verb_magnet",
+          "title": "Polite Pattern Magnets",
+          "items": [
+            {
+              "id": "w06d6-vm-01",
+              "verb": "mind",
+              "magnet": "ing",
+              "sentence": "Would you mind ___ (forward) the courier receipt to our support desk?",
+              "answer": "forwarding",
+              "bonus": [
+                "Would",
+                "you",
+                "mind",
+                "forwarding",
+                "the",
+                "courier",
+                "receipt"
+              ]
+            },
+            {
+              "id": "w06d6-vm-02",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "Three hotel guests chose ___ (take) the harbor ferry instead of a taxi.",
+              "answer": "to take",
+              "bonus": [
+                "Three",
+                "guests",
+                "chose",
+                "to",
+                "take",
+                "the",
+                "harbor",
+                "ferry"
+              ]
+            },
+            {
+              "id": "w06d6-vm-03",
+              "verb": "avoid",
+              "magnet": "ing",
+              "sentence": "Experienced coaches avoid ___ (sound) defensive during vendor disputes.",
+              "answer": "sounding"
+            },
+            {
+              "id": "w06d6-vm-04",
+              "verb": "offer",
+              "magnet": "to",
+              "sentence": "The head waiter offered ___ (replace) the dish immediately.",
+              "answer": "to replace"
+            },
+            {
+              "id": "w06d6-vm-05",
+              "verb": "mind",
+              "magnet": "ing",
+              "sentence": "Would you mind ___ (double-check) whether the parcel includes foam inserts?",
+              "answer": "double-checking"
+            },
+            {
+              "id": "w06d6-vm-06",
+              "verb": "would like",
+              "magnet": "to",
+              "sentence": "I'd like ___ (thank) your concierge for helping us catch the train.",
+              "answer": "to thank"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence diplomatic message to a guest or client who received the wrong item in an online order. Apologize, ask one polite indirect question, clarify what they don't have to do, and offer a fast resolution.",
+          "minSentences": 5,
+          "checklist": [
+            "Apologize for the mix-up",
+            "One indirect question (statement word order)",
+            "don't have to for zero effort on their side",
+            "Could you or Would you mind + -ing"
+          ],
+          "model": "Dear Tomas, we sincerely apologize for sending the wrong ceramic pitcher in order #5510. Could you tell me whether the outer box arrived intact so we can update our packing team? You don't have to visit a post office or print a label—our courier will collect the wrong item at your door tomorrow. We have already reserved the matte stoneware pitcher you ordered and will dispatch it by express delivery today. Would you mind letting me know which two-hour pickup window suits you best?"
+        },
+        "speaking": {
+          "prompt": "Practice both Week 6 speaking tasks back-to-back (75 seconds): first resolve a wrong restaurant dish politely, then leave a 30-second diplomatic update for an upset marketplace vendor.",
+          "intent": "polite_request",
+          "seconds": 75,
+          "prep": {
+            "point": "Polite phrasing solves both dining mix-ups and workplace escalations calmly.",
+            "reason": "Soft openers and indirect questions keep the other person on your side.",
+            "example": "At a table I say, 'Excuse me, could you change this, please?' At work I say, 'We apologize for the pause—I'm afraid we can't change tonight's slot, but we can feature you Monday.'",
+            "pointAgain": "Warm clarity gets faster results than frustration every time."
+          },
+          "ideaSpark": [
+            "Excuse me",
+            "Indirect question",
+            "I'm afraid + option"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-could-you-request",
+          "p2-indirect-question-order",
+          "p2-dont-have-to-mustnt",
+          "p2-change-spelling"
+        ],
+        "note": "Replay any Marketplace Boss scene where your politeness score dipped below +2."
+      },
+      "miniProject": {
+        "title": "Diplomatic Resolution Playbook",
+        "brief": "Create a compact one-page cheat sheet of diplomatic English templates you can actually reuse in restaurants, hotels, and workplace escalations.",
+        "steps": [
+          "Write two Q7-proof restaurant lines using Excuse me, Could you change..., and Would you mind + -ing.",
+          "Convert three blunt workplace questions into indirect questions (where..., if/whether..., when...).",
+          "Draft one 'I'm afraid...' refusal paired with a constructive alternative and one 'don't have to' reassurance.",
+          "Read the full playbook aloud, lifting your pitch gently at the end of every polite request."
+        ]
+      }
+    },
+    {
+      "day": 44,
+      "week": 6,
+      "dayOfWeek": 7,
+      "phase": 2,
+      "kind": "boss",
+      "title": "Week 6 Checkpoint: Polite Diplomacy & Customer Care",
+      "summary": "Lead a six-scene high-stakes Seller Escalation Boss episode and clear the 10-question Week 6 checkpoint.",
+      "objectives": [
+        "Resolve a six-scene vendor escalation with maximum clarity and diplomacy",
+        "Pass the Week 6 checkpoint at 75% or higher",
+        "Deliver your final Wrong Restaurant Order / Seller Escalation speaking and diplomatic message"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p2-could-you-request",
+        "p2-would-you-mind-ing",
+        "p2-indirect-question-order",
+        "p2-indirect-no-did",
+        "p2-dont-have-to-mustnt",
+        "p2-im-afraid-softener",
+        "p2-polite-intonation",
+        "p2-change-spelling"
+      ],
+      "warmup": {
+        "title": "Checkpoint Warm-up",
+        "items": [
+          {
+            "id": "w06d7-wu-1",
+            "broken": "excuse me, can you cheange my side salad please",
+            "fixed": "Excuse me, could you change my side salad, please?",
+            "focus": "Q7 clean repair",
+            "lensId": "p2-could-you-request"
+          },
+          {
+            "id": "w06d7-wu-2",
+            "broken": "Could you tell me why did the invoice show two charges?",
+            "fixed": "Could you tell me why the invoice showed two charges?",
+            "focus": "no did in indirect questions",
+            "lensId": "p2-indirect-no-did"
+          },
+          {
+            "id": "w06d7-wu-3",
+            "broken": "I want to ask a partial refund on the shipping fee.",
+            "fixed": "I was wondering if you could arrange a partial refund for the shipping fee.",
+            "focus": "I was wondering if you could · ask for",
+            "lensId": "p2-was-wondering-if"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Boss Episode: High-Stakes Vendor Escalation",
+          "items": [
+            {
+              "id": "w06d7-mb-01",
+              "episode": "vendor_escalation",
+              "speaker": "Henrik, Nordic Lighting founder",
+              "line": "Customs held our entire autumn pallet at the border, and your automated email just warned us about a late-shipment penalty! Are you serious?",
+              "choices": [
+                {
+                  "text": "I'm really sorry for that automated warning, Henrik—we apologize for the stress. Could you tell me when the customs broker received your forms?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Immediate empathy + apologize for + smooth indirect question without did.",
+                  "best": true
+                },
+                {
+                  "text": "Yes, we are serious. Why did you send forms late?",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Combative interrogation escalates a VIP account crisis."
+                },
+                {
+                  "text": "We apologize about the warning. Could you tell me when did the broker receive forms?",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Fix both fossils: apologize FOR, and when the broker received (no did)."
+                }
+              ]
+            },
+            {
+              "id": "w06d7-mb-02",
+              "episode": "vendor_escalation",
+              "speaker": "Henrik, Nordic Lighting founder",
+              "line": "We emailed the commercial invoice on Monday morning! Do I have to pay this penalty even though border inspection caused the delay?",
+              "choices": [
+                {
+                  "text": "Not at all—you don't have to pay any penalty once we log the customs hold notice on your account.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clear, reassuring, and exact use of don't have to.",
+                  "best": true
+                },
+                {
+                  "text": "You mustn't pay penalty, don't stress.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Don't have to = not necessary; mustn't = forbidden."
+                },
+                {
+                  "text": "You had to tell us on Monday so we could help.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Sounds accusatory instead of solving the issue."
+                }
+              ]
+            },
+            {
+              "id": "w06d7-mb-03",
+              "episode": "vendor_escalation",
+              "speaker": "Henrik, Nordic Lighting founder",
+              "line": "Good. Can you also waive our entire October commission because our customers had to wait three days?",
+              "choices": [
+                {
+                  "text": "I'm afraid we can't waive the full monthly commission, but we can refund the express-shipping surcharge on every delayed lamp order.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Firm boundary softened with I'm afraid + meaningful alternative.",
+                  "best": true
+                },
+                {
+                  "text": "Your request is completely impossible under contract section four.",
+                  "clarity": 1,
+                  "politeness": -2,
+                  "feedback": "Cold rulebook refusal alienates a flagship vendor."
+                },
+                {
+                  "text": "Sure, I'll cancel all October fees without asking finance.",
+                  "clarity": -2,
+                  "politeness": 1,
+                  "feedback": "Over-promising outside policy creates bigger trouble later."
+                }
+              ]
+            },
+            {
+              "id": "w06d7-mb-04",
+              "episode": "vendor_escalation",
+              "speaker": "Henrik, Nordic Lighting founder",
+              "line": "Covering the express surcharge helps a lot. Wait—what should we tell the twenty buyers who already complained about tracking?",
+              "choices": [
+                {
+                  "text": "I was wondering if you could approve a short joint message today—we'll apologize for the border delay and confirm their new Friday delivery window.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Collaborative phrasing (I was wondering if you could) + clear plan.",
+                  "best": true
+                },
+                {
+                  "text": "You should to write every buyer tonight yourself.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Unsupportive tone plus modal fossil (should + base verb)."
+                },
+                {
+                  "text": "Tell them not to complain on border delays.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Dismissive of customers and wrong preposition (complain about)."
+                }
+              ]
+            },
+            {
+              "id": "w06d7-mb-05",
+              "episode": "vendor_escalation",
+              "speaker": "Henrik, Nordic Lighting founder",
+              "line": "Yes, a joint message is smart. Is there anything our warehouse team must avoid doing on the next cross-border pallet?",
+              "choices": [
+                {
+                  "text": "Your boxes looked great! Just one detail: packers mustn't seal the commercial invoice inside the pallet—they should attach it in the outside pouch.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Praise first, then exact contrast of mustn't (forbidden) and should (advice).",
+                  "best": true
+                },
+                {
+                  "text": "They don't have to put the invoice inside because customs hates it.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Too weak—if sealing it inside breaks customs rules, use mustn't."
+                },
+                {
+                  "text": "Watch out and stop making mistakes with paperwork.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Scolding tone with zero actionable advice."
+                }
+              ]
+            },
+            {
+              "id": "w06d7-mb-06",
+              "episode": "vendor_escalation",
+              "speaker": "Henrik, Nordic Lighting founder",
+              "line": "Got it—outside pouch every time. Would you send me that joint buyer message and the credit summary before four?",
+              "choices": [
+                {
+                  "text": "Absolutely, Henrik. I'll send both by three-thirty, and would you mind replying with one quick thumbs-up once you've checked the wording?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Reliable deadline + smooth Would you mind + -ing!",
+                  "best": true
+                },
+                {
+                  "text": "Would you mind to reply fast when I send it?",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Use Would you mind + replying (verb-ing)."
+                },
+                {
+                  "text": "Maybe later today if I have time.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Vague commitment erodes trust after a sensitive call."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Boss Gate: Diplomacy & Modals Check",
+          "items": [
+            {
+              "id": "w06d7-fh-01",
+              "sentence": "Would you mind to review the revised buyer apology before three?",
+              "fossil": "to review",
+              "fix": "reviewing",
+              "options": [
+                "reviewing",
+                "review",
+                "reviewed"
+              ],
+              "explanation": "Would you mind is always followed by verb-ing.",
+              "lensId": "p2-would-you-mind-ing"
+            },
+            {
+              "id": "w06d7-fh-02",
+              "sentence": "Could you tell me does this courier deliver on Saturdays?",
+              "fossil": "does this courier deliver",
+              "fix": "if this courier delivers",
+              "options": [
+                "if this courier delivers",
+                "if does this courier deliver",
+                "whether this courier deliver"
+              ],
+              "explanation": "Yes/no indirect questions use if/whether + statement verb.",
+              "lensId": "p2-indirect-if-whether"
+            },
+            {
+              "id": "w06d7-fh-03",
+              "sentence": "The buyer asked a full refund after the parcel arrived wet.",
+              "fossil": "asked a full refund",
+              "fix": "asked for a full refund",
+              "options": [
+                "asked for a full refund",
+                "asked about a full refund",
+                "asked to a full refund"
+              ],
+              "explanation": "Use ask for + the item requested.",
+              "lensId": "p2-ask-for"
+            },
+            {
+              "id": "w06d7-fh-04",
+              "sentence": "Our regional menager approved the goodwill shipping credit.",
+              "fossil": "menager",
+              "fix": "manager",
+              "options": [
+                "manager",
+                "maneger",
+                "manadger"
+              ],
+              "explanation": "Manager starts with open /æ/ spelled a, and g before e sounds /dʒ/.",
+              "lensId": "p2-g-before-e-dj"
+            },
+            {
+              "id": "w06d7-fh-05",
+              "sentence": "Sorry for wait—the customs broker just emailed the clearance code.",
+              "fossil": "Sorry for wait",
+              "fix": "Sorry for keeping you waiting",
+              "options": [
+                "Sorry for keeping you waiting",
+                "Sorry for to wait",
+                "Sorry about wait"
+              ],
+              "explanation": "After for, use a noun or an -ing phrase: Sorry for keeping you waiting.",
+              "lensId": "p2-sorry-for-ing"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Final Week 6 Writing: Write a 6-sentence Diplomatic Resolution Message to Henrik (Nordic Lighting) confirming that the penalty is waived, explaining what you cannot waive using I'm afraid..., offering the shipping surcharge credit, and asking politely for sign-off on the buyer note.",
+          "minSentences": 6,
+          "checklist": [
+            "Apologize for the automated warning clearly",
+            "Uses don't have to and mustn't accurately",
+            "Softens the commission boundary with I'm afraid...",
+            "Includes one indirect question or Would you mind + -ing",
+            "Zero spelling fossils (change, manager, watch, choose)"
+          ],
+          "model": "Dear Henrik, thank you for speaking with me this afternoon, and we apologize for the stress caused by the automated warning email. I have logged the customs notice on your account, so you don't have to pay any late-shipment penalty. I'm afraid we cannot waive October's full platform commission, but we are refunding the express-shipping surcharge on all twenty delayed orders today. For future cross-border pallets, packers mustn't seal the commercial invoice inside the wrap because customs inspectors need the outside pouch. I have drafted a brief joint apology for the affected buyers and attached it below. Would you mind checking the wording and letting me know if you want to change anything before four o'clock?"
+        },
+        "speaking": {
+          "prompt": "Final Week 6 Speaking: Complete a 90-second diplomacy showcase—first handle a Wrong Restaurant Order cleanly (fixing Q7), then de-escalate a Seller Escalation with I'm afraid..., an indirect question, and warm rising intonation.",
+          "intent": "polite_request",
+          "seconds": 90,
+          "prep": {
+            "point": "Calm wording turns tense moments into smooth resolutions.",
+            "reason": "Direct commands trigger defensiveness, while polite requests invite cooperation.",
+            "example": "In a restaurant I say, 'Excuse me, this isn't what I ordered—could you change it, please?' On a vendor call I say, 'We apologize for the warning. Could you tell me when the courier scanned the boxes? I'm afraid we can't waive the monthly fee, but you don't have to pay any penalty.'",
+            "pointAgain": "Warm diplomacy protects both relationships and clear standards."
+          },
+          "ideaSpark": [
+            "Wrong dish fix",
+            "Indirect question",
+            "I'm afraid + credit"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-could-you-request",
+          "p2-indirect-question-order",
+          "p2-dont-have-to-mustnt",
+          "p2-im-afraid-softener",
+          "p2-polite-intonation"
+        ],
+        "note": "Move any missed Week 6 items into your Review Deck before starting Week 7 comparisons and KPIs."
+      },
+      "checkpoint": {
+        "title": "Week 6 Checkpoint",
+        "passScore": 75,
+        "questions": [
+          {
+            "id": "w06d7-cp-1",
+            "prompt": "Which sentence cleanly repairs Q7 ('excuse me it is not my order, can you cheange please')?",
+            "options": [
+              "Excuse me, this isn't what I ordered. Could you change it, please?",
+              "Excuse me, not my order, cheange it right now.",
+              "excuse me could you to change my plate?"
+            ],
+            "answerIndex": 0,
+            "explanation": "Capital Excuse me, clear statement, polite Could you + change (no extra e) + please.",
+            "skill": "pragmatics"
+          },
+          {
+            "id": "w06d7-cp-2",
+            "prompt": "Would you mind ___ the pickup time with the courier?",
+            "options": [
+              "confirming",
+              "to confirm",
+              "confirm"
+            ],
+            "answerIndex": 0,
+            "explanation": "Would you mind is always followed by verb + -ing.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w06d7-cp-3",
+            "prompt": "Choose the grammatically correct indirect question.",
+            "options": [
+              "Do you know where is the concierge desk?",
+              "Do you know where the concierge desk is?",
+              "Do you know where does the concierge desk sit?"
+            ],
+            "answerIndex": 1,
+            "explanation": "Indirect questions keep statement order: subject (the concierge desk) + verb (is).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w06d7-cp-4",
+            "prompt": "Convert 'When did the parcel leave?' into a polite indirect question.",
+            "options": [
+              "Could you tell me when did the parcel leave?",
+              "Could you tell me when the parcel left?",
+              "Could you tell me if did the parcel left?"
+            ],
+            "answerIndex": 1,
+            "explanation": "Drop did inside indirect questions and put the verb in Past Simple (left).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w06d7-cp-5",
+            "prompt": "Which sentence correctly expresses that something is NOT necessary (optional)?",
+            "options": [
+              "You mustn't print a return label; QR drop-off is free.",
+              "You don't have to print a return label; QR drop-off is free.",
+              "You shouldn't to print a return label."
+            ],
+            "answerIndex": 1,
+            "explanation": "Don't have to means optional/not needed; mustn't means forbidden.",
+            "skill": "vocabulary"
+          },
+          {
+            "id": "w06d7-cp-6",
+            "prompt": "Last week we ___ update our return handbook because tickets spiked.",
+            "options": [
+              "must",
+              "had to",
+              "musted"
+            ],
+            "answerIndex": 1,
+            "explanation": "Past obligation uses had to.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w06d7-cp-7",
+            "prompt": "Choose the sentence with accurate customer-care prepositions.",
+            "options": [
+              "We apologize about the delay after two buyers complained on the box.",
+              "We apologize for the delay after two buyers complained about the box.",
+              "We apologize for the delay after two buyers asked a refund."
+            ],
+            "answerIndex": 1,
+            "explanation": "Apologize FOR a delay; complain ABOUT a box; ask FOR a refund.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w06d7-cp-8",
+            "prompt": "Which group of words is spelled 100% accurately?",
+            "options": [
+              "change, manager, watch, choose",
+              "cheange, manager, watch, chosse",
+              "change, menager, whatch, choose"
+            ],
+            "answerIndex": 0,
+            "explanation": "change, manager, watch, choose.",
+            "skill": "spelling"
+          },
+          {
+            "id": "w06d7-cp-9",
+            "prompt": "Which sound closes the word 'change' and appears in the middle of 'manager'?",
+            "options": [
+              "Voiced /dʒ/",
+              "Hard /g/",
+              "Voiceless /tʃ/"
+            ],
+            "answerIndex": 0,
+            "explanation": "Both -nge in change (/tʃeɪndʒ/) and g before e in manager (/ˈmænɪdʒər/) sound /dʒ/.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w06d7-cp-10",
+            "prompt": "A seller demands a refund you cannot grant. Which opening is most diplomatic?",
+            "options": [
+              "That's impossible; read the rules.",
+              "I'm afraid we can't waive that fee, but we can offer a shipping credit today.",
+              "No way, you must pay full commission."
+            ],
+            "answerIndex": 1,
+            "explanation": "Soften refusals with I'm afraid... and immediately offer a workable alternative.",
+            "skill": "pragmatics"
+          }
+        ]
+      }
+    }
+  ]
+}

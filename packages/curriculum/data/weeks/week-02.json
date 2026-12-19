@@ -1,0 +1,2730 @@
+{
+  "week": 2,
+  "phase": 1,
+  "theme": "Passions, Habits & Verb Patterns",
+  "grammarFocus": "Gerunds vs Infinitives I: like/enjoy/love/mind/finish + -ing vs want/plan/choose/decide/need/would like + to V; countable vs uncountable nouns (advice, nature, information, much/many)",
+  "pronunciationFocus": "/w/ vs /v/ (want, watch, work vs value, visit, vendor); wh- question words vs w- verbs (w̶h̶atch → watch, w̶h̶ant → want); double-o /uː/ in choose",
+  "outputDeliverable": "Speak: 60s Free-Time & Book Pitch (PREP). Write: Weekend spotlight post",
+  "featuredGame": "verb_magnet",
+  "days": [
+    {
+      "day": 8,
+      "week": 2,
+      "dayOfWeek": 1,
+      "phase": 1,
+      "kind": "core",
+      "title": "Green Magnets: Activities You Enjoy",
+      "summary": "Pair like, enjoy, love, mind and finish with verb-ing to describe hobbies naturally and eliminate 'like read'.",
+      "objectives": [
+        "Use like, enjoy, love and don't mind with verb-ing",
+        "Use finish, keep and avoid with verb-ing",
+        "Say 'in my free time' and 'on weekends' accurately"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-like-ing",
+        "p1-enjoy-ing",
+        "p1-mind-ing",
+        "p1-finish-ing",
+        "p1-in-free-time"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w02d1-wu-1",
+            "broken": "In my free time I like read history books.",
+            "fixed": "In my free time I like reading history books.",
+            "focus": "like + verb-ing",
+            "lensId": "p1-like-ing"
+          },
+          {
+            "id": "w02d1-wu-2",
+            "broken": "I enjoy to brew espresso for my friends on Sunday.",
+            "fixed": "I enjoy brewing espresso for my friends on Sunday.",
+            "focus": "enjoy + verb-ing (never to)",
+            "lensId": "p1-enjoy-ing"
+          },
+          {
+            "id": "w02d1-wu-3",
+            "broken": "On my free time I sketch old stone bridges.",
+            "fixed": "In my free time I sketch old stone bridges.",
+            "focus": "in my free time",
+            "lensId": "p1-in-free-time"
+          },
+          {
+            "id": "w02d1-wu-4",
+            "broken": "She finished to edit the podcast before dinner.",
+            "fixed": "She finished editing the podcast before dinner.",
+            "focus": "finish + verb-ing",
+            "lensId": "p1-finish-ing"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Sunday Pages at a Specialty Roastery",
+        "genre": "blog",
+        "text": "Every Sunday morning at nine, Tornike unlocks the oak door of Shavi Bean, a tiny specialty roastery tucked behind a courtyard in Tbilisi. Most cafés play loud pop music on weekends, yet Shavi Bean keeps a quiet room for adults who love reading without phone alerts.\n\nTornike roasts single-origin beans from Ethiopia and Colombia on Thursdays. By Sunday, the cellar smells of dark cocoa, cedar and toasted hazelnuts. Around ten o'clock, twelve regulars arrive with paperbacks, notebooks and linen tote bags. Some are urban architects; others are translators, chemists or small-shop owners. Nobody talks about office deadlines. Instead, they spend two calm hours reading essays, history books or short fiction.\n\n“I enjoy hosting silent reading sessions,” Tornike says while pouring filter coffee into ceramic mugs. “During the week, everybody keeps scrolling through endless notifications. Here, people avoid checking their screens until noon.”\n\nAt eleven-thirty, Tornike rings a brass bell and sets out warm walnut scones. That is the signal to share one paragraph from whatever chapter caught your eye. Nino, a botanical illustrator, says she does not mind waking up early on rainy Sundays because the circle gives her fresh focus for the whole week. Once everyone finishes tasting the seasonal roast, two members swap paperbacks before heading into the chilly courtyard.\n\nIn his own free time, Tornike enjoys hiking along steep river canyons and testing new fresh recipes. “Good coffee and good books share one rule,” he smiles. “Never rush the steep.”",
+        "collocations": [
+          "specialty roastery",
+          "filter coffee",
+          "silent reading sessions",
+          "fresh focus",
+          "paperbacks"
+        ],
+        "pattern": {
+          "label": "Green Magnet verbs + verb-ing",
+          "examples": [
+            "who love reading",
+            "I enjoy hosting",
+            "keeps scrolling",
+            "avoid checking",
+            "not mind waking up",
+            "finishes tasting",
+            "enjoys hiking"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w02d1-rq-1",
+            "prompt": "What makes Shavi Bean different from most cafés on Sunday mornings?",
+            "options": [
+              "It stays closed until noon.",
+              "It keeps a quiet room for reading without phone alerts.",
+              "It plays live jazz during breakfast."
+            ],
+            "answerIndex": 1,
+            "explanation": "The first paragraph notes that Shavi Bean keeps a quiet room for adults who love reading without phone alerts.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d1-rq-2",
+            "prompt": "What happens when Tornike rings the brass bell at eleven-thirty?",
+            "options": [
+              "Regulars share one interesting paragraph and have scones.",
+              "The roastery starts roasting Colombian beans.",
+              "Members leave immediately to go hiking."
+            ],
+            "answerIndex": 0,
+            "explanation": "The bell signals walnut scones and sharing one paragraph from each person's book.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d1-rq-3",
+            "prompt": "Why does Nino attend even on rainy Sundays?",
+            "options": [
+              "She lives directly above the roastery.",
+              "She needs to sell her botanical drawings there.",
+              "The calm morning circle gives her fresh focus for the week."
+            ],
+            "answerIndex": 2,
+            "explanation": "Nino says she does not mind waking up early because the circle gives her fresh focus.",
+            "skill": "inference"
+          },
+          {
+            "id": "w02d1-rq-4",
+            "prompt": "Which sentence follows the same Green Magnet pattern as the text?",
+            "options": [
+              "Regulars avoid to check their phones.",
+              "Regulars enjoy swapping paperbacks before leaving.",
+              "Regulars finish to taste the seasonal roast."
+            ],
+            "answerIndex": 1,
+            "explanation": "Avoid, enjoy and finish all pull a verb-ing form, never to + verb.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "The Green Magnet: Verbs That Pull -ing",
+        "explanation": "Think of verbs like enjoy, mind, finish, keep and avoid as green magnets: they always pull a verb-ing noun form (gerund) after them. Like and love also take verb-ing when you talk about hobbies and everyday pleasures. Never say 'enjoy to cook' or 'like read'.",
+        "tool": "magnet",
+        "items": [
+          {
+            "id": "w02d1-lab-1",
+            "prompt": "After work, I really enjoy ___ dinner from scratch.",
+            "options": [
+              "cooking",
+              "to cook",
+              "cook"
+            ],
+            "answer": "cooking",
+            "explanation": "Enjoy is a strict Green Magnet: enjoy + verb-ing."
+          },
+          {
+            "id": "w02d1-lab-2",
+            "prompt": "Do you mind ___ the warehouse keys with security?",
+            "options": [
+              "to leave",
+              "leaving",
+              "leave"
+            ],
+            "answer": "leaving",
+            "explanation": "Mind always takes verb-ing: mind leaving."
+          },
+          {
+            "id": "w02d1-lab-3",
+            "prompt": "I try to avoid ___ work messages after nine at night.",
+            "options": [
+              "checking",
+              "check",
+              "to check"
+            ],
+            "answer": "checking",
+            "explanation": "Avoid pulls verb-ing: avoid checking."
+          },
+          {
+            "id": "w02d1-lab-4",
+            "prompt": "Once you finish ___ the slides, send them to the studio.",
+            "options": [
+              "to review",
+              "review",
+              "reviewing"
+            ],
+            "answer": "reviewing",
+            "explanation": "Finish is followed by verb-ing: finish reviewing."
+          },
+          {
+            "id": "w02d1-lab-5",
+            "prompt": "If a seller keeps ___ late, our support team calls them.",
+            "options": [
+              "shipping",
+              "ship",
+              "to ship"
+            ],
+            "answer": "shipping",
+            "explanation": "Keep + verb-ing shows a repeated action."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "verb_magnet",
+          "title": "Green Magnet Sorter",
+          "items": [
+            {
+              "id": "w02d1-vm-01",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "Tornike enjoys ___ (roast) small batches of coffee on Thursdays.",
+              "answer": "roasting",
+              "bonus": [
+                "Tornike",
+                "enjoys",
+                "roasting",
+                "coffee",
+                "on",
+                "Thursdays"
+              ]
+            },
+            {
+              "id": "w02d1-vm-02",
+              "verb": "like",
+              "magnet": "ing",
+              "sentence": "In my free time I like ___ (read) biographies of architects.",
+              "answer": "reading",
+              "bonus": [
+                "In",
+                "my",
+                "free",
+                "time",
+                "I",
+                "like",
+                "reading",
+                "biographies"
+              ]
+            },
+            {
+              "id": "w02d1-vm-03",
+              "verb": "mind",
+              "magnet": "ing",
+              "sentence": "Nino does not mind ___ (wake) up early on rainy Sundays.",
+              "answer": "waking",
+              "bonus": [
+                "Nino",
+                "does",
+                "not",
+                "mind",
+                "waking",
+                "up",
+                "early"
+              ]
+            },
+            {
+              "id": "w02d1-vm-04",
+              "verb": "finish",
+              "magnet": "ing",
+              "sentence": "We finished ___ (pack) the ceramic samples before five.",
+              "answer": "packing",
+              "bonus": [
+                "We",
+                "finished",
+                "packing",
+                "the",
+                "samples",
+                "before",
+                "five"
+              ]
+            },
+            {
+              "id": "w02d1-vm-05",
+              "verb": "avoid",
+              "magnet": "ing",
+              "sentence": "I avoid ___ (scroll) through work chat during breakfast.",
+              "answer": "scrolling",
+              "bonus": [
+                "I",
+                "avoid",
+                "scrolling",
+                "through",
+                "chat",
+                "during",
+                "breakfast"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Free-Time Fossil Sweep",
+          "items": [
+            {
+              "id": "w02d1-fh-01",
+              "sentence": "In my free time I like read essays at a quiet café.",
+              "fossil": "like read",
+              "fix": "like reading",
+              "options": [
+                "like reading",
+                "like to reading",
+                "liking read"
+              ],
+              "explanation": "Use like + verb-ing for hobbies: like reading.",
+              "lensId": "p1-like-ing"
+            },
+            {
+              "id": "w02d1-fh-02",
+              "sentence": "My colleague enjoys to visit ceramic studios on Saturdays.",
+              "fossil": "enjoys to visit",
+              "fix": "enjoys visiting",
+              "options": [
+                "enjoys visiting",
+                "enjoys visit",
+                "enjoy visiting"
+              ],
+              "explanation": "Enjoy never takes to; always use verb-ing.",
+              "lensId": "p1-enjoy-ing"
+            },
+            {
+              "id": "w02d1-fh-03",
+              "sentence": "On my free time I bake fresh bread and meet neighbors.",
+              "fossil": "On my free time",
+              "fix": "In my free time",
+              "options": [
+                "In my free time",
+                "At my free time",
+                "By my free time"
+              ],
+              "explanation": "Say in my free time, not on my free time.",
+              "lensId": "p1-in-free-time"
+            },
+            {
+              "id": "w02d1-fh-04",
+              "sentence": "Do you mind to wait five minutes for the courier?",
+              "fossil": "mind to wait",
+              "fix": "mind waiting",
+              "options": [
+                "mind waiting",
+                "mind wait",
+                "minding wait"
+              ],
+              "explanation": "Mind takes verb-ing: Do you mind waiting?",
+              "lensId": "p1-mind-ing"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 sentences about your weekend hobbies using like, enjoy, don't mind, and avoid + verb-ing.",
+          "minSentences": 4,
+          "checklist": [
+            "Use 'In my free time' once",
+            "Use like or enjoy + verb-ing",
+            "Use don't mind or avoid + verb-ing",
+            "Check capital I in every sentence"
+          ],
+          "model": "In my free time I like reading historical non-fiction in a quiet café. On Saturday mornings I enjoy walking through the park with a hot coffee. I don't mind cooking a big lunch for my family on Sundays. After work, I avoid checking emails so my mind can rest."
+        },
+        "speaking": {
+          "prompt": "Talk for 60 seconds about what you enjoy doing in your free time and one habit you avoid on weekends.",
+          "intent": "present_routine",
+          "seconds": 60,
+          "prep": {
+            "point": "In my free time I love reading and spending time outdoors.",
+            "reason": "Quiet offline hobbies help me recharge after a screen-heavy week.",
+            "example": "For example, on Sunday mornings I enjoy visiting a small roastery and reading a novel for an hour.",
+            "pointAgain": "So keeping simple offline rituals makes my weekends much better."
+          },
+          "ideaSpark": [
+            "Favorite hobby",
+            "Sunday ritual",
+            "Habit to avoid"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-like-ing",
+          "p1-enjoy-ing",
+          "p1-mind-ing",
+          "p1-in-free-time"
+        ],
+        "note": "Say five hobbies aloud with 'I enjoy …-ing' and listen for a clean -ing ending on every verb."
+      }
+    },
+    {
+      "day": 9,
+      "week": 2,
+      "dayOfWeek": 2,
+      "phase": 1,
+      "kind": "core",
+      "title": "Blue Magnets: Goals, Choices & Plans",
+      "summary": "Master want, plan, choose, decide, need and would like + to V to fix Q9 ('choose live') and Q10 ('want change').",
+      "objectives": [
+        "Pair want, choose, decide, plan, need and would like with to + verb",
+        "Use 'I would choose to …' for personal priorities",
+        "Spell choose (double o) and want (no h) accurately"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-want-to",
+        "p1-choose-to",
+        "p1-would-like-to",
+        "p1-need-to",
+        "p1-decide-plan-to",
+        "p1-would-choose",
+        "p1-choose-spelling",
+        "p1-want-no-h"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w02d2-wu-1",
+            "broken": "i whant change my education this year.",
+            "fixed": "I want to change my education this year.",
+            "focus": "capital I · w̶h̶ant → want · want to + V",
+            "lensId": "p1-want-to"
+          },
+          {
+            "id": "w02d2-wu-2",
+            "broken": "a chosse live in a coastal city.",
+            "fixed": "I would choose to live in a coastal city.",
+            "focus": "I · choose (oo) · would choose to + V",
+            "lensId": "p1-would-choose"
+          },
+          {
+            "id": "w02d2-wu-3",
+            "broken": "We need update our seller handbook next month.",
+            "fixed": "We need to update our seller handbook next month.",
+            "focus": "need + to + verb",
+            "lensId": "p1-need-to"
+          },
+          {
+            "id": "w02d2-wu-4",
+            "broken": "They decided opening a bike workshop in May.",
+            "fixed": "They decided to open a bike workshop in May.",
+            "focus": "decide + to + verb",
+            "lensId": "p1-decide-plan-to"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Switching Lanes at Thirty-Two",
+        "genre": "interview",
+        "text": "Interviewer: Henrik, you spent seven years designing kitchen appliances in Gothenburg. Why did you decide to switch into sustainable bicycle packaging?\n\nHenrik Lindqvist: Around my thirty-second birthday, I realized I wanted to build products with less plastic waste. Shipping a commuter bicycle across Europe creates mountains of foam. I decided to test molded cardboard frames instead, and two local bike makers offered to fund a prototype.\n\nInterviewer: Did you need to learn new skills for that move?\n\nHenrik: Definitely. I knew industrial sketching, yet I had zero background in freight logistics. I chose to enroll in an evening supply-chain certificate at the polytechnic college. Twice a week, after leaving the studio, I sat in a seminar room learning about pallet dimensions, humidity ratings and customs forms. At first I felt slow, yet I refused to quit.\n\nInterviewer: What would you like to change next in your business?\n\nHenrik: We plan to expand our recycling loop so dealers can fold every box flat and send it back for five more trips. Next autumn I would like to hire a materials engineer and test waterproof hemp coatings. Many founders rush into huge factories too early, so I prefer to keep our workshop lean until every corner holds up in winter rain.\n\nInterviewer: Any guidance for adults who hesitate before a career pivot?\n\nHenrik: Pick one concrete project you want to finish in ninety days. You do not need to erase your past experience; you just choose to aim it toward a problem you care about.",
+        "collocations": [
+          "sustainable bicycle packaging",
+          "freight logistics",
+          "career pivot",
+          "concrete project",
+          "past experience"
+        ],
+        "pattern": {
+          "label": "Blue Magnet verbs + to + verb",
+          "examples": [
+            "decide to switch",
+            "wanted to build",
+            "decided to test",
+            "need to learn",
+            "chose to enroll",
+            "plan to expand",
+            "would like to hire"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w02d2-rq-1",
+            "prompt": "Why did Henrik move away from kitchen appliances?",
+            "options": [
+              "His old factory closed down.",
+              "He wanted to create products with less plastic shipping waste.",
+              "He moved from Gothenburg to another country."
+            ],
+            "answerIndex": 1,
+            "explanation": "Henrik says he wanted to build products with less plastic waste, replacing bicycle shipping foam with cardboard.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d2-rq-2",
+            "prompt": "How did Henrik learn freight logistics?",
+            "options": [
+              "He hired a consultant to handle shipping.",
+              "He learned exclusively from YouTube videos.",
+              "He enrolled in an evening supply-chain certificate program."
+            ],
+            "answerIndex": 2,
+            "explanation": "He chose to enroll in an evening supply-chain certificate at the polytechnic college.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d2-rq-3",
+            "prompt": "Why does Henrik keep his workshop lean right now?",
+            "options": [
+              "He wants to prove the packaging survives winter rain before scaling up.",
+              "He cannot find any bicycle makers interested in cardboard.",
+              "He plans to retire next autumn."
+            ],
+            "answerIndex": 0,
+            "explanation": "He prefers to keep the workshop lean until every corner holds up in winter rain.",
+            "skill": "inference"
+          },
+          {
+            "id": "w02d2-rq-4",
+            "prompt": "Which sentence uses a Blue Magnet verb correctly?",
+            "options": [
+              "Henrik plans expanding the recycling loop.",
+              "Henrik would like to hire a materials engineer.",
+              "Henrik chose enroll in an evening class."
+            ],
+            "answerIndex": 1,
+            "explanation": "Would like, plan and choose all take to + base verb.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "The Blue Magnet: Verbs That Pull to + Verb",
+        "explanation": "Verbs pointing toward a goal, choice or future action act as blue magnets: want, choose, decide, plan, need, hope and would like all pull to + base verb. Never drop 'to' ('want change' → 'want to change', 'choose live' → 'choose to live').",
+        "tool": "magnet",
+        "items": [
+          {
+            "id": "w02d2-lab-1",
+            "prompt": "This autumn I want ___ my spoken fluency before the summit.",
+            "options": [
+              "improving",
+              "to improve",
+              "improve"
+            ],
+            "answer": "to improve",
+            "explanation": "Want is a Blue Magnet: want to + base verb."
+          },
+          {
+            "id": "w02d2-lab-2",
+            "prompt": "If I could relocate, I would choose ___ near green parks.",
+            "options": [
+              "live",
+              "living",
+              "to live"
+            ],
+            "answer": "to live",
+            "explanation": "Choose takes to + base verb: would choose to live."
+          },
+          {
+            "id": "w02d2-lab-3",
+            "prompt": "Our operations director plans ___ two junior buyers in June.",
+            "options": [
+              "to hire",
+              "hiring",
+              "hire"
+            ],
+            "answer": "to hire",
+            "explanation": "Plan points to a future action, so use plan to hire."
+          },
+          {
+            "id": "w02d2-lab-4",
+            "prompt": "I would like ___ the updated shipping rates before noon.",
+            "options": [
+              "seeing",
+              "see",
+              "to see"
+            ],
+            "answer": "to see",
+            "explanation": "Would like is always followed by to + verb (unlike like + -ing)."
+          },
+          {
+            "id": "w02d2-lab-5",
+            "prompt": "We need ___ our return labels so buyers scan them faster.",
+            "options": [
+              "to redesign",
+              "redesigning",
+              "redesign"
+            ],
+            "answer": "to redesign",
+            "explanation": "Need takes to + verb for required actions."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "verb_magnet",
+          "title": "Blue Magnet Builder",
+          "items": [
+            {
+              "id": "w02d2-vm-01",
+              "verb": "want",
+              "magnet": "to",
+              "sentence": "I want ___ (change) how I study vocabulary every evening.",
+              "answer": "to change",
+              "bonus": [
+                "I",
+                "want",
+                "to",
+                "change",
+                "how",
+                "I",
+                "study"
+              ]
+            },
+            {
+              "id": "w02d2-vm-02",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "Many remote designers choose ___ (live) near smaller lakes.",
+              "answer": "to live",
+              "bonus": [
+                "Many",
+                "designers",
+                "choose",
+                "to",
+                "live",
+                "near",
+                "lakes"
+              ]
+            },
+            {
+              "id": "w02d2-vm-03",
+              "verb": "decide",
+              "magnet": "to",
+              "sentence": "Henrik decided ___ (test) cardboard frames for commuter bikes.",
+              "answer": "to test",
+              "bonus": [
+                "Henrik",
+                "decided",
+                "to",
+                "test",
+                "cardboard",
+                "frames"
+              ]
+            },
+            {
+              "id": "w02d2-vm-04",
+              "verb": "would like",
+              "magnet": "to",
+              "sentence": "We would like ___ (visit) the Gothenburg studio next spring.",
+              "answer": "to visit",
+              "bonus": [
+                "We",
+                "would",
+                "like",
+                "to",
+                "visit",
+                "the",
+                "studio"
+              ]
+            },
+            {
+              "id": "w02d2-vm-05",
+              "verb": "need",
+              "magnet": "to",
+              "sentence": "Dealers need ___ (fold) the returnable boxes completely flat.",
+              "answer": "to fold",
+              "bonus": [
+                "Dealers",
+                "need",
+                "to",
+                "fold",
+                "the",
+                "boxes",
+                "flat"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Priority Verbs X-Ray",
+          "items": [
+            {
+              "id": "w02d2-sx-01",
+              "word": "choose",
+              "ipa": "/tʃuːz/",
+              "syllables": [
+                "choose"
+              ],
+              "trickyLetters": "oo (long /uː/), single s",
+              "commonError": "chosse",
+              "context": "Buyers can ___ pickup lockers or home delivery."
+            },
+            {
+              "id": "w02d2-sx-02",
+              "word": "want",
+              "ipa": "/wɑːnt/",
+              "syllables": [
+                "want"
+              ],
+              "trickyLetters": "w without h",
+              "commonError": "whant",
+              "context": "I ___ to finish a data course this autumn."
+            },
+            {
+              "id": "w02d2-sx-03",
+              "word": "decide",
+              "ipa": "/dɪˈsaɪd/",
+              "syllables": [
+                "de",
+                "cide"
+              ],
+              "trickyLetters": "c (sounds /s/), silent e",
+              "commonError": "deside",
+              "context": "We will ___ which courier to sign on Friday."
+            },
+            {
+              "id": "w02d2-sx-04",
+              "word": "education",
+              "ipa": "/ˌedʒəˈkeɪʃən/",
+              "syllables": [
+                "ed",
+                "u",
+                "ca",
+                "tion"
+              ],
+              "trickyLetters": "-tion (/ʃən/)",
+              "commonError": "educashun",
+              "context": "Continuing ___ keeps managers sharp in fast markets."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 sentences about one change you want to make in your education or career, using want to, plan to, need to, and would like to.",
+          "minSentences": 4,
+          "checklist": [
+            "Spell want and choose correctly",
+            "Include to + verb after every Blue Magnet",
+            "Give at least one concrete detail",
+            "Use capital I every time"
+          ],
+          "model": "I want to improve my analytical skills this year. Next month I plan to take an evening spreadsheet course with a colleague. To succeed, I need to practice for thirty minutes every morning before work. By December, I would like to lead our quarterly category review in English."
+        },
+        "speaking": {
+          "prompt": "Speak for 60 seconds about one thing you want to change in your education or daily work.",
+          "intent": "future_goal",
+          "seconds": 60,
+          "prep": {
+            "point": "I want to change how I build new professional skills.",
+            "reason": "Structured evening courses help me grow faster than random tutorials.",
+            "example": "For example, I plan to study data visualization and practice presenting charts in English.",
+            "pointAgain": "So choosing one clear learning goal will move my career forward."
+          },
+          "ideaSpark": [
+            "Skill to build",
+            "Weekly plan",
+            "Expected payoff"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-want-to",
+          "p1-choose-to",
+          "p1-would-like-to",
+          "p1-choose-spelling"
+        ],
+        "note": "Contrast 'I like reading' (green -ing) with 'I would like to read' (blue to + V) aloud three times."
+      }
+    },
+    {
+      "day": 10,
+      "week": 2,
+      "dayOfWeek": 3,
+      "phase": 1,
+      "kind": "core",
+      "title": "Rounded /w/ vs Biting /v/ & Question Words",
+      "summary": "Separate lip-rounded /w/ from teeth-on-lip /v/, cure w̶h̶atch and w̶h̶ant, and keep wh- only for question words.",
+      "objectives": [
+        "Hear and pronounce /w/ (want, watch, work) vs /v/ (value, visit, vendor)",
+        "Use wh- for question words (what, where, when, why, which) and plain w- for verbs",
+        "Mix Green (-ing) and Blue (to + V) verb magnets accurately"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-w-vs-v",
+        "p1-want-no-h",
+        "p1-watch-no-h",
+        "p1-wh-question-words",
+        "p1-work-spelling"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w02d3-wu-1",
+            "broken": "Wen do you whant to meet the new vendor?",
+            "fixed": "When do you want to meet the new vendor?",
+            "focus": "wh- question (When) · w̶h̶ant → want",
+            "lensId": "p1-wh-question-words"
+          },
+          {
+            "id": "w02d3-wu-2",
+            "broken": "I whatch the delivery van from my window.",
+            "fixed": "I watch the delivery van from my window.",
+            "focus": "w̶h̶atch → watch",
+            "lensId": "p1-watch-no-h"
+          },
+          {
+            "id": "w02d3-wu-3",
+            "broken": "We worc closely with five ceramic workshops.",
+            "fixed": "We work closely with five ceramic workshops.",
+            "focus": "worc → work (-rk)",
+            "lensId": "p1-work-spelling"
+          },
+          {
+            "id": "w02d3-wu-4",
+            "broken": "Were does this supplier store winter inventory?",
+            "fixed": "Where does this supplier store winter inventory?",
+            "focus": "wh- question word: Where",
+            "lensId": "p1-wh-question-words"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Vendor Audit Notes From Valencia",
+        "genre": "email",
+        "text": "Subject: Valencia Tableware Audit — Two Workshop Visits\n\nHi team,\n\nI just finished reviewing two ceramic tableware vendors outside Valencia, and I want to share my notes before our Wednesday call.\n\nFirst, I visited Viveros Kilns on the west edge of town. Their hand-painted bowls offer strong retail value, and the owners enjoy working with independent boutiques. Their packing crew wraps every glass vase in recycled paper sleeves, so breakage stays under one percent. When I asked where they store reserve boxes, the foreman showed me a dry, well-lit annex near the loading bay. We need to confirm their shipping weight per carton, yet overall they look ready for our spring catalog.\n\nSecond, I drove twenty minutes toward the port to inspect Costa Glaze. Which line stood out? Their matte olive pitchers look sharp, and shoppers will love seeing that color on our storefront. However, we must watch their lead times closely. While their kiln master wants to double output next month, the workshop only owns one delivery van. If orders spike in May, delayed pickups could hurt vendor ratings.\n\nWhy am I recommending Viveros first? Because they already work with international customs brokers and keep transparent weekly schedules. For Costa Glaze, I suggest starting with a modest pilot batch of eighty pitchers so we can verify transit speed.\n\nLet me know which samples you want me to bring back in my carry-on case.\n\nBest,\nSofia Navarro",
+        "collocations": [
+          "strong retail value",
+          "lead times",
+          "vendor ratings",
+          "pilot batch",
+          "weekly schedules"
+        ],
+        "pattern": {
+          "label": "Wh- question words vs w- verbs and /v/ words",
+          "examples": [
+            "want to share",
+            "visited Viveros",
+            "where they store",
+            "Which line",
+            "watch their lead times",
+            "Why am I recommending",
+            "work with"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w02d3-rq-1",
+            "prompt": "Why does breakage stay low at Viveros Kilns?",
+            "options": [
+              "They ship everything by air freight.",
+              "Their crew wraps each glass vase in recycled paper sleeves.",
+              "They only sell plastic tableware."
+            ],
+            "answerIndex": 1,
+            "explanation": "Sofia notes that their packing crew wraps every glass vase in recycled paper sleeves.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d3-rq-2",
+            "prompt": "What risk does Sofia spot at Costa Glaze?",
+            "options": [
+              "Their olive pitchers look dull on camera.",
+              "They refuse to work with outside boutiques.",
+              "They only own one delivery van, which could delay pickups during an order spike."
+            ],
+            "answerIndex": 2,
+            "explanation": "Costa Glaze has only one delivery van, so high May demand could hurt lead times.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d3-rq-3",
+            "prompt": "Why does Sofia suggest a pilot batch of eighty pitchers for Costa Glaze?",
+            "options": [
+              "To test transit speed safely before committing to huge volumes.",
+              "Because the kiln can only bake eighty pitchers per year.",
+              "To replace Viveros Kilns immediately."
+            ],
+            "answerIndex": 0,
+            "explanation": "A small pilot lets the team verify transit speed before scaling up.",
+            "skill": "inference"
+          },
+          {
+            "id": "w02d3-rq-4",
+            "prompt": "Which pair shows the correct English spelling rule from the email?",
+            "options": [
+              "whant (verb) / were (question)",
+              "watch (verb) / where (question)",
+              "whork (verb) / wich (question)"
+            ],
+            "answerIndex": 1,
+            "explanation": "Verbs like watch, want and work take plain w-; question words like where, which and why take wh-.",
+            "skill": "spelling"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Acoustic Mirror: Rounded /w/ vs Biting /v/",
+        "explanation": "For /w/ (want, watch, work, west), push both lips forward into a tight circle like a kiss — your teeth NEVER touch your lip. For /v/ (value, vendor, visit, vest), gently touch your upper teeth to your lower lip and add voice. Watch your mouth in the mirror as you switch.",
+        "tool": "mouth_mirror",
+        "contrast": "w_v",
+        "words": [
+          {
+            "word": "want",
+            "ipa": "/wɑːnt/",
+            "syllables": [
+              "want"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "value",
+            "ipa": "/ˈvæljuː/",
+            "syllables": [
+              "val",
+              "ue"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "watch",
+            "ipa": "/wɑːtʃ/",
+            "syllables": [
+              "watch"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "vendor",
+            "ipa": "/ˈvendər/",
+            "syllables": [
+              "ven",
+              "dor"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "work",
+            "ipa": "/wɜːrk/",
+            "syllables": [
+              "work"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "visit",
+            "ipa": "/ˈvɪzɪt/",
+            "syllables": [
+              "vis",
+              "it"
+            ],
+            "stress": "● ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w02d3-lab-1",
+            "prompt": "Which sound uses rounded lips with NO teeth touching the lip?",
+            "options": [
+              "/w/ as in want",
+              "/v/ as in vendor"
+            ],
+            "answer": "/w/ as in want",
+            "explanation": "Round both lips forward for /w/; touch upper teeth to lower lip for /v/."
+          },
+          {
+            "id": "w02d3-lab-2",
+            "prompt": "Which word starts with the biting /v/ sound?",
+            "options": [
+              "west",
+              "vest",
+              "work"
+            ],
+            "answer": "vest",
+            "explanation": "Vest starts with /v/; west and work start with rounded /w/."
+          },
+          {
+            "id": "w02d3-lab-3",
+            "prompt": "Choose the correctly spelled verb: We must ___ lead times closely.",
+            "options": [
+              "whatch",
+              "watch",
+              "vatch"
+            ],
+            "answer": "watch",
+            "explanation": "Watch starts with plain w-, no h."
+          },
+          {
+            "id": "w02d3-lab-4",
+            "prompt": "Choose the correctly spelled question word: ___ line stood out most?",
+            "options": [
+              "Wich",
+              "Which",
+              "Vich"
+            ],
+            "answer": "Which",
+            "explanation": "Question words start with wh-: what, where, when, why, which."
+          },
+          {
+            "id": "w02d3-lab-5",
+            "prompt": "In 'We want very good value', how many /w/ and /v/ starts are there?",
+            "options": [
+              "Two /w/ (we, want) and two /v/ (very, value)",
+              "Four /v/ sounds",
+              "One /w/ and three /v/ sounds"
+            ],
+            "answer": "Two /w/ (we, want) and two /v/ (very, value)",
+            "explanation": "Round lips for We and want; touch teeth to lip for very and value."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Mouth Duel: /w/ vs /v/",
+          "items": [
+            {
+              "id": "w02d3-mp-01",
+              "contrast": "w_v",
+              "target": "west",
+              "foil": "vest",
+              "targetIpa": "/west/",
+              "foilIpa": "/vest/",
+              "sentence": "The ceramic kiln sits on the west edge of Valencia."
+            },
+            {
+              "id": "w02d3-mp-02",
+              "contrast": "w_v",
+              "target": "vine",
+              "foil": "wine",
+              "targetIpa": "/vaɪn/",
+              "foilIpa": "/waɪn/",
+              "sentence": "Green vine leaves climb over the workshop courtyard."
+            },
+            {
+              "id": "w02d3-mp-03",
+              "contrast": "w_v",
+              "target": "wary",
+              "foil": "very",
+              "targetIpa": "/ˈweri/",
+              "foilIpa": "/ˈveri/",
+              "sentence": "Buyers stay wary when a vendor hides shipping fees."
+            },
+            {
+              "id": "w02d3-mp-04",
+              "contrast": "w_v",
+              "target": "veil",
+              "foil": "whale",
+              "targetIpa": "/veɪl/",
+              "foilIpa": "/weɪl/",
+              "sentence": "Morning fog hung like a thin veil above the port."
+            },
+            {
+              "id": "w02d3-mp-05",
+              "contrast": "w_v",
+              "target": "worse",
+              "foil": "verse",
+              "targetIpa": "/wɜːrs/",
+              "foilIpa": "/vɜːrs/",
+              "sentence": "Late pickups make customer ratings much worse."
+            }
+          ]
+        },
+        {
+          "gameId": "verb_magnet",
+          "title": "Mixed Magnet Check",
+          "items": [
+            {
+              "id": "w02d3-vm-01",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "The kiln owners enjoy ___ (work) with independent shops.",
+              "answer": "working",
+              "bonus": [
+                "The",
+                "owners",
+                "enjoy",
+                "working",
+                "with",
+                "independent",
+                "shops"
+              ]
+            },
+            {
+              "id": "w02d3-vm-02",
+              "verb": "want",
+              "magnet": "to",
+              "sentence": "Sofia wants ___ (verify) transit speed with a pilot order.",
+              "answer": "to verify",
+              "bonus": [
+                "Sofia",
+                "wants",
+                "to",
+                "verify",
+                "transit",
+                "speed"
+              ]
+            },
+            {
+              "id": "w02d3-vm-03",
+              "verb": "avoid",
+              "magnet": "ing",
+              "sentence": "Smart buyers avoid ___ (pay) for oversized cartons.",
+              "answer": "paying",
+              "bonus": [
+                "Smart",
+                "buyers",
+                "avoid",
+                "paying",
+                "for",
+                "oversized",
+                "cartons"
+              ]
+            },
+            {
+              "id": "w02d3-vm-04",
+              "verb": "plan",
+              "magnet": "to",
+              "sentence": "We plan ___ (visit) two glassmakers near Valencia in May.",
+              "answer": "to visit",
+              "bonus": [
+                "We",
+                "plan",
+                "to",
+                "visit",
+                "two",
+                "glassmakers",
+                "in",
+                "May"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 4-sentence email to a potential vendor: ask two wh- questions (where/when/which) and state two things your team wants or needs to check.",
+          "minSentences": 4,
+          "checklist": [
+            "Spell wh- question words correctly",
+            "Spell want, watch or work without extra h or c",
+            "Use want to or need to + verb",
+            "Clear, polite adult business tone"
+          ],
+          "model": "Hello Marta, we want to include your olive pitchers in our spring catalog. Where do you store reserve cartons during busy months? When can your team ship a pilot batch of eighty units? We also need to check the exact weight per box before signing the contract."
+        },
+        "speaking": {
+          "prompt": "Speak for 60 seconds about what makes a vendor, café or shop worth visiting regularly. Focus on crisp /w/ and /v/ sounds.",
+          "intent": "opinion",
+          "seconds": 60,
+          "prep": {
+            "point": "A reliable vendor gives steady value and clear weekly updates.",
+            "reason": "When schedules are transparent, buyers avoid nasty surprises and wasted money.",
+            "example": "For example, I love working with a local workshop that packs every vase carefully and answers questions within one hour.",
+            "pointAgain": "So steady value matters far more than the lowest price."
+          },
+          "ideaSpark": [
+            "Value vs price",
+            "Packing quality",
+            "Clear updates"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-w-vs-v",
+          "p1-want-no-h",
+          "p1-wh-question-words",
+          "p1-work-spelling"
+        ],
+        "note": "Read aloud slowly: 'We want very good value when we visit western vendors.' Check rounded lips on W and teeth on V."
+      }
+    },
+    {
+      "day": 11,
+      "week": 2,
+      "dayOfWeek": 4,
+      "phase": 1,
+      "kind": "core",
+      "title": "Uncountables: Advice, Information & Nature",
+      "summary": "Stop adding -s to advice and information, drop 'the' before general nature, and choose much vs many with confidence.",
+      "objectives": [
+        "Use uncountable nouns (advice, information, nature) with no plural -s",
+        "Say 'nature' with no article when talking about the natural world",
+        "Choose much for uncountable nouns and many for plural countable nouns"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-advice-uncountable",
+        "p1-information-uncountable",
+        "p1-nature-no-article",
+        "p1-much-many",
+        "p1-would-choose"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w02d4-wu-1",
+            "broken": "My mentor gave me very helpful advices before the hike.",
+            "fixed": "My mentor gave me very helpful advice before the hike.",
+            "focus": "advice is uncountable (no -s)",
+            "lensId": "p1-advice-uncountable"
+          },
+          {
+            "id": "w02d4-wu-2",
+            "broken": "The park office sent more informations about trail snow.",
+            "fixed": "The park office sent more information about trail snow.",
+            "focus": "information is uncountable (no -s)",
+            "lensId": "p1-information-uncountable"
+          },
+          {
+            "id": "w02d4-wu-3",
+            "broken": "I would choose to live in Canada because the nature is calm.",
+            "fixed": "I would choose to live in Canada because nature is calm.",
+            "focus": "nature without the",
+            "lensId": "p1-nature-no-article"
+          },
+          {
+            "id": "w02d4-wu-4",
+            "broken": "We do not have many time before the ferry boards.",
+            "fixed": "We do not have much time before the ferry boards.",
+            "focus": "much + uncountable (time)",
+            "lensId": "p1-much-many"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Why Alpine Trails Heal Burnout",
+        "genre": "newsletter",
+        "text": "Alpine Guild Dispatch — Issue 14, Banff, Alberta\n\nEvery July, stressed managers and software founders arrive in Banff carrying oversized backpacks and checking phone signal at every bend. Within forty-eight hours, something shifts. Nature slows down the nervous system faster than any productivity app.\n\nOur trail stewards talk to hundreds of adult hikers each summer. Most newcomers ask for practical advice before climbing above the cedar treeline. Here is one piece of advice our rangers repeat every morning: pack fewer gadgets and more warm wool. Mountain weather changes in fifteen minutes, even under clear blue skies.\n\nGood preparation does not require much expensive equipment, yet it does require accurate information. Before stepping onto a ridge, check the bulletin board outside the ranger cabin for current information on melting snow, bridge repairs and wildlife sightings. Online blogs often recycle old photos, whereas rangers log trail conditions at dawn.\n\nHow many kilometers should a first-time visitor attempt? We recommend starting with a moderate eight-kilometer loop beside a glacial lake rather than chasing steep peaks on day one. Many hikers push too hard early and spend Sunday nursing sore knees. Others slow down, notice lichen on granite boulders, and return home with clear heads.\n\nIf our guild members could choose anywhere in the world to spend August, most would choose to wake up near pine forests and cold rivers. Nature asks nothing from you except steady boots and quiet attention.",
+        "collocations": [
+          "practical advice",
+          "piece of advice",
+          "accurate information",
+          "trail conditions",
+          "pine forests"
+        ],
+        "pattern": {
+          "label": "Uncountable nouns and much / many",
+          "examples": [
+            "Nature slows down",
+            "practical advice",
+            "one piece of advice",
+            "much expensive equipment",
+            "accurate information",
+            "How many kilometers",
+            "Many hikers"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w02d4-rq-1",
+            "prompt": "What single piece of advice do Banff rangers repeat every morning?",
+            "options": [
+              "Climb the steepest peak on day one.",
+              "Pack fewer gadgets and more warm wool.",
+              "Follow only online travel blogs for weather."
+            ],
+            "answerIndex": 1,
+            "explanation": "The rangers tell newcomers to pack fewer gadgets and more warm wool because mountain weather shifts rapidly.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d4-rq-2",
+            "prompt": "Why is the cabin bulletin board better than online blogs?",
+            "options": [
+              "Rangers record fresh trail conditions at dawn each day.",
+              "Online blogs charge a fee to read snow reports.",
+              "The bulletin board lists downtown restaurant discounts."
+            ],
+            "answerIndex": 0,
+            "explanation": "Online blogs recycle old photos, while rangers log current conditions at dawn.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d4-rq-3",
+            "prompt": "What happens to hikers who attempt overly steep peaks on day one?",
+            "options": [
+              "They finish faster and get free wool jackets.",
+              "They often push too hard and end up with sore knees on Sunday.",
+              "They become official guild stewards."
+            ],
+            "answerIndex": 1,
+            "explanation": "The newsletter notes many hikers push too hard early and spend Sunday nursing sore knees.",
+            "skill": "inference"
+          },
+          {
+            "id": "w02d4-rq-4",
+            "prompt": "Which phrase is grammatically correct according to the text?",
+            "options": [
+              "two useful advices",
+              "many accurate informations",
+              "one piece of practical advice"
+            ],
+            "answerIndex": 2,
+            "explanation": "Advice and information are uncountable; count advice using 'a piece of advice'.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: Uncountable Nouns & Much vs Many",
+        "explanation": "In English, advice, information, equipment, luggage and nature are uncountable: never add -s and never use a/an directly before them. Say 'some advice', 'a piece of advice', or 'more information'. Drop 'the' before general nature. Use much with uncountable nouns and many with plural countable nouns.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w02d4-lab-1",
+            "prompt": "The ranger offered us ___ before we climbed the ridge.",
+            "options": [
+              "an advice",
+              "some advice",
+              "two advices"
+            ],
+            "answer": "some advice",
+            "explanation": "Advice is uncountable, so use some advice or a piece of advice."
+          },
+          {
+            "id": "w02d4-lab-2",
+            "prompt": "Our product page needs ___ about fabric care and sizing.",
+            "options": [
+              "more information",
+              "many informations",
+              "an information"
+            ],
+            "answer": "more information",
+            "explanation": "Information has no plural form."
+          },
+          {
+            "id": "w02d4-lab-3",
+            "prompt": "I love Canada because ___ is quiet and clean.",
+            "options": [
+              "the nature",
+              "a nature",
+              "nature"
+            ],
+            "answer": "nature",
+            "explanation": "General nature takes zero article (Ø)."
+          },
+          {
+            "id": "w02d4-lab-4",
+            "prompt": "How ___ sellers joined the home-goods category in April?",
+            "options": [
+              "much",
+              "many",
+              "a lot"
+            ],
+            "answer": "many",
+            "explanation": "Sellers is a plural countable noun, so use how many."
+          },
+          {
+            "id": "w02d4-lab-5",
+            "prompt": "We don't have ___ luggage for a three-day business trip.",
+            "options": [
+              "many",
+              "much",
+              "several"
+            ],
+            "answer": "much",
+            "explanation": "Luggage is uncountable, so pair it with much."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Uncountable & Q9 Inspector",
+          "items": [
+            {
+              "id": "w02d4-fh-01",
+              "sentence": "She gave me three useful advices about pricing handmade rugs.",
+              "fossil": "three useful advices",
+              "fix": "some useful advice",
+              "options": [
+                "some useful advice",
+                "three useful advice",
+                "a useful advices"
+              ],
+              "explanation": "Advice is uncountable: use some useful advice or pieces of advice.",
+              "lensId": "p1-advice-uncountable"
+            },
+            {
+              "id": "w02d4-fh-02",
+              "sentence": "Could you send more informations about the winter warehouse fee?",
+              "fossil": "more informations",
+              "fix": "more information",
+              "options": [
+                "more information",
+                "many information",
+                "an information"
+              ],
+              "explanation": "Information never takes a plural -s.",
+              "lensId": "p1-information-uncountable"
+            },
+            {
+              "id": "w02d4-fh-03",
+              "sentence": "I would choose Canada because the nature is very good for me.",
+              "fossil": "the nature",
+              "fix": "nature",
+              "options": [
+                "nature",
+                "a nature",
+                "natures"
+              ],
+              "explanation": "Use nature with no article when speaking generally.",
+              "lensId": "p1-nature-no-article"
+            },
+            {
+              "id": "w02d4-fh-04",
+              "sentence": "Our team processed much orders during the spring weekend sale.",
+              "fossil": "much orders",
+              "fix": "many orders",
+              "options": [
+                "many orders",
+                "much order",
+                "many order"
+              ],
+              "explanation": "Orders is countable plural, so use many orders.",
+              "lensId": "p1-much-many"
+            },
+            {
+              "id": "w02d4-fh-05",
+              "sentence": "a chosse live near pine forests and cold alpine lakes.",
+              "fossil": "a chosse live",
+              "fix": "I would choose to live",
+              "options": [
+                "I would choose to live",
+                "I choose live",
+                "I would chose to live"
+              ],
+              "explanation": "Fix the pronoun (I), double-o spelling (choose), and Blue Magnet (to live).",
+              "lensId": "p1-would-choose"
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Article & Quantifier Bridge",
+          "items": [
+            {
+              "id": "w02d4-pb-01",
+              "sentence": "Hiking in ___ nature clears my head after a busy quarter.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "the",
+                "a",
+                "an"
+              ],
+              "explanation": "General nature takes zero article (Ø)."
+            },
+            {
+              "id": "w02d4-pb-02",
+              "sentence": "My supervisor shared a great piece ___ advice about vendor calls.",
+              "answer": "of",
+              "options": [
+                "of",
+                "for",
+                "with",
+                "to"
+              ],
+              "explanation": "Count uncountable advice with 'a piece of advice'."
+            },
+            {
+              "id": "w02d4-pb-03",
+              "sentence": "You can find updated weather information ___ the ranger board.",
+              "answer": "on",
+              "options": [
+                "on",
+                "into",
+                "by",
+                "Ø"
+              ],
+              "explanation": "Notices and lists appear on a board or page."
+            },
+            {
+              "id": "w02d4-pb-04",
+              "sentence": "We spend our holidays outdoors ___ weekends in summer.",
+              "answer": "on",
+              "options": [
+                "on",
+                "in",
+                "to",
+                "Ø"
+              ],
+              "explanation": "In General American English, say on weekends (and in my free time)."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 sentences about a place with great nature you would choose to visit, using advice, information, nature (no 'the'), and much or many.",
+          "minSentences": 4,
+          "checklist": [
+            "Use 'nature' with zero article",
+            "Use 'advice' and 'information' with no -s",
+            "Use 'would choose to' once",
+            "Use 'much' or 'many' correctly"
+          ],
+          "model": "If I could take two weeks off, I would choose to visit western Canada because nature there is calm and wide open. Before booking flights, I always gather accurate information about mountain trails and cabin weather. Local rangers give practical advice about packing warm layers instead of heavy gadgets. You do not need much luxury when many clear lakes sit right outside your door."
+        },
+        "speaking": {
+          "prompt": "Speak for 60 seconds about which country you would choose to live in or visit, and why nature or lifestyle matters to you.",
+          "intent": "hypothetical",
+          "seconds": 60,
+          "prep": {
+            "point": "If I could choose another country to live in, I would choose to live in Canada.",
+            "reason": "Clean air, quiet nature and polite communities matter a lot to me.",
+            "example": "For example, I would enjoy hiking near alpine lakes on weekends and visiting local libraries in winter.",
+            "pointAgain": "So Canada fits both my work goals and my love of nature."
+          },
+          "ideaSpark": [
+            "Country choice",
+            "Nature appeal",
+            "Weekend life"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-advice-uncountable",
+          "p1-information-uncountable",
+          "p1-nature-no-article",
+          "p1-much-many"
+        ],
+        "note": "Check your writing for hidden -s endings on advice, information, luggage and equipment."
+      }
+    },
+    {
+      "day": 12,
+      "week": 2,
+      "dayOfWeek": 5,
+      "phase": 1,
+      "kind": "core",
+      "title": "The 60-Second PREP Book & Weekend Pitch",
+      "summary": "Replace one-line 'nothing' cutoffs with a clear 4-step PREP structure and polish your Weekend Spotlight post.",
+      "objectives": [
+        "Expand any preference answer using Point, Reason, Example, Point",
+        "Combine Green (-ing) and Blue (to + V) verbs in a book or media pitch",
+        "Stress multi-syllable priority words clearly (ed-u-CA-tion, in-for-MA-tion)"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-prep-expansion",
+        "p1-like-ing",
+        "p1-want-to",
+        "p1-in-free-time",
+        "p1-advice-uncountable",
+        "p1-wh-question-words"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w02d5-wu-1",
+            "broken": "i whant change my education, nothing.",
+            "fixed": "I want to change my education because I need stronger data skills.",
+            "focus": "never stop at 'nothing' · add because + reason",
+            "lensId": "p1-prep-expansion"
+          },
+          {
+            "id": "w02d5-wu-2",
+            "broken": "I like watch documentaries about circular fashion.",
+            "fixed": "I like watching documentaries about circular fashion.",
+            "focus": "like + verb-ing",
+            "lensId": "p1-like-ing"
+          },
+          {
+            "id": "w02d5-wu-3",
+            "broken": "He gave me a good advices for my weekend reading list.",
+            "fixed": "He gave me good advice for my weekend reading list.",
+            "focus": "no a / no -s with advice",
+            "lensId": "p1-advice-uncountable"
+          },
+          {
+            "id": "w02d5-wu-4",
+            "broken": "Wich chapter did you enjoy reading most?",
+            "fixed": "Which chapter did you enjoy reading most?",
+            "focus": "Which (wh-)",
+            "lensId": "p1-wh-question-words"
+          }
+        ]
+      },
+      "reading": {
+        "title": "A Book That Changed How I Shop",
+        "genre": "review",
+        "text": "Review by Marcus Osei — Weekend Culture Desk\n\nLast winter, a friend handed me Secondhand Economics, a slim non-fiction book by journalist Yaa Mensah. I expected dry statistics about retail chains. Instead, I finished reading all two hundred pages in a single snowy weekend, and it reshaped how I buy clothes.\n\nMensah spent fourteen months interviewing tailors, seamstresses and market traders across Accra, Naples and Osaka. Rather than lecturing readers, she follows one linen jacket from a Milan showroom to a bustling repair stall in Ghana. Her reporting shows why cheap synthetic fabrics fall apart after five washes, whereas dense cotton and woven wool can last twenty years with basic mending.\n\nWhat I enjoyed learning most was the rise of adult clothing-swap clubs. In several European neighborhoods, neighbors meet once a quarter at community halls, bring three clean garments they no longer wear, and leave with three fresh pieces at zero cost. People love trading well-made coats because every item carries a story.\n\nThe final chapter offers grounded advice for busy professionals who want to build a smaller, smarter wardrobe. Mensah suggests waiting forty-eight hours before clicking buy, checking seam stitches, and supporting local cobblers. You do not need to abandon style; you simply choose to value durability over speed.\n\nWho should pick up this book? Anyone who works in e-commerce or simply wants clearer information about where everyday goods travel. Rating: five out of five.",
+        "collocations": [
+          "non-fiction book",
+          "bustling repair stall",
+          "clothing-swap clubs",
+          "grounded advice",
+          "clearer information"
+        ],
+        "pattern": {
+          "label": "PREP Pitch: Point, Reason, Example, Conclusion + Verb Magnets",
+          "examples": [
+            "finished reading",
+            "enjoyed learning",
+            "love trading",
+            "want to build",
+            "need to abandon",
+            "choose to value"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w02d5-rq-1",
+            "prompt": "Why did Marcus enjoy Secondhand Economics more than he expected?",
+            "options": [
+              "It included discount coupons for Milan showrooms.",
+              "It followed real human stories instead of dry statistics.",
+              "It was only twenty pages long."
+            ],
+            "answerIndex": 1,
+            "explanation": "Marcus expected dry statistics, yet Mensah traces real tailors and one linen jacket across three cities.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d5-rq-2",
+            "prompt": "How do the neighborhood clothing-swap clubs operate?",
+            "options": [
+              "Members bring three clean garments they no longer wear and take three others for free.",
+              "Shoppers bid online for classic coats from Milan.",
+              "Tailors sell brand-new synthetic jackets at half price."
+            ],
+            "answerIndex": 0,
+            "explanation": "Neighbors bring three clean garments and leave with three fresh pieces at zero cost.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d5-rq-3",
+            "prompt": "What does Mensah advise busy shoppers to do before ordering online?",
+            "options": [
+              "Order three sizes at once and return two.",
+              "Wait forty-eight hours before clicking buy.",
+              "Buy only synthetic blends."
+            ],
+            "answerIndex": 1,
+            "explanation": "In the final chapter she recommends waiting forty-eight hours before clicking buy.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w02d5-rq-4",
+            "prompt": "In the last paragraph, what does 'value durability over speed' mean?",
+            "options": [
+              "Care more about how long an item lasts than how fast it ships.",
+              "Pay extra for overnight couriers.",
+              "Wash wool sweaters in hot water quickly."
+            ],
+            "answerIndex": 0,
+            "explanation": "Durability means lasting a long time; she contrasts lasting quality with fast, disposable buying.",
+            "skill": "vocabulary"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "X-Ray & Stress: Week 2 Priority Words",
+        "explanation": "Long English words ending in -tion always place primary stress on the syllable RIGHT BEFORE -tion: ed-u-CA-tion, in-for-MA-tion. Two-syllable nouns like NA-ture and VEN-dor stress the first beat, while ad-VICE stresses the second beat.",
+        "tool": "xray",
+        "contrast": "stress",
+        "words": [
+          {
+            "word": "advice",
+            "ipa": "/ædˈvaɪs/",
+            "syllables": [
+              "ad",
+              "vice"
+            ],
+            "stress": "· ●"
+          },
+          {
+            "word": "nature",
+            "ipa": "/ˈneɪtʃər/",
+            "syllables": [
+              "na",
+              "ture"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "information",
+            "ipa": "/ˌɪnfərˈmeɪʃən/",
+            "syllables": [
+              "in",
+              "for",
+              "ma",
+              "tion"
+            ],
+            "stress": "· · ● ·"
+          },
+          {
+            "word": "education",
+            "ipa": "/ˌedʒəˈkeɪʃən/",
+            "syllables": [
+              "ed",
+              "u",
+              "ca",
+              "tion"
+            ],
+            "stress": "· · ● ·"
+          },
+          {
+            "word": "choose",
+            "ipa": "/tʃuːz/",
+            "syllables": [
+              "choose"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "documentary",
+            "ipa": "/ˌdɑːkjəˈmentəri/",
+            "syllables": [
+              "doc",
+              "u",
+              "men",
+              "ta",
+              "ry"
+            ],
+            "stress": "· · ● · ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w02d5-lab-1",
+            "prompt": "Where does primary stress land in information?",
+            "options": [
+              "IN-for-ma-tion",
+              "in-for-MA-tion",
+              "in-FOR-ma-tion"
+            ],
+            "answer": "in-for-MA-tion",
+            "explanation": "Words ending in -tion always stress the syllable right before -tion."
+          },
+          {
+            "id": "w02d5-lab-2",
+            "prompt": "Where does stress land in advice?",
+            "options": [
+              "AD-vice",
+              "ad-VICE"
+            ],
+            "answer": "ad-VICE",
+            "explanation": "Advice follows · ●: stress the second syllable with the /aɪ/ glide."
+          },
+          {
+            "id": "w02d5-lab-3",
+            "prompt": "Which syllable is stressed in education?",
+            "options": [
+              "ed-u-CA-tion",
+              "ED-u-ca-tion",
+              "ed-U-ca-tion"
+            ],
+            "answer": "ed-u-CA-tion",
+            "explanation": "Right before -tion: ed-u-CA-tion (· · ● ·)."
+          },
+          {
+            "id": "w02d5-lab-4",
+            "prompt": "How is the second syllable of nature pronounced?",
+            "options": [
+              "/tʃər/ (like -cher)",
+              "/tuːr/",
+              "/tʊr/"
+            ],
+            "answer": "/tʃər/ (like -cher)",
+            "explanation": "Nature is /ˈneɪtʃər/ with stress on NA-."
+          },
+          {
+            "id": "w02d5-lab-5",
+            "prompt": "Which vowel sound is in choose (/tʃuːz/)?",
+            "options": [
+              "Long /uː/ (double o)",
+              "Short /ɑː/",
+              "Mid /e/"
+            ],
+            "answer": "Long /uː/ (double o)",
+            "explanation": "Choose has double o for the long /uː/ sound."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "verb_magnet",
+          "title": "Book Pitch Magnets",
+          "items": [
+            {
+              "id": "w02d5-vm-01",
+              "verb": "finish",
+              "magnet": "ing",
+              "sentence": "Marcus finished ___ (read) all two hundred pages by Sunday night.",
+              "answer": "reading",
+              "bonus": [
+                "Marcus",
+                "finished",
+                "reading",
+                "all",
+                "two",
+                "hundred",
+                "pages"
+              ]
+            },
+            {
+              "id": "w02d5-vm-02",
+              "verb": "love",
+              "magnet": "ing",
+              "sentence": "Neighbors love ___ (trade) well-made wool coats at local swaps.",
+              "answer": "trading",
+              "bonus": [
+                "Neighbors",
+                "love",
+                "trading",
+                "wool",
+                "coats",
+                "at",
+                "swaps"
+              ]
+            },
+            {
+              "id": "w02d5-vm-03",
+              "verb": "want",
+              "magnet": "to",
+              "sentence": "Busy professionals want ___ (build) a smaller, smarter wardrobe.",
+              "answer": "to build",
+              "bonus": [
+                "Busy",
+                "professionals",
+                "want",
+                "to",
+                "build",
+                "a",
+                "wardrobe"
+              ]
+            },
+            {
+              "id": "w02d5-vm-04",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "Thoughtful buyers choose ___ (value) durability over fast trends.",
+              "answer": "to value",
+              "bonus": [
+                "Thoughtful",
+                "buyers",
+                "choose",
+                "to",
+                "value",
+                "durability"
+              ]
+            },
+            {
+              "id": "w02d5-vm-05",
+              "verb": "keep",
+              "magnet": "ing",
+              "sentence": "She kept ___ (interview) tailors across three countries for a year.",
+              "answer": "interviewing",
+              "bonus": [
+                "She",
+                "kept",
+                "interviewing",
+                "tailors",
+                "across",
+                "three",
+                "countries"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "PREP Preference Radar",
+          "items": [
+            {
+              "id": "w02d5-pr-01",
+              "question": "What do you enjoy doing in your free time?",
+              "intent": "present_routine",
+              "signal": "in your free time",
+              "replyChunks": [
+                "In my free time",
+                "I enjoy reading non-fiction",
+                "because it gives me",
+                "fresh ideas for work."
+              ],
+              "distractorChunks": [
+                "I like read",
+                "On my free time"
+              ]
+            },
+            {
+              "id": "w02d5-pr-02",
+              "question": "If you could live in any country, which one would you choose?",
+              "intent": "hypothetical",
+              "signal": "would you choose",
+              "replyChunks": [
+                "I would choose to live",
+                "in Canada",
+                "because nature there",
+                "is calm and spacious."
+              ],
+              "distractorChunks": [
+                "I choose live",
+                "the nature is"
+              ]
+            },
+            {
+              "id": "w02d5-pr-03",
+              "question": "Is there anything you want to change in your life this year?",
+              "intent": "future_goal",
+              "signal": "want to change",
+              "replyChunks": [
+                "I want to change",
+                "my study routine",
+                "so I plan to take",
+                "an evening analytics class."
+              ],
+              "distractorChunks": [
+                "want change, nothing",
+                "I am changing yesterday"
+              ]
+            },
+            {
+              "id": "w02d5-pr-04",
+              "question": "What book or documentary would you recommend to a colleague?",
+              "intent": "opinion",
+              "signal": "would you recommend",
+              "replyChunks": [
+                "I would recommend",
+                "Secondhand Economics",
+                "because it offers practical advice",
+                "about quality and retail."
+              ],
+              "distractorChunks": [
+                "practical advices",
+                "I recommending"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence Weekend Spotlight post recommending a book, documentary, café or trail to your team.",
+          "minSentences": 5,
+          "checklist": [
+            "Open with a clear recommendation (Point)",
+            "Give a reason and one concrete example",
+            "Include at least one Green (-ing) and one Blue (to + V) verb",
+            "Use advice, information, or nature cleanly if relevant"
+          ],
+          "model": "This weekend I recommend reading Secondhand Economics by Yaa Mensah. I enjoyed reading it because the author visits real tailors instead of listing dry numbers. For example, she follows one linen jacket from Milan to a repair stall in Accra. Her final chapter also gives practical advice for anyone who wants to buy smarter. If you love learning how everyday markets work, pick up a copy on Saturday."
+        },
+        "speaking": {
+          "prompt": "Deliver your 60-second Free-Time & Book Pitch using all four PREP steps (Point → Reason → Example → Point).",
+          "intent": "opinion",
+          "seconds": 60,
+          "prep": {
+            "point": "In my free time I love reading non-fiction, and my top pick is Secondhand Economics.",
+            "reason": "I enjoy books that connect everyday life with how global markets actually work.",
+            "example": "For example, this book tracks one linen coat across three continents and shares practical advice on durability.",
+            "pointAgain": "So if you want to read something sharp this weekend, I really recommend it."
+          },
+          "ideaSpark": [
+            "Book or hobby",
+            "Why it clicks",
+            "One vivid detail"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-prep-expansion",
+          "p1-like-ing",
+          "p1-want-to",
+          "p1-advice-uncountable"
+        ],
+        "note": "Listen back to your 60-second recording: did you hit all four PREP steps without stopping early?"
+      }
+    },
+    {
+      "day": 13,
+      "week": 2,
+      "dayOfWeek": 6,
+      "phase": 1,
+      "kind": "arena",
+      "title": "Verb Magnet Arena: Priorities & Habits",
+      "summary": "Sort green -ing and blue to + V magnets at speed, X-ray Week 2 spelling traps, and duel /w/ vs /v/ pairs.",
+      "objectives": [
+        "Sort 6 mixed Green and Blue verb magnets with zero hesitation",
+        "Spell uncountables and wh-/w- words accurately under time pressure",
+        "Distinguish /w/ and /v/ cleanly in six workplace and travel pairs"
+      ],
+      "estimatedMinutes": 42,
+      "contrastiveLensIds": [
+        "p1-like-ing",
+        "p1-enjoy-ing",
+        "p1-want-to",
+        "p1-choose-to",
+        "p1-advice-uncountable",
+        "p1-information-uncountable",
+        "p1-w-vs-v",
+        "p1-wh-question-words"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w02d6-wu-1",
+            "broken": "I enjoy to hike in the nature on weekends.",
+            "fixed": "I enjoy hiking in nature on weekends.",
+            "focus": "enjoy + -ing · nature (no the)",
+            "lensId": "p1-enjoy-ing"
+          },
+          {
+            "id": "w02d6-wu-2",
+            "broken": "We whant to get more informations before Friday.",
+            "fixed": "We want to get more information before Friday.",
+            "focus": "w̶h̶ant → want · information (no -s)",
+            "lensId": "p1-information-uncountable"
+          },
+          {
+            "id": "w02d6-wu-3",
+            "broken": "She would choose live near a specialty roastery.",
+            "fixed": "She would choose to live near a specialty roastery.",
+            "focus": "would choose to + verb",
+            "lensId": "p1-choose-to"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "verb_magnet",
+          "title": "Arena Round: Rapid Magnet Sort",
+          "items": [
+            {
+              "id": "w02d6-vm-01",
+              "verb": "mind",
+              "magnet": "ing",
+              "sentence": "I do not mind ___ (translate) the size chart for new buyers.",
+              "answer": "translating",
+              "bonus": [
+                "I",
+                "do",
+                "not",
+                "mind",
+                "translating",
+                "the",
+                "size",
+                "chart"
+              ]
+            },
+            {
+              "id": "w02d6-vm-02",
+              "verb": "decide",
+              "magnet": "to",
+              "sentence": "The bookstore decided ___ (host) a Sunday essay club.",
+              "answer": "to host",
+              "bonus": [
+                "The",
+                "bookstore",
+                "decided",
+                "to",
+                "host",
+                "a",
+                "club"
+              ]
+            },
+            {
+              "id": "w02d6-vm-03",
+              "verb": "avoid",
+              "magnet": "ing",
+              "sentence": "Experienced hikers avoid ___ (pack) heavy electronics.",
+              "answer": "packing",
+              "bonus": [
+                "Experienced",
+                "hikers",
+                "avoid",
+                "packing",
+                "heavy",
+                "electronics"
+              ]
+            },
+            {
+              "id": "w02d6-vm-04",
+              "verb": "would like",
+              "magnet": "to",
+              "sentence": "I would like ___ (compare) two courier quotes before lunch.",
+              "answer": "to compare",
+              "bonus": [
+                "I",
+                "would",
+                "like",
+                "to",
+                "compare",
+                "two",
+                "quotes"
+              ]
+            },
+            {
+              "id": "w02d6-vm-05",
+              "verb": "keep",
+              "magnet": "ing",
+              "sentence": "Our curator keeps ___ (discover) independent ceramic artists.",
+              "answer": "discovering",
+              "bonus": [
+                "Our",
+                "curator",
+                "keeps",
+                "discovering",
+                "ceramic",
+                "artists"
+              ]
+            },
+            {
+              "id": "w02d6-vm-06",
+              "verb": "need",
+              "magnet": "to",
+              "sentence": "Vendors need ___ (label) fragile glassware on every side.",
+              "answer": "to label",
+              "bonus": [
+                "Vendors",
+                "need",
+                "to",
+                "label",
+                "fragile",
+                "glassware"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Arena Round: Week 2 Word X-Ray",
+          "items": [
+            {
+              "id": "w02d6-sx-01",
+              "word": "advice",
+              "ipa": "/ædˈvaɪs/",
+              "syllables": [
+                "ad",
+                "vice"
+              ],
+              "trickyLetters": "c (noun /s/), silent e",
+              "commonError": "advise",
+              "context": "Thank you for the practical ___ about supplier contracts."
+            },
+            {
+              "id": "w02d6-sx-02",
+              "word": "nature",
+              "ipa": "/ˈneɪtʃər/",
+              "syllables": [
+                "na",
+                "ture"
+              ],
+              "trickyLetters": "-ture (/tʃər/)",
+              "commonError": "nacher",
+              "context": "Quiet mornings in ___ help our whole team reset."
+            },
+            {
+              "id": "w02d6-sx-03",
+              "word": "information",
+              "ipa": "/ˌɪnfərˈmeɪʃən/",
+              "syllables": [
+                "in",
+                "for",
+                "ma",
+                "tion"
+              ],
+              "trickyLetters": "-tion, never plural",
+              "commonError": "informations",
+              "context": "Please add weight ___ to the shipping sheet."
+            },
+            {
+              "id": "w02d6-sx-04",
+              "word": "where",
+              "ipa": "/wer/",
+              "syllables": [
+                "where"
+              ],
+              "trickyLetters": "wh- (question word)",
+              "commonError": "were",
+              "context": "___ does the Valencia studio store reserve boxes?"
+            },
+            {
+              "id": "w02d6-sx-05",
+              "word": "which",
+              "ipa": "/wɪtʃ/",
+              "syllables": [
+                "which"
+              ],
+              "trickyLetters": "wh-, -ch",
+              "commonError": "wich",
+              "context": "___ ceramic pitcher sample do you prefer?"
+            },
+            {
+              "id": "w02d6-sx-06",
+              "word": "work",
+              "ipa": "/wɜːrk/",
+              "syllables": [
+                "work"
+              ],
+              "trickyLetters": "o (/ɜː/), -rk",
+              "commonError": "worc",
+              "context": "Both roasters ___ with direct-trade farmers."
+            }
+          ]
+        },
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Arena Round: /w/ vs /v/ Speed Duel",
+          "items": [
+            {
+              "id": "w02d6-mp-01",
+              "contrast": "w_v",
+              "target": "vest",
+              "foil": "west",
+              "targetIpa": "/vest/",
+              "foilIpa": "/west/",
+              "sentence": "Every warehouse visitor wears a bright safety vest."
+            },
+            {
+              "id": "w02d6-mp-02",
+              "contrast": "w_v",
+              "target": "wine",
+              "foil": "vine",
+              "targetIpa": "/waɪn/",
+              "foilIpa": "/vaɪn/",
+              "sentence": "The small bistro serves local red wine with dinner."
+            },
+            {
+              "id": "w02d6-mp-03",
+              "contrast": "w_v",
+              "target": "very",
+              "foil": "wary",
+              "targetIpa": "/ˈveri/",
+              "foilIpa": "/ˈweri/",
+              "sentence": "This porcelain cup has a very thin handle."
+            },
+            {
+              "id": "w02d6-mp-04",
+              "contrast": "w_v",
+              "target": "whale",
+              "foil": "veil",
+              "targetIpa": "/weɪl/",
+              "foilIpa": "/veɪl/",
+              "sentence": "We watched a gray whale documentary on Sunday."
+            },
+            {
+              "id": "w02d6-mp-05",
+              "contrast": "w_v",
+              "target": "vent",
+              "foil": "went",
+              "targetIpa": "/vent/",
+              "foilIpa": "/went/",
+              "sentence": "Check the air vent above the coffee roaster."
+            },
+            {
+              "id": "w02d6-mp-06",
+              "contrast": "w_v",
+              "target": "wheel",
+              "foil": "veal",
+              "targetIpa": "/wiːl/",
+              "foilIpa": "/viːl/",
+              "sentence": "A ceramic wheel spins smoothly in the corner."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence Weekend Spotlight board entry with 3 mini-picks (one book, one café or meal, one outdoor spot) for colleagues.",
+          "minSentences": 5,
+          "checklist": [
+            "Use at least two Green (-ing) verbs",
+            "Use at least two Blue (to + V) verbs",
+            "Include advice, information, or nature correctly",
+            "Zero w̶h̶ant / w̶h̶atch / chosse spelling fossils"
+          ],
+          "model": "Here are three ideas if you want to recharge this weekend. First, I enjoy reading Secondhand Economics at Shavi Bean because the room stays completely quiet. Second, if you love trying fresh coffee, plan to arrive before ten for warm walnut scones. Third, spend Sunday afternoon in nature along the riverside trail for fresh air without much noise. Feel free to ask me if you need more information or trail advice."
+        },
+        "speaking": {
+          "prompt": "Pitch your favorite weekend activity and one book or podcast in 60 seconds using PREP, focusing on crisp /w/ and /v/ contrasts.",
+          "intent": "opinion",
+          "seconds": 60,
+          "prep": {
+            "point": "My ideal weekend combines quiet reading and a morning walk in nature.",
+            "reason": "I love stepping away from vendor messages so I start Monday with fresh energy.",
+            "example": "For example, I enjoy listening to design podcasts while walking and I plan to finish a biography this Sunday.",
+            "pointAgain": "So balancing movement and good books gives me the best value from two days off."
+          },
+          "ideaSpark": [
+            "Outdoor pick",
+            "Book or podcast",
+            "Monday payoff"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-like-ing",
+          "p1-want-to",
+          "p1-w-vs-v",
+          "p1-advice-uncountable"
+        ],
+        "note": "Replay any Arena round where you mixed up -ing and to + V, and record your best /w/ vs /v/ streak."
+      },
+      "miniProject": {
+        "title": "Team Weekend Spotlight Board",
+        "brief": "Your marketplace team wants a monthly internal digest of adult weekend picks: books, cafés, workshops and nature trails. Build a crisp 3-card spotlight entry with zero verb-magnet or uncountable fossils.",
+        "steps": [
+          "Choose three real picks: one book or documentary, one café or craft studio, and one nature spot.",
+          "Write one Green Magnet sentence (-ing) and one Blue Magnet sentence (to + V) for your board.",
+          "Add a 'Practical Advice & Information' tip with zero plural -s errors.",
+          "Check every w- verb (want, watch, work) and wh- question word.",
+          "Read the full board aloud in 60 seconds, exaggerating rounded /w/ vs teeth-on-lip /v/."
+        ]
+      }
+    },
+    {
+      "day": 14,
+      "week": 2,
+      "dayOfWeek": 7,
+      "phase": 1,
+      "kind": "boss",
+      "title": "Week 2 Checkpoint: Priorities, Magnets & Voice",
+      "summary": "Advise a specialty coffee vendor during a launch meeting and prove mastery of Week 2 verb magnets, uncountables and /w/–/v/.",
+      "objectives": [
+        "Use Green (-ing) and Blue (to + V) magnets cleanly under pressure",
+        "Give practical advice and information without uncountable fossils",
+        "Score 70% or higher on the Week 2 Checkpoint"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p1-like-ing",
+        "p1-enjoy-ing",
+        "p1-want-to",
+        "p1-choose-to",
+        "p1-advice-uncountable",
+        "p1-information-uncountable",
+        "p1-nature-no-article",
+        "p1-w-vs-v"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w02d7-wu-1",
+            "broken": "Our customers like read clear size informations.",
+            "fixed": "Our customers like reading clear size information.",
+            "focus": "like + -ing · information (no -s)",
+            "lensId": "p1-information-uncountable"
+          },
+          {
+            "id": "w02d7-wu-2",
+            "broken": "They whant launch a new roast next week.",
+            "fixed": "They want to launch a new roast next week.",
+            "focus": "w̶h̶ant → want · want to + V",
+            "lensId": "p1-want-to"
+          },
+          {
+            "id": "w02d7-wu-3",
+            "broken": "We do not have much orders on Sunday nights.",
+            "fixed": "We do not have many orders on Sunday nights.",
+            "focus": "many + plural countable",
+            "lensId": "p1-much-many"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "verb_magnet",
+          "title": "Boss Gate: Magnet Mastery",
+          "items": [
+            {
+              "id": "w02d7-vm-01",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "Specialty buyers enjoy ___ (learn) where their beans grow.",
+              "answer": "learning",
+              "bonus": [
+                "Buyers",
+                "enjoy",
+                "learning",
+                "where",
+                "beans",
+                "grow"
+              ]
+            },
+            {
+              "id": "w02d7-vm-02",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "New members often choose ___ (order) the tasting box first.",
+              "answer": "to order",
+              "bonus": [
+                "New",
+                "members",
+                "choose",
+                "to",
+                "order",
+                "the",
+                "box"
+              ]
+            },
+            {
+              "id": "w02d7-vm-03",
+              "verb": "finish",
+              "magnet": "ing",
+              "sentence": "Once we finish ___ (upload) the roast dates, the page goes live.",
+              "answer": "uploading",
+              "bonus": [
+                "Once",
+                "we",
+                "finish",
+                "uploading",
+                "the",
+                "roast",
+                "dates"
+              ]
+            },
+            {
+              "id": "w02d7-vm-04",
+              "verb": "plan",
+              "magnet": "to",
+              "sentence": "The roaster plans ___ (switch) to compostable bags in June.",
+              "answer": "to switch",
+              "bonus": [
+                "The",
+                "roaster",
+                "plans",
+                "to",
+                "switch",
+                "to",
+                "compostable",
+                "bags"
+              ]
+            },
+            {
+              "id": "w02d7-vm-05",
+              "verb": "mind",
+              "magnet": "ing",
+              "sentence": "Do you mind ___ (share) your honest feedback on the label?",
+              "answer": "sharing",
+              "bonus": [
+                "Do",
+                "you",
+                "mind",
+                "sharing",
+                "your",
+                "honest",
+                "feedback"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "marketplace_boss",
+          "title": "VIP Seller Launch: Specialty Roaster Kickoff",
+          "items": [
+            {
+              "id": "w02d7-mb-01",
+              "episode": "vip_seller_launch",
+              "speaker": "David, founder of Highland Roasters",
+              "line": "Thanks for meeting me! We're launching our coffee bags on your marketplace next week. What practical tip can you share for our product page?",
+              "choices": [
+                {
+                  "text": "Here is one piece of advice: add clear roast information and origin photos, because buyers love reading the story behind the beans.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Crisp uncountable nouns (piece of advice, information) plus Green Magnet (love reading).",
+                  "best": true
+                },
+                {
+                  "text": "I have two advices: put more informations, buyers like read.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Three Week 2 fossils: advices, informations, and like read."
+                },
+                {
+                  "text": "Nothing much, just upload it.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Too abrupt and skips helpful guidance."
+                }
+              ]
+            },
+            {
+              "id": "w02d7-mb-02",
+              "episode": "vip_seller_launch",
+              "speaker": "David, founder of Highland Roasters",
+              "line": "Great point. We want to test two pack sizes first — 250 grams and 1 kilogram. Which one should we feature on the home banner?",
+              "choices": [
+                {
+                  "text": "Most first-time buyers choose to try the 250-gram bag first, so I recommend featuring that one while offering the larger bag as an option.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Accurate Blue Magnet (choose to try) with clear marketplace reasoning.",
+                  "best": true
+                },
+                {
+                  "text": "Buyers choose try small bag. Big bag bad.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Missing 'to' after choose and overly blunt phrasing."
+                },
+                {
+                  "text": "I am choosing live the small one.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Confusing verb choice and missing Blue Magnet structure."
+                }
+              ]
+            },
+            {
+              "id": "w02d7-mb-03",
+              "episode": "vip_seller_launch",
+              "speaker": "David, founder of Highland Roasters",
+              "line": "Our packing room is busy on Thursdays. Do you mind checking our courier pickup schedule once more?",
+              "choices": [
+                {
+                  "text": "I don't mind to check, whant to send later.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Mind takes -ing (mind checking), and avoid w̶h̶ant."
+                },
+                {
+                  "text": "Not at all — I don't mind checking it right after this call, and I want to make sure your boxes leave before five.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Natural polite reply with mind + checking and want to + verb.",
+                  "best": true
+                },
+                {
+                  "text": "Check it yourself on the dashboard.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Unhelpful and impolite to a VIP seller."
+                }
+              ]
+            },
+            {
+              "id": "w02d7-mb-04",
+              "episode": "vip_seller_launch",
+              "speaker": "David, founder of Highland Roasters",
+              "line": "Before we wrap up, what do you plan to review with us after our first two weeks online?",
+              "choices": [
+                {
+                  "text": "We plan reviewing much orders.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Plan takes to + verb (plan to review) and orders takes many, not much."
+                },
+                {
+                  "text": "We will see later, nothing special.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Vague and misses the chance to set clear expectations."
+                },
+                {
+                  "text": "We plan to check how many orders come from repeat buyers, watch your delivery speed, and adjust photos if needed.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clear, professional roadmap using plan to + V and many orders.",
+                  "best": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write your polished 6-sentence Weekend Spotlight post for the company channel: recommend one book and one outdoor or café habit using PREP.",
+          "minSentences": 6,
+          "checklist": [
+            "At least two Green (-ing) magnets and two Blue (to + V) magnets",
+            "Correct uncountable usage (advice, information, or nature)",
+            "Zero Q1/Q9/Q10 fossils (like read, choose live, want change, whant)",
+            "Clear PREP flow from recommendation to closing line"
+          ],
+          "model": "In my free time I love combining quiet reading with fresh air outdoors. This week I recommend picking up Secondhand Economics because it explains retail quality through real human stories. For example, I enjoyed reading about neighborhood repair stalls and clothing-swap clubs. If you want to reset on Sunday, plan to walk in nature for an hour before opening your laptop. Local trail boards give reliable information and practical advice for every season. Choose to protect two calm hours this weekend — you will feel the difference on Monday."
+        },
+        "speaking": {
+          "prompt": "Final Week 2 speaking: deliver a confident 60-second Free-Time & Book Pitch using PREP, plus one habit you want to change.",
+          "intent": "opinion",
+          "seconds": 60,
+          "prep": {
+            "point": "In my free time I enjoy reading non-fiction and walking in nature.",
+            "reason": "Both habits give me calm focus and fresh ideas for work.",
+            "example": "For example, I recently finished reading Secondhand Economics, and now I want to choose more durable products.",
+            "pointAgain": "So protecting quiet reading time is the best advice I can share."
+          },
+          "ideaSpark": [
+            "Favorite hobby",
+            "Book highlight",
+            "One change"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-like-ing",
+          "p1-want-to",
+          "p1-choose-to",
+          "p1-advice-uncountable",
+          "p1-w-vs-v"
+        ],
+        "note": "Log any checkpoint mistake into your Review Deck before starting Week 3's travel and past-tense stories."
+      },
+      "checkpoint": {
+        "title": "Week 2 Checkpoint",
+        "passScore": 70,
+        "questions": [
+          {
+            "id": "w02d7-cp-1",
+            "prompt": "Choose the correct sentence.",
+            "options": [
+              "In my free time I like reading biographies.",
+              "On my free time I like read biographies.",
+              "In my free time I enjoy to read biographies."
+            ],
+            "answerIndex": 0,
+            "explanation": "Use in my free time + like/enjoy + verb-ing.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w02d7-cp-2",
+            "prompt": "If I could move abroad, I would ___ near the ocean.",
+            "options": [
+              "chosse live",
+              "choose to live",
+              "choose living"
+            ],
+            "answerIndex": 1,
+            "explanation": "Choose is spelled with double o and takes to + base verb.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w02d7-cp-3",
+            "prompt": "This year I ___ my data analysis skills.",
+            "options": [
+              "whant change",
+              "want to improve",
+              "want improving"
+            ],
+            "answerIndex": 1,
+            "explanation": "Want has no h and pulls to + base verb.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w02d7-cp-4",
+            "prompt": "Do you mind ___ the updated vendor list before three?",
+            "options": [
+              "to send",
+              "send",
+              "sending"
+            ],
+            "answerIndex": 2,
+            "explanation": "Mind is a Green Magnet: mind + verb-ing.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w02d7-cp-5",
+            "prompt": "Our operations mentor gave us ___ before the autumn launch.",
+            "options": [
+              "three good advices",
+              "some helpful advice",
+              "a helpful advices"
+            ],
+            "answerIndex": 1,
+            "explanation": "Advice is uncountable and takes no plural -s.",
+            "skill": "vocabulary"
+          },
+          {
+            "id": "w02d7-cp-6",
+            "prompt": "The listing needs ___ about fabric care and returns.",
+            "options": [
+              "more information",
+              "many informations",
+              "an information"
+            ],
+            "answerIndex": 0,
+            "explanation": "Information is uncountable: use more information.",
+            "skill": "vocabulary"
+          },
+          {
+            "id": "w02d7-cp-7",
+            "prompt": "We have ___ new orders today, so we don't have ___ spare time.",
+            "options": [
+              "much / many",
+              "many / much",
+              "many / many"
+            ],
+            "answerIndex": 1,
+            "explanation": "Use many with plural countable orders and much with uncountable time.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w02d7-cp-8",
+            "prompt": "Which sentence uses 'nature' accurately?",
+            "options": [
+              "I love hiking because nature is peaceful there.",
+              "I love hiking because the nature is peaceful there.",
+              "I love hiking because a nature is peaceful there."
+            ],
+            "answerIndex": 0,
+            "explanation": "General nature takes zero article.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w02d7-cp-9",
+            "prompt": "How do you pronounce the opening consonant of 'vendor' vs 'want'?",
+            "options": [
+              "Both use rounded lips.",
+              "Vendor touches upper teeth to lower lip (/v/); want rounds both lips (/w/).",
+              "Vendor rounds both lips (/w/); want touches teeth to lip (/v/)."
+            ],
+            "answerIndex": 1,
+            "explanation": "/v/ is teeth-on-lip (vendor, value, visit); /w/ is rounded lips (want, watch, work).",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w02d7-cp-10",
+            "prompt": "Which pair follows the English wh- vs w- spelling rule?",
+            "options": [
+              "Wen do you whatch the report?",
+              "Where do you work and what do you want to learn?",
+              "Wich vendor do you whant to visit?"
+            ],
+            "answerIndex": 1,
+            "explanation": "Question words take wh- (where, what, when, why, which); verbs take plain w- (work, want, watch).",
+            "skill": "spelling"
+          }
+        ]
+      }
+    }
+  ]
+}

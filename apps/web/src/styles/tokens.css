@@ -1,0 +1,71 @@
+/* FluentForge Clothbound Blue Design System — Tokens & Local Bundled Fonts (Zero CDN calls) */
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+:root {
+  /* Committed Clothbound Blue Palette */
+  --ff-cloth: #183B7E;
+  --ff-cloth-deep: #122E63;
+  --ff-cloth-muted: #C5D5F5;
+  --ff-cloth-hover: rgba(255, 255, 255, 0.12);
+  --ff-cloth-active: rgba(255, 255, 255, 0.2);
+
+  --ff-paper: #FAFBF9;
+  --ff-card: #FFFFFF;
+  --ff-band: #EEF3FA;
+  --ff-border: #D7DFEC;
+  --ff-border-strong: #B5C4DC;
+  --ff-ink: #141B29;
+  --ff-muted: #4E5B70;
+
+  /* Semantic roles */
+  --ff-indigo: #183B7E;
+  --ff-indigo-deep: #122E63;
+  --ff-indigo-soft: #EEF3FA;
+  --ff-indigo-border: #B5C4DC;
+  --ff-coral: #C93B2B;
+  --ff-coral-soft: #FDEEEB;
+  --ff-coral-border: #F3C0B9;
+  --ff-emerald: #157A4B;
+  --ff-emerald-soft: #E8F7F0;
+  --ff-emerald-border: #B2DFC9;
+  --ff-cobalt: #183B7E;
+  --ff-cobalt-soft: #EEF3FA;
+  --ff-cobalt-border: #B5C4DC;
+  --ff-amber: #9A5B06;
+  --ff-amber-soft: #FEF6E6;
+  --ff-amber-border: #EED29E;
+
+  /* Legacy surface aliases kept clean in Clothbound Blue register */
+  --ff-paper-deep: #EEF3FA;
+  --ff-paper-warm: #F4F7FB;
+
+  /* Typography */
+  --ff-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Clean flat/committed surfaces (zero decorative rainbows) */
+  --ff-gradient-brand: #183B7E;
+  --ff-gradient-hero: #EEF3FA;
+  --ff-gradient-paper: #FAFBF9;
+
+  /* Geometry, Elevation (declare once) & Emil Design-Eng Motion */
+  --ff-radius-sm: 8px;
+  --ff-radius-md: 12px;
+  --ff-radius-lg: 14px;
+  --ff-radius-xl: 16px;
+  --ff-radius-pill: 999px;
+  --ff-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --ff-shadow-xs: 0 1px 2px rgba(20, 27, 41, 0.04);
+  --ff-shadow-sm: 0 2px 6px rgba(20, 27, 41, 0.05);
+  --ff-shadow-md: 0 8px 24px rgba(20, 27, 41, 0.07);
+  --ff-shadow-lg: 0 14px 36px rgba(20, 27, 41, 0.09);
+  --ff-shadow-indigo: 0 6px 18px rgba(24, 59, 126, 0.2);
+  --ff-max-width: 1160px;
+}

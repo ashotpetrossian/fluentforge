@@ -1,0 +1,2536 @@
+{
+  "week": 9,
+  "phase": 3,
+  "theme": "How Things Are Made & Passive Voice",
+  "grammarFocus": "Passive Voice (Present, Past, Present Perfect, Modal); Relative Clauses (who, which, that, where, whose)",
+  "pronunciationFocus": "Consonant clusters (str-, spr-, -kts, -ndʒd: products, launched, strengths); warehouse & schedule spelling",
+  "outputDeliverable": "Speak: Explain end-to-end marketplace fulfillment flow. Write: Clear SOP process guide",
+  "featuredGame": "preposition_bridge",
+  "days": [
+    {
+      "day": 61,
+      "week": 9,
+      "dayOfWeek": 1,
+      "phase": 3,
+      "kind": "core",
+      "title": "How Daily Fulfillment Runs (Present Passive)",
+      "summary": "Describe recurring warehouse operations with am/is/are + V3, name the agent with by, and spot verbs that never take the passive.",
+      "objectives": [
+        "Build Present Simple Passive steps with is/are + past participle",
+        "Use by to name the team or system doing an action",
+        "Avoid impossible passives with arrive and happen"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p3-passive-be-v3",
+        "p3-passive-by-agent",
+        "p3-no-passive-arrive",
+        "p3-spelling-warehouse"
+      ],
+      "warmup": {
+        "title": "Operations Fossil Warm-up",
+        "items": [
+          {
+            "id": "w09d1-wu-1",
+            "broken": "Every morning, fresh orders packed before nine o'clock.",
+            "fixed": "Every morning, fresh orders are packed before nine o'clock.",
+            "focus": "passive needs be + V3 (are packed)",
+            "lensId": "p3-passive-be-v3"
+          },
+          {
+            "id": "w09d1-wu-2",
+            "broken": "The morning pallet is arrived at the werehouse at six.",
+            "fixed": "The morning pallet arrives at the warehouse at six.",
+            "focus": "arrive has no passive · warehouse (ware + house)",
+            "lensId": "p3-no-passive-arrive"
+          },
+          {
+            "id": "w09d1-wu-3",
+            "broken": "Each chilled crate is checked from the quality inspector.",
+            "fixed": "Each chilled crate is checked by the quality inspector.",
+            "focus": "passive agent takes by, not from",
+            "lensId": "p3-passive-by-agent"
+          },
+          {
+            "id": "w09d1-wu-4",
+            "broken": "Fragile jars wrapped in kraft paper before dispatch.",
+            "fixed": "Fragile jars are wrapped in kraft paper before dispatch.",
+            "focus": "plural subject → are + V3",
+            "lensId": "p3-passive-be-v3"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Inside a Cold-Chain Cheese Hub in Parma",
+        "genre": "magazine",
+        "text": "At five in the morning, the stone courtyard outside Parma's cooperative cold-chain hub smells faintly of mountain hay and chilled cedar. Inside, thirty-six wheels of aged Parmigiano and Alpine tomme arrive directly from hillside dairies across Emilia. Because gourmet buyers expect crisp texture and exact weight, every stage of the morning shift follows a tightly controlled routine.\n\nFirst, each wheel is weighed on a calibrated brass scale and inspected for tiny rind cracks by Matteo Conti, the senior cellar technician. If a batch passes inspection, a traceability code is printed on food-grade linen paper and pressed onto the wax seal. Next, smaller retail wedges are cut with tensioned steel wire so that the crystal grain stays intact. Within ten minutes, those wedges are vacuum-sealed in breathable film and chilled to four degrees Celsius.\n\nAcross the bright sorting hall, online orders from specialty grocers in Zurich, Lyon, and Vienna are grouped by postal zone. Insulated cardboard liners are packed with gel ice packs by Sofia Pellegrini's fulfillment crew, and digital thermometers are slipped into every tenth parcel to audit transit temperatures. Once the manifests are verified, the sealed cartons are loaded onto refrigerated vans before seven-thirty.\n\nNothing about this rhythm happens by chance. When dairy artisans send delicate goods across borders, clear process language matters as much as cold air. Customers rarely need to know which individual clerk taped their box; they care that their cheese is handled cleanly, stored at the right temperature, and dispatched on time every single day.",
+        "collocations": [
+          "cold-chain hub",
+          "passes inspection",
+          "vacuum-sealed",
+          "fulfillment crew",
+          "dispatched on time"
+        ],
+        "pattern": {
+          "label": "Present Simple Passive (is / are + V3)",
+          "examples": [
+            "each wheel is weighed",
+            "a traceability code is printed",
+            "smaller retail wedges are cut",
+            "the sealed cartons are loaded"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w09d1-rq-1",
+            "prompt": "Why are the retail wedges cut with tensioned steel wire?",
+            "options": [
+              "To melt the outer wax seal quickly.",
+              "To keep the crystal grain intact.",
+              "To measure the exact temperature of each wheel."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph two states that wedges are cut with tensioned steel wire so that the crystal grain stays intact.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d1-rq-2",
+            "prompt": "What is the purpose of placing digital thermometers in every tenth parcel?",
+            "options": [
+              "To audit transit temperatures during delivery.",
+              "To show the grocer how to slice the cheese.",
+              "To unlock the refrigerated van doors."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph three explains that thermometers are slipped into every tenth parcel to audit transit temperatures.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d1-rq-3",
+            "prompt": "Why does the article use passive voice so often when describing the hub?",
+            "options": [
+              "Because the technicians want to hide their mistakes.",
+              "Because the process and product matter more than who performs each step.",
+              "Because passive voice is only used for food companies."
+            ],
+            "answerIndex": 1,
+            "explanation": "The final paragraph notes that customers care about how the cheese is handled, stored, and dispatched rather than which individual clerk taped the box.",
+            "skill": "inference"
+          },
+          {
+            "id": "w09d1-rq-4",
+            "prompt": "Which verb in the article stays active because it cannot form a passive?",
+            "options": [
+              "weigh",
+              "seal",
+              "arrive"
+            ],
+            "answerIndex": 2,
+            "explanation": "Arrive is intransitive (no object), so the text writes 'wheels ... arrive', never 'are arrived'.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Present Simple Passive: Spotlight on the Process",
+        "explanation": "When describing a repeatable workflow, put the object first and add am, is, or are plus the past participle (V3). Use by only when naming the doer adds useful information. Remember that intransitive verbs like arrive and happen never use be + V3.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w09d1-lab-1",
+            "prompt": "Every fragile mug ___ in double bubble wrap before shipping.",
+            "options": [
+              "is wrapped",
+              "wrapped",
+              "are wrapped",
+              "wraps"
+            ],
+            "answer": "is wrapped",
+            "explanation": "Singular subject (every fragile mug) takes is + past participle (wrapped)."
+          },
+          {
+            "id": "w09d1-lab-2",
+            "prompt": "Customs invoices ___ automatically when a label prints.",
+            "options": [
+              "are generated",
+              "is generated",
+              "generated",
+              "are generate"
+            ],
+            "answer": "are generated",
+            "explanation": "Plural subject (invoices) needs are + V3 (generated)."
+          },
+          {
+            "id": "w09d1-lab-3",
+            "prompt": "The morning courier van ___ at loading bay two at 6:15.",
+            "options": [
+              "arrives",
+              "is arrived",
+              "was arrived",
+              "are arrived"
+            ],
+            "answer": "arrives",
+            "explanation": "Arrive has no direct object, so it stays active."
+          },
+          {
+            "id": "w09d1-lab-4",
+            "prompt": "High-value electronics are verified ___ our loss-prevention lead.",
+            "options": [
+              "by",
+              "from",
+              "with",
+              "of"
+            ],
+            "answer": "by",
+            "explanation": "In a passive sentence, introduce the doer with by."
+          },
+          {
+            "id": "w09d1-lab-5",
+            "prompt": "Duplicate barcodes ___ out during the afternoon scan.",
+            "options": [
+              "are filtered",
+              "filter",
+              "is filtered",
+              "filtering"
+            ],
+            "answer": "are filtered",
+            "explanation": "Barcodes receive the action, so use plural passive: are filtered."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Cold-Chain Passive Bridge",
+          "items": [
+            {
+              "id": "w09d1-pb-01",
+              "sentence": "Every incoming crate ___ at the west dock before entering storage.",
+              "answer": "is scanned",
+              "options": [
+                "is scanned",
+                "scanned",
+                "are scanned",
+                "is scan"
+              ],
+              "explanation": "Singular object + routine process → is scanned."
+            },
+            {
+              "id": "w09d1-pb-02",
+              "sentence": "Weekly inventory sheets ___ every Friday afternoon at four.",
+              "answer": "are updated",
+              "options": [
+                "are updated",
+                "is updated",
+                "updated",
+                "are update"
+              ],
+              "explanation": "Plural subject (sheets) requires are + V3."
+            },
+            {
+              "id": "w09d1-pb-03",
+              "sentence": "Damaged returns are logged ___ the shift supervisor.",
+              "answer": "by",
+              "options": [
+                "by",
+                "from",
+                "at",
+                "through"
+              ],
+              "explanation": "Use by before the agent in a passive sentence."
+            },
+            {
+              "id": "w09d1-pb-04",
+              "sentence": "The express train from Milan ___ at the depot before dawn.",
+              "answer": "arrives",
+              "options": [
+                "arrives",
+                "is arrived",
+                "are arrived",
+                "arrived is"
+              ],
+              "explanation": "Arrive cannot be passive; use active Present Simple."
+            },
+            {
+              "id": "w09d1-pb-05",
+              "sentence": "Freshly roasted beans ___ in valve bags to preserve aroma.",
+              "answer": "are sealed",
+              "options": [
+                "are sealed",
+                "is sealed",
+                "seal",
+                "are sealing"
+              ],
+              "explanation": "Beans receive the action → are sealed."
+            },
+            {
+              "id": "w09d1-pb-06",
+              "sentence": "Each seller payout ___ through an encrypted bank transfer.",
+              "answer": "is processed",
+              "options": [
+                "is processed",
+                "processed",
+                "are processed",
+                "is process"
+              ],
+              "explanation": "Singular subject (each payout) → is processed."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Warehouse Floor Inspector",
+          "items": [
+            {
+              "id": "w09d1-fh-01",
+              "sentence": "In our distribution center, returns sorted into three color bins.",
+              "fossil": "returns sorted",
+              "fix": "returns are sorted",
+              "options": [
+                "returns are sorted",
+                "returns is sorted",
+                "returns sorting"
+              ],
+              "explanation": "Passive voice always needs a form of be + V3.",
+              "lensId": "p3-passive-be-v3"
+            },
+            {
+              "id": "w09d1-fh-02",
+              "sentence": "The cold-storage temperature is monitored from an automated sensor.",
+              "fossil": "from an automated",
+              "fix": "by an automated",
+              "options": [
+                "by an automated",
+                "of an automated",
+                "at an automated"
+              ],
+              "explanation": "Passive agents take by, not from.",
+              "lensId": "p3-passive-by-agent"
+            },
+            {
+              "id": "w09d1-fh-03",
+              "sentence": "Most bulk shipments are arrived at the central dock on Mondays.",
+              "fossil": "are arrived",
+              "fix": "arrive",
+              "options": [
+                "arrive",
+                "were arrived",
+                "is arrive"
+              ],
+              "explanation": "Arrive has no passive form.",
+              "lensId": "p3-no-passive-arrive"
+            },
+            {
+              "id": "w09d1-fh-04",
+              "sentence": "Our regional werehouse operates two shifts during December.",
+              "fossil": "werehouse",
+              "fix": "warehouse",
+              "options": [
+                "warehouse",
+                "wearhouse",
+                "warhouse"
+              ],
+              "explanation": "Spell warehouse as ware (goods) + house.",
+              "lensId": "p3-spelling-warehouse"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence overview explaining how daily customer orders are handled at a warehouse or online store from receipt to dispatch.",
+          "minSentences": 5,
+          "checklist": [
+            "At least three Present Simple Passive verbs (is/are + V3)",
+            "One agent introduced with by",
+            "Correct spelling of warehouse",
+            "Active voice for arrive or happen if used"
+          ],
+          "model": "At our fulfillment warehouse, online orders arrive in the system throughout the morning. First, each order is verified by our billing software. Next, the items are picked from numbered shelves and placed in tote bins. Before dispatch, fragile goods are wrapped in padded paper and weighed. Finally, every sealed parcel is loaded onto regional courier vans by four o'clock."
+        },
+        "speaking": {
+          "prompt": "In 60 seconds, walk a new hire through what happens to a standard order from the moment it enters the warehouse until it leaves the dock.",
+          "intent": "process",
+          "seconds": 60,
+          "prep": {
+            "point": "Our warehouse follows a four-step flow so orders leave accurately.",
+            "reason": "Clear passive steps keep the focus on the parcel rather than individual staff.",
+            "example": "First, each item is picked and scanned; then it is packed by the afternoon crew and loaded onto vans.",
+            "pointAgain": "As a result, every parcel is dispatched on schedule."
+          },
+          "ideaSpark": [
+            "Order Scan",
+            "Packing Bench",
+            "Loading Dock"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-passive-be-v3",
+          "p3-passive-by-agent",
+          "p3-no-passive-arrive",
+          "p3-spelling-warehouse"
+        ],
+        "note": "Review every sentence where you dropped is/are before a past participle."
+      }
+    },
+    {
+      "day": 62,
+      "week": 9,
+      "dayOfWeek": 2,
+      "phase": 3,
+      "kind": "core",
+      "title": "Past, Perfect & Modal Passives in Incident Reports",
+      "summary": "Shift smoothly across was/were + V3, has/have been + V3, and must/should be + V3 while mastering irregular participles.",
+      "objectives": [
+        "Report past operational events with was/were + V3",
+        "Summarize recent fixes with has/have been + V3",
+        "State compliance rules with modal + be + V3"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-passive-past",
+        "p3-passive-present-perfect",
+        "p3-passive-modal",
+        "p3-passive-irregular-v3",
+        "p3-no-passive-happen"
+      ],
+      "warmup": {
+        "title": "Incident Report Warm-up",
+        "items": [
+          {
+            "id": "w09d2-wu-1",
+            "broken": "Forty pallets send to Antwerp by mistake last Thursday.",
+            "fixed": "Forty pallets were sent to Antwerp by mistake last Thursday.",
+            "focus": "past passive → were + V3 (sent)",
+            "lensId": "p3-passive-past"
+          },
+          {
+            "id": "w09d2-wu-2",
+            "broken": "The firmware bug has fixed since Tuesday morning.",
+            "fixed": "The firmware bug has been fixed since Tuesday morning.",
+            "focus": "present perfect passive needs been",
+            "lensId": "p3-passive-present-perfect"
+          },
+          {
+            "id": "w09d2-wu-3",
+            "broken": "Lithium batteries must store in fireproof cages.",
+            "fixed": "Lithium batteries must be stored in fireproof cages.",
+            "focus": "modal passive → must be + V3",
+            "lensId": "p3-passive-modal"
+          },
+          {
+            "id": "w09d2-wu-4",
+            "broken": "The outage was happened right after midnight.",
+            "fixed": "The outage happened right after midnight.",
+            "focus": "happen is never passive",
+            "lensId": "p3-no-passive-happen"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Post-Mortem: The Night Our Rotterdam Dock Stalled",
+        "genre": "report",
+        "text": "Incident Reference: RTM-419. Prepared by Bram Van Dijk and Nadia Khoury.\n\nAt 22:14 last Wednesday, an unplanned delay happened along loading lane six of our Rotterdam textile hub. A routine scanner update was pushed to forty handheld terminals ten minutes before the night shift began. Unfortunately, an incompatible font library had slipped past staging tests, so shipping barcodes were printed without routing prefixes. Within thirty minutes, twelve pallets of winter knitwear were held at gate four, and two cross-border trucks were delayed along the eastern apron.\n\nOnce the defect was spotted by the dock coordinator, the faulty firmware was rolled back in under twenty minutes. Backup thermal printers were brought out from the annex, and fresh manifests were written for all affected routes. Because the crew acted calmly and kept clear radio updates moving between bays, every urgent consignment was dispatched before 02:30, avoiding contract penalties.\n\nSince Thursday morning, several permanent safeguards have been installed across the facility. All forty handheld scanners have been rebuilt with a staging rollback switch, and an automated barcode verification gate has been added beside lane six. In addition, a new pre-shift test checklist has been distributed to every regional lead, while dock supervisors now review live print diagnostics before unlocking outbound bays.\n\nGoing forward, strict deployment rules will be enforced before peak winter volume. Software patches must be tested on two isolated terminals for twenty-four hours before wider release. Any printed label should be verified against a live test scan, and emergency paper manifests can be retrieved from the supervisor locker at any time.",
+        "collocations": [
+          "unplanned delay",
+          "rolled back",
+          "permanent safeguards",
+          "strict deployment rules",
+          "wider release"
+        ],
+        "pattern": {
+          "label": "Past, Present Perfect & Modal Passives",
+          "examples": [
+            "shipping barcodes were printed",
+            "Backup thermal printers were brought out",
+            "several permanent safeguards have been installed",
+            "Software patches must be tested"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w09d2-rq-1",
+            "prompt": "What caused the delay at Rotterdam's lane six?",
+            "options": [
+              "A winter storm blocked the highway.",
+              "A scanner update printed barcodes without routing prefixes.",
+              "The night shift forgot to bring paper manifests."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph two explains that a routine scanner update carried an incompatible font library, causing barcodes to print without routing prefixes.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d2-rq-2",
+            "prompt": "How did the team avoid paying contract penalties?",
+            "options": [
+              "They rolled back the firmware and dispatched urgent consignments before 02:30.",
+              "They cancelled all twelve knitwear orders.",
+              "They waited until Thursday morning to print labels."
+            ],
+            "answerIndex": 0,
+            "explanation": "They rolled back the faulty firmware, brought out backup printers, and got urgent consignments out before 02:30.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d2-rq-3",
+            "prompt": "Which tense does paragraph four use to describe fixes completed between Thursday and today?",
+            "options": [
+              "Present Simple Passive",
+              "Present Perfect Passive (have/has been + V3)",
+              "Future Modal Passive"
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph four uses 'have been installed', 'have been rebuilt', and 'has been added' to show recent improvements with present impact.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w09d2-rq-4",
+            "prompt": "What does 'rolled back' mean in paragraph three?",
+            "options": [
+              "Returned to the previous working software version.",
+              "Loaded onto a delivery truck.",
+              "Deleted from the company archive permanently."
+            ],
+            "answerIndex": 0,
+            "explanation": "Rolling back faulty firmware means reverting terminals to the earlier working version.",
+            "skill": "vocabulary"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Passive Timeline: Past, Recent Fixes & Future Rules",
+        "explanation": "Match the auxiliary verb to time and obligation: was/were + V3 for finished past events, has/have been + V3 for updates connecting past to now, and modal + be + V3 (must be, should be, will be) for rules and future plans. Double-check irregular past participles (brought, sent, written, chosen).",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "Finished Past",
+            "position": -0.8,
+            "example": "Backup printers were brought out at 22:40."
+          },
+          {
+            "label": "Since Then -> Now",
+            "position": 0,
+            "example": "Forty scanners have been upgraded this week."
+          },
+          {
+            "label": "Rules & Future",
+            "position": 0.8,
+            "example": "Every patch must be tested on two terminals."
+          }
+        ],
+        "items": [
+          {
+            "id": "w09d2-lab-1",
+            "prompt": "Three pallets of linen coats ___ to the wrong dock yesterday.",
+            "options": [
+              "were sent",
+              "was sent",
+              "have been sent",
+              "sent"
+            ],
+            "answer": "were sent",
+            "explanation": "Yesterday + plural subject → Past Passive: were sent."
+          },
+          {
+            "id": "w09d2-lab-2",
+            "prompt": "Since last Friday, all customs forms ___ digitally.",
+            "options": [
+              "have been filed",
+              "has been filed",
+              "were filed",
+              "have filed"
+            ],
+            "answer": "have been filed",
+            "explanation": "Since last Friday up to now → Present Perfect Passive: have been filed."
+          },
+          {
+            "id": "w09d2-lab-3",
+            "prompt": "Perishable cargo ___ at four degrees throughout transit.",
+            "options": [
+              "must be kept",
+              "must kept",
+              "must be keep",
+              "is must kept"
+            ],
+            "answer": "must be kept",
+            "explanation": "Modal + be + irregular V3 (kept)."
+          },
+          {
+            "id": "w09d2-lab-4",
+            "prompt": "The replacement parts ___ from Munich on the night flight.",
+            "options": [
+              "were brought",
+              "were bringed",
+              "was brought",
+              "brought"
+            ],
+            "answer": "were brought",
+            "explanation": "Irregular past participle of bring is brought, never bringed."
+          },
+          {
+            "id": "w09d2-lab-5",
+            "prompt": "The label jam ___ while the conveyor belt was restarting.",
+            "options": [
+              "happened",
+              "was happened",
+              "has been happened",
+              "is happened"
+            ],
+            "answer": "happened",
+            "explanation": "Happen is intransitive and never takes a passive form."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Passive Auxiliaries Bridge",
+          "items": [
+            {
+              "id": "w09d2-pb-01",
+              "sentence": "Last Tuesday, the faulty conveyor motor ___ during the lunch break.",
+              "answer": "was replaced",
+              "options": [
+                "was replaced",
+                "were replaced",
+                "has been replaced",
+                "replaced"
+              ],
+              "explanation": "Specific past time (Last Tuesday) + singular noun → was replaced."
+            },
+            {
+              "id": "w09d2-pb-02",
+              "sentence": "All twelve vendor onboarding manuals ___ since January.",
+              "answer": "have been revised",
+              "options": [
+                "have been revised",
+                "has been revised",
+                "were revise",
+                "have revised"
+              ],
+              "explanation": "Since January + plural subject → have been revised."
+            },
+            {
+              "id": "w09d2-pb-03",
+              "sentence": "Every lithium shipment ___ with a hazard sticker before loading.",
+              "answer": "must be labeled",
+              "options": [
+                "must be labeled",
+                "must labeled",
+                "must be label",
+                "is must labeled"
+              ],
+              "explanation": "Modal passive uses must + be + V3."
+            },
+            {
+              "id": "w09d2-pb-04",
+              "sentence": "Two extra forklifts ___ in from the south annex for the holiday rush.",
+              "answer": "were brought",
+              "options": [
+                "were brought",
+                "were bringed",
+                "was brought",
+                "brought"
+              ],
+              "explanation": "Past participle of bring is brought; plural subject takes were."
+            },
+            {
+              "id": "w09d2-pb-05",
+              "sentence": "The revised payout policy ___ by the finance director already.",
+              "answer": "has been approved",
+              "options": [
+                "has been approved",
+                "has approved",
+                "have been approved",
+                "was approve"
+              ],
+              "explanation": "Singular subject + already → Present Perfect Passive: has been approved."
+            },
+            {
+              "id": "w09d2-pb-06",
+              "sentence": "Glass spice jars ___ in rigid dividers to prevent breakage.",
+              "answer": "should be packed",
+              "options": [
+                "should be packed",
+                "should packed",
+                "should be pack",
+                "are should packed"
+              ],
+              "explanation": "Advice/rule in passive voice: should + be + V3."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence short incident update explaining a minor warehouse or website glitch from yesterday, what has been fixed so far, and what rule must be followed next week.",
+          "minSentences": 5,
+          "checklist": [
+            "At least one Past Passive (was/were + V3)",
+            "At least one Present Perfect Passive (has/have been + V3)",
+            "At least one Modal Passive (must/should be + V3)",
+            "No passive form of happen or arrive"
+          ],
+          "model": "Yesterday afternoon, a short outage happened on our returns portal. Two hundred return labels were delayed for forty minutes while the API restarted. Since then, the server cache has been cleared and all pending emails have been resent. Going forward, major portal updates must be scheduled outside business hours. Every release should also be verified by an on-call engineer before launch."
+        },
+        "speaking": {
+          "prompt": "Give a 75-second verbal incident summary for a morning operations huddle: what happened, what has been repaired, and what safeguard will be enforced.",
+          "intent": "process",
+          "seconds": 75,
+          "prep": {
+            "point": "We resolved last night's label delay quickly and tightened our release rules.",
+            "reason": "Clear safeguards prevent a small software bug from blocking outgoing trucks.",
+            "example": "Yesterday twelve pallets were held, but the firmware has been rolled back and every patch must now be tested on two terminals first.",
+            "pointAgain": "So our dock is back to full speed this morning."
+          },
+          "ideaSpark": [
+            "Past Glitch",
+            "Fix Completed",
+            "New Rule"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-passive-past",
+          "p3-passive-present-perfect",
+          "p3-passive-modal",
+          "p3-passive-irregular-v3",
+          "p3-no-passive-happen"
+        ],
+        "note": "Check that you never drop been in Present Perfect Passive or be after modal verbs."
+      }
+    },
+    {
+      "day": 63,
+      "week": 9,
+      "dayOfWeek": 3,
+      "phase": 3,
+      "kind": "core",
+      "title": "Defining Relative Clauses (who, which, that, where, whose)",
+      "summary": "Connect people, tools, places, and ownership smoothly in one sentence without adding a redundant pronoun.",
+      "objectives": [
+        "Choose who for people, which/that for things, where for places, and whose for possession",
+        "Delete duplicate object pronouns like extra it after that or which",
+        "Combine short choppy sentences into fluent B1+ descriptions"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p3-relative-who",
+        "p3-relative-which",
+        "p3-relative-where",
+        "p3-relative-whose",
+        "p3-relative-no-extra-pronoun"
+      ],
+      "warmup": {
+        "title": "Relative Clause Warm-up",
+        "items": [
+          {
+            "id": "w09d3-wu-1",
+            "broken": "The courier which delivered our samples arrived early.",
+            "fixed": "The courier who delivered our samples arrived early.",
+            "focus": "people take who (or that), not which",
+            "lensId": "p3-relative-who"
+          },
+          {
+            "id": "w09d3-wu-2",
+            "broken": "That is the depot which we inspect returned footwear.",
+            "fixed": "That is the depot where we inspect returned footwear.",
+            "focus": "place + full clause → where",
+            "lensId": "p3-relative-where"
+          },
+          {
+            "id": "w09d3-wu-3",
+            "broken": "We thanked the vendor who her packaging survived the storm.",
+            "fixed": "We thanked the vendor whose packaging survived the storm.",
+            "focus": "whose replaces his/her/their",
+            "lensId": "p3-relative-whose"
+          },
+          {
+            "id": "w09d3-wu-4",
+            "broken": "The scanner that I ordered it stopped charging.",
+            "fixed": "The scanner that I ordered stopped charging.",
+            "focus": "delete extra object pronoun it",
+            "lensId": "p3-relative-no-extra-pronoun"
+          }
+        ]
+      },
+      "reading": {
+        "title": "The Artisans Behind Kyoto's Recycled Paper Envelopes",
+        "genre": "blog",
+        "text": "Tucked beside a narrow canal north of Kyoto stands a timber workshop where recycled mulberry trimmings are turned into rainproof shipping envelopes. Five years ago, independent bookstores struggled with soggy packages whenever autumn typhoons swept across coastal towns. Plastic mailers kept books dry, yet readers disliked tearing open layers of synthetic film and tossing non-recyclable sleeves straight into household bins.\n\nKenji Takahashi is the paper engineer who spotted an unlikely answer inside traditional lantern mills. Instead of ordering virgin pulp, he partnered with local makers whose studios already produced thick fiber offcuts every week. Those scraps are soaked in cold river water, beaten into dense pulp, and pressed across cedar frames that leave a subtle woven texture on every sheet. Each batch dries overnight on bamboo racks heated by gentle wood-stove airflow.\n\nHaruka Sato leads the finishing room where each dried sheet is brushed with natural persimmon tannin. That plant resin creates a flexible barrier which sheds rainwater while remaining fully compostable. The first prototype that the studio tested held a hardcover atlas through forty minutes of steady shower spray without a single damp page inside, impressing skeptical postal inspectors who witnessed the trial.\n\nToday, the collective supplies sixty bookshops and vinyl stores from Sapporo to Osaka. Whenever a shop owner asks why the mailers cost slightly more than standard plastic sleeves, Haruka points to return rates. Stores that switch to reinforced mulberry envelopes report forty percent fewer corner dents during postal sorting. It is a rare example of heritage craft solving a modern logistics headache.",
+        "collocations": [
+          "shipping envelopes",
+          "unlikely answer",
+          "woven texture",
+          "return rates",
+          "logistics headache"
+        ],
+        "pattern": {
+          "label": "Defining Relative Clauses (who, which, that, where, whose)",
+          "examples": [
+            "a timber workshop where recycled mulberry trimmings are turned",
+            "the paper engineer who spotted an unlikely answer",
+            "local makers whose studios already produced thick fiber offcuts",
+            "a flexible barrier which sheds rainwater"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w09d3-rq-1",
+            "prompt": "What problem did independent bookstores face before working with Kenji's studio?",
+            "options": [
+              "Cardboard boxes were banned on Japanese trains.",
+              "Books arrived soggy in rain, while customers disliked plastic mailers.",
+              "Persimmon tannin stained hardcover jackets."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one explains that bookstores struggled with soggy parcels in autumn storms, yet readers disliked plastic film.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d3-rq-2",
+            "prompt": "Why does Haruka point to return rates when explaining the higher price?",
+            "options": [
+              "Because the thicker envelopes reduce corner dents by forty percent.",
+              "Because customers mail the envelopes back for cash refunds.",
+              "Because postal fees are waived for handmade paper."
+            ],
+            "answerIndex": 0,
+            "explanation": "Stores that switch report forty percent fewer corner dents during postal sorting, lowering costly damage returns.",
+            "skill": "inference"
+          },
+          {
+            "id": "w09d3-rq-3",
+            "prompt": "In 'The first prototype that the studio tested held a hardcover atlas', why is there no 'it' after 'tested'?",
+            "options": [
+              "Because 'tested' does not take an object.",
+              "Because 'that' already serves as the object of 'tested'.",
+              "Because 'prototype' is plural."
+            ],
+            "answerIndex": 1,
+            "explanation": "The relative pronoun 'that' already replaces 'it', so adding 'it' after 'tested' would be a duplicate object.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w09d3-rq-4",
+            "prompt": "What makes the envelopes resist rainwater while staying compostable?",
+            "options": [
+              "A thin layer of melted wax.",
+              "Natural persimmon tannin brushed onto dried sheets.",
+              "Synthetic cedar glue."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph three states that natural persimmon tannin creates a flexible water-shedding barrier that stays compostable.",
+            "skill": "comprehension"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight on Relative Pronouns (Zero Extra 'it')",
+        "explanation": "Relative clauses define a noun right after it: use who for people, which or that for things, where for places followed by a subject and verb, and whose for possession. Once a relative pronoun stands in for the object, never repeat it or them at the end of the clause.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w09d3-lab-1",
+            "prompt": "We hired an operations lead ___ previously managed a cross-dock hub.",
+            "options": [
+              "who",
+              "which",
+              "where",
+              "whose"
+            ],
+            "answer": "who",
+            "explanation": "An operations lead is a person, so use who."
+          },
+          {
+            "id": "w09d3-lab-2",
+            "prompt": "This is the packing station ___ fragile glassware is wrapped.",
+            "options": [
+              "where",
+              "which",
+              "who",
+              "whose"
+            ],
+            "answer": "where",
+            "explanation": "A full passive clause follows a location, so use where."
+          },
+          {
+            "id": "w09d3-lab-3",
+            "prompt": "We called the supplier ___ shipment missed the ferry cut-off.",
+            "options": [
+              "whose",
+              "who",
+              "which",
+              "where"
+            ],
+            "answer": "whose",
+            "explanation": "Whose shows possession ('the supplier's shipment')."
+          },
+          {
+            "id": "w09d3-lab-4",
+            "prompt": "Choose the clean sentence without an extra pronoun.",
+            "options": [
+              "The barcode printer that we bought last month works smoothly.",
+              "The barcode printer that we bought it last month works smoothly.",
+              "The barcode printer who we bought last month works smoothly."
+            ],
+            "answer": "The barcode printer that we bought last month works smoothly.",
+            "explanation": "Delete the extra it; that already represents the printer."
+          },
+          {
+            "id": "w09d3-lab-5",
+            "prompt": "The checklist ___ our team drafted cut mispicked orders in half.",
+            "options": [
+              "which",
+              "who",
+              "where",
+              "whose"
+            ],
+            "answer": "which",
+            "explanation": "Checklist is a thing, so which (or that) fits."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Relative Connector Bridge",
+          "items": [
+            {
+              "id": "w09d3-pb-01",
+              "sentence": "The logistics analyst ___ built our forecast sheet moved to Zurich.",
+              "answer": "who",
+              "options": [
+                "who",
+                "which",
+                "where",
+                "whose"
+              ],
+              "explanation": "Use who for a person."
+            },
+            {
+              "id": "w09d3-pb-02",
+              "sentence": "That bright hall is the wing ___ seasonal gifts are photographed.",
+              "answer": "where",
+              "options": [
+                "where",
+                "which",
+                "who",
+                "whose"
+              ],
+              "explanation": "Location + full clause ('seasonal gifts are photographed') takes where."
+            },
+            {
+              "id": "w09d3-pb-03",
+              "sentence": "We prioritized the merchant ___ tracking numbers failed to sync.",
+              "answer": "whose",
+              "options": [
+                "whose",
+                "who",
+                "which",
+                "where"
+              ],
+              "explanation": "Whose replaces 'his/her/their' before tracking numbers."
+            },
+            {
+              "id": "w09d3-pb-04",
+              "sentence": "The recycled mailers ___ arrived yesterday weigh ten grams less.",
+              "answer": "which",
+              "options": [
+                "which",
+                "who",
+                "where",
+                "whose"
+              ],
+              "explanation": "Mailers are things, so use which (or that)."
+            },
+            {
+              "id": "w09d3-pb-05",
+              "sentence": "The espresso grinder that I ordered ___ arrived with a dented lid.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "it",
+                "which",
+                "what"
+              ],
+              "explanation": "No extra pronoun after ordered; 'that' already carries the object."
+            },
+            {
+              "id": "w09d3-pb-06",
+              "sentence": "The port city ___ our linen textiles clear customs runs twenty-four hours.",
+              "answer": "where",
+              "options": [
+                "where",
+                "which",
+                "whose",
+                "who"
+              ],
+              "explanation": "A place where an action happens takes where."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence profile of a useful tool, supplier, or workspace you know, using who, which/that, where, and whose at least once each.",
+          "minSentences": 5,
+          "checklist": [
+            "who for a person",
+            "which or that for a tool or product",
+            "where for a place",
+            "whose for possession",
+            "Zero extra object pronouns (no 'that I bought it')"
+          ],
+          "model": "Our marketplace works closely with a ceramic studio where handmade tableware is packed in molded pulp trays. The founder is an industrial designer who spent six years studying parcel impact tests. She uses custom cardboard sleeves which lock each plate firmly in place. We also rely on a courier partner whose vans carry air-ride suspension for rural roads. Every box that the studio ships reaches buyers intact."
+        },
+        "speaking": {
+          "prompt": "In 60 seconds, describe a supplier, café, or workshop you admire, clearly naming the people who run it, the space where they work, and the product that stands out.",
+          "intent": "process",
+          "seconds": 60,
+          "prep": {
+            "point": "A small eco-packaging workshop near our warehouse changed how we ship glass.",
+            "reason": "Their custom paper sleeves protect heavy jars without any plastic foam.",
+            "example": "The engineer who designed the tray works in a mill where scrap fibers are pressed into rigid inserts.",
+            "pointAgain": "So choosing partners whose craft matches our standards saves both money and waste."
+          },
+          "ideaSpark": [
+            "The People",
+            "The Space",
+            "The Product"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-relative-who",
+          "p3-relative-which",
+          "p3-relative-where",
+          "p3-relative-whose",
+          "p3-relative-no-extra-pronoun"
+        ],
+        "note": "Read your sentences aloud and verify that no trailing 'it' slipped in after a relative clause."
+      }
+    },
+    {
+      "day": 64,
+      "week": 9,
+      "dayOfWeek": 4,
+      "phase": 3,
+      "kind": "core",
+      "title": "Consonant Clusters & Non-Defining Relative Clauses",
+      "summary": "Pronounce dense English consonant clusters (str-, spr-, -kts, -ndʒd) cleanly without extra vowels, and add extra detail between commas.",
+      "objectives": [
+        "Articulate str-, spr-, -kts (products), and -ntʃt (launched) cleanly",
+        "Avoid inserting an extra vowel before s-clusters (strategy, spring)",
+        "Use commas with who or which (never that) for extra information"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-cluster-products",
+        "p3-cluster-strengths",
+        "p3-cluster-launched",
+        "p3-cluster-no-extra-vowel",
+        "p3-relative-nondefining",
+        "p3-spelling-schedule"
+      ],
+      "warmup": {
+        "title": "Cluster & Comma Warm-up",
+        "items": [
+          {
+            "id": "w09d4-wu-1",
+            "broken": "Our new spring shedule covers twelve outdoor prodacts.",
+            "fixed": "Our new spring schedule covers twelve outdoor products.",
+            "focus": "schedule (/sk/) · products (/ˈprɑːdʌkts/)",
+            "lensId": "p3-cluster-products"
+          },
+          {
+            "id": "w09d4-wu-2",
+            "broken": "One of her core strenghts is logistics planning.",
+            "fixed": "One of her core strengths is logistics planning.",
+            "focus": "strengths: g before th, plus s",
+            "lensId": "p3-cluster-strengths"
+          },
+          {
+            "id": "w09d4-wu-3",
+            "broken": "Brno that is a textile city in Czechia supplies our shells.",
+            "fixed": "Brno, which is a textile city in Czechia, supplies our shells.",
+            "focus": "extra info between commas → which, never that",
+            "lensId": "p3-relative-nondefining"
+          },
+          {
+            "id": "w09d4-wu-4",
+            "broken": "Last April we launch-ed our e-strategy for rain gear.",
+            "fixed": "Last April we launched our strategy for rain gear.",
+            "focus": "launched = 1 beat · no e- before str-",
+            "lensId": "p3-cluster-no-extra-vowel"
+          }
+        ]
+      },
+      "reading": {
+        "title": "From Factory Floor to Mountain Lodge: Testing Alpine Rain Shells",
+        "genre": "review",
+        "text": "When we launched our autumn outdoor line, our spring strategy focused on one stubborn question: why do lightweight rain shells leak at the shoulder seam after two seasons? To test a fresh laminate, we spent four wet days along the Julian Alps in Slovenia with Petra Novak, who leads technical apparel testing in Brno, carrying loaded packs up fogbound limestone passes.\n\nOur flagship jacket, which weighs just three hundred twenty grams, uses taped micro-seams and reinforced cuff guards. Unlike cheaper waterproof coats, its true strengths appear during sustained side-wind storms. Water beads cleanly off the fabric, while underarm vents release heat when steep switchbacks push your pulse higher. After six hours in freezing mist, our inner wool layers stayed bone dry and every zippered map pocket remained sealed against windblown sleet.\n\nBefore mass production begins, strict field schedules are followed for all flagship products. Every zipper is pulled five thousand times on a stress rig, and reflective strips are washed forty cycles before final sign-off. Lukas Horvat, who manages our Ljubljana fulfillment depot, noted that returns on outerwear dropped by half once we changed our seam supplier last spring.\n\nThere is one minor drawback worth mentioning. Because the storm hood folds tightly into a stiff collar, hikers wearing thick beanies may need a minute to adjust the drawcord with cold gloves. Even with that small quirk, this jacket proves how disciplined factory checks translate into reliable gear on exposed ridges. For weekend trekkers and daily bike commuters alike, durability beats flashy discounts every time.",
+        "collocations": [
+          "spring strategy",
+          "true strengths",
+          "mass production",
+          "final sign-off",
+          "minor drawback"
+        ],
+        "pattern": {
+          "label": "Non-Defining Relative Clauses (commas + who / which)",
+          "examples": [
+            "Petra Novak, who leads technical apparel testing in Brno",
+            "Our flagship jacket, which weighs just three hundred twenty grams",
+            "Lukas Horvat, who manages our Ljubljana fulfillment depot"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w09d4-rq-1",
+            "prompt": "What specific weakness in older rain shells did the spring strategy investigate?",
+            "options": [
+              "Zippers rusting in salt air.",
+              "Leaks along the shoulder seam after two seasons.",
+              "Hoods tearing in high winds."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one explains that their spring strategy focused on why lightweight rain shells leak at the shoulder seam after two seasons.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d4-rq-2",
+            "prompt": "How did changing the seam supplier affect the Ljubljana depot?",
+            "options": [
+              "Outerwear returns dropped by half.",
+              "Shipping weights doubled.",
+              "Delivery times increased by four days."
+            ],
+            "answerIndex": 0,
+            "explanation": "Lukas Horvat noted that returns on outerwear dropped by half once they changed their seam supplier.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d4-rq-3",
+            "prompt": "What minor drawback did the reviewer identify?",
+            "options": [
+              "The jacket has no underarm vents.",
+              "Adjusting the hood drawcord with cold gloves over a thick beanie takes a moment.",
+              "The fabric absorbs mist after two hours."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph four notes that hikers wearing thick beanies may need a minute to adjust the stiff-collar drawcord with cold gloves.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d4-rq-4",
+            "prompt": "Why does the sentence 'Our flagship jacket, which weighs just three hundred twenty grams, uses taped micro-seams' use 'which' instead of 'that'?",
+            "options": [
+              "Because 'jacket' is a person.",
+              "Because extra information between commas uses which or who, never that.",
+              "Because numbers cannot follow 'that'."
+            ],
+            "answerIndex": 1,
+            "explanation": "Non-defining relative clauses (inside commas) always use who or which, never that.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Consonant Clusters: str-, spr-, -kts, -ntʃt, -ndʒd",
+        "explanation": "English packs two, three, or four consonants tightly together without inserting an extra vowel. Start strategy and spring directly on /s/ (no 'e-strategy'). Keep launched and changed as one crisp beat, and release the final /ts/ in products and /θs/ in strengths.",
+        "tool": "xray",
+        "contrast": "clusters",
+        "words": [
+          {
+            "word": "products",
+            "ipa": "/ˈprɑːdʌkts/",
+            "syllables": [
+              "prod",
+              "ucts"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "strengths",
+            "ipa": "/streŋkθs/",
+            "syllables": [
+              "strengths"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "launched",
+            "ipa": "/lɔːntʃt/",
+            "syllables": [
+              "launched"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "changed",
+            "ipa": "/tʃeɪndʒd/",
+            "syllables": [
+              "changed"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "strategy",
+            "ipa": "/ˈstrætədʒi/",
+            "syllables": [
+              "strat",
+              "e",
+              "gy"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "schedule",
+            "ipa": "/ˈskedʒuːl/",
+            "syllables": [
+              "sched",
+              "ule"
+            ],
+            "stress": "● ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w09d4-lab-1",
+            "prompt": "How many syllables does 'launched' have in General American English?",
+            "options": [
+              "One (/lɔːntʃt/)",
+              "Two (laun-ched)",
+              "Three (la-un-ched)"
+            ],
+            "answer": "One (/lɔːntʃt/)",
+            "explanation": "After /tʃ/, -ed is pronounced /t/ with no extra syllable."
+          },
+          {
+            "id": "w09d4-lab-2",
+            "prompt": "Which pronunciation starts 'strategy' cleanly without an extra vowel?",
+            "options": [
+              "/ˈstrætədʒi/",
+              "/eˈstrætədʒi/",
+              "/səˈtrætədʒi/"
+            ],
+            "answer": "/ˈstrætədʒi/",
+            "explanation": "Begin straight on /s/ gliding immediately into /tr/."
+          },
+          {
+            "id": "w09d4-lab-3",
+            "prompt": "How is the beginning of 'schedule' pronounced in General American English?",
+            "options": [
+              "/sk/",
+              "/ʃ/",
+              "/s/"
+            ],
+            "answer": "/sk/",
+            "explanation": "General American pronounces sch- in schedule as /sk/: /ˈskedʒuːl/."
+          },
+          {
+            "id": "w09d4-lab-4",
+            "prompt": "Which ending cluster do you hear clearly at the end of 'products'?",
+            "options": [
+              "/-kts/",
+              "/-ks/",
+              "/-k/"
+            ],
+            "answer": "/-kts/",
+            "explanation": "Say all three consonants cleanly: prod-uc-TS."
+          },
+          {
+            "id": "w09d4-lab-5",
+            "prompt": "Choose the properly punctuated non-defining relative clause.",
+            "options": [
+              "Our Ljubljana hub, which opened in May, ships to four countries.",
+              "Our Ljubljana hub, that opened in May, ships to four countries.",
+              "Our Ljubljana hub who opened in May ships to four countries."
+            ],
+            "answer": "Our Ljubljana hub, which opened in May, ships to four countries.",
+            "explanation": "Extra information inside commas takes which, never that."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "spell_xray",
+          "title": "Cluster & Operations X-Ray",
+          "items": [
+            {
+              "id": "w09d4-sx-01",
+              "word": "strengths",
+              "ipa": "/streŋkθs/",
+              "syllables": [
+                "strengths"
+              ],
+              "trickyLetters": "-ngths (g before th)",
+              "commonError": "strenghts",
+              "context": "One of our marketplace's biggest ___ is fast seller verification."
+            },
+            {
+              "id": "w09d4-sx-02",
+              "word": "schedule",
+              "ipa": "/ˈskedʒuːl/",
+              "syllables": [
+                "sched",
+                "ule"
+              ],
+              "trickyLetters": "sch- (/sk/), -dule",
+              "commonError": "shedule",
+              "context": "Please upload the holiday pickup ___ before Friday noon."
+            },
+            {
+              "id": "w09d4-sx-03",
+              "word": "warehouse",
+              "ipa": "/ˈwerhaʊs/",
+              "syllables": [
+                "ware",
+                "house"
+              ],
+              "trickyLetters": "ware- (not were-)",
+              "commonError": "werehouse",
+              "context": "Every bulky sofa is inspected at the northern ___."
+            },
+            {
+              "id": "w09d4-sx-04",
+              "word": "products",
+              "ipa": "/ˈprɑːdʌkts/",
+              "syllables": [
+                "prod",
+                "ucts"
+              ],
+              "trickyLetters": "-ucts (/ʌkts/)",
+              "commonError": "prodacts",
+              "context": "Seasonal ___ are photographed three weeks ahead of launch."
+            },
+            {
+              "id": "w09d4-sx-05",
+              "word": "launched",
+              "ipa": "/lɔːntʃt/",
+              "syllables": [
+                "launched"
+              ],
+              "trickyLetters": "au (/ɔː/), -ched (/tʃt/)",
+              "commonError": "lunched",
+              "context": "We ___ the recycled mailer pilot in twelve coastal cities."
+            }
+          ]
+        },
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Cluster Edge Duel",
+          "items": [
+            {
+              "id": "w09d4-mp-01",
+              "contrast": "clusters",
+              "target": "strict",
+              "foil": "stick",
+              "targetIpa": "/strɪkt/",
+              "foilIpa": "/stɪk/",
+              "sentence": "Our depot follows strict temperature guidelines."
+            },
+            {
+              "id": "w09d4-mp-02",
+              "contrast": "clusters",
+              "target": "spring",
+              "foil": "sing",
+              "targetIpa": "/sprɪŋ/",
+              "foilIpa": "/sɪŋ/",
+              "sentence": "We finalized the spring catalog in early February."
+            },
+            {
+              "id": "w09d4-mp-03",
+              "contrast": "clusters",
+              "target": "facts",
+              "foil": "fax",
+              "targetIpa": "/fækts/",
+              "foilIpa": "/fæks/",
+              "sentence": "Check the exact shipping facts before emailing the client."
+            },
+            {
+              "id": "w09d4-mp-04",
+              "contrast": "clusters",
+              "target": "changed",
+              "foil": "change",
+              "targetIpa": "/tʃeɪndʒd/",
+              "foilIpa": "/tʃeɪndʒ/",
+              "sentence": "The fulfillment team changed the outer carton dimensions."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence product quality note about a flagship item your team sells or uses, including two non-defining relative clauses (with commas) and the words products, strengths, and launched.",
+          "minSentences": 5,
+          "checklist": [
+            "Two non-defining clauses using commas + who/which",
+            "Correct spelling of products, strengths, launched, and schedule",
+            "At least one passive verb"
+          ],
+          "model": "Last October we launched our insulated commuter bottle, which is made from recycled brushed steel. Its main strengths are a leakproof lid and a scratch-resistant matte coat. Our lead designer, who works out of Brno, tested forty seals before approving mass production. Every batch of products is pressure-checked according to a strict weekly schedule. Customers quickly rated it our top gift item of the quarter."
+        },
+        "speaking": {
+          "prompt": "Speak for 60 seconds reviewing a durable product or tool you rely on, pronouncing products, strengths, launched, changed, and strategy crisply without extra syllables.",
+          "intent": "process",
+          "seconds": 60,
+          "prep": {
+            "point": "Our new rain shell proves why strict field testing pays off.",
+            "reason": "When we changed our seam supplier, product durability improved immediately.",
+            "example": "Last spring we launched the updated shell, which passed four days of Alpine storm checks.",
+            "pointAgain": "So testing our core products early remains our strongest strategy."
+          },
+          "ideaSpark": [
+            "Spring Strategy",
+            "Key Strengths",
+            "Field Test"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-cluster-products",
+          "p3-cluster-strengths",
+          "p3-cluster-launched",
+          "p3-cluster-no-extra-vowel",
+          "p3-relative-nondefining"
+        ],
+        "note": "Practice saying 'spring strategy', 'products', 'launched', and 'strengths' slowly, then at natural speaking speed."
+      }
+    },
+    {
+      "day": 65,
+      "week": 9,
+      "dayOfWeek": 5,
+      "phase": 3,
+      "kind": "core",
+      "title": "Writing Crisp SOPs & Process Sequencing",
+      "summary": "Combine bare imperatives for actionable SOP steps with passive voice and sequencing linkers (first, once, then, after that, finally) for spoken process explanations.",
+      "objectives": [
+        "Sequence multi-step workflows with first, once, then, after that, and finally",
+        "Write clear SOP instructions using bare imperatives (Scan, Check, Seal)",
+        "Switch smoothly between active SOP commands and passive status descriptions"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p3-process-sequencing",
+        "p3-sop-imperative",
+        "p3-passive-be-v3",
+        "p3-passive-modal"
+      ],
+      "warmup": {
+        "title": "SOP Sequence Warm-up",
+        "items": [
+          {
+            "id": "w09d5-wu-1",
+            "broken": "You must to scan the parcel barcode before weighing.",
+            "fixed": "Scan the parcel barcode before weighing.",
+            "focus": "SOP commands use bare imperative (no must to)",
+            "lensId": "p3-sop-imperative"
+          },
+          {
+            "id": "w09d5-wu-2",
+            "broken": "After we pick. After we pack. After we print the label.",
+            "fixed": "First, we pick the item. Then it is packed. Finally, the label is printed.",
+            "focus": "sequence clearly: First, Then, Finally",
+            "lensId": "p3-process-sequencing"
+          },
+          {
+            "id": "w09d5-wu-3",
+            "broken": "Once the jar is seal, move it to lane two.",
+            "fixed": "Once the jar is sealed, move it to lane two.",
+            "focus": "Once + is/are + V3 (sealed)",
+            "lensId": "p3-passive-be-v3"
+          },
+          {
+            "id": "w09d5-wu-4",
+            "broken": "Damaged pouches should report to quality control immediately.",
+            "fixed": "Damaged pouches should be reported to quality control immediately.",
+            "focus": "modal passive → should be + V3",
+            "lensId": "p3-passive-modal"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Standard Operating Procedure: Onboarding Artisan Spice Vendors",
+        "genre": "email",
+        "text": "Subject: Updated SOP — Artisan Spice Onboarding (Effective Monday)\nFrom: Divya Nair, Marketplace Operations Lead, Kochi\nTo: Regional Vendor Coordinators\n\nTeam,\n\nBecause our culinary marketplace is adding thirty heritage spice farms this quarter, please follow this streamlined four-stage SOP whenever a new grower applies. Clear sequencing helps our coordinators avoid paperwork bottlenecks and keeps tasting notes consistent across every product page.\n\nStage 1 — Document Intake: First, collect the grower's harvest certificate and lab moisture report through the vendor portal. Check that the batch number matches the sample jar label. Do not approve any profile whose harvest date is missing, and log incomplete submissions under pending review.\n\nStage 2 — Sensory Review: Once the documents are cleared, two sealed jars are forwarded to Vikram Menon's tasting desk in Kochi. Verify aroma, color uniformity, and grind size against our category rubric. After that, high-resolution macro photos are shot under natural north light so customers see the true shade of green cardamom or smoked Tellicherry pepper.\n\nStage 3 — Packaging Compliance: Next, confirm that every retail tin carries an airtight liner and a batch QR code. Fragile glass jars must be tested in our drop-box carton before catalog approval, and allergen warnings must be printed legibly in English.\n\nStage 4 — Go-Live Release: Finally, upload the verified listing copy, double-check the shipping weight table, and publish the storefront page. Once the storefront goes live, a welcome call is scheduled within forty-eight hours to walk the farmer through order alerts.\n\nPlease print this guide for your desk binder and flag any unclear step before Friday's standup.\n\nBest,\nDivya",
+        "collocations": [
+          "paperwork bottlenecks",
+          "sample jar",
+          "sensory review",
+          "airtight liner",
+          "welcome call"
+        ],
+        "pattern": {
+          "label": "Process Sequencing + Bare Imperatives & Passive",
+          "examples": [
+            "First, collect the grower's harvest certificate",
+            "Once the documents are cleared, two sealed jars are forwarded",
+            "After that, high-resolution macro photos are shot",
+            "Finally, upload the verified listing copy"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w09d5-rq-1",
+            "prompt": "Why should coordinators reject a vendor profile during Stage 1?",
+            "options": [
+              "If the grower sells black pepper instead of cardamom.",
+              "If the harvest date is missing from the documents.",
+              "If the grower lives outside Kochi."
+            ],
+            "answerIndex": 1,
+            "explanation": "Stage 1 instructs coordinators not to approve any profile whose harvest date is missing.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d5-rq-2",
+            "prompt": "Why are macro photos shot under natural north light?",
+            "options": [
+              "To save electricity in the warehouse.",
+              "So customers see the true color shade of each spice.",
+              "Because flash photography melts airtight liners."
+            ],
+            "answerIndex": 1,
+            "explanation": "Stage 2 explains that natural north light lets customers see the true shade of green cardamom or Tellicherry pepper.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d5-rq-3",
+            "prompt": "What happens within forty-eight hours after a storefront goes live?",
+            "options": [
+              "A welcome call is scheduled to explain order alerts.",
+              "Two sealed jars are returned to the farm.",
+              "The shipping weight table is deleted."
+            ],
+            "answerIndex": 0,
+            "explanation": "Stage 4 states that once the storefront goes live, a welcome call is scheduled within forty-eight hours.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w09d5-rq-4",
+            "prompt": "Which sentence style does Divya use for direct coordinator actions like 'Check', 'Verify', and 'Upload'?",
+            "options": [
+              "Bare imperative commands",
+              "Past Continuous",
+              "Reported questions"
+            ],
+            "answerIndex": 0,
+            "explanation": "Clear SOP steps start directly with bare imperatives: Collect, Check, Verify, Confirm, Upload.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "SOP Imperatives & Process Connectors",
+        "explanation": "Use bare imperatives (Scan, Verify, Seal) when writing step-by-step instructions for a colleague. Use sequencing signals (First, Once + passive, Then, After that, Finally) to guide the listener smoothly through each stage without repeating 'After we... After we...'.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w09d5-lab-1",
+            "prompt": "Which SOP line is clearest and grammatically correct?",
+            "options": [
+              "Weigh the sealed box and attach the courier label.",
+              "You must to weigh the sealed box and attach the courier label.",
+              "Weighing the sealed box and to attach the courier label."
+            ],
+            "answer": "Weigh the sealed box and attach the courier label.",
+            "explanation": "SOP steps use crisp bare imperatives with no 'must to'."
+          },
+          {
+            "id": "w09d5-lab-2",
+            "prompt": "___ the moisture report is approved, samples move to the tasting desk.",
+            "options": [
+              "Once",
+              "During",
+              "After that",
+              "Finally"
+            ],
+            "answer": "Once",
+            "explanation": "Once + clause means 'as soon as that step is complete'."
+          },
+          {
+            "id": "w09d5-lab-3",
+            "prompt": "First, log the defect. ___, photograph the damaged seal.",
+            "options": [
+              "After that",
+              "Once",
+              "Whose",
+              "By"
+            ],
+            "answer": "After that",
+            "explanation": "After that (with a comma) introduces the next step cleanly."
+          },
+          {
+            "id": "w09d5-lab-4",
+            "prompt": "___, confirm the pickup time with the freight carrier.",
+            "options": [
+              "Finally",
+              "Once",
+              "Which",
+              "Where"
+            ],
+            "answer": "Finally",
+            "explanation": "Finally signals the closing step of a sequence."
+          },
+          {
+            "id": "w09d5-lab-5",
+            "prompt": "Glass bottles ___ in a drop-box carton before catalog approval.",
+            "options": [
+              "must be tested",
+              "must to be tested",
+              "must testing",
+              "are must test"
+            ],
+            "answer": "must be tested",
+            "explanation": "Modal passive: must + be + V3 (never 'must to')."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "SOP Sequencing Bridge",
+          "items": [
+            {
+              "id": "w09d5-pb-01",
+              "sentence": "___ the invoice is verified, the warehouse releases the pallet.",
+              "answer": "Once",
+              "options": [
+                "Once",
+                "Finally",
+                "During",
+                "Despite"
+              ],
+              "explanation": "Once + passive clause triggers the following stage."
+            },
+            {
+              "id": "w09d5-pb-02",
+              "sentence": "First, open the return ticket. ___, inspect the tamper seal.",
+              "answer": "Then",
+              "options": [
+                "Then",
+                "Whose",
+                "Once",
+                "Where"
+              ],
+              "explanation": "Then moves cleanly from step one to step two."
+            },
+            {
+              "id": "w09d5-pb-03",
+              "sentence": "Every customs declaration ___ before the afternoon cut-off.",
+              "answer": "must be signed",
+              "options": [
+                "must be signed",
+                "must to sign",
+                "must signed",
+                "is signing"
+              ],
+              "explanation": "Compliance rule in passive voice: must be + V3."
+            },
+            {
+              "id": "w09d5-pb-04",
+              "sentence": "___, archive the signed receipt in the shared operations folder.",
+              "answer": "Finally",
+              "options": [
+                "Finally",
+                "Once",
+                "Who",
+                "First"
+              ],
+              "explanation": "Archiving is the closing step, signaled by Finally."
+            },
+            {
+              "id": "w09d5-pb-05",
+              "sentence": "___ the parcel weight carefully before printing the air waybill.",
+              "answer": "Check",
+              "options": [
+                "Check",
+                "You must to check",
+                "Checking",
+                "Is checked"
+              ],
+              "explanation": "Direct SOP instructions open with a bare imperative."
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Process Question Radar",
+          "items": [
+            {
+              "id": "w09d5-pr-01",
+              "question": "How are fragile ceramics packed before leaving your warehouse?",
+              "intent": "process",
+              "signal": "How are",
+              "replyChunks": [
+                "First, each piece is wrapped",
+                "in corrugated paper.",
+                "Then it is placed",
+                "inside a double-walled box."
+              ],
+              "distractorChunks": [
+                "Yesterday I bought ceramics",
+                "I would like to wrap"
+              ]
+            },
+            {
+              "id": "w09d5-pr-02",
+              "question": "Can you walk me through the steps for onboarding a new seller?",
+              "intent": "process",
+              "signal": "walk me through the steps",
+              "replyChunks": [
+                "First, their documents are verified.",
+                "Once the catalog is approved,",
+                "a welcome call is scheduled."
+              ],
+              "distractorChunks": [
+                "She was onboarding last year",
+                "Sellers are arriving every Tuesday"
+              ]
+            },
+            {
+              "id": "w09d5-pr-03",
+              "question": "What happens once a customer submits a damaged-item claim?",
+              "intent": "process",
+              "signal": "What happens once",
+              "replyChunks": [
+                "First, the claim photos",
+                "are reviewed by support.",
+                "After that, a replacement",
+                "is dispatched within twenty-four hours."
+              ],
+              "distractorChunks": [
+                "The damage was happened yesterday",
+                "We will have shipped last month"
+              ]
+            },
+            {
+              "id": "w09d5-pr-04",
+              "question": "Explain the process for updating seasonal delivery schedules.",
+              "intent": "process",
+              "signal": "Explain the process",
+              "replyChunks": [
+                "First, carrier cut-off dates",
+                "are collected by operations.",
+                "Finally, the updated schedule",
+                "is published on the seller portal."
+              ],
+              "distractorChunks": [
+                "I prefer autumn weather",
+                "The shedule was arrived early"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 6-sentence SOP process guide explaining how customer returns are inspected, restocked, or refunded at an online marketplace.",
+          "minSentences": 6,
+          "checklist": [
+            "Clear sequencing (First, Once, Then, After that, Finally)",
+            "At least two bare imperatives (Scan, Inspect, Update)",
+            "At least two passive verbs (is inspected, must be logged)",
+            "At least one relative clause (who, which, where, or whose)"
+          ],
+          "model": "First, scan the return label at the intake desk where incoming parcels are sorted. Inspect the item for wear and verify that all original parts are inside the carton. Once the condition is confirmed, undamaged goods are steamed, repackaged, and returned to active stock. After that, defective items which cannot be resold are moved to the supplier audit shelf. Any refund above two hundred dollars must be approved by the shift lead. Finally, send the automated confirmation email so the buyer knows their refund has been issued."
+        },
+        "speaking": {
+          "prompt": "Explain the end-to-end marketplace fulfillment flow in 90 seconds, from order confirmation to final doorstep delivery.",
+          "intent": "process",
+          "seconds": 90,
+          "prep": {
+            "point": "Our fulfillment flow moves an order from checkout to courier handoff in four clean stages.",
+            "reason": "Standardizing every step prevents shipping errors and keeps delivery times predictable.",
+            "example": "First, payment is verified; once the ticket reaches the warehouse where stock is stored, items are picked, packed, and finally handed to the courier.",
+            "pointAgain": "So customers receive accurate parcels on schedule."
+          },
+          "ideaSpark": [
+            "Order Verified",
+            "Picked & Packed",
+            "Courier Handoff"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-process-sequencing",
+          "p3-sop-imperative",
+          "p3-passive-be-v3",
+          "p3-passive-modal"
+        ],
+        "note": "Check that every step transitions cleanly with First, Once, Then, After that, or Finally."
+      }
+    },
+    {
+      "day": 66,
+      "week": 9,
+      "dayOfWeek": 6,
+      "phase": 3,
+      "kind": "arena",
+      "title": "Week 9 Arena: Fulfillment Flow & SOP Builder",
+      "summary": "Put passive tenses, relative clauses, consonant-cluster spelling, and SOP sequencing together across three arena challenges and a mini-project.",
+      "objectives": [
+        "Complete three high-speed arena rounds on passives, relative clauses, and operations spelling",
+        "Draft a complete end-to-end fulfillment SOP guide",
+        "Deliver a crisp 90-second spoken process walkthrough"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p3-passive-be-v3",
+        "p3-passive-present-perfect",
+        "p3-passive-modal",
+        "p3-relative-who",
+        "p3-relative-whose",
+        "p3-cluster-strengths",
+        "p3-process-sequencing"
+      ],
+      "warmup": {
+        "title": "Arena Operations Warm-up",
+        "items": [
+          {
+            "id": "w09d6-wu-1",
+            "broken": "All winter jackets has been shipped from our north werehouse.",
+            "fixed": "All winter jackets have been shipped from our north warehouse.",
+            "focus": "plural have been + V3 · warehouse",
+            "lensId": "p3-passive-present-perfect"
+          },
+          {
+            "id": "w09d6-wu-2",
+            "broken": "The buyer who his invoice failed called support twice.",
+            "fixed": "The buyer whose invoice failed called support twice.",
+            "focus": "whose for possession",
+            "lensId": "p3-relative-whose"
+          },
+          {
+            "id": "w09d6-wu-3",
+            "broken": "The customs delay was happened on Wednesday night.",
+            "fixed": "The customs delay happened on Wednesday night.",
+            "focus": "happen has no passive",
+            "lensId": "p3-no-passive-happen"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Arena Round: Passive & Relative Master Bridge",
+          "items": [
+            {
+              "id": "w09d6-pb-01",
+              "sentence": "Every cross-border parcel ___ with a digital customs code before dispatch.",
+              "answer": "is tagged",
+              "options": [
+                "is tagged",
+                "tagged",
+                "are tagged",
+                "is tag"
+              ],
+              "explanation": "Singular routine passive: is + V3."
+            },
+            {
+              "id": "w09d6-pb-02",
+              "sentence": "The fulfillment supervisor ___ trained our evening crew moved to Valencia.",
+              "answer": "who",
+              "options": [
+                "who",
+                "which",
+                "where",
+                "whose"
+              ],
+              "explanation": "Supervisor is a person → who."
+            },
+            {
+              "id": "w09d6-pb-03",
+              "sentence": "Three new barcode arches ___ along loading bays one to three this month.",
+              "answer": "have been mounted",
+              "options": [
+                "have been mounted",
+                "has been mounted",
+                "were mount",
+                "have mounted"
+              ],
+              "explanation": "This month + plural subject → Present Perfect Passive."
+            },
+            {
+              "id": "w09d6-pb-04",
+              "sentence": "We assisted the artisan ___ ceramic bowls cracked in transit.",
+              "answer": "whose",
+              "options": [
+                "whose",
+                "who",
+                "which",
+                "where"
+              ],
+              "explanation": "Possession inside a relative clause uses whose."
+            },
+            {
+              "id": "w09d6-pb-05",
+              "sentence": "Cold-chain thermometers ___ calibrated every ninety days.",
+              "answer": "must be",
+              "options": [
+                "must be",
+                "must to be",
+                "must being",
+                "are must"
+              ],
+              "explanation": "Modal passive uses must be before V3."
+            },
+            {
+              "id": "w09d6-pb-06",
+              "sentence": "That bright annex is the studio ___ seasonal textiles are steamed.",
+              "answer": "where",
+              "options": [
+                "where",
+                "which",
+                "who",
+                "whose"
+              ],
+              "explanation": "Place + full clause → where."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Arena Round: SOP Fossil Sweep",
+          "items": [
+            {
+              "id": "w09d6-fh-01",
+              "sentence": "The freight crate that we insured it arrived safely in Hamburg.",
+              "fossil": "insured it",
+              "fix": "insured",
+              "options": [
+                "insured",
+                "insured them",
+                "was insured it"
+              ],
+              "explanation": "Remove duplicate it after the relative clause.",
+              "lensId": "p3-relative-no-extra-pronoun"
+            },
+            {
+              "id": "w09d6-fh-02",
+              "sentence": "Our regional hub, that opened in 2023, sorts nine thousand boxes daily.",
+              "fossil": "that opened",
+              "fix": "which opened",
+              "options": [
+                "which opened",
+                "who opened",
+                "where opened"
+              ],
+              "explanation": "Non-defining clauses between commas take which, never that.",
+              "lensId": "p3-relative-nondefining"
+            },
+            {
+              "id": "w09d6-fh-03",
+              "sentence": "All holiday gift boxes were bringed to bay five before noon.",
+              "fossil": "were bringed",
+              "fix": "were brought",
+              "options": [
+                "were brought",
+                "was brought",
+                "were bring"
+              ],
+              "explanation": "Irregular past participle of bring is brought.",
+              "lensId": "p3-passive-irregular-v3"
+            },
+            {
+              "id": "w09d6-fh-04",
+              "sentence": "You must to seal every carton with tamper-evident paper tape.",
+              "fossil": "You must to seal",
+              "fix": "Seal",
+              "options": [
+                "Seal",
+                "Must to seal",
+                "Sealing"
+              ],
+              "explanation": "SOP steps use bare imperatives (and modals never take 'to').",
+              "lensId": "p3-sop-imperative"
+            },
+            {
+              "id": "w09d6-fh-05",
+              "sentence": "The morning audit was completed from our external compliance team.",
+              "fossil": "from our external",
+              "fix": "by our external",
+              "options": [
+                "by our external",
+                "of our external",
+                "with our external"
+              ],
+              "explanation": "Passive agents are introduced by 'by'.",
+              "lensId": "p3-passive-by-agent"
+            },
+            {
+              "id": "w09d6-fh-06",
+              "sentence": "Two express vans are arrived at gate nine every afternoon.",
+              "fossil": "are arrived",
+              "fix": "arrive",
+              "options": [
+                "arrive",
+                "were arrived",
+                "has arrived"
+              ],
+              "explanation": "Arrive is intransitive and has no passive form.",
+              "lensId": "p3-no-passive-arrive"
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Arena Round: Operations Word X-Ray",
+          "items": [
+            {
+              "id": "w09d6-sx-01",
+              "word": "strategy",
+              "ipa": "/ˈstrætədʒi/",
+              "syllables": [
+                "strat",
+                "e",
+                "gy"
+              ],
+              "trickyLetters": "str-, -egy",
+              "commonError": "estrategy",
+              "context": "Our winter fulfillment ___ prioritizes same-day regional dispatch."
+            },
+            {
+              "id": "w09d6-sx-02",
+              "word": "changed",
+              "ipa": "/tʃeɪndʒd/",
+              "syllables": [
+                "changed"
+              ],
+              "trickyLetters": "no extra e, -ged (/dʒd/)",
+              "commonError": "cheanged",
+              "context": "Operations ___ the cutoff hour from five to six."
+            },
+            {
+              "id": "w09d6-sx-03",
+              "word": "parcel",
+              "ipa": "/ˈpɑːrsəl/",
+              "syllables": [
+                "par",
+                "cel"
+              ],
+              "trickyLetters": "c (/s/), -el",
+              "commonError": "parsel",
+              "context": "Each outgoing ___ is weighed before receiving a carrier label."
+            },
+            {
+              "id": "w09d6-sx-04",
+              "word": "courier",
+              "ipa": "/ˈkʊriər/",
+              "syllables": [
+                "cou",
+                "ri",
+                "er"
+              ],
+              "trickyLetters": "ou (/ʊ/), -ier",
+              "commonError": "curier",
+              "context": "The evening ___ collects all express crates at seven."
+            },
+            {
+              "id": "w09d6-sx-05",
+              "word": "receipt",
+              "ipa": "/rɪˈsiːt/",
+              "syllables": [
+                "re",
+                "ceipt"
+              ],
+              "trickyLetters": "ei, silent p",
+              "commonError": "reciept",
+              "context": "Upload the stamped delivery ___ to close the claim."
+            },
+            {
+              "id": "w09d6-sx-06",
+              "word": "wrapped",
+              "ipa": "/ræpt/",
+              "syllables": [
+                "wrapped"
+              ],
+              "trickyLetters": "silent w, double p",
+              "commonError": "raped",
+              "context": "Ceramic pitchers are ___ in honeycomb kraft sleeves."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Draft a clear 7-sentence Standard Operating Procedure (SOP) titled 'End-to-End Marketplace Order Fulfillment' covering intake, picking, quality check, packing, and carrier handoff.",
+          "minSentences": 7,
+          "checklist": [
+            "Logical sequence markers (First, Once, Then, After that, Finally)",
+            "Mix of bare imperatives and passive voice",
+            "At least two relative clauses (who/which/where/whose)",
+            "Clean spelling of warehouse, schedule, products, and strengths"
+          ],
+          "model": "First, incoming orders are verified automatically and routed to the regional warehouse where the inventory is stored. Print the pick list and scan each shelf barcode before placing products into numbered totes. Once picking is complete, the tote is pushed to the quality bench, which is staffed by two senior inspectors. Check every fragile item carefully and confirm that the item matches the buyer whose name appears on the slip. After that, wrap breakable goods in recycled pulp trays and seal each carton with branded tape. High-value parcels must be weighed and logged before the afternoon pickup schedule closes. Finally, load the sorted cages onto the courier van and mark the batch as dispatched."
+        },
+        "speaking": {
+          "prompt": "Deliver a 90-second end-to-end walkthrough of your marketplace fulfillment SOP as if briefing a visiting operations partner.",
+          "intent": "process",
+          "seconds": 90,
+          "prep": {
+            "point": "Our fulfillment SOP turns online orders into trackable shipments in under four hours.",
+            "reason": "Every zone has one clear handoff rule so nothing gets stuck between shelves and vans.",
+            "example": "First, orders are routed to the depot where stock sits; once items are picked and checked by inspectors, boxes are sealed and finally scanned onto evening vans.",
+            "pointAgain": "That disciplined workflow is one of our biggest operational strengths."
+          },
+          "ideaSpark": [
+            "Intake & Picking",
+            "Quality Bench",
+            "Carrier Handoff"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-passive-be-v3",
+          "p3-passive-modal",
+          "p3-relative-whose",
+          "p3-process-sequencing"
+        ],
+        "note": "Replay any arena item where your streak dropped, especially irregular past participles and relative pronouns."
+      },
+      "miniProject": {
+        "title": "One-Page Fulfillment SOP Handbook",
+        "brief": "A new regional hub is opening next month, and the shift leads need a one-page Standard Operating Procedure covering intake, packing, damage exceptions, and courier dispatch.",
+        "steps": [
+          "List the five physical zones of the fulfillment workflow in order (Intake, Picking, Inspection, Packing, Dispatch).",
+          "Write one bare-imperative action rule for staff in each zone.",
+          "Write one passive-voice status sentence describing what happens to the parcel at each zone.",
+          "Add two relative clauses naming a specific specialist (who/whose) and a specific zone (where).",
+          "Read the entire handbook aloud in 90 seconds, pronouncing products, schedule, strengths, and launched crisply."
+        ]
+      }
+    },
+    {
+      "day": 67,
+      "week": 9,
+      "dayOfWeek": 7,
+      "phase": 3,
+      "kind": "boss",
+      "title": "Week 9 Boss: Fulfillment Audit & Checkpoint",
+      "summary": "Walk a VIP seller through your fulfillment operations in a live boss episode and pass the 10-question Week 9 checkpoint.",
+      "objectives": [
+        "Explain fulfillment safeguards accurately using passive voice and relative clauses",
+        "Handle an operations audit dialogue with clarity and politeness",
+        "Score 75% or higher on the Week 9 checkpoint"
+      ],
+      "estimatedMinutes": 42,
+      "contrastiveLensIds": [
+        "p3-passive-be-v3",
+        "p3-passive-past",
+        "p3-passive-present-perfect",
+        "p3-passive-modal",
+        "p3-relative-who",
+        "p3-relative-where",
+        "p3-relative-nondefining",
+        "p3-cluster-products"
+      ],
+      "warmup": {
+        "title": "Checkpoint Warm-up",
+        "items": [
+          {
+            "id": "w09d7-wu-1",
+            "broken": "All fragile products must packed from trained technicians.",
+            "fixed": "All fragile products must be packed by trained technicians.",
+            "focus": "must be + V3 · agent takes by",
+            "lensId": "p3-passive-modal"
+          },
+          {
+            "id": "w09d7-wu-2",
+            "broken": "The audit report has sent to the merchant already.",
+            "fixed": "The audit report has been sent to the merchant already.",
+            "focus": "Present Perfect Passive needs been",
+            "lensId": "p3-passive-present-perfect"
+          },
+          {
+            "id": "w09d7-wu-3",
+            "broken": "This is the lab which glass bottles are drop-tested.",
+            "fixed": "This is the lab where glass bottles are drop-tested.",
+            "focus": "place + full clause → where",
+            "lensId": "p3-relative-where"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Boss Gate: Operations Connectors",
+          "items": [
+            {
+              "id": "w09d7-pb-01",
+              "sentence": "Every premium order ___ twice before the outer carton is sealed.",
+              "answer": "is checked",
+              "options": [
+                "is checked",
+                "checked",
+                "are checked",
+                "is check"
+              ],
+              "explanation": "Singular routine passive: is checked."
+            },
+            {
+              "id": "w09d7-pb-02",
+              "sentence": "Last Friday, five oversized rugs ___ via freight pallet instead of parcel post.",
+              "answer": "were sent",
+              "options": [
+                "were sent",
+                "was sent",
+                "have been sent",
+                "sent"
+              ],
+              "explanation": "Specific past time + plural noun → were sent."
+            },
+            {
+              "id": "w09d7-pb-03",
+              "sentence": "Our main depot, ___ serves twelve cities, runs automated sorters.",
+              "answer": "which",
+              "options": [
+                "which",
+                "that",
+                "who",
+                "where"
+              ],
+              "explanation": "Non-defining relative clause between commas takes which, never that."
+            },
+            {
+              "id": "w09d7-pb-04",
+              "sentence": "Since October, return processing times ___ from six days to two.",
+              "answer": "have been cut",
+              "options": [
+                "have been cut",
+                "has been cut",
+                "were cutted",
+                "have cut"
+              ],
+              "explanation": "Since October + plural subject → have been cut (cut-cut-cut)."
+            },
+            {
+              "id": "w09d7-pb-05",
+              "sentence": "We contacted the ceramicist ___ shipment required a customs certificate.",
+              "answer": "whose",
+              "options": [
+                "whose",
+                "who",
+                "which",
+                "where"
+              ],
+              "explanation": "Whose shows possession before shipment."
+            },
+            {
+              "id": "w09d7-pb-06",
+              "sentence": "Cold-pack liners ___ stored in the freezer overnight before morning dispatch.",
+              "answer": "must be",
+              "options": [
+                "must be",
+                "must to be",
+                "must being",
+                "are must"
+              ],
+              "explanation": "Modal passive: must be + V3."
+            }
+          ]
+        },
+        {
+          "gameId": "marketplace_boss",
+          "title": "VIP Seller Launch: Fulfillment Audit",
+          "items": [
+            {
+              "id": "w09d7-mb-01",
+              "episode": "vip_seller_launch",
+              "speaker": "Claire Moreau, Founder of Atelier Verre (hand-blown glassware)",
+              "line": "Before we move three thousand wine glasses into your hub, can you explain how fragile stock is protected on day one?",
+              "choices": [
+                {
+                  "text": "Of course, Claire. First, every pallet is inspected at the dock where fragile goods are logged. Then each box is wrapped in molded pulp inserts and drop-tested before it enters storage.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Crisp sequencing, accurate Present Simple Passive, and a clean relative clause with where.",
+                  "best": true
+                },
+                {
+                  "text": "Glassware packed nicely in our werehouse, do not worry.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Missing 'is' in passive ('is packed') and lacks concrete process steps."
+                },
+                {
+                  "text": "Every pallet is arrived and then our guys wrap it fast.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Arrive cannot be passive, and 'wrap it fast' sounds casual for a VIP audit."
+                }
+              ]
+            },
+            {
+              "id": "w09d7-mb-02",
+              "episode": "vip_seller_launch",
+              "speaker": "Claire Moreau, Founder of Atelier Verre",
+              "line": "Last autumn we had a rough launch with another carrier when barcode errors delayed our shipment. What safeguards have you put in place?",
+              "choices": [
+                {
+                  "text": "Bad luck! Delays are always happened in autumn.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Happen is never passive, and dismissing her concern damages trust."
+                },
+                {
+                  "text": "I completely understand that concern. Since last quarter, automated barcode gates have been installed on every lane, and every software update must be tested on isolated terminals first.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Empathetic opening plus exact Present Perfect Passive and Modal Passive.",
+                  "best": true
+                },
+                {
+                  "text": "New gates has installed and updates must to test.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Needs 'have been installed' and 'must be tested' (never 'must to')."
+                }
+              ]
+            },
+            {
+              "id": "w09d7-mb-03",
+              "episode": "vip_seller_launch",
+              "speaker": "Claire Moreau, Founder of Atelier Verre",
+              "line": "Who will actually oversee our glassware once the holiday peak begins?",
+              "choices": [
+                {
+                  "text": "You will work directly with Lukas Horvat, who leads our fragile-goods team, and whose crew cut glassware breakage by sixty percent this year.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Confident use of non-defining who and whose with a concrete metric.",
+                  "best": true
+                },
+                {
+                  "text": "Lukas Horvat, that leads the team, will look after it.",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Never use 'that' inside commas for a non-defining clause; use 'who'."
+                },
+                {
+                  "text": "The manager which handles glass will email you.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Use who (not which) for people."
+                }
+              ]
+            },
+            {
+              "id": "w09d7-mb-04",
+              "episode": "vip_seller_launch",
+              "speaker": "Claire Moreau, Founder of Atelier Verre",
+              "line": "That sounds very reassuring. What is our exact next step to get on the November schedule?",
+              "choices": [
+                {
+                  "text": "After you sign. After you send samples. After we launch.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Choppy repetition of 'After'. Sequence cleanly with First, Once, Finally."
+                },
+                {
+                  "text": "First, sign the SLA link that I am sending today. Once your test carton is approved by our lab, your storefront will be scheduled for our November 4 launch.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clear bare imperative, crisp sequencing, and accurate future passive.",
+                  "best": true
+                },
+                {
+                  "text": "You must to send the test carton that we requested it.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Two fossils: drop 'to' after must and delete the extra 'it'."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 6-sentence follow-up email to a new VIP seller summarizing your end-to-end fulfillment SOP and confirming the safeguards that have been put in place.",
+          "minSentences": 6,
+          "checklist": [
+            "Present, Present Perfect, and Modal Passive used accurately",
+            "At least two relative clauses (including one with commas)",
+            "Clear sequencing markers",
+            "Zero spelling fossils (warehouse, schedule, products, strengths)"
+          ],
+          "model": "Dear Claire, thank you for touring our operations flow today. As discussed, every incoming crate is inspected at our north warehouse, where fragile glassware is logged individually. Once your test carton is verified by our lab, your products will be assigned to Lukas Horvat, who leads our specialty packing crew. Since last quarter, automated barcode gates have been installed across all lanes to prevent routing delays. Going forward, every high-value shipment must be double-checked before the evening pickup schedule closes. Please sign the attached SLA so we can finalize your November launch."
+        },
+        "speaking": {
+          "prompt": "Final Week 9 speaking challenge: deliver a 90-second end-to-end explanation of how an order flows through a modern marketplace from checkout to doorstep.",
+          "intent": "process",
+          "seconds": 90,
+          "prep": {
+            "point": "A reliable marketplace fulfillment flow relies on clear handoffs at every stage.",
+            "reason": "When each step is standardized, delicate products arrive intact and on schedule.",
+            "example": "First, orders are routed to the warehouse where inventory is kept; once items are checked by inspectors, boxes are sealed and finally scanned onto courier vans.",
+            "pointAgain": "So strong operations are one of any marketplace's greatest strengths."
+          },
+          "ideaSpark": [
+            "Order Routing",
+            "Packing & QA",
+            "Final Delivery"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-passive-be-v3",
+          "p3-passive-present-perfect",
+          "p3-relative-nondefining",
+          "p3-cluster-strengths"
+        ],
+        "note": "Add any missed checkpoint patterns to your Review Deck before starting Week 10 persuasion and linkers."
+      },
+      "checkpoint": {
+        "title": "Week 9 Operations & Passive Checkpoint",
+        "passScore": 75,
+        "questions": [
+          {
+            "id": "w09d7-cp-1",
+            "prompt": "Every outgoing parcel ___ on a digital scale before labeling.",
+            "options": [
+              "is weighed",
+              "weighed",
+              "are weighed",
+              "is weigh"
+            ],
+            "answerIndex": 0,
+            "explanation": "Singular subject + routine passive → is weighed.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w09d7-cp-2",
+            "prompt": "Two extra label printers ___ in from the annex last night.",
+            "options": [
+              "were bringed",
+              "were brought",
+              "was brought",
+              "have brought"
+            ],
+            "answerIndex": 1,
+            "explanation": "Past passive with plural subject + irregular V3: were brought.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w09d7-cp-3",
+            "prompt": "Since January, forty vendor guides ___ to match the new policy.",
+            "options": [
+              "has been updated",
+              "have been updated",
+              "have updated",
+              "were update"
+            ],
+            "answerIndex": 1,
+            "explanation": "Since January + plural subject → Present Perfect Passive: have been updated.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w09d7-cp-4",
+            "prompt": "Fragile ceramics ___ in double-walled boxes.",
+            "options": [
+              "must packed",
+              "must to be packed",
+              "must be packed",
+              "are must packed"
+            ],
+            "answerIndex": 2,
+            "explanation": "Modal passive is modal + be + V3.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w09d7-cp-5",
+            "prompt": "Choose the grammatically correct sentence.",
+            "options": [
+              "The customs delay was happened at midnight.",
+              "The morning container is arrived at bay three.",
+              "The morning container arrived at bay three."
+            ],
+            "answerIndex": 2,
+            "explanation": "Arrive and happen are intransitive and never form passives.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w09d7-cp-6",
+            "prompt": "We apologized to the merchant ___ shipment missed the ferry.",
+            "options": [
+              "who",
+              "whose",
+              "which",
+              "where"
+            ],
+            "answerIndex": 1,
+            "explanation": "Use whose to show possession inside a relative clause.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w09d7-cp-7",
+            "prompt": "Choose the clean sentence without an extra pronoun.",
+            "options": [
+              "The scanner that we tested it broke yesterday.",
+              "The scanner that we tested broke yesterday.",
+              "The scanner who we tested broke yesterday."
+            ],
+            "answerIndex": 1,
+            "explanation": "Do not add an extra 'it' after 'that we tested'.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w09d7-cp-8",
+            "prompt": "Our Brno studio, ___ designs our rain shells, won a sustainability prize.",
+            "options": [
+              "that",
+              "which",
+              "who",
+              "where"
+            ],
+            "answerIndex": 1,
+            "explanation": "Non-defining clauses inside commas use which or who, never that.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w09d7-cp-9",
+            "prompt": "How many syllables does 'launched' (/lɔːntʃt/) have?",
+            "options": [
+              "One",
+              "Two",
+              "Three"
+            ],
+            "answerIndex": 0,
+            "explanation": "Launched is a single crisp syllable ending in /tʃt/.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w09d7-cp-10",
+            "prompt": "Which spelling is 100% correct?",
+            "options": [
+              "Our strenghts include a strict werehouse shedule.",
+              "Our strengths include a strict warehouse schedule.",
+              "Our strenghts include a strict warehouse schedule."
+            ],
+            "answerIndex": 1,
+            "explanation": "Correct spellings: strengths, warehouse, schedule.",
+            "skill": "spelling"
+          }
+        ]
+      }
+    }
+  ]
+}

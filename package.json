@@ -1,0 +1,42 @@
+{
+  "name": "fluentforge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FluentForge — a local-first Cambridge-style American English coursebook (CEFR A2 → B1) running on 127.0.0.1 with free-tier Gemini AI coaching and local SQLite persistence.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/curriculum",
+    "apps/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,magenta \"npm run dev -w apps/server\" \"npm run dev -w apps/web\"",
+    "build": "npm run typecheck -w packages/curriculum && npm run build -w apps/server && npm run build -w apps/web",
+    "start": "node --disable-warning=ExperimentalWarning apps/server/dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && node scripts/clean-e2e.mjs && playwright test e2e/fluentforge.spec.ts",
+    "test:qa": "npm run build && node scripts/clean-e2e.mjs && playwright test e2e/qa-exhaustive.spec.ts",
+    "curriculum:validate": "npm run validate -w packages/curriculum",
+    "security:check": "vitest run --config vitest.security.config.ts && eslint . --max-warnings=0 && node scripts/check-client-secrets.mjs",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.13.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.20.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.0",
+    "vitest": "^3.0.5"
+  }
+}

@@ -1,0 +1,2681 @@
+{
+  "week": 3,
+  "phase": 1,
+  "theme": "Memorable Places & Travel Stories",
+  "grammarFocus": "Past Simple (top 50 irregular verbs) vs Past Continuous (while + was/were -ing, when + interrupting Past Simple); prepositions of time and place (in 2024, on Monday, at the airport, in Canada, arrive in/at, visit Ø, ago)",
+  "pronunciationFocus": "-ed endings (/t/ worked, /d/ lived, /ɪd/ visited); c vs k spelling map (Canada, company, customer vs marketplace, skill, work)",
+  "outputDeliverable": "Speak: 90s Favorite Trip Story. Write: Travel review",
+  "featuredGame": "preposition_bridge",
+  "days": [
+    {
+      "day": 15,
+      "week": 3,
+      "dayOfWeek": 1,
+      "phase": 1,
+      "kind": "core",
+      "title": "Past Simple & Top Irregular Verbs",
+      "summary": "Tell completed travel stories with irregular past verbs, didn't + base verb, and finished time markers so you never skip Q4.",
+      "objectives": [
+        "Use high-frequency irregular verbs (went, saw, took, flew, bought, met, left, found)",
+        "Form clean negatives with didn't + base verb (never 'didn't went')",
+        "Place 'ago' after a time phrase and launch any past story with When, Where, Who"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-past-irregular",
+        "p1-past-time-markers",
+        "p1-didnt-base",
+        "p1-ago-position",
+        "p1-never-skip-story"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w03d1-wu-1",
+            "broken": "Last October we goed to Stockholm by overnight ferry.",
+            "fixed": "Last October we went to Stockholm by overnight ferry.",
+            "focus": "go → went (irregular past)",
+            "lensId": "p1-past-irregular"
+          },
+          {
+            "id": "w03d1-wu-2",
+            "broken": "I didn't saw the lighthouse because the fog was thick.",
+            "fixed": "I didn't see the lighthouse because the fog was thick.",
+            "focus": "didn't + base verb (see)",
+            "lensId": "p1-didnt-base"
+          },
+          {
+            "id": "w03d1-wu-3",
+            "broken": "Before two years I took a solo train trip across Norway.",
+            "fixed": "Two years ago I took a solo train trip across Norway.",
+            "focus": "time phrase + ago",
+            "lensId": "p1-ago-position"
+          },
+          {
+            "id": "w03d1-wu-4",
+            "broken": "In 2023 my sister flies to Lisbon for a trade fair.",
+            "fixed": "In 2023 my sister flew to Lisbon for a trade fair.",
+            "focus": "finished year → Past Simple (flew)",
+            "lensId": "p1-past-time-markers"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Forty-Eight Hours on a Nordic Ferry",
+        "genre": "story",
+        "text": "Two years ago, in late October, I took an overnight Baltic ferry from Tallinn to Stockholm with my cousin Artur. We chose the sea route instead of a short flight because we wanted a slow crossing between two busy quarters.\n\nWe boarded at six on a chilly Friday evening and found our narrow cabin on deck seven. After dropping our bags, we went upstairs to the windy observation deck. Cold spray hit the railings as the vessel left the stone harbor behind. Half an hour later, we ate smoked trout on dark rye bread in the cafeteria and met Anders, a retired marine architect from Turku. He drew quick diagrams of icebreaker hulls on a paper napkin and told us stories about winter crossings in the 1990s.\n\nI did not sleep deeply that night because the northern swell rolled gently against the steel frame, yet I woke up at dawn feeling wide awake. Artur bought two mugs of black cardamom coffee, and we stood outside as hundreds of granite islands appeared out of silver mist. Red timber boathouses sat right along the shoreline.\n\nWhen the ship docked at nine, I realized I had left my gray wool scarf in the lounge. I ran back upstairs, spoke to a steward, and luckily found it folded neatly beside the staircase. We spent the rest of Saturday wandering old bookbinders' streets before taking the Sunday boat home. That single crossing taught me why slow journeys stay sharp in memory long after faster flights blur together.",
+        "collocations": [
+          "overnight Baltic ferry",
+          "observation deck",
+          "stone harbor",
+          "silver mist",
+          "slow journeys"
+        ],
+        "pattern": {
+          "label": "Irregular Past Simple verbs in travel narration",
+          "examples": [
+            "I took",
+            "We chose",
+            "found our narrow cabin",
+            "we went upstairs",
+            "we ate smoked trout",
+            "met Anders",
+            "He drew",
+            "Artur bought"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w03d1-rq-1",
+            "prompt": "Why did the narrator and Artur choose the ferry instead of flying?",
+            "options": [
+              "Flights to Stockholm were sold out in October.",
+              "They wanted a slow crossing between two busy work quarters.",
+              "Artur was afraid of flying over water."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one states they chose the sea route because they wanted a slow crossing between two busy quarters.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d1-rq-2",
+            "prompt": "Who did they meet in the ferry cafeteria?",
+            "options": [
+              "A bookbinder from Stockholm.",
+              "The captain of the vessel.",
+              "A retired marine architect from Turku named Anders."
+            ],
+            "answerIndex": 2,
+            "explanation": "While eating rye bread and smoked trout, they met Anders, a retired marine architect from Turku.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d1-rq-3",
+            "prompt": "What happened right after the ship docked at nine?",
+            "options": [
+              "The narrator realized he had left his wool scarf in the lounge and ran back to recover it.",
+              "They missed the connecting bus into central Stockholm.",
+              "A steward invited them onto the bridge."
+            ],
+            "answerIndex": 0,
+            "explanation": "He ran back upstairs, spoke to a steward, and found his gray scarf folded beside the staircase.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d1-rq-4",
+            "prompt": "Which sentence from a similar trip uses Past Simple negatives correctly?",
+            "options": [
+              "I didn't slept well on the boat.",
+              "I did not sleep deeply that night.",
+              "I wasn't sleep deeply that night."
+            ],
+            "answerIndex": 1,
+            "explanation": "After did not / didn't, always keep the verb in its base form: did not sleep.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Past Simple Timeline & Top Irregular Verbs",
+        "explanation": "Use Past Simple whenever a finished past time appears (yesterday, last year, in 2023, two weeks ago). Memorize irregular stems in spoken pairs: go–went, see–saw, take–took, fly–flew, buy–bought, eat–ate, meet–met, leave–left, find–found. In negatives and questions, 'did' carries the past tense, so the main verb stays in base form: didn't go, did you see.",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "Two years ago",
+            "position": -0.9,
+            "example": "Two years ago we took a ferry across the Baltic."
+          },
+          {
+            "label": "Last autumn",
+            "position": -0.5,
+            "example": "Last autumn she flew to Helsinki for a conference."
+          },
+          {
+            "label": "Yesterday",
+            "position": -0.2,
+            "example": "Yesterday I didn't leave the office until seven."
+          },
+          {
+            "label": "Now",
+            "position": 0,
+            "example": "Today I tell the story clearly."
+          }
+        ],
+        "items": [
+          {
+            "id": "w03d1-lab-1",
+            "prompt": "Last summer we ___ the early train to the coast and saw the cliffs.",
+            "options": [
+              "taked",
+              "took",
+              "taken"
+            ],
+            "answer": "took",
+            "explanation": "Take is irregular: take → took."
+          },
+          {
+            "id": "w03d1-lab-2",
+            "prompt": "We ___ the maritime museum because it closed at four.",
+            "options": [
+              "didn't visited",
+              "didn't visit",
+              "don't visited"
+            ],
+            "answer": "didn't visit",
+            "explanation": "Didn't is always followed by the base verb: didn't visit."
+          },
+          {
+            "id": "w03d1-lab-3",
+            "prompt": "Three months ___, our buyer flew to Warsaw to inspect textile mills.",
+            "options": [
+              "before",
+              "ago",
+              "since"
+            ],
+            "answer": "ago",
+            "explanation": "Place ago right after the finished time length: three months ago."
+          },
+          {
+            "id": "w03d1-lab-4",
+            "prompt": "Where did you ___ that handmade copper teapot?",
+            "options": [
+              "bought",
+              "buyed",
+              "buy"
+            ],
+            "answer": "buy",
+            "explanation": "In Past Simple questions, did + base verb: did you buy."
+          },
+          {
+            "id": "w03d1-lab-5",
+            "prompt": "At the harbor kiosk, Artur ___ two hot coffees and handed me one.",
+            "options": [
+              "bought",
+              "buyed",
+              "bringed"
+            ],
+            "answer": "bought",
+            "explanation": "Buy is irregular: buy → bought."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Past Time & Travel Bridges",
+          "items": [
+            {
+              "id": "w03d1-pb-01",
+              "sentence": "Our family traveled across southern Sweden ___ October 2023.",
+              "answer": "in",
+              "options": [
+                "in",
+                "on",
+                "at",
+                "Ø"
+              ],
+              "explanation": "Use in before months and years: in October 2023."
+            },
+            {
+              "id": "w03d1-pb-02",
+              "sentence": "The overnight ferry boarded ___ Friday evening at six.",
+              "answer": "on",
+              "options": [
+                "on",
+                "in",
+                "at",
+                "by"
+              ],
+              "explanation": "Use on before days of the week, including Friday evening."
+            },
+            {
+              "id": "w03d1-pb-03",
+              "sentence": "We met the retired architect ___ the cafeteria on deck seven.",
+              "answer": "in",
+              "options": [
+                "in",
+                "on",
+                "to",
+                "Ø"
+              ],
+              "explanation": "Use in for an enclosed room like a cafeteria."
+            },
+            {
+              "id": "w03d1-pb-04",
+              "sentence": "Two years ___ I spent forty-eight hours exploring granite islands.",
+              "answer": "ago",
+              "options": [
+                "ago",
+                "before",
+                "since",
+                "past"
+              ],
+              "explanation": "Ago goes directly after the time period: two years ago."
+            },
+            {
+              "id": "w03d1-pb-05",
+              "sentence": "We woke up early ___ dawn to see the red boathouses.",
+              "answer": "at",
+              "options": [
+                "at",
+                "in",
+                "on",
+                "for"
+              ],
+              "explanation": "Use at for exact moments of the day: at dawn, at noon, at midnight."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Irregular Past Inspector",
+          "items": [
+            {
+              "id": "w03d1-fh-01",
+              "sentence": "Last August we goed to Lake Como with two cousins.",
+              "fossil": "goed",
+              "fix": "went",
+              "options": [
+                "went",
+                "gone",
+                "go"
+              ],
+              "explanation": "Go is irregular in Past Simple: went.",
+              "lensId": "p1-past-irregular"
+            },
+            {
+              "id": "w03d1-fh-02",
+              "sentence": "I didn't knew the harbor café closed at seven on Sundays.",
+              "fossil": "didn't knew",
+              "fix": "didn't know",
+              "options": [
+                "didn't know",
+                "don't knew",
+                "not knew"
+              ],
+              "explanation": "Use didn't + base verb: didn't know.",
+              "lensId": "p1-didnt-base"
+            },
+            {
+              "id": "w03d1-fh-03",
+              "sentence": "Before three years our team traveled to a leather fair in Milan.",
+              "fossil": "Before three years",
+              "fix": "Three years ago",
+              "options": [
+                "Three years ago",
+                "Ago three years",
+                "Since three years"
+              ],
+              "explanation": "Say time period + ago: Three years ago.",
+              "lensId": "p1-ago-position"
+            },
+            {
+              "id": "w03d1-fh-04",
+              "sentence": "In 2022 my colleague takes a night train from Vienna to Zurich.",
+              "fossil": "takes",
+              "fix": "took",
+              "options": [
+                "took",
+                "taked",
+                "is taking"
+              ],
+              "explanation": "In 2022 is finished past time, so use Past Simple: took.",
+              "lensId": "p1-past-time-markers"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 sentences about a trip or day excursion you took in the past: open with When, Where and Who, and use at least three irregular past verbs.",
+          "minSentences": 4,
+          "checklist": [
+            "Open with a finished past time marker (last year / ago / in 2023)",
+            "Use at least 3 irregular past verbs correctly",
+            "Include one negative with didn't + base verb",
+            "Zero skipped answers — add one sensory detail"
+          ],
+          "model": "Two years ago I went to Innsbruck with two university friends for a crisp autumn weekend. We took an early minivan up the mountain road and saw golden forests across the valley. We ate grilled trout near a small stream and bought wild herbal tea from a local vendor. We didn't check our phones once all Saturday, and it became my favorite short trip."
+        },
+        "speaking": {
+          "prompt": "Never skip Q4: tell a 60-second story about an interesting place you visited. Start immediately with When, Where and Who.",
+          "intent": "past_story",
+          "seconds": 60,
+          "prep": {
+            "point": "Two years ago I visited Stockholm by overnight ferry with my cousin.",
+            "reason": "It was memorable because the slow sea journey felt calm and completely different from flying.",
+            "example": "For example, we woke up at dawn, drank cardamom coffee on deck, and saw hundreds of tiny granite islands.",
+            "pointAgain": "So taking the ferry turned a short weekend into a trip I still remember clearly."
+          },
+          "ideaSpark": [
+            "When and where",
+            "Who joined you",
+            "Best moment"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-past-irregular",
+          "p1-didnt-base",
+          "p1-ago-position",
+          "p1-never-skip-story"
+        ],
+        "note": "Drill ten irregular pairs aloud without pausing: go–went, take–took, see–saw, fly–flew, buy–bought, eat–ate, meet–met, leave–left, find–found, speak–spoke."
+      }
+    },
+    {
+      "day": 16,
+      "week": 3,
+      "dayOfWeek": 2,
+      "phase": 1,
+      "kind": "core",
+      "title": "Setting the Scene: While & When in Past Stories",
+      "summary": "Pair Past Continuous (while + was/were -ing) with Past Simple (when + sudden short event) to give stories real momentum.",
+      "objectives": [
+        "Set the longer background scene with while + was/were + verb-ing",
+        "Introduce the sudden interruption with when + Past Simple",
+        "Avoid using two Past Continuous verbs when one action is sudden"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-past-continuous-while",
+        "p1-when-interrupt",
+        "p1-past-irregular",
+        "p1-past-time-markers"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w03d2-wu-1",
+            "broken": "While I walked through the depot, the lights suddenly went out.",
+            "fixed": "While I was walking through the depot, the lights suddenly went out.",
+            "focus": "while + was/were + -ing",
+            "lensId": "p1-past-continuous-while"
+          },
+          {
+            "id": "w03d2-wu-2",
+            "broken": "We were drinking espresso when thunder was shaking the glass roof.",
+            "fixed": "We were drinking espresso when thunder shook the glass roof.",
+            "focus": "when + short Past Simple (shook)",
+            "lensId": "p1-when-interrupt"
+          },
+          {
+            "id": "w03d2-wu-3",
+            "broken": "While the guide explained the map, a driver opened the wooden gate.",
+            "fixed": "While the guide was explaining the map, a driver opened the wooden gate.",
+            "focus": "background action → was explaining",
+            "lensId": "p1-past-continuous-while"
+          },
+          {
+            "id": "w03d2-wu-4",
+            "broken": "I was packing samples when the courier was ringing the bell.",
+            "fixed": "I was packing samples when the courier rang the bell.",
+            "focus": "interruption → rang (Past Simple)",
+            "lensId": "p1-when-interrupt"
+          }
+        ]
+      },
+      "reading": {
+        "title": "The Power Cut at the Lisbon Tram Depot",
+        "genre": "story",
+        "text": "Last July, Layla Darwish spent a humid Tuesday afternoon inside the historic tramway depot in Alcântara, Lisbon. Outside, purple storm clouds were gathering above the Tagus river, yet inside the vast brick hall everything hummed softly. Restored yellow streetcars from the 1930s stood in neat rows along greased iron rails.\n\nWhile Layla was photographing a brass conductor's bell on car number twelve, a sharp crack of thunder shook the skylights. Seconds later, every overhead lamp blinked twice and went pitch dark. Across the hall, two mechanics who were polishing mahogany benches froze with rags in their hands. At the back counter, a barista was steaming milk for espresso when the grinder died with a low groan.\n\nNobody panicked. While rain was hammering against the tall iron windows, an older curator named Rui walked calmly from the storeroom carrying four rechargeable lanterns. He placed them beside the oldest wooden tram and invited the dozen stranded visitors to sit along its velvet seats.\n\nWhile we were waiting for the neighborhood grid to restart, Rui told stories about how steep hill trams kept Lisbon supplied with bread and mail during storms a century ago. Twenty minutes later, a mechanic clapped his hands when the green exit signs flickered back on. By the time Layla stepped outside, the air smelled of wet eucalyptus, and the storm had turned an ordinary museum visit into the highlight of her trip.",
+        "collocations": [
+          "historic tramway depot",
+          "purple storm clouds",
+          "mahogany benches",
+          "stranded visitors",
+          "highlight of her trip"
+        ],
+        "pattern": {
+          "label": "Background Past Continuous + Interrupting Past Simple",
+          "examples": [
+            "While Layla was photographing",
+            "a sharp crack of thunder shook",
+            "who were polishing mahogany benches",
+            "a barista was steaming milk",
+            "when the grinder died",
+            "While rain was hammering",
+            "While we were waiting"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w03d2-rq-1",
+            "prompt": "What was Layla doing at the exact moment thunder shook the skylights?",
+            "options": [
+              "She was ordering espresso at the counter.",
+              "She was photographing a brass conductor's bell on car twelve.",
+              "She was riding a tram up a steep hill."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph two says: While Layla was photographing a brass conductor's bell on car number twelve, a sharp crack of thunder shook the skylights.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d2-rq-2",
+            "prompt": "How did Rui keep the stranded visitors comfortable during the outage?",
+            "options": [
+              "He brought rechargeable lanterns and told stories inside the oldest wooden tram.",
+              "He drove everyone back to their hotels by van.",
+              "He handed out free umbrellas and asked them to leave."
+            ],
+            "answerIndex": 0,
+            "explanation": "Rui brought four lanterns, invited guests onto the velvet seats, and told stories about historic Lisbon trams.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d2-rq-3",
+            "prompt": "Why did the power cut make Layla's visit better rather than worse?",
+            "options": [
+              "She did not have to pay for her ticket.",
+              "It created an intimate storytelling moment that became the highlight of her trip.",
+              "She bought an antique brass bell during the storm."
+            ],
+            "answerIndex": 1,
+            "explanation": "The final sentence notes the storm turned an ordinary museum visit into the highlight of her trip.",
+            "skill": "inference"
+          },
+          {
+            "id": "w03d2-rq-4",
+            "prompt": "Which sentence shows the correct tense contrast between a long action and a short interruption?",
+            "options": [
+              "I waited at the counter when the lights were going out.",
+              "I was waiting at the counter when the lights went out.",
+              "I was waiting at the counter when the lights were going out."
+            ],
+            "answerIndex": 1,
+            "explanation": "Long background action = was waiting; sudden interruption = went out.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Movie Scene vs Camera Flash: While & When",
+        "explanation": "Think of Past Continuous (was/were + verb-ing) as the rolling background movie: 'While I was walking to the gate…'. Think of Past Simple as the sudden camera flash that interrupts it: '…my phone rang.' Use was with I/he/she/it and were with you/we/they.",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "Background movie",
+            "position": -0.7,
+            "example": "While we were loading boxes onto the van…"
+          },
+          {
+            "label": "Sudden flash",
+            "position": -0.4,
+            "example": "…the rain started."
+          },
+          {
+            "label": "Aftermath",
+            "position": -0.2,
+            "example": "We covered the crates and finished on time."
+          }
+        ],
+        "items": [
+          {
+            "id": "w03d2-lab-1",
+            "prompt": "While our driver ___ through customs, the buyer called with a new address.",
+            "options": [
+              "drove",
+              "was driving",
+              "is driving"
+            ],
+            "answer": "was driving",
+            "explanation": "While introduces the longer background action: was driving."
+          },
+          {
+            "id": "w03d2-lab-2",
+            "prompt": "We were walking toward gate 14 when the airline ___ a delay.",
+            "options": [
+              "was announcing",
+              "announces",
+              "announced"
+            ],
+            "answer": "announced",
+            "explanation": "The announcement is the sudden short event: Past Simple (announced)."
+          },
+          {
+            "id": "w03d2-lab-3",
+            "prompt": "While the mechanics ___ the benches, the skylights rattled.",
+            "options": [
+              "were polishing",
+              "was polishing",
+              "polished"
+            ],
+            "answer": "were polishing",
+            "explanation": "Plural subject (mechanics) + background action → were polishing."
+          },
+          {
+            "id": "w03d2-lab-4",
+            "prompt": "I was reading my boarding pass when someone ___ my suitcase handle.",
+            "options": [
+              "was bumping",
+              "bumped",
+              "bumps"
+            ],
+            "answer": "bumped",
+            "explanation": "Short sudden event after when → bumped."
+          },
+          {
+            "id": "w03d2-lab-5",
+            "prompt": "___ we were crossing the iron bridge, fog rolled off the river.",
+            "options": [
+              "While",
+              "Ago",
+              "During"
+            ],
+            "answer": "While",
+            "explanation": "While links directly to a clause with subject + was/were -ing."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Scene & Interruption Hunter",
+          "items": [
+            {
+              "id": "w03d2-fh-01",
+              "sentence": "While I waited at the luggage carousel, my colleague texted the hotel code.",
+              "fossil": "I waited",
+              "fix": "I was waiting",
+              "options": [
+                "I was waiting",
+                "I am waiting",
+                "I were waiting"
+              ],
+              "explanation": "Background action with while needs Past Continuous: I was waiting.",
+              "lensId": "p1-past-continuous-while"
+            },
+            {
+              "id": "w03d2-fh-02",
+              "sentence": "The barista was pouring milk when the espresso machine was stopping.",
+              "fossil": "was stopping",
+              "fix": "stopped",
+              "options": [
+                "stopped",
+                "stops",
+                "is stopping"
+              ],
+              "explanation": "The sudden breakdown takes Past Simple: stopped.",
+              "lensId": "p1-when-interrupt"
+            },
+            {
+              "id": "w03d2-fh-03",
+              "sentence": "While the scouts were checking routes, they was hearing distant thunder.",
+              "fossil": "was hearing",
+              "fix": "heard",
+              "options": [
+                "heard",
+                "were hearing",
+                "heared"
+              ],
+              "explanation": "Sudden sound interrupting a walk uses irregular Past Simple: heard.",
+              "lensId": "p1-when-interrupt"
+            },
+            {
+              "id": "w03d2-fh-04",
+              "sentence": "While we rode the hill tram, the ticket machine broke down.",
+              "fossil": "we rode",
+              "fix": "we were riding",
+              "options": [
+                "we were riding",
+                "we was riding",
+                "we are riding"
+              ],
+              "explanation": "We + background action in progress → we were riding.",
+              "lensId": "p1-past-continuous-while"
+            },
+            {
+              "id": "w03d2-fh-05",
+              "sentence": "I was paying for a pastry when my wallet was slipping onto the tiles.",
+              "fossil": "was slipping",
+              "fix": "slipped",
+              "options": [
+                "slipped",
+                "slip",
+                "slips"
+              ],
+              "explanation": "A sudden slip is Past Simple: slipped.",
+              "lensId": "p1-when-interrupt"
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Story Connector Bridge",
+          "items": [
+            {
+              "id": "w03d2-pb-01",
+              "sentence": "___ Layla was photographing the brass bell, thunder shook the depot.",
+              "answer": "While",
+              "options": [
+                "While",
+                "During",
+                "At",
+                "Since"
+              ],
+              "explanation": "Use While before a subject + was/were -ing clause."
+            },
+            {
+              "id": "w03d2-pb-02",
+              "sentence": "Rui brought four lanterns ___ the storeroom without rushing.",
+              "answer": "from",
+              "options": [
+                "from",
+                "at",
+                "on",
+                "Ø"
+              ],
+              "explanation": "Use from to show the starting point of movement."
+            },
+            {
+              "id": "w03d2-pb-03",
+              "sentence": "Stranded guests sat together ___ a humid Tuesday afternoon.",
+              "answer": "on",
+              "options": [
+                "on",
+                "in",
+                "at",
+                "for"
+              ],
+              "explanation": "Use on with a specific day + part of day: on a humid Tuesday afternoon."
+            },
+            {
+              "id": "w03d2-pb-04",
+              "sentence": "The exit lights flickered back on ___ twenty minutes of darkness.",
+              "answer": "after",
+              "options": [
+                "after",
+                "while",
+                "ago",
+                "at"
+              ],
+              "explanation": "Use after before a noun phrase showing elapsed time."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 sentences about an unexpected moment during a trip or commute, using two 'while + was/were -ing / when + Past Simple' contrasts.",
+          "minSentences": 4,
+          "checklist": [
+            "Set the scene with Past Continuous (was/were + -ing)",
+            "Introduce a sudden interruption with Past Simple",
+            "Check was (I/he/she/it) vs were (you/we/they)",
+            "End with how the moment turned out"
+          ],
+          "model": "Last November I was traveling to Porto by morning train with two coworkers. While we were reviewing supplier slides near the window, heavy snow suddenly covered the tracks outside. The train stopped at a quiet hillside station while mechanics were clearing a frozen switch. A vendor climbed aboard with hot tea, and that unexpected delay became the warmest hour of our business trip."
+        },
+        "speaking": {
+          "prompt": "Tell a 60-second story about an unexpected surprise during a trip, museum visit, or commute using while and when.",
+          "intent": "past_story",
+          "seconds": 60,
+          "prep": {
+            "point": "A sudden rainstorm once turned an ordinary afternoon trip into a great memory.",
+            "reason": "When plans break down, strangers often start talking and helping each other.",
+            "example": "For example, while I was visiting an old tram depot in Lisbon, the power went out and a curator told stories by lantern light.",
+            "pointAgain": "So unexpected interruptions sometimes create the best travel stories."
+          },
+          "ideaSpark": [
+            "Where you were",
+            "Sudden surprise",
+            "How it ended"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-past-continuous-while",
+          "p1-when-interrupt",
+          "p1-past-irregular"
+        ],
+        "note": "Make two spoken pairs about yesterday: 'While I was …, … happened.'"
+      }
+    },
+    {
+      "day": 17,
+      "week": 3,
+      "dayOfWeek": 3,
+      "phase": 1,
+      "kind": "core",
+      "title": "Three Sounds of -ed: /t/, /d/ and /ɪd/",
+      "summary": "Stop adding an extra syllable to worked and packed; use /ɪd/ ONLY after t or d, and master visit Ø vs arrive in/at.",
+      "objectives": [
+        "Pronounce regular -ed endings cleanly as /t/ (worked), /d/ (lived), or /ɪd/ (visited)",
+        "Keep one-syllable verbs like worked, packed and booked strictly one syllable",
+        "Use visit + place (zero preposition) and arrive in/at accurately"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-ed-endings",
+        "p1-visit-no-to",
+        "p1-arrive-in-at",
+        "p1-past-time-markers"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w03d3-wu-1",
+            "broken": "Last spring we visited to Kyoto for four days.",
+            "fixed": "Last spring we visited Kyoto for four days.",
+            "focus": "visit + place (no to)",
+            "lensId": "p1-visit-no-to"
+          },
+          {
+            "id": "w03d3-wu-2",
+            "broken": "Our flight arrived to Osaka right before midnight.",
+            "fixed": "Our flight arrived in Osaka right before midnight.",
+            "focus": "arrive in + city",
+            "lensId": "p1-arrive-in-at"
+          },
+          {
+            "id": "w03d3-wu-3",
+            "broken": "We arrived to the guesthouse before the kiln cooled.",
+            "fixed": "We arrived at the guesthouse before the kiln cooled.",
+            "focus": "arrive at + building",
+            "lensId": "p1-arrive-in-at"
+          },
+          {
+            "id": "w03d3-wu-4",
+            "broken": "Yesterday our team work-ed late on fragile bowl cartons.",
+            "fixed": "Yesterday our team worked late on fragile bowl cartons.",
+            "focus": "worked = 1 syllable /wɜːrkt/",
+            "lensId": "p1-ed-endings"
+          }
+        ]
+      },
+      "reading": {
+        "title": "A Pottery Courtyard in Old Kyoto",
+        "genre": "review",
+        "text": "Travel Review by Daniil Petrov — Craft & Lodging Journal\n\nLast April, I booked a four-day ceramic glaze residency inside a restored cedar townhouse in eastern Kyoto. I arrived in Osaka on a Monday evening, transferred by express rail, and arrived at the courtyard gate just as paper lanterns switched on.\n\nMost hotels rush guests through identical lobbies, yet Master Kenji welcomed six travelers into his clay workshop like apprentices. On Tuesday morning, we mixed river clay, shaped narrow tea bowls on foot-powered wheels, and trimmed rough rims before lunch. My hands worked hard, and my first bowl looked slightly lopsided, yet Kenji smiled and showed me how uneven walls hold heat nicely.\n\nOn Wednesday we visited a neighborhood brush maker, walked along quiet bamboo canals, and watched two elders dip stoneware cups into pale ash glaze. We waited twenty-four hours while the electric kiln fired overnight. When Kenji opened the heavy steel door on Thursday, every cup had turned a deep misty blue.\n\nBefore I departed, the staff packed each finished bowl in shredded cypress wood so nothing cracked inside my carry-on bag. I stayed in a sunlit tatami room overlooking moss stones, slept deeply, and planned my return before checkout.\n\nWho should book this residency? Anyone tired of crowded souvenir strips who wants a hands-on craft memory. Tip: reserve three months ahead because autumn spots fill quickly. Rating: five out of five.",
+        "collocations": [
+          "ceramic glaze",
+          "paper lanterns",
+          "river clay",
+          "bamboo canals",
+          "hands-on craft"
+        ],
+        "pattern": {
+          "label": "Regular -ed verbs grouped by /t/, /d/ and /ɪd/ endings",
+          "examples": [
+            "I booked",
+            "I arrived in Osaka",
+            "Master Kenji welcomed",
+            "My hands worked",
+            "we visited",
+            "We waited",
+            "the staff packed",
+            "I stayed"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w03d3-rq-1",
+            "prompt": "How did Daniil travel from Osaka to the Kyoto courtyard?",
+            "options": [
+              "He drove a rented van.",
+              "He transferred by express rail.",
+              "He cycled along bamboo canals."
+            ],
+            "answerIndex": 1,
+            "explanation": "He arrived in Osaka on Monday evening and transferred by express rail.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d3-rq-2",
+            "prompt": "How did Master Kenji react to Daniil's slightly lopsided first tea bowl?",
+            "options": [
+              "He smiled and explained how uneven walls still hold heat nicely.",
+              "He asked Daniil to smash the clay and start over.",
+              "He refused to fire it in the electric kiln."
+            ],
+            "answerIndex": 0,
+            "explanation": "Kenji smiled and pointed out that uneven walls hold heat nicely.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d3-rq-3",
+            "prompt": "How did the workshop protect the finished bowls for Daniil's flight home?",
+            "options": [
+              "They mailed them in plastic foam boxes.",
+              "They packed each bowl in shredded cypress wood.",
+              "They wrapped them in linen towels."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph four notes the staff packed each finished bowl in shredded cypress wood.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d3-rq-4",
+            "prompt": "Which group of verbs from the review adds an extra /ɪd/ syllable?",
+            "options": [
+              "worked, booked, packed",
+              "welcomed, stayed, planned",
+              "visited, waited"
+            ],
+            "answerIndex": 2,
+            "explanation": "Only base verbs ending in /t/ or /d/ sounds (visit, wait) add the extra /ɪd/ syllable.",
+            "skill": "pronunciation"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Metronome Lab: Three Sounds of -ed",
+        "explanation": "Never add an extra syllable to worked or packed! After voiceless consonants (k, p, s, ch, sh, f), -ed sounds like crisp /t/: worked (/wɜːrkt/), packed (/pækt/). After voiced sounds and vowels, -ed sounds like /d/: lived (/lɪvd/), stayed (/steɪd/). ONLY add the extra /ɪd/ syllable when the base verb already ends in t or d: visited, waited, landed.",
+        "tool": "metronome",
+        "contrast": "ed_endings",
+        "words": [
+          {
+            "word": "worked",
+            "ipa": "/wɜːrkt/",
+            "syllables": [
+              "worked"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "packed",
+            "ipa": "/pækt/",
+            "syllables": [
+              "packed"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "lived",
+            "ipa": "/lɪvd/",
+            "syllables": [
+              "lived"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "stayed",
+            "ipa": "/steɪd/",
+            "syllables": [
+              "stayed"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "visited",
+            "ipa": "/ˈvɪzɪtɪd/",
+            "syllables": [
+              "vis",
+              "it",
+              "ed"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "waited",
+            "ipa": "/ˈweɪtɪd/",
+            "syllables": [
+              "wait",
+              "ed"
+            ],
+            "stress": "● ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w03d3-lab-1",
+            "prompt": "How many syllables does 'worked' have?",
+            "options": [
+              "One syllable (/wɜːrkt/)",
+              "Two syllables (/ˈwɜːrkɪd/)"
+            ],
+            "answer": "One syllable (/wɜːrkt/)",
+            "explanation": "Work ends in voiceless /k/, so -ed is a quick /t/ with no extra syllable."
+          },
+          {
+            "id": "w03d3-lab-2",
+            "prompt": "Which past verb adds the extra /ɪd/ syllable?",
+            "options": [
+              "booked",
+              "landed",
+              "called"
+            ],
+            "answer": "landed",
+            "explanation": "Land ends in /d/, so landed adds /ɪd/ (two syllables)."
+          },
+          {
+            "id": "w03d3-lab-3",
+            "prompt": "What final sound do you hear on 'packed' and 'watched'?",
+            "options": [
+              "/t/",
+              "/d/",
+              "/ɪd/"
+            ],
+            "answer": "/t/",
+            "explanation": "After voiceless /k/ and /tʃ/, -ed is pronounced /t/."
+          },
+          {
+            "id": "w03d3-lab-4",
+            "prompt": "What final sound do you hear on 'stayed', 'lived' and 'planned'?",
+            "options": [
+              "/t/",
+              "/d/",
+              "/ɪd/"
+            ],
+            "answer": "/d/",
+            "explanation": "After vowels and voiced consonants (/v/, /n/), -ed sounds like /d/."
+          },
+          {
+            "id": "w03d3-lab-5",
+            "prompt": "Choose the verb that keeps ONE syllable in the past tense:",
+            "options": [
+              "waited",
+              "decided",
+              "watched"
+            ],
+            "answer": "watched",
+            "explanation": "Watched is strictly one syllable (/wɑːtʃt/); waited and decided end in t/d so they add /ɪd/."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Ending Duel: /t/, /d/ & /ɪd/",
+          "items": [
+            {
+              "id": "w03d3-mp-01",
+              "contrast": "ed_endings",
+              "target": "played",
+              "foil": "plated",
+              "targetIpa": "/pleɪd/",
+              "foilIpa": "/ˈpleɪtɪd/",
+              "sentence": "A quiet flute played near the Kyoto garden gate."
+            },
+            {
+              "id": "w03d3-mp-02",
+              "contrast": "ed_endings",
+              "target": "waited",
+              "foil": "weighed",
+              "targetIpa": "/ˈweɪtɪd/",
+              "foilIpa": "/weɪd/",
+              "sentence": "Six travelers waited twenty-four hours for the kiln to cool."
+            },
+            {
+              "id": "w03d3-mp-03",
+              "contrast": "ed_endings",
+              "target": "packed",
+              "foil": "patted",
+              "targetIpa": "/pækt/",
+              "foilIpa": "/ˈpætɪd/",
+              "sentence": "The workshop staff packed every tea bowl in cypress shavings."
+            },
+            {
+              "id": "w03d3-mp-04",
+              "contrast": "ed_endings",
+              "target": "missed",
+              "foil": "misted",
+              "targetIpa": "/mɪst/",
+              "foilIpa": "/ˈmɪstɪd/",
+              "sentence": "We nearly missed the evening express train from Osaka."
+            },
+            {
+              "id": "w03d3-mp-05",
+              "contrast": "ed_endings",
+              "target": "backed",
+              "foil": "bagged",
+              "targetIpa": "/bækt/",
+              "foilIpa": "/bæɡd/",
+              "sentence": "The delivery van backed carefully into the narrow courtyard."
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Visit & Arrive Bridge",
+          "items": [
+            {
+              "id": "w03d3-pb-01",
+              "sentence": "On Wednesday morning we visited ___ a traditional brush maker.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "to",
+                "at",
+                "in"
+              ],
+              "explanation": "Visit takes no preposition (Ø): visited a brush maker."
+            },
+            {
+              "id": "w03d3-pb-02",
+              "sentence": "Daniil arrived ___ Osaka late on Monday evening.",
+              "answer": "in",
+              "options": [
+                "in",
+                "to",
+                "on",
+                "Ø"
+              ],
+              "explanation": "Use arrive in + city or country."
+            },
+            {
+              "id": "w03d3-pb-03",
+              "sentence": "He arrived ___ the cedar courtyard gate just after dusk.",
+              "answer": "at",
+              "options": [
+                "at",
+                "to",
+                "in",
+                "on"
+              ],
+              "explanation": "Use arrive at + a specific building, gate or station."
+            },
+            {
+              "id": "w03d3-pb-04",
+              "sentence": "After lunch we went ___ a quiet tea house beside the canal.",
+              "answer": "to",
+              "options": [
+                "to",
+                "Ø",
+                "at",
+                "in"
+              ],
+              "explanation": "Unlike visit, go takes to: went to a tea house."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence mini-review of a workshop, hotel, café or museum you visited, using at least five regular -ed verbs plus visit Ø and arrive in/at.",
+          "minSentences": 5,
+          "checklist": [
+            "Include visit + place with no 'to'",
+            "Include arrive in [city] or arrive at [building]",
+            "Use at least 5 regular -ed past verbs",
+            "End with one clear tip for future visitors"
+          ],
+          "model": "Last October I visited a small rug-weaving studio in Innsbruck. I arrived in the town before noon and arrived at the courtyard right as the weavers opened their wooden looms. The host welcomed our group warmly and explained how natural walnut shells dye raw wool. We watched the patterns grow and stayed for fresh mint tea under a pear tree. Book a weekday slot if you want quiet time to talk with the artisans."
+        },
+        "speaking": {
+          "prompt": "Record a 60-second review of a memorable local workshop, café or guesthouse you visited. Keep worked, packed, watched and stayed strictly one syllable!",
+          "intent": "past_story",
+          "seconds": 60,
+          "prep": {
+            "point": "Last spring I visited an unforgettable pottery courtyard in Kyoto.",
+            "reason": "The host welcomed travelers like real apprentices instead of hurried tourists.",
+            "example": "For example, we mixed river clay, waited overnight for the kiln, and packed our blue tea bowls in cypress wood.",
+            "pointAgain": "So booking a hands-on workshop made that stay worth every minute."
+          },
+          "ideaSpark": [
+            "Place visited",
+            "What you did",
+            "Tip for guests"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-ed-endings",
+          "p1-visit-no-to",
+          "p1-arrive-in-at"
+        ],
+        "note": "Tap the desk once for worked, packed, stayed, lived (1 beat) and tap multiple times for vis-it-ed (3 beats) and wait-ed (2 beats)."
+      }
+    },
+    {
+      "day": 18,
+      "week": 3,
+      "dayOfWeek": 4,
+      "phase": 1,
+      "kind": "core",
+      "title": "Preposition Bridges: In, On, At & Travel Routes",
+      "summary": "Lock the exact pyramid for time and place — in 2024 / in Canada, on Monday, at the airport — in realistic trip itineraries.",
+      "objectives": [
+        "Use in for years, months, seasons, cities and countries (in 2024, in Canada)",
+        "Use on for days, dates and transport surfaces (on Monday, on June 5)",
+        "Use at for clock times and exact points/buildings (at 7:30, at the airport)"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-in-year-month",
+        "p1-on-day-date",
+        "p1-at-point-place",
+        "p1-in-country-city",
+        "p1-visit-no-to",
+        "p1-arrive-in-at"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w03d4-wu-1",
+            "broken": "Our buyer moved to Montreal on 2024.",
+            "fixed": "Our buyer moved to Montreal in 2024.",
+            "focus": "in + year",
+            "lensId": "p1-in-year-month"
+          },
+          {
+            "id": "w03d4-wu-2",
+            "broken": "The Atlantic train departs in Tuesday morning.",
+            "fixed": "The Atlantic train departs on Tuesday morning.",
+            "focus": "on + day",
+            "lensId": "p1-on-day-date"
+          },
+          {
+            "id": "w03d4-wu-3",
+            "broken": "We picked up the trade badges on the airport.",
+            "fixed": "We picked up the trade badges at the airport.",
+            "focus": "at + point/building",
+            "lensId": "p1-at-point-place"
+          },
+          {
+            "id": "w03d4-wu-4",
+            "broken": "Three maple farms operate at Canada near Quebec.",
+            "fixed": "Three maple farms operate in Canada near Quebec.",
+            "focus": "in + country/city",
+            "lensId": "p1-in-country-city"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Flight Notes From Montreal to Halifax",
+        "genre": "email",
+        "text": "Subject: Eastern Canada Sourcing Recap — March Itinerary\n\nHi Operations Team,\n\nI just returned from our winter sourcing trip in Canada, so here is a crisp timeline of the meetings before we update Q2 vendor files.\n\nI flew out of Frankfurt on Monday, March 4, and arrived in Montreal at 6:40 p.m. Even though snowplows were clearing the runways, customs moved smoothly, and I met our regional broker at the airport café by seven-thirty. On Tuesday we visited two maple-syrup cooperatives outside Quebec City. Their glass bottles are sturdy, and both teams already export into Europe.\n\nOn Wednesday night I boarded the Ocean sleeper train at Central Station rather than risking icy regional flights. While the train was rolling past frozen pine rivers, I finalized cost sheets inside a quiet dining car. We arrived in Halifax on Thursday afternoon, right on schedule.\n\nAt the maritime port warehouse on Friday morning, I inspected pallet labels for cold-weather boots and wool mittens. Back in 2024, moisture damaged two winter shipments at that pier, so the port manager installed new cedar vents in January. Everything I checked stayed bone dry.\n\nNext step: I will upload all factory photos to our shared folder on Monday morning. Let me know if you want to join a quick recap call at ten.\n\nWarm regards,\nFarah Mansour",
+        "collocations": [
+          "sourcing trip",
+          "sleeper train",
+          "cost sheets",
+          "right on schedule",
+          "bone dry"
+        ],
+        "pattern": {
+          "label": "Preposition Pyramid: in (large), on (medium), at (exact point)",
+          "examples": [
+            "in Canada",
+            "on Monday, March 4",
+            "arrived in Montreal",
+            "at 6:40 p.m.",
+            "at the airport café",
+            "at Central Station",
+            "in 2024",
+            "in January"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w03d4-rq-1",
+            "prompt": "Why did Farah take the Ocean sleeper train from Montreal to Halifax?",
+            "options": [
+              "Her passport expired at the Montreal airport.",
+              "She wanted to avoid risking icy regional flights.",
+              "The train ticket was sponsored by a maple farm."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph three says she boarded the sleeper train rather than risking icy regional flights.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d4-rq-2",
+            "prompt": "What problem did the Halifax port warehouse solve since 2024?",
+            "options": [
+              "They installed new cedar vents to stop moisture from damaging winter shipments.",
+              "They replaced all wooden pallets with steel containers.",
+              "They shortened customs checks to five minutes."
+            ],
+            "answerIndex": 0,
+            "explanation": "After moisture damaged shipments in 2024, the port manager installed cedar vents in January.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d4-rq-3",
+            "prompt": "What did Farah accomplish while riding the sleeper train?",
+            "options": [
+              "She met a regional broker at a café.",
+              "She finalized cost sheets inside the dining car.",
+              "She inspected wool mittens."
+            ],
+            "answerIndex": 1,
+            "explanation": "While the train was rolling past frozen pine rivers, she finalized cost sheets inside a quiet dining car.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d4-rq-4",
+            "prompt": "Which preposition sequence matches English rules for (year) / (day) / (station)?",
+            "options": [
+              "on 2024 / at Thursday / in Central Station",
+              "in 2024 / on Thursday / at Central Station",
+              "at 2024 / in Thursday / on Central Station"
+            ],
+            "answerIndex": 1,
+            "explanation": "Big containers take in (2024), days take on (Thursday), exact points take at (Central Station).",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: The In / On / At Pyramid",
+        "explanation": "Picture an upside-down pyramid from biggest to smallest. IN (wide top): years, months, seasons, countries, cities (in 2024, in March, in Canada, in Halifax). ON (middle): days and dates (on Monday, on March 4). AT (sharp tip): exact clock times and specific points/buildings (at 6:40, at the airport, at Central Station).",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w03d4-lab-1",
+            "prompt": "The trade exhibition opened ___ March and lasted four days.",
+            "options": [
+              "in",
+              "on",
+              "at"
+            ],
+            "answer": "in",
+            "explanation": "Months take in: in March."
+          },
+          {
+            "id": "w03d4-lab-2",
+            "prompt": "Our supplier flight lands ___ 7:15 a.m. tomorrow.",
+            "options": [
+              "in",
+              "on",
+              "at"
+            ],
+            "answer": "at",
+            "explanation": "Exact clock times take at: at 7:15 a.m."
+          },
+          {
+            "id": "w03d4-lab-3",
+            "prompt": "Farah met the customs broker ___ the airport café.",
+            "options": [
+              "on",
+              "at",
+              "to"
+            ],
+            "answer": "at",
+            "explanation": "A specific meeting point or building takes at: at the airport."
+          },
+          {
+            "id": "w03d4-lab-4",
+            "prompt": "We signed our first cold-weather vendor ___ June 12.",
+            "options": [
+              "in",
+              "on",
+              "at"
+            ],
+            "answer": "on",
+            "explanation": "Specific calendar dates take on: on June 12."
+          },
+          {
+            "id": "w03d4-lab-5",
+            "prompt": "Her brother opened a specialty bakery ___ Toronto last autumn.",
+            "options": [
+              "at",
+              "on",
+              "in"
+            ],
+            "answer": "in",
+            "explanation": "Cities and countries take in: in Toronto, in Canada."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Trans-Canada Route Bridge",
+          "items": [
+            {
+              "id": "w03d4-pb-01",
+              "sentence": "Farah launched the winter sourcing project ___ 2024.",
+              "answer": "in",
+              "options": [
+                "in",
+                "on",
+                "at",
+                "by"
+              ],
+              "explanation": "Years always use in: in 2024."
+            },
+            {
+              "id": "w03d4-pb-02",
+              "sentence": "The Montreal broker waited for her ___ the airport exit.",
+              "answer": "at",
+              "options": [
+                "at",
+                "on",
+                "in",
+                "to"
+              ],
+              "explanation": "Use at for a specific point or building like the airport exit."
+            },
+            {
+              "id": "w03d4-pb-03",
+              "sentence": "Two maple-syrup farms are located ___ Canada near Quebec City.",
+              "answer": "in",
+              "options": [
+                "in",
+                "at",
+                "on",
+                "to"
+              ],
+              "explanation": "Countries take in: in Canada."
+            },
+            {
+              "id": "w03d4-pb-04",
+              "sentence": "She boarded the eastern sleeper train ___ Wednesday night.",
+              "answer": "on",
+              "options": [
+                "on",
+                "in",
+                "at",
+                "Ø"
+              ],
+              "explanation": "Use on before any named day: on Wednesday night."
+            },
+            {
+              "id": "w03d4-pb-05",
+              "sentence": "Our team visited ___ three maritime warehouses during the summit.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "to",
+                "at",
+                "on"
+              ],
+              "explanation": "Visit takes zero preposition (Ø)."
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Past Travel Question Radar",
+          "items": [
+            {
+              "id": "w03d4-pr-01",
+              "question": "What interesting place did you visit last year?",
+              "intent": "past_story",
+              "signal": "last year",
+              "replyChunks": [
+                "Last year I visited",
+                "Montreal and Halifax",
+                "in Canada",
+                "for a sourcing trip."
+              ],
+              "distractorChunks": [
+                "visited to Montreal",
+                "I am visiting last year"
+              ]
+            },
+            {
+              "id": "w03d4-pr-02",
+              "question": "When did you arrive in Halifax on that trip?",
+              "intent": "past_story",
+              "signal": "did you arrive",
+              "replyChunks": [
+                "I arrived in Halifax",
+                "on Thursday afternoon",
+                "at three o'clock",
+                "by sleeper train."
+              ],
+              "distractorChunks": [
+                "arrived to Halifax",
+                "in Thursday afternoon"
+              ]
+            },
+            {
+              "id": "w03d4-pr-03",
+              "question": "What happened while you were waiting at the airport?",
+              "intent": "past_story",
+              "signal": "while you were waiting",
+              "replyChunks": [
+                "While I was waiting",
+                "at the airport café,",
+                "our broker arrived",
+                "with fresh route maps."
+              ],
+              "distractorChunks": [
+                "on the airport café",
+                "was arriving"
+              ]
+            },
+            {
+              "id": "w03d4-pr-04",
+              "question": "Why did you enjoy visiting eastern Canada in winter?",
+              "intent": "past_story",
+              "signal": "did you enjoy",
+              "replyChunks": [
+                "I enjoyed seeing",
+                "frozen pine rivers",
+                "and meeting small",
+                "maple-syrup makers."
+              ],
+              "distractorChunks": [
+                "enjoyed to see",
+                "at Canada"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence trip itinerary recap email using in [year/country], on [day/date], at [time/airport], visit Ø, and arrive in/at.",
+          "minSentences": 5,
+          "checklist": [
+            "Use in + year, month, or country",
+            "Use on + day or calendar date",
+            "Use at + clock time or airport/station",
+            "Use visit Ø and arrive in or arrive at"
+          ],
+          "model": "Hi team, I just got back from a four-day supplier trip in Georgia. I left Vienna on Tuesday morning and arrived in Tbilisi at 11:30 a.m. That afternoon I visited two ceramic studios and met a packaging broker at the main station. On Wednesday we drove west to inspect a linen mill that opened in 2024. I will share the pricing sheet on Friday morning at ten."
+        },
+        "speaking": {
+          "prompt": "Describe for 60 seconds how you traveled to an interesting city or region, hitting exact in / on / at time and place prepositions.",
+          "intent": "past_story",
+          "seconds": 60,
+          "prep": {
+            "point": "In March 2024 I took an unforgettable winter train trip across eastern Canada.",
+            "reason": "Traveling by sleeper train let me see frozen rivers while finishing my work calmly.",
+            "example": "For example, I arrived in Montreal on Monday evening, met a colleague at the airport, and reached Halifax on Thursday.",
+            "pointAgain": "So planning the route with exact train stops made the whole trip smooth."
+          },
+          "ideaSpark": [
+            "Year & destination",
+            "Arrival point",
+            "Route highlight"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-in-year-month",
+          "p1-on-day-date",
+          "p1-at-point-place",
+          "p1-in-country-city"
+        ],
+        "note": "Test yourself quickly: in 2024, on Monday, at the airport, in Canada, arrive in Porto, arrive at the station, visit Kyoto."
+      }
+    },
+    {
+      "day": 19,
+      "week": 3,
+      "dayOfWeek": 5,
+      "phase": 1,
+      "kind": "core",
+      "title": "C vs K X-Ray & Your 90-Second Trip Story",
+      "summary": "Decode the /k/ spelling map (Canada, company vs marketplace, skill, work) and deliver your full 90-second Favorite Trip Story.",
+      "objectives": [
+        "Spell /k/ with c before a/o/u (Canada, company, customer) and k before e/i or after r (marketplace, skill, work)",
+        "Write a rich 6-sentence Travel Review combining Past Simple, Past Continuous and prepositions",
+        "Speak for a full 90 seconds about your favorite trip without skipping or freezing"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p1-canada-c",
+        "p1-marketplace-k",
+        "p1-work-spelling",
+        "p1-never-skip-story",
+        "p1-past-continuous-while",
+        "p1-when-interrupt"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w03d5-wu-1",
+            "broken": "Last winter my cousin traveled across Kanada by train.",
+            "fixed": "Last winter my cousin traveled across Canada by train.",
+            "focus": "c before a: Canada",
+            "lensId": "p1-canada-c"
+          },
+          {
+            "id": "w03d5-wu-2",
+            "broken": "We met artisan weavers for our online marcetplace.",
+            "fixed": "We met artisan weavers for our online marketplace.",
+            "focus": "k before e: marketplace",
+            "lensId": "p1-marketplace-k"
+          },
+          {
+            "id": "w03d5-wu-3",
+            "broken": "Our kompany ships handmade rugs to every kustomer.",
+            "fixed": "Our company ships handmade rugs to every customer.",
+            "focus": "c before o/u: company, customer",
+            "lensId": "p1-canada-c"
+          },
+          {
+            "id": "w03d5-wu-4",
+            "broken": "They worc with skilled weavers in a quiet park.",
+            "fixed": "They work with skilled weavers in a quiet park.",
+            "focus": "-rk ends in k: work, park",
+            "lensId": "p1-work-spelling"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Cinnamon, Copper, and Rain in Old Fez",
+        "genre": "blog",
+        "text": "Travel Notebook by Tomas Herrera\n\nIn November 2023, I spent five vibrant days inside the walled medina of Fez, Morocco. Unlike modern grid cities, the old quarter contains nine thousand car-free alleys where donkeys still carry crates of olives, cinnamon bark and hammered copper trays.\n\nOn my first morning, I lost my paper map within ten minutes. Instead of turning back, I followed the sound of metal hammers into a sunlit square where coppersmiths were shaping wide serving platters by hand. One craftsman named Karim invited me onto his wooden bench and explained how his family company sells kettles both to local kitchens and to an international craft marketplace.\n\nOn Wednesday afternoon, the bright autumn sky turned slate gray in seconds. While I was browsing woven baskets beside a cedar doorway, a warm cloudburst flooded the cobblestones. Karim's neighbor pulled down a striped canvas awning and waved three soaked travelers inside his tiny rug gallery. While rain drummed on the roof tiles, he poured sweet mint tea from high above glass tumblers and showed us indigo dye patterns passed down for four generations.\n\nThat evening I ate slow-cooked lamb with apricots on a quiet rooftop overlooking clay chimneys. I didn't buy heavy souvenirs, yet I carried home a small brass lantern and deep respect for patient handcraft. If you ever visit Fez, hire a licensed neighborhood guide on day one so you learn key landmarks, then spend day two wandering slowly without rushing.",
+        "collocations": [
+          "walled medina",
+          "copper trays",
+          "serving platters",
+          "canvas awning",
+          "licensed neighborhood guide"
+        ],
+        "pattern": {
+          "label": "The /k/ Spelling Map: c before a/o/u vs k before e/i and -rk",
+          "examples": [
+            "copper trays",
+            "company",
+            "kettles",
+            "kitchens",
+            "marketplace",
+            "baskets",
+            "canvas"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w03d5-rq-1",
+            "prompt": "Why do donkeys still transport crates through the old medina of Fez?",
+            "options": [
+              "Fuel is unavailable inside Morocco.",
+              "The old quarter consists of nine thousand narrow, car-free alleys.",
+              "Tourists pay extra to ride them."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one explains that the medina has nine thousand car-free alleys.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d5-rq-2",
+            "prompt": "What happened while Tomas was browsing woven baskets on Wednesday afternoon?",
+            "options": [
+              "A sudden cloudburst hit, and a rug seller invited travelers inside for mint tea.",
+              "He dropped his brass lantern on the cobblestones.",
+              "He lost his paper map for a second time."
+            ],
+            "answerIndex": 0,
+            "explanation": "A warm cloudburst flooded the alleys, and a neighbor invited three soaked travelers into his rug gallery for tea.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d5-rq-3",
+            "prompt": "What practical strategy does Tomas recommend for first-time visitors to Fez?",
+            "options": [
+              "Never leave the main square without a taxi.",
+              "Hire a licensed guide on day one to learn landmarks, then wander freely on day two.",
+              "Buy only heavy copper platters on the first afternoon."
+            ],
+            "answerIndex": 1,
+            "explanation": "The final sentence advises hiring a licensed guide on day one, then wandering slowly on day two.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w03d5-rq-4",
+            "prompt": "Why is 'company' spelled with c while 'marketplace' and 'kitchens' use k?",
+            "options": [
+              "English generally uses c before a/o/u and k before e/i.",
+              "All nouns use c and all verbs use k.",
+              "It is completely random with no vowel pattern."
+            ],
+            "answerIndex": 0,
+            "explanation": "English spells /k/ with c before a, o, u (Canada, company, customer) and k before e, i (marketplace, kitchen, kettle).",
+            "skill": "spelling"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "X-Ray Map: C vs K Spelling & Stress",
+        "explanation": "Decode English /k/ in two seconds: before a, o, or u, write C (Canada, company, customer, copper, cabin). Before e or i — and after r — write K (marketplace, kettle, kitchen, skill, basket, work, park). Notice stress too: CAN-a-da (● · ·), MAR-ket-place (● · ·), CUS-tom-er (● · ·).",
+        "tool": "xray",
+        "contrast": "stress",
+        "words": [
+          {
+            "word": "Canada",
+            "ipa": "/ˈkænədə/",
+            "syllables": [
+              "Can",
+              "a",
+              "da"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "marketplace",
+            "ipa": "/ˈmɑːrkɪtˌpleɪs/",
+            "syllables": [
+              "mar",
+              "ket",
+              "place"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "customer",
+            "ipa": "/ˈkʌstəmər/",
+            "syllables": [
+              "cus",
+              "tom",
+              "er"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "kitchen",
+            "ipa": "/ˈkɪtʃən/",
+            "syllables": [
+              "kitch",
+              "en"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "basket",
+            "ipa": "/ˈbæskɪt/",
+            "syllables": [
+              "bas",
+              "ket"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "skill",
+            "ipa": "/skɪl/",
+            "syllables": [
+              "skill"
+            ],
+            "stress": "●"
+          }
+        ],
+        "items": [
+          {
+            "id": "w03d5-lab-1",
+            "prompt": "Which letter spells /k/ before a, o, or u?",
+            "options": [
+              "c (Canada, company, customer)",
+              "k (Kanada, kompany, kustomer)"
+            ],
+            "answer": "c (Canada, company, customer)",
+            "explanation": "Before a, o, u, English uses c."
+          },
+          {
+            "id": "w03d5-lab-2",
+            "prompt": "Which spelling is right for the online selling platform?",
+            "options": [
+              "marcetplace",
+              "marketplace",
+              "markitplace"
+            ],
+            "answer": "marketplace",
+            "explanation": "Before e (and after r), /k/ is spelled k: mar-ket-place."
+          },
+          {
+            "id": "w03d5-lab-3",
+            "prompt": "Choose the right spelling: The craftsman sells kettles to every ___.",
+            "options": [
+              "kustomer",
+              "customer",
+              "custumer"
+            ],
+            "answer": "customer",
+            "explanation": "Before u, spell /k/ with c: customer."
+          },
+          {
+            "id": "w03d5-lab-4",
+            "prompt": "Choose the right spelling: Weaving takes years of patient ___.",
+            "options": [
+              "scill",
+              "skill",
+              "skil"
+            ],
+            "answer": "skill",
+            "explanation": "Before i, spell /k/ with k: skill."
+          },
+          {
+            "id": "w03d5-lab-5",
+            "prompt": "Where does primary stress fall in Canada and customer?",
+            "options": [
+              "First syllable (● · ·): CAN-a-da, CUS-tom-er",
+              "Second syllable (· ● ·): ca-NA-da, cus-TOM-er",
+              "Third syllable (· · ●)"
+            ],
+            "answer": "First syllable (● · ·): CAN-a-da, CUS-tom-er",
+            "explanation": "Both follow the first-syllable stress pattern ● · ·."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "spell_xray",
+          "title": "C vs K Speed X-Ray",
+          "items": [
+            {
+              "id": "w03d5-sx-01",
+              "word": "Canada",
+              "ipa": "/ˈkænədə/",
+              "syllables": [
+                "Can",
+                "a",
+                "da"
+              ],
+              "trickyLetters": "C before a, capital C",
+              "commonError": "Kanada",
+              "context": "Farah visited two maple farms in eastern ___."
+            },
+            {
+              "id": "w03d5-sx-02",
+              "word": "marketplace",
+              "ipa": "/ˈmɑːrkɪtˌpleɪs/",
+              "syllables": [
+                "mar",
+                "ket",
+                "place"
+              ],
+              "trickyLetters": "k before e, silent final e",
+              "commonError": "marcetplace",
+              "context": "Karim's family lists copper trays on our craft ___."
+            },
+            {
+              "id": "w03d5-sx-03",
+              "word": "customer",
+              "ipa": "/ˈkʌstəmər/",
+              "syllables": [
+                "cus",
+                "tom",
+                "er"
+              ],
+              "trickyLetters": "c before u (/ʌ/)",
+              "commonError": "kustomer",
+              "context": "Every ___ receives a care card inside the parcel."
+            },
+            {
+              "id": "w03d5-sx-04",
+              "word": "ticket",
+              "ipa": "/ˈtɪkɪt/",
+              "syllables": [
+                "tick",
+                "et"
+              ],
+              "trickyLetters": "-ck- before e",
+              "commonError": "ticet",
+              "context": "I saved my ferry ___ inside my travel notebook."
+            },
+            {
+              "id": "w03d5-sx-05",
+              "word": "skill",
+              "ipa": "/skɪl/",
+              "syllables": [
+                "skill"
+              ],
+              "trickyLetters": "k before i, double l",
+              "commonError": "scill",
+              "context": "Shaping hammered trays demands steady hand ___."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Q4 & Orthography Polish",
+          "items": [
+            {
+              "id": "w03d5-fh-01",
+              "sentence": "Last year our team visited a winter trade fair in Kanada.",
+              "fossil": "Kanada",
+              "fix": "Canada",
+              "options": [
+                "Canada",
+                "Caneda",
+                "canada"
+              ],
+              "explanation": "Use capital C before a: Canada.",
+              "lensId": "p1-canada-c"
+            },
+            {
+              "id": "w03d5-fh-02",
+              "sentence": "He helps copper artisans join an online marcetplace.",
+              "fossil": "marcetplace",
+              "fix": "marketplace",
+              "options": [
+                "marketplace",
+                "marketplase",
+                "marcketplace"
+              ],
+              "explanation": "Use k before e: mar-ket-place.",
+              "lensId": "p1-marketplace-k"
+            },
+            {
+              "id": "w03d5-fh-03",
+              "sentence": "We arrived to Fez just before dusk and checked into a riad.",
+              "fossil": "arrived to Fez",
+              "fix": "arrived in Fez",
+              "options": [
+                "arrived in Fez",
+                "arrived at Fez",
+                "arrived on Fez"
+              ],
+              "explanation": "Use arrive in + city or country.",
+              "lensId": "p1-arrive-in-at"
+            },
+            {
+              "id": "w03d5-fh-04",
+              "sentence": "While Tomas browsed baskets, heavy rain flooded the alley.",
+              "fossil": "Tomas browsed",
+              "fix": "Tomas was browsing",
+              "options": [
+                "Tomas was browsing",
+                "Tomas were browsing",
+                "Tomas is browsing"
+              ],
+              "explanation": "While + longer background action → was browsing.",
+              "lensId": "p1-past-continuous-while"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 6-sentence Travel Review of an unforgettable city or natural region: cover When/Where/Who, what you saw, one while/when surprise, and one tip for readers.",
+          "minSentences": 6,
+          "checklist": [
+            "Open with When, Where and Who in Past Simple",
+            "Include at least two irregular past verbs",
+            "Include one while + was/were -ing / when + Past Simple scene",
+            "Use exact in/on/at, visit Ø or arrive in/at",
+            "Spell c/k words (Canada, company, customer, marketplace, work) cleanly"
+          ],
+          "model": "In November 2023, I visited Old Fez in Morocco for five unforgettable days. I arrived in the city on Monday evening and stayed inside a quiet courtyard guesthouse. On my first morning I walked through car-free alleys and saw coppersmiths hammering wide serving trays by hand. While I was browsing woven baskets on Wednesday afternoon, a sudden cloudburst soaked the cobblestones and a rug merchant invited us inside for hot mint tea. That evening I ate slow-cooked lamb on a rooftop and listened to rain hitting clay tiles. Hire a licensed guide on your first day so you learn key landmarks, then explore slowly on foot."
+        },
+        "speaking": {
+          "prompt": "Speak for a full 90 seconds telling your Favorite Trip Story (curing skipped Q4): setting, highlights, one unexpected while/when moment, and why you recommend it.",
+          "intent": "past_story",
+          "seconds": 90,
+          "prep": {
+            "point": "One of the most memorable trips I ever took was a five-day autumn stay in Old Fez.",
+            "reason": "Walking through nine thousand car-free craft alleys felt completely different from any modern city.",
+            "example": "For example, while I was browsing woven baskets on Wednesday, a sudden rainstorm hit and a weaver welcomed us inside for mint tea.",
+            "pointAgain": "So that unexpected hospitality made Fez the highlight of my travels."
+          },
+          "ideaSpark": [
+            "When & where",
+            "While/when twist",
+            "Why go back"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-canada-c",
+          "p1-marketplace-k",
+          "p1-work-spelling",
+          "p1-never-skip-story"
+        ],
+        "note": "Check your 90-second trip recording: did you speak continuously for the full time using Past Simple and Past Continuous?"
+      }
+    },
+    {
+      "day": 20,
+      "week": 3,
+      "dayOfWeek": 6,
+      "phase": 1,
+      "kind": "arena",
+      "title": "Preposition Bridge Arena: Global Route Builder",
+      "summary": "Lock every time and place connector at speed, X-ray c/k travel words, and eliminate Week 3 past-tense fossils.",
+      "objectives": [
+        "Place exact in/on/at/to/Ø/ago tiles across 6 global travel routes",
+        "Spell 6 c vs k words rapidly from sound and context",
+        "Catch and repair 6 irregular past, while/when and preposition fossils"
+      ],
+      "estimatedMinutes": 42,
+      "contrastiveLensIds": [
+        "p1-in-year-month",
+        "p1-on-day-date",
+        "p1-at-point-place",
+        "p1-in-country-city",
+        "p1-visit-no-to",
+        "p1-arrive-in-at",
+        "p1-past-irregular",
+        "p1-past-continuous-while"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w03d6-wu-1",
+            "broken": "We arrived to Toronto on January for a winter trade show.",
+            "fixed": "We arrived in Toronto in January for a winter trade show.",
+            "focus": "arrive in + city · in + month",
+            "lensId": "p1-arrive-in-at"
+          },
+          {
+            "id": "w03d6-wu-2",
+            "broken": "I didn't bought anything at the harbor market.",
+            "fixed": "I didn't buy anything at the harbor market.",
+            "focus": "didn't + base verb (buy)",
+            "lensId": "p1-didnt-base"
+          },
+          {
+            "id": "w03d6-wu-3",
+            "broken": "Before four years my team visited to Tbilisi.",
+            "fixed": "Four years ago my team visited Tbilisi.",
+            "focus": "time + ago · visit Ø",
+            "lensId": "p1-visit-no-to"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Arena Round: Global Route Tiles",
+          "items": [
+            {
+              "id": "w03d6-pb-01",
+              "sentence": "Our regional conference took place ___ September in Lisbon.",
+              "answer": "in",
+              "options": [
+                "in",
+                "on",
+                "at",
+                "to"
+              ],
+              "explanation": "Months use in: in September."
+            },
+            {
+              "id": "w03d6-pb-02",
+              "sentence": "The night bus departed from Vienna ___ Friday at midnight.",
+              "answer": "on",
+              "options": [
+                "on",
+                "in",
+                "at",
+                "Ø"
+              ],
+              "explanation": "Days of the week take on: on Friday."
+            },
+            {
+              "id": "w03d6-pb-03",
+              "sentence": "Our driver picked up the ceramic crates ___ the railway station.",
+              "answer": "at",
+              "options": [
+                "at",
+                "on",
+                "to",
+                "Ø"
+              ],
+              "explanation": "Specific points and stations use at: at the railway station."
+            },
+            {
+              "id": "w03d6-pb-04",
+              "sentence": "Last winter we visited ___ an organic tea farm in northern Turkey.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "to",
+                "at",
+                "on"
+              ],
+              "explanation": "Visit takes no preposition (Ø)."
+            },
+            {
+              "id": "w03d6-pb-05",
+              "sentence": "The cargo vessel arrived ___ Rotterdam two hours ahead of schedule.",
+              "answer": "in",
+              "options": [
+                "in",
+                "to",
+                "on",
+                "by"
+              ],
+              "explanation": "Use arrive in + city or country."
+            },
+            {
+              "id": "w03d6-pb-06",
+              "sentence": "Check-in desks closed ___ 5:45 a.m. before the early flight.",
+              "answer": "at",
+              "options": [
+                "at",
+                "in",
+                "on",
+                "for"
+              ],
+              "explanation": "Exact clock times always use at."
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Arena Round: C vs K Travel X-Ray",
+          "items": [
+            {
+              "id": "w03d6-sx-01",
+              "word": "cabin",
+              "ipa": "/ˈkæbɪn/",
+              "syllables": [
+                "cab",
+                "in"
+              ],
+              "trickyLetters": "c before a",
+              "commonError": "kabin",
+              "context": "We dropped our backpacks inside a narrow ferry ___."
+            },
+            {
+              "id": "w03d6-sx-02",
+              "word": "basket",
+              "ipa": "/ˈbæskɪt/",
+              "syllables": [
+                "bas",
+                "ket"
+              ],
+              "trickyLetters": "k before e",
+              "commonError": "bascet",
+              "context": "A weaver showed us a hand-dyed reed ___."
+            },
+            {
+              "id": "w03d6-sx-03",
+              "word": "camera",
+              "ipa": "/ˈkæmrə/",
+              "syllables": [
+                "cam",
+                "er",
+                "a"
+              ],
+              "trickyLetters": "c before a, quiet middle e",
+              "commonError": "kamera",
+              "context": "Layla carried a film ___ into the Lisbon tram depot."
+            },
+            {
+              "id": "w03d6-sx-04",
+              "word": "kitchen",
+              "ipa": "/ˈkɪtʃən/",
+              "syllables": [
+                "kitch",
+                "en"
+              ],
+              "trickyLetters": "k before i, silent t in -tch-",
+              "commonError": "citchen",
+              "context": "The guesthouse ___ smelled of fresh cardamom bread."
+            },
+            {
+              "id": "w03d6-sx-05",
+              "word": "customs",
+              "ipa": "/ˈkʌstəmz/",
+              "syllables": [
+                "cus",
+                "toms"
+              ],
+              "trickyLetters": "c before u",
+              "commonError": "kustoms",
+              "context": "Commercial fabric samples cleared ___ in ten minutes."
+            },
+            {
+              "id": "w03d6-sx-06",
+              "word": "market",
+              "ipa": "/ˈmɑːrkɪt/",
+              "syllables": [
+                "mar",
+                "ket"
+              ],
+              "trickyLetters": "k before e after r",
+              "commonError": "marcet",
+              "context": "We bought saffron and dried figs at the covered ___."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Arena Round: Past Story Clinic",
+          "items": [
+            {
+              "id": "w03d6-fh-01",
+              "sentence": "Last autumn my cousin flyed from Warsaw to Montreal.",
+              "fossil": "flyed",
+              "fix": "flew",
+              "options": [
+                "flew",
+                "flied",
+                "flown"
+              ],
+              "explanation": "Fly is irregular in Past Simple: flew.",
+              "lensId": "p1-past-irregular"
+            },
+            {
+              "id": "w03d6-fh-02",
+              "sentence": "We didn't found the spice alley until a baker drew a map.",
+              "fossil": "didn't found",
+              "fix": "didn't find",
+              "options": [
+                "didn't find",
+                "not found",
+                "don't found"
+              ],
+              "explanation": "After didn't, always use the base verb: didn't find.",
+              "lensId": "p1-didnt-base"
+            },
+            {
+              "id": "w03d6-fh-03",
+              "sentence": "While the crew loaded pallets, snow started to fall hard.",
+              "fossil": "the crew loaded",
+              "fix": "the crew was loading",
+              "options": [
+                "the crew was loading",
+                "the crew is loading",
+                "the crew loads"
+              ],
+              "explanation": "Longer background action after while → was loading.",
+              "lensId": "p1-past-continuous-while"
+            },
+            {
+              "id": "w03d6-fh-04",
+              "sentence": "I met my sourcing partner on the airport before boarding.",
+              "fossil": "on the airport",
+              "fix": "at the airport",
+              "options": [
+                "at the airport",
+                "to the airport",
+                "by the airport"
+              ],
+              "explanation": "Use at for a building or meeting point: at the airport.",
+              "lensId": "p1-at-point-place"
+            },
+            {
+              "id": "w03d6-fh-05",
+              "sentence": "Our new retail hub opened on 2024 near the old port.",
+              "fossil": "on 2024",
+              "fix": "in 2024",
+              "options": [
+                "in 2024",
+                "at 2024",
+                "to 2024"
+              ],
+              "explanation": "Years take in: in 2024.",
+              "lensId": "p1-in-year-month"
+            },
+            {
+              "id": "w03d6-fh-06",
+              "sentence": "Two weeks before we tested three waterproof cardboard crates.",
+              "fossil": "Two weeks before",
+              "fix": "Two weeks ago",
+              "options": [
+                "Two weeks ago",
+                "Before two weeks",
+                "Ago two weeks"
+              ],
+              "explanation": "Use time length + ago for time measured back from now.",
+              "lensId": "p1-ago-position"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Rewrite this messy travel note into 5 clean sentences: 'Before two years I goed to Kanada on March. I arrived to airport on 7:30. While I waited, my phone was ringing. I didn't saw the snowstorm coming. We visited to a great marcetplace.'",
+          "minSentences": 5,
+          "checklist": [
+            "Fix ago, went, Canada, in March",
+            "Fix arrived at the airport at 7:30",
+            "Fix while + was waiting / rang",
+            "Fix didn't see and visited Ø marketplace"
+          ],
+          "model": "Two years ago I went to Canada in March for a supplier visit. I arrived at the airport at 7:30 a.m. with my carry-on case. While I was waiting near the gate, my phone rang with a schedule update. I didn't see the winter snowstorm coming until we landed. The next morning we visited a great craft marketplace downtown."
+        },
+        "speaking": {
+          "prompt": "Rehearse your 90-second Favorite Trip Story aloud with crisp -ed endings and exact in/on/at prepositions.",
+          "intent": "past_story",
+          "seconds": 90,
+          "prep": {
+            "point": "Two years ago I traveled to Kyoto in April for a four-day craft stay.",
+            "reason": "Learning directly from local potters gave me a much deeper connection than standard sightseeing.",
+            "example": "For example, I arrived at the courtyard on Monday night, shaped tea bowls on Tuesday, and watched the kiln open while rain was falling outside.",
+            "pointAgain": "So choosing one local workshop turned a short vacation into my favorite story."
+          },
+          "ideaSpark": [
+            "Route & arrival",
+            "Workshop moment",
+            "Takeaway memory"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-in-year-month",
+          "p1-on-day-date",
+          "p1-at-point-place",
+          "p1-canada-c",
+          "p1-marketplace-k"
+        ],
+        "note": "Check any Preposition Bridge tile you missed and review the In / On / At pyramid before tomorrow's boss day."
+      },
+      "miniProject": {
+        "title": "Verified Travel & Supplier Trip Report",
+        "brief": "Turn rough bullet-point notes from a past business or personal journey into a polished, publication-ready Travel Review for your team's travel wiki.",
+        "steps": [
+          "Map out your timeline with exact prepositions: in [year/month/city], on [day/date], at [time/station].",
+          "Draft five to six sentences mixing irregular Past Simple verbs and one while/when turning point.",
+          "Audit every c vs k word (Canada, company, customer, marketplace, ticket, work) and verify zero 'visited to' or 'arrived to' errors.",
+          "Underline every regular -ed verb and tag it /t/, /d/, or /ɪd/.",
+          "Record a smooth 90-second spoken version without pausing longer than three seconds."
+        ]
+      }
+    },
+    {
+      "day": 21,
+      "week": 3,
+      "dayOfWeek": 7,
+      "phase": 1,
+      "kind": "boss",
+      "title": "Week 3 Checkpoint: Travel Desk & Past Stories",
+      "summary": "Resolve a missed flight connection at the Travel Desk without preposition or past-tense fossils, then ace the 10-question checkpoint.",
+      "objectives": [
+        "Explain a past travel timeline accurately at an airport travel desk",
+        "Use irregular past verbs, while/when, and in/on/at cleanly",
+        "Score 70% or higher on the Week 3 Checkpoint"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p1-past-irregular",
+        "p1-didnt-base",
+        "p1-past-continuous-while",
+        "p1-when-interrupt",
+        "p1-in-year-month",
+        "p1-at-point-place",
+        "p1-arrive-in-at",
+        "p1-ed-endings"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w03d7-wu-1",
+            "broken": "We arrived to the airport on 6:00 p.m. and missed our bus.",
+            "fixed": "We arrived at the airport at 6:00 p.m. and missed our bus.",
+            "focus": "arrive at + building · at + time",
+            "lensId": "p1-arrive-in-at"
+          },
+          {
+            "id": "w03d7-wu-2",
+            "broken": "While I checked my bag, the airline was changing the gate.",
+            "fixed": "While I was checking my bag, the airline changed the gate.",
+            "focus": "while + was checking · changed (Past Simple)",
+            "lensId": "p1-when-interrupt"
+          },
+          {
+            "id": "w03d7-wu-3",
+            "broken": "I didn't got a boarding pass for the Halifax flight.",
+            "fixed": "I didn't get a boarding pass for the Halifax flight.",
+            "focus": "didn't + base verb (get)",
+            "lensId": "p1-didnt-base"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Boss Gate: Final Route Check",
+          "items": [
+            {
+              "id": "w03d7-pb-01",
+              "sentence": "Our regional team met two leather suppliers ___ Italy last autumn.",
+              "answer": "in",
+              "options": [
+                "in",
+                "at",
+                "on",
+                "to"
+              ],
+              "explanation": "Countries always take in: in Italy."
+            },
+            {
+              "id": "w03d7-pb-02",
+              "sentence": "The sleeper train reached Halifax ___ Thursday at two o'clock.",
+              "answer": "on",
+              "options": [
+                "on",
+                "in",
+                "at",
+                "by"
+              ],
+              "explanation": "Days of the week take on: on Thursday."
+            },
+            {
+              "id": "w03d7-pb-03",
+              "sentence": "We waited for the hotel shuttle ___ Terminal B for thirty minutes.",
+              "answer": "at",
+              "options": [
+                "at",
+                "on",
+                "to",
+                "Ø"
+              ],
+              "explanation": "Exact terminals and buildings take at."
+            },
+            {
+              "id": "w03d7-pb-04",
+              "sentence": "Last winter we visited ___ three textile workshops outside Porto.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "to",
+                "at",
+                "in"
+              ],
+              "explanation": "Visit takes zero preposition (Ø)."
+            },
+            {
+              "id": "w03d7-pb-05",
+              "sentence": "My flight arrived ___ Montreal twenty minutes early despite the wind.",
+              "answer": "in",
+              "options": [
+                "in",
+                "to",
+                "on",
+                "for"
+              ],
+              "explanation": "Use arrive in + city or country."
+            }
+          ]
+        },
+        {
+          "gameId": "marketplace_boss",
+          "title": "Travel Desk: The Missed Connection",
+          "items": [
+            {
+              "id": "w03d7-mb-01",
+              "episode": "travel_desk",
+              "speaker": "Claire, airport transfer desk agent",
+              "line": "Good evening. Welcome to the transfer desk. What happened with your connecting flight to Halifax?",
+              "choices": [
+                {
+                  "text": "Good evening. My first flight arrived in Montreal forty minutes late, so while I was walking through customs, my Halifax gate closed.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Exact arrive in + city, clear Past Simple + while Past Continuous sequence, and polite tone.",
+                  "best": true
+                },
+                {
+                  "text": "Plane late, I arrived to Montreal and gate was closing.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Missing verbs, 'arrived to' fossil, and unclear timeline."
+                },
+                {
+                  "text": "Your airline ruined my whole evening!",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Hostile and gives no factual details the agent can act on."
+                }
+              ]
+            },
+            {
+              "id": "w03d7-mb-02",
+              "episode": "travel_desk",
+              "speaker": "Claire, airport transfer desk agent",
+              "line": "I'm sorry about that delay. Did you already pick up your checked suitcase at baggage claim?",
+              "choices": [
+                {
+                  "text": "No, I didn't took it from baggage claim.",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Fossil alert: after didn't, always use base verb (didn't take)."
+                },
+                {
+                  "text": "No, I didn't collect it because the agent in Frankfurt tagged my suitcase straight through to Halifax.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clean didn't + base verb plus helpful factual context.",
+                  "best": true
+                },
+                {
+                  "text": "I don't know where my bag is. Find it.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Too abrupt; politely explain how it was tagged."
+                }
+              ]
+            },
+            {
+              "id": "w03d7-mb-03",
+              "episode": "travel_desk",
+              "speaker": "Claire, airport transfer desk agent",
+              "line": "I see it in our system — it's safe in transfer storage. We have a morning flight on Friday at 7:20 a.m. Would that work for your supplier meeting?",
+              "choices": [
+                {
+                  "text": "Yes, Friday at 7:20 works well! Could you also confirm whether I need a hotel voucher at the airport tonight?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Exact at 7:20 and at the airport, plus polite practical follow-up.",
+                  "best": true
+                },
+                {
+                  "text": "Yes, in Friday in 7:20. Give me hotel on the airport.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Three preposition errors (on Friday, at 7:20, at the airport) and demanding tone."
+                },
+                {
+                  "text": "Okay, whatever.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Unclear and misses confirming overnight lodging."
+                }
+              ]
+            },
+            {
+              "id": "w03d7-mb-04",
+              "episode": "travel_desk",
+              "speaker": "Claire, airport transfer desk agent",
+              "line": "Here are your new boarding pass and your hotel voucher. The shuttle leaves from Door 4 every fifteen minutes. Anything else I can help with?",
+              "choices": [
+                {
+                  "text": "No, nothing.",
+                  "clarity": 0,
+                  "politeness": -1,
+                  "feedback": "Too clipped; thank the agent warmly."
+                },
+                {
+                  "text": "Thank you so much for sorting that out quickly. I worked all day before this flight, so a quiet room tonight will help a lot.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Warm, natural appreciation with crisp one-syllable 'worked'.",
+                  "best": true
+                },
+                {
+                  "text": "Finally! I waited since three hours ago.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Rude tone and awkward time grammar."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write your final 6-sentence Travel Review for the Week 3 deliverable: describe a memorable place you visited, one unexpected past moment, and advice for future travelers.",
+          "minSentences": 6,
+          "checklist": [
+            "Finished past time marker + irregular verbs",
+            "One while + was/were -ing / when + Past Simple pair",
+            "Exact in / on / at prepositions and visit Ø or arrive in/at",
+            "Clean c vs k spelling (Canada, company, customer, marketplace, work)"
+          ],
+          "model": "Two years ago I visited Lisbon in July for a five-day coastal break. I arrived in the city on Tuesday afternoon and checked into a small guesthouse near the river. After lunch I walked to the historic tramway depot to see restored wooden streetcars. While I was photographing a brass conductor's bell, a sudden summer storm cut the building's power. A kind curator brought rechargeable lanterns and told stories about old Lisbon while rain hammered the iron windows. Visit the depot on a weekday afternoon, and leave plenty of time to explore the neighborhood on foot."
+        },
+        "speaking": {
+          "prompt": "Final Week 3 speaking: deliver your polished 90-second Favorite Trip Story (fixing skipped Q4) with zero long pauses.",
+          "intent": "past_story",
+          "seconds": 90,
+          "prep": {
+            "point": "My favorite trip so far was a four-day autumn journey to Stockholm two years ago.",
+            "reason": "Taking the overnight Baltic ferry made the journey itself just as memorable as the city.",
+            "example": "For example, while we were drinking coffee on deck at dawn, hundreds of granite islands appeared out of the silver mist.",
+            "pointAgain": "So slowing down and taking the sea route created a memory I will never forget."
+          },
+          "ideaSpark": [
+            "Trip opener",
+            "Memorable twist",
+            "Why it stayed"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-past-irregular",
+          "p1-past-continuous-while",
+          "p1-in-year-month",
+          "p1-at-point-place",
+          "p1-ed-endings"
+        ],
+        "note": "Add any missed checkpoint rules to your Review Deck before starting Week 4's Future Goals and Day 30 A2+ Exam!"
+      },
+      "checkpoint": {
+        "title": "Week 3 Checkpoint",
+        "passScore": 70,
+        "questions": [
+          {
+            "id": "w03d7-cp-1",
+            "prompt": "Last summer we ___ an overnight ferry and ___ the sunrise on deck.",
+            "options": [
+              "taked / seed",
+              "took / saw",
+              "take / seen"
+            ],
+            "answerIndex": 1,
+            "explanation": "Both take → took and see → saw are irregular Past Simple verbs.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w03d7-cp-2",
+            "prompt": "We ___ the pottery gallery because it closed early on Monday.",
+            "options": [
+              "didn't visited",
+              "didn't visit",
+              "wasn't visit"
+            ],
+            "answerIndex": 1,
+            "explanation": "After didn't, always use the base verb: didn't visit.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w03d7-cp-3",
+            "prompt": "While I ___ to gate 9, my colleague called with new flight details.",
+            "options": [
+              "walked",
+              "was walking",
+              "am walking"
+            ],
+            "answerIndex": 1,
+            "explanation": "While introduces the longer background action in Past Continuous.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w03d7-cp-4",
+            "prompt": "The mechanics were polishing benches when the power suddenly ___ out.",
+            "options": [
+              "was going",
+              "went",
+              "goes"
+            ],
+            "answerIndex": 1,
+            "explanation": "The sudden interrupting action takes Past Simple: went.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w03d7-cp-5",
+            "prompt": "Choose the sentence with all three prepositions correct.",
+            "options": [
+              "We met on the airport in Monday on 2024.",
+              "We met at the airport on Monday in 2024.",
+              "We met in the airport at Monday at 2024."
+            ],
+            "answerIndex": 1,
+            "explanation": "At + building/point (airport), on + day (Monday), in + year (2024).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w03d7-cp-6",
+            "prompt": "Last April she ___ Kyoto and ___ the guesthouse before dusk.",
+            "options": [
+              "visited to / arrived to",
+              "visited / arrived at",
+              "visited in / arrived in"
+            ],
+            "answerIndex": 1,
+            "explanation": "Visit takes no preposition; arrive takes at before a specific building.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w03d7-cp-7",
+            "prompt": "Which time expression is in the right word order?",
+            "options": [
+              "Before three years I traveled to Morocco.",
+              "Three years ago I traveled to Morocco.",
+              "Ago three years I traveled to Morocco."
+            ],
+            "answerIndex": 1,
+            "explanation": "Place ago directly after the duration: Three years ago.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w03d7-cp-8",
+            "prompt": "Which past verb adds an extra /ɪd/ syllable?",
+            "options": [
+              "worked",
+              "packed",
+              "visited"
+            ],
+            "answerIndex": 2,
+            "explanation": "Visit ends in /t/, so visited adds /ɪd/ (3 syllables). Worked and packed are 1 syllable (/t/).",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w03d7-cp-9",
+            "prompt": "Which sentence has zero c/k spelling errors?",
+            "options": [
+              "Our kompany ships to Kanada from one marcetplace.",
+              "Our company ships to Canada from one marketplace.",
+              "Our company ships to Kanada from one marketplace."
+            ],
+            "answerIndex": 1,
+            "explanation": "Use c before a/o/u (company, Canada) and k before e/i (marketplace).",
+            "skill": "spelling"
+          },
+          {
+            "id": "w03d7-cp-10",
+            "prompt": "At an interview, someone asks about an interesting place you visited. What is the best way to avoid freezing?",
+            "options": [
+              "Skip the question and move on.",
+              "Launch immediately with When, Where and Who, then add one vivid highlight.",
+              "Answer with only the name of the city."
+            ],
+            "answerIndex": 1,
+            "explanation": "Starting with When, Where and Who breaks silence and naturally unlocks a full story.",
+            "skill": "pragmatics"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2935 @@
+{
+  "week": 11,
+  "phase": 3,
+  "theme": "Storytelling, Interviews & Confidence",
+  "grammarFocus": "Past Perfect (had + V3) in STAR stories; Reported Speech; your company vs our team framing",
+  "pronunciationFocus": "General American [ɹ] (responsible, career, result, work); interview pacing; responsible & achievement spelling",
+  "outputDeliverable": "Speak: 4-Question Mock Interview (incl. \"Why our company?\"). Write: Cover note + follow-up email",
+  "featuredGame": "marketplace_boss",
+  "days": [
+    {
+      "day": 75,
+      "week": 11,
+      "dayOfWeek": 1,
+      "phase": 3,
+      "kind": "core",
+      "title": "Why Your Company? Perspective Framing & Q8 Repair",
+      "summary": "Fix the classic Q8 interview slip by keeping your company separate from my/our team, using apply for/to correctly, and treating work experience as uncountable.",
+      "objectives": [
+        "Refer to a prospective employer as your company and your current group as my/our team",
+        "Distinguish apply for a role from apply to a company",
+        "Use uncountable experience (a lot of experience, five years of experience) and repair Q8 spelling fossils"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p3-your-company-perspective",
+        "p3-my-team-current",
+        "p3-experience-uncountable",
+        "p3-apply-for",
+        "p3-fossil-w-spelling"
+      ],
+      "warmup": {
+        "title": "Q8 Interview Fossil Warm-up",
+        "items": [
+          {
+            "id": "w11d1-wu-1",
+            "broken": "becouse i wannt to worc at oure company.",
+            "fixed": "Because I want to work at your company.",
+            "focus": "because · I · want · work · your company",
+            "lensId": "p3-your-company-perspective"
+          },
+          {
+            "id": "w11d1-wu-2",
+            "broken": "In your team we onboarded sixty regional makers last year.",
+            "fixed": "In my team, we onboarded sixty regional makers last year.",
+            "focus": "your current workplace = my team / our team",
+            "lensId": "p3-my-team-current"
+          },
+          {
+            "id": "w11d1-wu-3",
+            "broken": "I have many experiences in marketplace seller growth.",
+            "fixed": "I have a lot of experience in marketplace seller growth.",
+            "focus": "work experience is uncountable",
+            "lensId": "p3-experience-uncountable"
+          },
+          {
+            "id": "w11d1-wu-4",
+            "broken": "I am applying on the senior vendor lead position.",
+            "fixed": "I am applying for the senior vendor lead position.",
+            "focus": "apply for a job · apply to a company",
+            "lensId": "p3-apply-for"
+          }
+        ]
+      },
+      "reading": {
+        "title": "What Hiring Panels Actually Hear in \"Why Our Company?\"",
+        "genre": "magazine",
+        "text": "Every Monday morning in downtown Toronto, talent director Hannah Brooks conducts final-round interviews for an international home-living platform. Across ten years of hiring bilingual category leads, she has noticed one tiny pronoun slip that trips up even seasoned professionals. When Hannah asks, \"Why do you want to work at our company?\" nervous candidates frequently echo her exact words and reply, \"Because I want to work at our company.\" To an attentive panel, accidentally claiming membership before receiving an offer sounds slightly disorienting.\n\nPerspective switching takes deliberate rehearsal. Before you sign a contract, the employer sitting across the table is always your company, your platform, or your engineering culture. Meanwhile, whenever you describe past projects from your current desk, switch cleanly back to my team or our team. Keeping those two pronouns separate signals mental clarity under pressure.\n\nHannah recently interviewed Tariq Al-Mansoor, an e-commerce lead applying for a cross-border merchandising role. Instead of reciting generic praise from the homepage, Tariq opened with sharp preparation. \"I applied to your company because your seller handbook sets transparent quality rules,\" he explained. \"In my team, I gained five years of experience growing independent textile brands, and I want to bring that discipline to your European expansion.\"\n\nNotice what else made Tariq's answer stand out. He treated work experience as an uncountable skill—five years of experience, never five experiences—and paired apply for with the role and apply to with the organization. Hiring panels rarely look for theatrical speeches. They remember calm candidates who speak accurately about their own track record while proving they genuinely studied the company ahead of the call.",
+        "collocations": [
+          "final-round interviews",
+          "mental clarity",
+          "generic praise",
+          "track record",
+          "transparent quality rules"
+        ],
+        "pattern": {
+          "label": "Interview Perspective & Collocations (your company / my team / apply to & for)",
+          "examples": [
+            "I applied to your company",
+            "your seller handbook sets transparent quality rules",
+            "In my team, I gained five years of experience",
+            "applying for a cross-border merchandising role"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w11d1-rq-1",
+            "prompt": "Why do strong bilingual candidates sometimes say 'our company' by mistake in interviews?",
+            "options": [
+              "Because they accidentally echo the interviewer's exact phrase 'our company'.",
+              "Because they already signed the employment contract.",
+              "Because Canadian interviewers prefer 'our company'."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph one explains that nervous candidates echo the interviewer's question ('Why do you want to work at our company?').",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d1-rq-2",
+            "prompt": "What specific detail proved Tariq had researched Hannah's organization?",
+            "options": [
+              "He memorized the stock price from five years ago.",
+              "He referenced the company's seller handbook and European expansion.",
+              "He praised the downtown Toronto lobby."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph three quotes Tariq citing the company's seller handbook quality rules and upcoming European expansion.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d1-rq-3",
+            "prompt": "Which sentence uses 'apply' and 'experience' accurately?",
+            "options": [
+              "I applied for your company with many experiences.",
+              "I applied to your company for the lead role with six years of experience.",
+              "I applied on the lead role with six experiences."
+            ],
+            "answerIndex": 1,
+            "explanation": "Use apply to + company, apply for + role, and uncountable experience.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w11d1-rq-4",
+            "prompt": "According to the article, what impresses hiring panels most?",
+            "options": [
+              "Theatrical speeches full of buzzwords.",
+              "Calm accuracy about one's track record combined with genuine company research.",
+              "Answering every question in under five seconds."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph four notes panels remember calm candidates who speak accurately about their track record and studied the company.",
+            "skill": "inference"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Perspective Switchboard: Your Company vs My Team",
+        "explanation": "Mirroring an interviewer's pronouns is a classic trap. When the interviewer says 'our company', flip it to 'your company'. When referring to your current employer, say 'my team' or 'our team'. Pair apply for + job, apply to + company, and treat work experience as uncountable (no plural -s).",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w11d1-lab-1",
+            "prompt": "Interviewer: 'Why do you want to join our company?' You: 'I admire how ___ supports artisan sellers.'",
+            "options": [
+              "your company",
+              "our company",
+              "my company",
+              "their company"
+            ],
+            "answer": "your company",
+            "explanation": "Before being hired, address the interviewer's organization as your company."
+          },
+          {
+            "id": "w11d1-lab-2",
+            "prompt": "Last year, I applied ___ three startups and ___ one operations lead position.",
+            "options": [
+              "to / for",
+              "for / to",
+              "on / at",
+              "at / for"
+            ],
+            "answer": "to / for",
+            "explanation": "Apply to an organization; apply for a specific role."
+          },
+          {
+            "id": "w11d1-lab-3",
+            "prompt": "She brings seven years of ___ in vendor onboarding.",
+            "options": [
+              "experience",
+              "experiences",
+              "an experience",
+              "many experiences"
+            ],
+            "answer": "experience",
+            "explanation": "Professional skill/background is uncountable: experience."
+          },
+          {
+            "id": "w11d1-lab-4",
+            "prompt": "Interviewer: 'Tell me about your current role.' You: 'In ___, we run weekly catalog audits.'",
+            "options": [
+              "my team",
+              "your team",
+              "your company",
+              "a company"
+            ],
+            "answer": "my team",
+            "explanation": "Refer to your current workplace as my team or our team."
+          },
+          {
+            "id": "w11d1-lab-5",
+            "prompt": "Which sentence has ZERO Q8 spelling or pronoun fossils?",
+            "options": [
+              "Because I want to work at your company, I studied your seller guide.",
+              "Becouse i wannt to worc at oure company, I studied your guide.",
+              "Because I want to work at our company, I read your guide."
+            ],
+            "answer": "Because I want to work at your company, I studied your seller guide.",
+            "explanation": "Correct spelling (Because, I, want, work) and accurate perspective (your company)."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Executive Job Interview: Opening & Perspective",
+          "items": [
+            {
+              "id": "w11d1-mb-01",
+              "episode": "executive_job_interview",
+              "speaker": "Hannah Brooks, Talent Director (Toronto)",
+              "line": "Welcome! Thanks for making time today. To start us off, why did you apply to our company?",
+              "choices": [
+                {
+                  "text": "Thank you for having me, Hannah. I applied to your company because I admire how your platform pairs independent makers with transparent delivery standards, and I want to contribute to your European launch.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clean flip from 'our' to 'your company', accurate 'apply to', and specific research.",
+                  "best": true
+                },
+                {
+                  "text": "Becouse i want to work at our company and learn everything.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Classic Q8 slip: say 'your company', not 'our company', and name one concrete reason."
+                },
+                {
+                  "text": "I applied for your company because I need a higher salary.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Say 'apply to a company' and focus on mutual value before compensation."
+                }
+              ]
+            },
+            {
+              "id": "w11d1-mb-02",
+              "episode": "executive_job_interview",
+              "speaker": "Hannah Brooks, Talent Director",
+              "line": "Tell me about the scale of your current marketplace team.",
+              "choices": [
+                {
+                  "text": "In my team, six coordinators support four hundred regional merchants, and I have five years of experience managing onboarding and quality audits.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Accurate 'In my team' framing and uncountable 'five years of experience'.",
+                  "best": true
+                },
+                {
+                  "text": "In your team we have six coordinators and many experiences.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Perspective slip ('your team' instead of 'my team') and plural 'experiences'."
+                },
+                {
+                  "text": "It is a normal team, nothing special.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Never undersell your scope; quantify your team and merchant count."
+                }
+              ]
+            },
+            {
+              "id": "w11d1-mb-03",
+              "episode": "executive_job_interview",
+              "speaker": "Hannah Brooks, Talent Director",
+              "line": "Which specific opening caught your eye on our careers portal?",
+              "choices": [
+                {
+                  "text": "I am applying on the senior operations job because I like operations.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Use 'applying for' + job title, and add a concrete link to your skills."
+                },
+                {
+                  "text": "I am applying for the Senior Category Operations Lead role because it combines seller training with cross-border logistics, where my background is strongest.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Exact 'applying for' + role plus clear fit.",
+                  "best": true
+                },
+                {
+                  "text": "Any manager job at our company is fine for me.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Unfocused answer and repeats the 'our company' pronoun slip."
+                }
+              ]
+            },
+            {
+              "id": "w11d1-mb-04",
+              "episode": "executive_job_interview",
+              "speaker": "Hannah Brooks, Talent Director",
+              "line": "What excites you most about our upcoming move into Nordic homeware?",
+              "choices": [
+                {
+                  "text": "Your Nordic expansion aligns closely with my track record; in our team back home, we built eco-packaging standards specifically for ceramic and glass sellers.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Seamlessly contrasts 'Your Nordic expansion' with 'in our team back home'.",
+                  "best": true
+                },
+                {
+                  "text": "Nordic furniture looks very nice on Instagram.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Too superficial for an executive panel; tie your interest to relevant operations experience."
+                },
+                {
+                  "text": "I have many experiences buying glass in northern Europe.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Use uncountable 'a lot of experience', not 'many experiences'."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Q8 Perspective & Spelling Sweep",
+          "items": [
+            {
+              "id": "w11d1-fh-01",
+              "sentence": "I want to work at our company because your sustainability report impressed me.",
+              "fossil": "our company",
+              "fix": "your company",
+              "options": [
+                "your company",
+                "my company",
+                "mine company"
+              ],
+              "explanation": "Address the interviewer's employer as your company.",
+              "lensId": "p3-your-company-perspective"
+            },
+            {
+              "id": "w11d1-fh-02",
+              "sentence": "In your team back in Lisbon, we redesigned our seller onboarding flow.",
+              "fossil": "In your team",
+              "fix": "In my team",
+              "options": [
+                "In my team",
+                "At your team",
+                "In their team"
+              ],
+              "explanation": "Your current/former team is my team (or our team).",
+              "lensId": "p3-my-team-current"
+            },
+            {
+              "id": "w11d1-fh-03",
+              "sentence": "She brings many experiences in cross-border customs operations.",
+              "fossil": "many experiences",
+              "fix": "a lot of experience",
+              "options": [
+                "a lot of experience",
+                "several experiences",
+                "much experiences"
+              ],
+              "explanation": "Work experience is uncountable.",
+              "lensId": "p3-experience-uncountable"
+            },
+            {
+              "id": "w11d1-fh-04",
+              "sentence": "He is applying on the category manager role at NordCraft.",
+              "fossil": "applying on",
+              "fix": "applying for",
+              "options": [
+                "applying for",
+                "applying at",
+                "applying into"
+              ],
+              "explanation": "Apply for a job; apply to a company.",
+              "lensId": "p3-apply-for"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence interview answer to 'Why do you want to work at our company?' (fixing Q8 permanently), connecting your real experience to a target company's mission.",
+          "minSentences": 5,
+          "checklist": [
+            "Uses your company / your team for the employer",
+            "Uses my team / our team for your current job",
+            "Uses apply for/to and uncountable experience accurately",
+            "Zero Q8 spelling fossils (because, I, want, work)"
+          ],
+          "model": "I applied to your company because I respect how your marketplace prioritizes verified quality over cheap volume. I am applying for the Senior Operations Lead role because it matches my five years of experience supporting artisan vendors. In my team, we built standardized onboarding checklists that lowered parcel damage by thirty percent. I want to bring that operational discipline to your European expansion this year. Working with your category leads feels like the ideal next step in my career."
+        },
+        "speaking": {
+          "prompt": "Answer 'Why do you want to work at our company?' cleanly in 60 seconds without echoing 'our company' once.",
+          "intent": "interview",
+          "seconds": 60,
+          "prep": {
+            "point": "I want to work at your company because your focus on independent sellers matches my core strengths.",
+            "reason": "I have five years of experience guiding small brands through smooth marketplace launches.",
+            "example": "In my team, we trimmed onboarding delays in half, and I would love to apply that system to your regional expansion.",
+            "pointAgain": "So joining your operations group lets me make an immediate impact."
+          },
+          "ideaSpark": [
+            "Your Mission",
+            "My Experience",
+            "Shared Fit"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-your-company-perspective",
+          "p3-my-team-current",
+          "p3-experience-uncountable",
+          "p3-apply-for"
+        ],
+        "note": "Whenever an interviewer says 'our company', mentally flip it to 'your company' before opening your mouth."
+      }
+    },
+    {
+      "day": 76,
+      "week": 11,
+      "dayOfWeek": 2,
+      "phase": 3,
+      "kind": "core",
+      "title": "Past Perfect (had + V3) in STAR Stories",
+      "summary": "Set up compelling Situation & Task background in behavioral interviews with Past Perfect (had + V3) and by the time + Past Simple.",
+      "objectives": [
+        "Use had + V3 to mark an earlier past event before the main past moment",
+        "Pair by the time + Past Simple with Past Perfect cleanly",
+        "Check irregular past participles after had (gone, seen, written, taken)"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-past-perfect-earlier",
+        "p3-past-perfect-form",
+        "p3-past-perfect-by-the-time",
+        "p3-star-result-numbers"
+      ],
+      "warmup": {
+        "title": "Past Perfect Warm-up",
+        "items": [
+          {
+            "id": "w11d2-wu-1",
+            "broken": "When I took over the category, two key sellers already left.",
+            "fixed": "When I took over the category, two key sellers had already left.",
+            "focus": "earlier past action → had + V3",
+            "lensId": "p3-past-perfect-earlier"
+          },
+          {
+            "id": "w11d2-wu-2",
+            "broken": "The carrier had went bankrupt two weeks before peak season.",
+            "fixed": "The carrier had gone bankrupt two weeks before peak season.",
+            "focus": "had + irregular V3 (gone, not went)",
+            "lensId": "p3-past-perfect-form"
+          },
+          {
+            "id": "w11d2-wu-3",
+            "broken": "By the time the storm hit Halifax, we moved the rare books upstairs.",
+            "fixed": "By the time the storm hit Halifax, we had moved the rare books upstairs.",
+            "focus": "By the time + Past Simple, had + V3",
+            "lensId": "p3-past-perfect-by-the-time"
+          },
+          {
+            "id": "w11d2-wu-4",
+            "broken": "The result was great and everyone smiled.",
+            "fixed": "As a result, stock recovery reached ninety-eight percent within three days.",
+            "focus": "end STAR with a number, timeframe, and impact",
+            "lensId": "p3-star-result-numbers"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Before the Lights Came Back: A Flooded Bookstore's Comeback",
+        "genre": "story",
+        "text": "When interviewers ask Owen MacLeod about the hardest operational crisis of his career, he tells the story of a November gale in Halifax. Three years ago, Owen managed Harborline Books, an independent maritime bookshop perched two blocks from the Atlantic pier. By the time storm sirens echoed along the waterfront at nine o'clock on Friday evening, seawater had already surged across the lower cobblestones, knocking out neighborhood transformers.\n\nFortunately, Owen's recovery did not begin during the storm—it began six months earlier. Because Harborline had lost rare nautical charts during a minor spring leak, Owen had spent the summer scanning every first-edition ledger into cloud backups and tagging basement shelves by elevation. He had also written a one-page storm drill and trained four part-time clerks before autumn weather arrived.\n\nThat preparation made the difference between ruin and resilience. When the harbor alert flashed red at six o'clock, Owen and his deputy Claire Pelletier activated the drill immediately. Working by headlamp, they moved two hundred archival volumes onto upper oak galleries and sealed basement drainage grates with waterproof putty. By the time harbor water finally reached the front doorstep, the crew had already shifted ninety-five percent of high-value inventory above flood level.\n\nThe basement carpet was ruined, and the lights stayed dark for thirty-six hours. Yet Harborline reopened its upstairs reading room on Monday morning without missing a single pre-order shipment. As a result, holiday sales rose fourteen percent that December, and local insurers cut the shop's annual risk premium by twenty percent. In interviews, Owen's Past Perfect setup makes one leadership quality unmistakable: calm planning long before trouble hits.",
+        "collocations": [
+          "operational crisis",
+          "cloud backups",
+          "storm drill",
+          "flood level",
+          "risk premium"
+        ],
+        "pattern": {
+          "label": "Past Perfect (had + V3) & By the time",
+          "examples": [
+            "seawater had already surged across the lower cobblestones",
+            "Harborline had lost rare nautical charts",
+            "Owen had spent the summer scanning",
+            "He had also written a one-page storm drill",
+            "the crew had already shifted ninety-five percent"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w11d2-rq-1",
+            "prompt": "Why had Owen digitized the rare ledgers and written a storm drill six months before the November gale?",
+            "options": [
+              "Because the bookstore had lost rare nautical charts during a minor spring leak.",
+              "Because the city council fined every shop on the pier.",
+              "Because Claire Pelletier planned to sell the bookstore."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph two explains that Harborline had lost rare nautical charts during a minor spring leak earlier that year.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d2-rq-2",
+            "prompt": "What had the crew already accomplished by the time harbor water reached the front doorstep?",
+            "options": [
+              "They had replaced the neighborhood transformers.",
+              "They had shifted ninety-five percent of high-value inventory above flood level.",
+              "They had moved the entire shop to another city."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph three states that by the time water reached the doorstep, the crew had already shifted 95% of high-value stock above flood level.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d2-rq-3",
+            "prompt": "Which measurable results close Owen's STAR story?",
+            "options": [
+              "Everyone felt relieved and proud.",
+              "Holiday sales rose 14% and annual insurance premiums dropped 20%.",
+              "The basement carpet dried in two hours."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph four finishes with concrete numbers: 14% higher December sales and a 20% insurance premium reduction.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d2-rq-4",
+            "prompt": "Why does the story use 'had written' instead of 'wrote' in paragraph two?",
+            "options": [
+              "To show the drill was completed BEFORE the Friday storm happened.",
+              "Because 'write' cannot be used in Past Simple.",
+              "To show that the drill is still unfinished today."
+            ],
+            "answerIndex": 0,
+            "explanation": "Past Perfect (had + V3) clarifies the timeline by placing earlier preparation before the main past crisis.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "STAR Timeline: Earlier Past (had + V3) -> Action (Past Simple)",
+        "explanation": "In a STAR interview story, use Past Perfect (had + V3) to frame what had already happened before the crisis began, then switch to Past Simple for the actions you took. After had, always use the true past participle (gone, taken, written, broken, chosen—never went or took).",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "Earlier Past (had + V3)",
+            "position": -0.9,
+            "example": "Our carrier had gone offline before I arrived."
+          },
+          {
+            "label": "Main Past Moment",
+            "position": -0.2,
+            "example": "I rerouted forty urgent parcels to rail."
+          },
+          {
+            "label": "Measurable Result",
+            "position": 0.4,
+            "example": "By Friday, on-time delivery hit 97%."
+          }
+        ],
+        "items": [
+          {
+            "id": "w11d2-lab-1",
+            "prompt": "When I joined the account team, return rates ___ to twelve percent.",
+            "options": [
+              "had climbed",
+              "climbed already",
+              "have climbed",
+              "was climbed"
+            ],
+            "answer": "had climbed",
+            "explanation": "Earlier background before joining → Past Perfect: had climbed."
+          },
+          {
+            "id": "w11d2-lab-2",
+            "prompt": "By the time our regional director landed, we ___ the supplier dispute.",
+            "options": [
+              "had resolved",
+              "resolved",
+              "have resolved",
+              "were resolve"
+            ],
+            "answer": "had resolved",
+            "explanation": "By the time + Past Simple pairs with Past Perfect (had resolved)."
+          },
+          {
+            "id": "w11d2-lab-3",
+            "prompt": "Before that autumn launch, I had never ___ a cross-border team.",
+            "options": [
+              "led",
+              "lead",
+              "leaded",
+              "leading"
+            ],
+            "answer": "led",
+            "explanation": "Past participle of lead is led."
+          },
+          {
+            "id": "w11d2-lab-4",
+            "prompt": "The former vendor had ___ three delivery deadlines before we ended the contract.",
+            "options": [
+              "broken",
+              "broke",
+              "breaked",
+              "breaking"
+            ],
+            "answer": "broken",
+            "explanation": "After had, use past participle broken (not Past Simple broke)."
+          },
+          {
+            "id": "w11d2-lab-5",
+            "prompt": "Which STAR ending is strongest for a hiring panel?",
+            "options": [
+              "As a result, onboarding time dropped from nine days to four within one quarter.",
+              "Finally, the project went well and the team was happy.",
+              "So everything became good after that."
+            ],
+            "answer": "As a result, onboarding time dropped from nine days to four within one quarter.",
+            "explanation": "Quantify STAR results with a concrete number, timeframe, and business impact."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "STAR Timeline Bridge",
+          "items": [
+            {
+              "id": "w11d2-pb-01",
+              "sentence": "By the time the sale opened at midnight, we ___ every size chart.",
+              "answer": "had verified",
+              "options": [
+                "had verified",
+                "verified",
+                "have verified",
+                "were verify"
+              ],
+              "explanation": "By the time + Past Simple pairs with Past Perfect (had verified)."
+            },
+            {
+              "id": "w11d2-pb-02",
+              "sentence": "When I stepped into the role, two legacy couriers ___ bankrupt.",
+              "answer": "had gone",
+              "options": [
+                "had gone",
+                "had went",
+                "have gone",
+                "went"
+              ],
+              "explanation": "Irregular past participle of go is gone → had gone."
+            },
+            {
+              "id": "w11d2-pb-03",
+              "sentence": "She applied ___ the Toronto marketplace after researching its seller handbook.",
+              "answer": "to",
+              "options": [
+                "to",
+                "for",
+                "on",
+                "into"
+              ],
+              "explanation": "Apply to + company; apply for + role."
+            },
+            {
+              "id": "w11d2-pb-04",
+              "sentence": "Before last November, our warehouse had never ___ a weekend surge that large.",
+              "answer": "seen",
+              "options": [
+                "seen",
+                "saw",
+                "seeing",
+                "seed"
+              ],
+              "explanation": "Had + past participle seen (never had saw)."
+            },
+            {
+              "id": "w11d2-pb-05",
+              "sentence": "He had ___ a clear storm checklist months before the harbor flooded.",
+              "answer": "written",
+              "options": [
+                "written",
+                "wrote",
+                "writed",
+                "writing"
+              ],
+              "explanation": "Irregular past participle of write is written."
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "STAR Interview Question Radar",
+          "items": [
+            {
+              "id": "w11d2-pr-01",
+              "question": "Tell me about a time when a key supplier failed right before a launch.",
+              "intent": "interview",
+              "signal": "Tell me about a time",
+              "replyChunks": [
+                "Last spring, a vendor had missed",
+                "two fabric deadlines.",
+                "I shifted stock to a backup mill,",
+                "so we launched on time with zero lost sales."
+              ],
+              "distractorChunks": [
+                "Nowadays fabric is expensive",
+                "I will visit a mill next year"
+              ]
+            },
+            {
+              "id": "w11d2-pr-02",
+              "question": "Describe a situation where you fixed a recurring operations problem.",
+              "intent": "interview",
+              "signal": "Describe a situation",
+              "replyChunks": [
+                "When I joined, returns had climbed",
+                "to eleven percent.",
+                "I added fit videos to top pages,",
+                "cutting returns in half in two months."
+              ],
+              "distractorChunks": [
+                "First, scan the box at gate one",
+                "I like reading history books"
+              ]
+            },
+            {
+              "id": "w11d2-pr-03",
+              "question": "Give an example of how you prepared ahead of a major peak season.",
+              "intent": "interview",
+              "signal": "Give an example",
+              "replyChunks": [
+                "By the time November arrived,",
+                "we had cross-trained six clerks.",
+                "As a result, dispatch speed",
+                "improved by twenty-two percent."
+              ],
+              "distractorChunks": [
+                "November is usually very rainy",
+                "I apply on the senior role"
+              ]
+            },
+            {
+              "id": "w11d2-pr-04",
+              "question": "Can you share an achievement you are especially proud of?",
+              "intent": "interview",
+              "signal": "share an achievement",
+              "replyChunks": [
+                "Our team had struggled with",
+                "slow vendor onboarding.",
+                "I built a four-stage checklist,",
+                "reducing setup from ten days to three."
+              ],
+              "distractorChunks": [
+                "I work at marketplace manager",
+                "The result was nice and happy"
+              ]
+            },
+            {
+              "id": "w11d2-pr-05",
+              "question": "Walk me through a time you stepped in to save a delayed shipment.",
+              "intent": "interview",
+              "signal": "a time you stepped in",
+              "replyChunks": [
+                "A port strike had halted",
+                "twelve ceramic crates.",
+                "I rerouted urgent orders via rail,",
+                "preserving ninety-six percent on-time delivery."
+              ],
+              "distractorChunks": [
+                "If I lived in Canada, I would ski",
+                "Ports are always busy on Mondays"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 6-sentence STAR story describing a workplace or personal challenge you resolved, opening with Past Perfect background (had + V3) and finishing with a measurable Result.",
+          "minSentences": 6,
+          "checklist": [
+            "Situation uses Past Perfect (had + V3) for earlier context",
+            "Task & Action use crisp Past Simple verbs",
+            "Result includes a specific number, timeframe, and impact",
+            "Zero irregular participle errors (no had went / had wrote)"
+          ],
+          "model": "Last autumn, I took over a homeware category where parcel breakage had climbed to nine percent. Two packaging vendors had recently switched to thinner corrugated dividers without notifying our dock. My task was to protect fragile ceramic orders before the November gifting surge. I audited twenty returned parcels, ran drop tests with a pulp-tray maker, and retrained our packing leads in one week. By the time the holiday campaign launched, we had converted all top forty SKUs to molded inserts. As a result, breakage fell below two percent within six weeks, saving eleven thousand dollars in replacement shipping."
+        },
+        "speaking": {
+          "prompt": "Tell a 90-second STAR story answering 'Tell me about a time you solved an unexpected problem', clearly separating earlier Past Perfect setup from Past Simple actions and a quantified Result.",
+          "intent": "interview",
+          "seconds": 90,
+          "prep": {
+            "point": "Last winter I saved a major catalog launch after our main packaging vendor failed.",
+            "reason": "Before I spotted the gap, the vendor had missed two shipments without sending an alert.",
+            "example": "I contacted a local box maker, approved test cartons overnight, and by Friday we had packed all three hundred orders.",
+            "pointAgain": "As a result, we hit ninety-eight percent on-time delivery with zero cancellations."
+          },
+          "ideaSpark": [
+            "Earlier Setup",
+            "Your Action",
+            "Exact Number"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-past-perfect-earlier",
+          "p3-past-perfect-form",
+          "p3-past-perfect-by-the-time",
+          "p3-star-result-numbers"
+        ],
+        "note": "Check every STAR story: does your Result finish with a number, a timeframe, and clear business value?"
+      }
+    },
+    {
+      "day": 77,
+      "week": 11,
+      "dayOfWeek": 3,
+      "phase": 3,
+      "kind": "core",
+      "title": "Reported Speech & Interview Debriefing",
+      "summary": "Summarize recruiter feedback and panel questions accurately using say vs tell, tense backshift, statement word order, and if/whether.",
+      "objectives": [
+        "Use tell + person vs say + that accurately",
+        "Backshift tenses smoothly after said, told, and asked",
+        "Keep statement word order in reported questions and use if/whether for yes/no questions"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-reported-say-tell",
+        "p3-reported-backshift",
+        "p3-reported-question-order",
+        "p3-reported-if"
+      ],
+      "warmup": {
+        "title": "Reported Speech Warm-up",
+        "items": [
+          {
+            "id": "w11d3-wu-1",
+            "broken": "The recruiter said me that the second round was with Finance.",
+            "fixed": "The recruiter told me that the second round was with Finance.",
+            "focus": "tell + person · say + that (no person)",
+            "lensId": "p3-reported-say-tell"
+          },
+          {
+            "id": "w11d3-wu-2",
+            "broken": "She said that she is finalizing the offer letter this afternoon.",
+            "fixed": "She said that she was finalizing the offer letter that afternoon.",
+            "focus": "backshift tense one step after said",
+            "lensId": "p3-reported-backshift"
+          },
+          {
+            "id": "w11d3-wu-3",
+            "broken": "The director asked where was I managing sellers before Oslo.",
+            "fixed": "The director asked where I was managing sellers before Oslo.",
+            "focus": "reported questions use subject + verb order",
+            "lensId": "p3-reported-question-order"
+          },
+          {
+            "id": "w11d3-wu-4",
+            "broken": "They asked did I have experience with Nordic customs.",
+            "fixed": "They asked if I had experience with Nordic customs.",
+            "focus": "yes/no questions report with if / whether",
+            "lensId": "p3-reported-if"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Debriefing After Three Rounds With a Nordic Furniture Brand",
+        "genre": "email",
+        "text": "Subject: Quick debrief after my Fjordline panel!\nFrom: Astrid Solberg, Oslo\nTo: Henrik Lindholm\n\nHi Henrik,\n\nThanks again for running that mock interview with me on Tuesday—your prep notes paid off immediately. I just stepped out of my third and final round with Fjordline Home, and I wanted to send a quick summary while every question is still fresh.\n\nFirst, the hiring lead, Ingrid, told me that the marketplace team was expanding into three Baltic countries next spring. She said that they had already signed twenty Lithuanian oak workshops and needed an operations manager to standardize quality checks. When she asked why I wanted to move from apparel into furniture, I stayed calm and connected my fragile-packaging track record directly to their solid-wood shipping goals.\n\nNext, the finance partner joined for twenty minutes of metric-focused questions. He asked how I measured seller health across slow winter months and whether I had led contract renegotiations before. I walked him through the STAR story we rehearsed about cutting return rates from eleven percent to five. He nodded and said that concrete numbers were exactly what their board expected during quarterly reviews.\n\nFinally, the recruiter asked when I could start if an offer came through, and she asked if I was comfortable traveling to Vilnius once a quarter. I told her that four weeks' notice was standard in my current contract and that quarterly hub visits sounded energizing. She told me that the panel would meet tomorrow afternoon and promised to call by Friday.\n\nFingers crossed—I will update you as soon as I hear back!\n\nWarmly,\nAstrid",
+        "collocations": [
+          "mock interview",
+          "final round",
+          "seller health",
+          "concrete numbers",
+          "four weeks' notice"
+        ],
+        "pattern": {
+          "label": "Reported Statements & Questions (told me / said that / asked why / asked whether)",
+          "examples": [
+            "told me that the marketplace team was expanding",
+            "She said that they had already signed twenty Lithuanian oak workshops",
+            "she asked why I wanted to move",
+            "He asked how I measured seller health",
+            "whether I had led contract renegotiations",
+            "she asked if I was comfortable traveling"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w11d3-rq-1",
+            "prompt": "What expansion news did Ingrid share with Astrid during the panel?",
+            "options": [
+              "Fjordline was closing its Oslo office.",
+              "The marketplace team was expanding into three Baltic countries and had signed twenty oak workshops.",
+              "Fjordline was switching exclusively to apparel."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph two reports that the team was expanding into three Baltic countries and had already signed twenty Lithuanian oak workshops.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d3-rq-2",
+            "prompt": "What impressed the finance partner during Astrid's twenty-minute session?",
+            "options": [
+              "Her concrete STAR numbers showing return rates dropping from 11% to 5%.",
+              "Her willingness to start the next morning.",
+              "Her experience designing Lithuanian oak chairs."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph three notes he said concrete numbers were exactly what their board expected.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d3-rq-3",
+            "prompt": "Which reported question correctly transforms 'Can you start in May?'",
+            "options": [
+              "She asked could I start in May.",
+              "She asked if I could start in May.",
+              "She said me if I can start in May."
+            ],
+            "answerIndex": 1,
+            "explanation": "Yes/no questions report with if/whether + statement word order + backshifted modal (could).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w11d3-rq-4",
+            "prompt": "Why does paragraph two use 'told me that' while the next sentence uses 'said that'?",
+            "options": [
+              "Because tell requires a listener (me), whereas say introduces a statement without an object person.",
+              "Because said is only used for past perfect.",
+              "Because told is informal slang."
+            ],
+            "answerIndex": 0,
+            "explanation": "Use tell + person + (that); use say + (that) without a direct person object.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Reported Speech Mechanics: Backshift & Question Order",
+        "explanation": "When reporting what an interviewer said or asked: (1) use tell + person (told me), say + that (no person), (2) step tenses one notch back (am -> was, have -> had, can -> could, will -> would), (3) put subject BEFORE verb in reported questions (asked where I lived), and (4) add if/whether for yes/no questions.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w11d3-lab-1",
+            "prompt": "The hiring manager ___ me that the role was hybrid.",
+            "options": [
+              "told",
+              "said",
+              "spoke",
+              "asked"
+            ],
+            "answer": "told",
+            "explanation": "With an immediate listener ('me'), use told."
+          },
+          {
+            "id": "w11d3-lab-2",
+            "prompt": "Direct: 'We have already interviewed three finalists.' -> Reported: He said that they ___ three finalists.",
+            "options": [
+              "had already interviewed",
+              "have already interviewed",
+              "already interview",
+              "are interviewing"
+            ],
+            "answer": "had already interviewed",
+            "explanation": "Present Perfect backshifts to Past Perfect (had + V3)."
+          },
+          {
+            "id": "w11d3-lab-3",
+            "prompt": "Direct: 'Why did you leave your last role?' -> Reported: She asked ___.",
+            "options": [
+              "why I had left my last role",
+              "why did I leave my last role",
+              "why had I left my last role"
+            ],
+            "answer": "why I had left my last role",
+            "explanation": "Drop auxiliary 'did' and keep subject + verb statement order."
+          },
+          {
+            "id": "w11d3-lab-4",
+            "prompt": "Direct: 'Are you comfortable traveling quarterly?' -> Reported: She asked ___ comfortable traveling quarterly.",
+            "options": [
+              "if I was",
+              "was I",
+              "am I",
+              "do I be"
+            ],
+            "answer": "if I was",
+            "explanation": "Yes/no questions use if/whether + subject + backshifted verb."
+          },
+          {
+            "id": "w11d3-lab-5",
+            "prompt": "Direct: 'We will call you by Friday.' -> Reported: The recruiter said that they ___ me by Friday.",
+            "options": [
+              "would call",
+              "will call",
+              "calling",
+              "called would"
+            ],
+            "answer": "would call",
+            "explanation": "Will backshifts to would after past reporting verbs."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Executive Job Interview: STAR & Stakeholder Questions",
+          "items": [
+            {
+              "id": "w11d3-mb-01",
+              "episode": "executive_job_interview",
+              "speaker": "Ingrid Solheim, Head of Operations (Oslo)",
+              "line": "Tell me about a time you disagreed with a senior stakeholder's forecast. How did you handle it?",
+              "choices": [
+                {
+                  "text": "Last year, our buyer had projected thirty-percent growth without checking warehouse capacity. I walked him through our dock limits using real hourly data; as a result, we phased the rollout over two weeks and hit ninety-nine percent on-time dispatch.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clean Past Perfect context, collaborative Action, and quantified Result.",
+                  "best": true
+                },
+                {
+                  "text": "He said me his forecast is right, so I argued loudly until he agreed.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Grammar slip ('said me') and combative tone instead of data-driven diplomacy."
+                },
+                {
+                  "text": "I never disagree with senior managers.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Hiring panels want thoughtful pushback backed by evidence, not blind silence."
+                }
+              ]
+            },
+            {
+              "id": "w11d3-mb-02",
+              "episode": "executive_job_interview",
+              "speaker": "Ingrid Solheim, Head of Operations",
+              "line": "Our recruiter mentioned you recently spoke with our finance lead. What did he share about our Baltic targets?",
+              "choices": [
+                {
+                  "text": "He told me that your team was onboarding twenty Baltic wood workshops and said that protecting fragile furniture margins was the top priority this spring.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Spotless reported speech: told me + was onboarding, said that + was.",
+                  "best": true
+                },
+                {
+                  "text": "He said me that our team is onboarding twenty workshops.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Three slips: 'told me', 'your team', and backshifted 'was onboarding'."
+                },
+                {
+                  "text": "I forgot what he asked me about Lithuania.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Shows weak preparation; always recap prior rounds accurately."
+                }
+              ]
+            },
+            {
+              "id": "w11d3-mb-03",
+              "episode": "executive_job_interview",
+              "speaker": "Ingrid Solheim, Head of Operations",
+              "line": "Did the finance lead raise any specific operational risks during your chat?",
+              "choices": [
+                {
+                  "text": "Yes, he asked did I manage cross-border customs before.",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Report yes/no questions with if/whether + statement order ('if I had managed')."
+                },
+                {
+                  "text": "Yes, he asked whether I had managed cross-border customs delays before and how I tracked carrier claims each week.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Flawless reported yes/no question ('whether I had managed') and wh-question order.",
+                  "best": true
+                },
+                {
+                  "text": "He asked how did I track claims and where was my depot.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Keep statement word order: 'how I tracked' and 'where my depot was'."
+                }
+              ]
+            },
+            {
+              "id": "w11d3-mb-04",
+              "episode": "executive_job_interview",
+              "speaker": "Ingrid Solheim, Head of Operations",
+              "line": "If we extend an offer next week, what questions do you have for me about the first ninety days?",
+              "choices": [
+                {
+                  "text": "None, I know everything already.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Always ask at least one thoughtful question about priorities or success metrics."
+                },
+                {
+                  "text": "I would love to know which single KPI you expect the person in this role to improve during the first ninety days, and how your warehouse and merchandising leads coordinate weekly.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Strategic, forward-looking, and uses accurate 'your' framing.",
+                  "best": true
+                },
+                {
+                  "text": "How many vacation days can I take next month?",
+                  "clarity": 0,
+                  "politeness": -1,
+                  "feedback": "Save personal leave logistics for HR after discussing role impact."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Reported Speech Inspector",
+          "items": [
+            {
+              "id": "w11d3-fh-01",
+              "sentence": "The hiring lead said me that the panel wanted a written case study.",
+              "fossil": "said me",
+              "fix": "told me",
+              "options": [
+                "told me",
+                "said to",
+                "told to me"
+              ],
+              "explanation": "Use tell + person (told me), never said me.",
+              "lensId": "p3-reported-say-tell"
+            },
+            {
+              "id": "w11d3-fh-02",
+              "sentence": "She told the candidate that the Baltic team is hiring two coordinators.",
+              "fossil": "is hiring",
+              "fix": "was hiring",
+              "options": [
+                "was hiring",
+                "were hiring",
+                "has hiring"
+              ],
+              "explanation": "Backshift Present Continuous (is) to Past Continuous (was) after told.",
+              "lensId": "p3-reported-backshift"
+            },
+            {
+              "id": "w11d3-fh-03",
+              "sentence": "He asked why did I leave my previous marketplace role.",
+              "fossil": "why did I leave",
+              "fix": "why I had left",
+              "options": [
+                "why I had left",
+                "why had I left",
+                "why did I left"
+              ],
+              "explanation": "Reported questions drop auxiliary 'did' and use statement word order.",
+              "lensId": "p3-reported-question-order"
+            },
+            {
+              "id": "w11d3-fh-04",
+              "sentence": "The recruiter asked could I travel to Vilnius once per quarter.",
+              "fossil": "asked could I",
+              "fix": "asked if I could",
+              "options": [
+                "asked if I could",
+                "asked can I",
+                "asked that I could"
+              ],
+              "explanation": "Report yes/no questions with if/whether + subject + modal.",
+              "lensId": "p3-reported-if"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence debrief email to a friend summarizing an imaginary or real job interview, reporting at least two statements (told me / said that) and two questions (asked why/how + asked if/whether).",
+          "minSentences": 5,
+          "checklist": [
+            "tell + person AND say + that used accurately",
+            "Correct tense backshift after past reporting verbs",
+            "Statement word order in reported wh-questions",
+            "if or whether for a reported yes/no question"
+          ],
+          "model": "Hi Henrik, I just finished my panel interview with NordCraft Home and wanted to share a quick update. First, the operations director told me that the company was launching a new furniture category in May. She said that they had already partnered with fifteen regional woodshops. Then the finance lead asked how I tracked parcel damage and whether I had led vendor renegotiations before. Finally, the recruiter asked when I could start if an offer arrived next week."
+        },
+        "speaking": {
+          "prompt": "In 75 seconds, debrief a mentor aloud on a panel interview you just finished, smoothly reporting what the manager said and what two questions the panel asked.",
+          "intent": "interview",
+          "seconds": 75,
+          "prep": {
+            "point": "My final interview went smoothly, and the panel asked very practical operations questions.",
+            "reason": "They were looking for proven metrics rather than general theory.",
+            "example": "The director told me that they were expanding across three hubs, and he asked whether I had handled customs delays before.",
+            "pointAgain": "So I feel confident that my STAR examples answered exactly what they needed."
+          },
+          "ideaSpark": [
+            "What They Shared",
+            "What They Asked",
+            "Next Steps"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-reported-say-tell",
+          "p3-reported-backshift",
+          "p3-reported-question-order",
+          "p3-reported-if"
+        ],
+        "note": "Check every reported question: did you remove 'do/does/did' and put the subject before the verb?"
+      }
+    },
+    {
+      "day": 78,
+      "week": 11,
+      "dayOfWeek": 4,
+      "phase": 3,
+      "kind": "core",
+      "title": "General American [ɹ], Interview Pacing & Key Spellings",
+      "summary": "Master smooth bunched General American [ɹ] in career, responsible, result, and work, control interview speaking pace, and lock in tricky spellings.",
+      "objectives": [
+        "Produce General American [ɹ] without tapping or rolling the tongue tip",
+        "Control interview pacing with calm pauses and clear word stress",
+        "Spell responsible (-ible), achievement (ie), career, and experience accurately"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-r-career",
+        "p3-spelling-responsible",
+        "p3-spelling-achievement",
+        "p3-experience-uncountable"
+      ],
+      "warmup": {
+        "title": "Voice & Spelling Warm-up",
+        "items": [
+          {
+            "id": "w11d4-wu-1",
+            "broken": "I was responsable for our biggest spring achivement.",
+            "fixed": "I was responsible for our biggest spring achievement.",
+            "focus": "responsible (-ible) · achievement (ie)",
+            "lensId": "p3-spelling-responsible"
+          },
+          {
+            "id": "w11d4-wu-2",
+            "broken": "My carrer in marketplace worc began five years ago.",
+            "fixed": "My career in marketplace work began five years ago.",
+            "focus": "career (one r, double e) · work (-rk)",
+            "lensId": "p3-r-career"
+          },
+          {
+            "id": "w11d4-wu-3",
+            "broken": "Her top achivement cut fulfillment errors in half.",
+            "fixed": "Her top achievement cut fulfillment errors in half.",
+            "focus": "achieve + ment (keep i before e)",
+            "lensId": "p3-spelling-achievement"
+          },
+          {
+            "id": "w11d4-wu-4",
+            "broken": "She has six years of experiences leading seller support.",
+            "fixed": "She has six years of experience leading seller support.",
+            "focus": "uncountable experience",
+            "lensId": "p3-experience-uncountable"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Finding Your Calm Voice Under Studio Microphones",
+        "genre": "interview",
+        "text": "Q&A With Marcus Vance, Broadcast Voice Coach (Portland), interviewed by Elena Morales.\n\nElena: Marcus, many international managers write crisp cover notes yet feel their voice tighten during video interviews. What changes once the camera light turns green?\n\nMarcus: Two things happen at once: breath gets shallow, and speaking speed jumps twenty percent. When people rush, every consonant blurs together, and interviewers work twice as hard to track the story. The first skill I teach isn't vocabulary—it is pacing. Pause for half a beat before answering a hard question. That brief silence communicates executive poise, never hesitation.\n\nElena: Which single American English sound gives adult professionals the biggest clarity upgrade?\n\nMarcus: Without question, the General American [ɹ] in high-frequency career words: responsible, career, result, research, and work. Many speakers tap or roll the tongue tip against the roof of the mouth. For an American [ɹ], pull the middle of the tongue slightly back and bunch the sides near your upper molars, while rounding your lips just a touch. The tongue tip never taps the ridge. Try holding 'rrr-result' slowly before dropping into a normal sentence.\n\nElena: How should candidates rehearse before a four-question panel?\n\nMarcus: Record yourself answering one STAR prompt while sitting upright with both feet flat. Play it back and listen for three markers: calm opening pace, clean [ɹ] on words like career and record, and a crisp downward pitch at the end of your final result sentence. Falling pitch tells the panel, 'I have finished my point cleanly.' Once candidates hear that steady rhythm, interview nerves drop remarkably fast.",
+        "collocations": [
+          "executive poise",
+          "speaking speed",
+          "high-frequency",
+          "falling pitch",
+          "steady rhythm"
+        ],
+        "pattern": {
+          "label": "General American [ɹ] Target Words & Pacing Cues",
+          "examples": [
+            "responsible, career, result, research, and work",
+            "Pause for half a beat before answering a hard question",
+            "The tongue tip never taps the ridge",
+            "a crisp downward pitch at the end"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w11d4-rq-1",
+            "prompt": "According to Marcus, what happens when candidates feel nervous on camera?",
+            "options": [
+              "They forget their past job titles.",
+              "Their breath gets shallow and speaking speed jumps twenty percent.",
+              "Their microphone volume automatically drops."
+            ],
+            "answerIndex": 1,
+            "explanation": "Marcus explains that nervousness causes shallow breathing and a 20% jump in speaking speed, blurring consonants.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d4-rq-2",
+            "prompt": "How is the General American [ɹ] articulated physically?",
+            "options": [
+              "By tapping the tongue tip firmly against the upper tooth ridge.",
+              "By pulling the tongue back and bunching it near the upper molars so the tip never touches the roof.",
+              "By pressing the upper teeth onto the lower lip."
+            ],
+            "answerIndex": 1,
+            "explanation": "Marcus instructs pulling the middle of the tongue back near the upper molars with slight lip rounding and zero tip tapping.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d4-rq-3",
+            "prompt": "Why does Marcus recommend ending a STAR result sentence with falling pitch?",
+            "options": [
+              "It signals cleanly that you have finished your point with confidence.",
+              "It makes the sentence sound like a polite question.",
+              "It hides grammar slips at the end of a story."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph four notes that falling pitch tells the panel cleanly, 'I have finished my point.'",
+            "skill": "inference"
+          },
+          {
+            "id": "w11d4-rq-4",
+            "prompt": "What does 'executive poise' mean in Marcus's first answer?",
+            "options": [
+              "Loud, rapid talking.",
+              "Calm, composed self-control under pressure.",
+              "Reading answers word-for-word from a script."
+            ],
+            "answerIndex": 1,
+            "explanation": "Executive poise refers to calm, composed presence communicated by taking a deliberate half-beat pause.",
+            "skill": "vocabulary"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Acoustic Mirror: General American [ɹ] & Interview Pacing",
+        "explanation": "General American [ɹ] is smooth and unrolled: bunch the tongue slightly backward without letting the tip touch the roof of your mouth, and add gentle lip rounding. Contrast [ɹ] clearly against /l/ (right/light, rate/late) where the tongue tip DOES touch behind the upper teeth.",
+        "tool": "mouth_mirror",
+        "contrast": "r",
+        "words": [
+          {
+            "word": "responsible",
+            "ipa": "/rɪˈspɑːnsəbəl/",
+            "syllables": [
+              "re",
+              "spon",
+              "si",
+              "ble"
+            ],
+            "stress": "· ● · ·"
+          },
+          {
+            "word": "career",
+            "ipa": "/kəˈrɪr/",
+            "syllables": [
+              "ca",
+              "reer"
+            ],
+            "stress": "· ●"
+          },
+          {
+            "word": "result",
+            "ipa": "/rɪˈzʌlt/",
+            "syllables": [
+              "re",
+              "sult"
+            ],
+            "stress": "· ●"
+          },
+          {
+            "word": "work",
+            "ipa": "/wɜːrk/",
+            "syllables": [
+              "work"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "research",
+            "ipa": "/ˈriːsɜːrtʃ/",
+            "syllables": [
+              "re",
+              "search"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "achievement",
+            "ipa": "/əˈtʃiːvmənt/",
+            "syllables": [
+              "a",
+              "chieve",
+              "ment"
+            ],
+            "stress": "· ● ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w11d4-lab-1",
+            "prompt": "Where should the tongue tip be during a General American [ɹ] in 'career'?",
+            "options": [
+              "Pulled slightly back, never touching the roof of the mouth.",
+              "Tapping rapidly against the ridge behind the top teeth.",
+              "Resting flat between the front teeth."
+            ],
+            "answer": "Pulled slightly back, never touching the roof of the mouth.",
+            "explanation": "Unlike a rolled or tapped r, American [ɹ] stays suspended without touching the alveolar ridge."
+          },
+          {
+            "id": "w11d4-lab-2",
+            "prompt": "Where does main word stress fall in 'responsible'?",
+            "options": [
+              "re-SPON-si-ble (· ● · ·)",
+              "RE-spon-si-ble (● · · ·)",
+              "re-spon-si-BLE (· · · ●)"
+            ],
+            "answer": "re-SPON-si-ble (· ● · ·)",
+            "explanation": "Stress the second syllable: re-SPON-si-ble."
+          },
+          {
+            "id": "w11d4-lab-3",
+            "prompt": "Where does main stress fall in 'career'?",
+            "options": [
+              "ca-REER (· ●)",
+              "CA-reer (● ·)",
+              "Both syllables equally"
+            ],
+            "answer": "ca-REER (· ●)",
+            "explanation": "Stress the second beat with a reduced schwa first syllable: /kəˈrɪr/."
+          },
+          {
+            "id": "w11d4-lab-4",
+            "prompt": "Which pair correctly fixes two common resume spelling errors?",
+            "options": [
+              "responsible · achievement",
+              "responsable · achivement",
+              "responsibel · acheivement"
+            ],
+            "answer": "responsible · achievement",
+            "explanation": "Remember -ible in responsible and -ie- in achievement."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "American [ɹ] vs /l/ Clarity Duel",
+          "items": [
+            {
+              "id": "w11d4-mp-01",
+              "contrast": "r",
+              "target": "rate",
+              "foil": "late",
+              "targetIpa": "/reɪt/",
+              "foilIpa": "/leɪt/",
+              "sentence": "Our return rate dropped below three percent last quarter."
+            },
+            {
+              "id": "w11d4-mp-02",
+              "contrast": "r",
+              "target": "right",
+              "foil": "light",
+              "targetIpa": "/raɪt/",
+              "foilIpa": "/laɪt/",
+              "sentence": "Choosing the right carrier saved twelve thousand dollars."
+            },
+            {
+              "id": "w11d4-mp-03",
+              "contrast": "r",
+              "target": "road",
+              "foil": "load",
+              "targetIpa": "/roʊd/",
+              "foilIpa": "/loʊd/",
+              "sentence": "Coastal road closures delayed two regional vans."
+            },
+            {
+              "id": "w11d4-mp-04",
+              "contrast": "r",
+              "target": "rise",
+              "foil": "lies",
+              "targetIpa": "/raɪz/",
+              "foilIpa": "/laɪz/",
+              "sentence": "We saw a steady rise in repeat holiday orders."
+            },
+            {
+              "id": "w11d4-mp-05",
+              "contrast": "r",
+              "target": "read",
+              "foil": "lead",
+              "targetIpa": "/riːd/",
+              "foilIpa": "/liːd/",
+              "sentence": "I always read a company's annual report before interviewing."
+            },
+            {
+              "id": "w11d4-mp-06",
+              "contrast": "r",
+              "target": "reach",
+              "foil": "leech",
+              "targetIpa": "/riːtʃ/",
+              "foilIpa": "/liːtʃ/",
+              "sentence": "Our onboarding program helps small makers reach new buyers."
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Resume & Interview X-Ray",
+          "items": [
+            {
+              "id": "w11d4-sx-01",
+              "word": "responsible",
+              "ipa": "/rɪˈspɑːnsəbəl/",
+              "syllables": [
+                "re",
+                "spon",
+                "si",
+                "ble"
+              ],
+              "trickyLetters": "-ible (not -able)",
+              "commonError": "responsable",
+              "context": "In my current role, I am ___ for vendor quality audits."
+            },
+            {
+              "id": "w11d4-sx-02",
+              "word": "achievement",
+              "ipa": "/əˈtʃiːvmənt/",
+              "syllables": [
+                "a",
+                "chieve",
+                "ment"
+              ],
+              "trickyLetters": "ie (/iː/), silent e",
+              "commonError": "achivement",
+              "context": "My proudest ___ was cutting seller setup from ten days to four."
+            },
+            {
+              "id": "w11d4-sx-03",
+              "word": "career",
+              "ipa": "/kəˈrɪr/",
+              "syllables": [
+                "ca",
+                "reer"
+              ],
+              "trickyLetters": "single r, double e",
+              "commonError": "carrer",
+              "context": "My ___ in e-commerce operations started six years ago."
+            },
+            {
+              "id": "w11d4-sx-04",
+              "word": "experience",
+              "ipa": "/ɪkˈspɪriəns/",
+              "syllables": [
+                "ex",
+                "pe",
+                "ri",
+                "ence"
+              ],
+              "trickyLetters": "-erience (-ence)",
+              "commonError": "expirience",
+              "context": "She brings deep ___ in cross-border fulfillment."
+            },
+            {
+              "id": "w11d4-sx-05",
+              "word": "interview",
+              "ipa": "/ˈɪntərvjuː/",
+              "syllables": [
+                "in",
+                "ter",
+                "view"
+              ],
+              "trickyLetters": "-view (/vjuː/)",
+              "commonError": "intervew",
+              "context": "Thank you for a thoughtful panel ___ yesterday morning."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence professional summary paragraph for a resume or LinkedIn profile highlighting your career path, responsibilities, and one quantified achievement.",
+          "minSentences": 5,
+          "checklist": [
+            "Accurate spelling of career, responsible, experience, and achievement",
+            "responsible for + verb-ing",
+            "At least one quantified result with a percentage or timeframe"
+          ],
+          "model": "I am a marketplace operations lead with six years of experience growing artisan and home-goods categories. Throughout my career, I have been responsible for onboarding hundreds of regional vendors and improving catalog standards. My proudest achievement was redesigning fragile-goods packaging guidelines, which cut breakage claims by thirty-five percent in two quarters. I thrive in cross-functional teams where clear research and steady communication turn bottlenecks into repeatable systems. I am currently exploring senior operations roles focused on sustainable European growth."
+        },
+        "speaking": {
+          "prompt": "Record a 60-second self-pitch answering 'Walk me through your career so far', focusing on calm interview pacing, smooth American [ɹ] in career/responsible/result/work, and a clean downward pitch at the end.",
+          "intent": "interview",
+          "seconds": 60,
+          "prep": {
+            "point": "Over the past six years, my career has centered on building reliable marketplace operations.",
+            "reason": "I love turning messy vendor workflows into calm, measurable systems.",
+            "example": "In my current role, I am responsible for seller onboarding; as a result of our new checklist, setup time dropped by half.",
+            "pointAgain": "Now I am ready to bring that work ethic to a larger regional team."
+          },
+          "ideaSpark": [
+            "Career Arc",
+            "Key Result",
+            "Next Chapter"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-r-career",
+          "p3-spelling-responsible",
+          "p3-spelling-achievement",
+          "p3-experience-uncountable"
+        ],
+        "note": "Practice holding a smooth, unrolled [ɹ] in 'career', 'responsible', 'result', and 'work' before recording your mock interview."
+      }
+    },
+    {
+      "day": 79,
+      "week": 11,
+      "dayOfWeek": 5,
+      "phase": 3,
+      "kind": "core",
+      "title": "Cover Notes & High-Impact Follow-Up Emails",
+      "summary": "Write concise, research-backed cover notes and crisp 24-hour follow-up emails that reinforce your STAR results and keep perspective pronouns spotless.",
+      "objectives": [
+        "Draft a concise cover note linking one quantified achievement directly to the target company",
+        "Write a warm 24-hour thank-you email referencing one exact point from the panel",
+        "Close job correspondence smoothly with look forward to + -ing and zero Q8 fossils"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p3-star-result-numbers",
+        "p3-your-company-perspective",
+        "p3-apply-for",
+        "p3-spelling-achievement",
+        "p3-look-forward-to-ing"
+      ],
+      "warmup": {
+        "title": "Cover Note & Follow-Up Warm-up",
+        "items": [
+          {
+            "id": "w11d5-wu-1",
+            "broken": "I am applying on the regional operations role at our company.",
+            "fixed": "I am applying for the regional operations role at your company.",
+            "focus": "apply for + role · your company",
+            "lensId": "p3-apply-for"
+          },
+          {
+            "id": "w11d5-wu-2",
+            "broken": "My main achivement was good results for the catalog.",
+            "fixed": "My main achievement was cutting catalog rejection rates by forty percent.",
+            "focus": "achievement (ie) · concrete number",
+            "lensId": "p3-star-result-numbers"
+          },
+          {
+            "id": "w11d5-wu-3",
+            "broken": "Thank you for telling me about our botanical packaging goals.",
+            "fixed": "Thank you for telling me about your botanical packaging goals.",
+            "focus": "interviewer's goals = your goals",
+            "lensId": "p3-your-company-perspective"
+          },
+          {
+            "id": "w11d5-wu-4",
+            "broken": "I look forward to hear about the next steps.",
+            "fixed": "I look forward to hearing about the next steps.",
+            "focus": "look forward to + verb-ing",
+            "lensId": "p3-look-forward-to-ing"
+          }
+        ]
+      },
+      "reading": {
+        "title": "The Cover Note That Opened a Door in Singapore",
+        "genre": "blog",
+        "text": "When Mei-Ling Tan opened applications for a regional marketplace operations lead at her botanical skincare platform in Singapore, three hundred résumés arrived within forty-eight hours. Nearly eighty percent came with generic templates claiming, 'I am a passionate team player seeking a dynamic opportunity.' Mei-Ling skimmed past most of them in seconds. Then a twelve-line cover note from Rohan Kapoor stopped her mid-scroll.\n\nInstead of repeating his entire job history, Rohan structured his note around three disciplined moves. In his opening sentence, he named the exact role he was applying for and referenced an actual challenge Mei-Ling had discussed on a trade podcast: managing heat-sensitive serum shipments across humid Southeast Asian routes. Next, he shared one compact STAR achievement: in his previous team, he had introduced insulated plant-fiber liners, cutting summer spoilage claims from seven percent to under one percent within ninety days. Finally, he closed by offering two concrete ideas for her upcoming Kuala Lumpur depot.\n\nWhat sealed the offer happened twenty-four hours after the final interview. Most finalists sent a polite two-line 'Thanks for your time.' Rohan sent a thoughtful follow-up email referencing the customs software hurdle the finance director had mentioned during the panel. He briefly summarized how he had solved a similar API sync delay two years earlier, reiterated his enthusiasm for joining their regional expansion, and closed with 'I look forward to hearing from your team next week.'\n\nMei-Ling hired Rohan on Monday morning. As she later wrote on her hiring blog, crisp written follow-through does not just prove politeness—it gives busy leaders a live preview of how clearly you will communicate with sellers and executives every day on the job.",
+        "collocations": [
+          "generic templates",
+          "disciplined moves",
+          "heat-sensitive",
+          "follow-up email",
+          "live preview"
+        ],
+        "pattern": {
+          "label": "Cover Note & Follow-Up Craft",
+          "examples": [
+            "named the exact role he was applying for",
+            "he had introduced insulated plant-fiber liners, cutting summer spoilage claims from seven percent to under one percent",
+            "referencing the customs software hurdle the finance director had mentioned",
+            "I look forward to hearing from your team next week"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w11d5-rq-1",
+            "prompt": "Why did Rohan Kapoor's twelve-line cover note stand out among three hundred applications?",
+            "options": [
+              "It used colorful graphics and four pages of history.",
+              "It addressed a real challenge from Mei-Ling's podcast and paired it with one quantified STAR achievement.",
+              "It promised to work without a salary for ninety days."
+            ],
+            "answerIndex": 1,
+            "explanation": "Rohan cited a real heat-sensitive shipping challenge from Mei-Ling's podcast and shared one crisp quantified result.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d5-rq-2",
+            "prompt": "What made Rohan's 24-hour follow-up email more effective than a standard 'Thanks for your time'?",
+            "options": [
+              "He referenced a specific customs software hurdle raised during the panel and noted how he had solved a similar issue.",
+              "He attached five extra recommendation letters.",
+              "He asked for an immediate decision that afternoon."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph three explains he referenced the exact customs software hurdle mentioned by the finance director and connected it to his past fix.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w11d5-rq-3",
+            "prompt": "According to Mei-Ling, what does a clear follow-up email demonstrate beyond politeness?",
+            "options": [
+              "That the candidate knows graphic design.",
+              "A live preview of how clearly the candidate will communicate on the job.",
+              "That the candidate has no other job interviews."
+            ],
+            "answerIndex": 1,
+            "explanation": "The final paragraph states crisp written follow-through gives leaders a live preview of daily workplace communication.",
+            "skill": "inference"
+          },
+          {
+            "id": "w11d5-rq-4",
+            "prompt": "Which tense did the blog use in 'the customs software hurdle the finance director had mentioned'?",
+            "options": [
+              "Past Perfect (had + V3)",
+              "Present Continuous",
+              "Future Simple"
+            ],
+            "answerIndex": 0,
+            "explanation": "'Had mentioned' places the panel discussion cleanly before the moment Rohan wrote his email.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Cover Note & Follow-Up Precision Check",
+        "explanation": "Keep cover notes and thank-you emails short, specific, and fossil-free: (1) apply for the role / apply to your company, (2) cite one concrete achievement with numbers, (3) refer back accurately to what the interviewer mentioned (Past Perfect / Reported Speech), and (4) close with look forward to + -ing.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w11d5-lab-1",
+            "prompt": "Which cover-note opening is sharpest?",
+            "options": [
+              "I am applying for the Category Lead role because your recent focus on sustainable cold-chain shipping matches my five years of experience.",
+              "I am a dynamic team player applying on any job at our company.",
+              "Hello, please read my CV because i want work here."
+            ],
+            "answer": "I am applying for the Category Lead role because your recent focus on sustainable cold-chain shipping matches my five years of experience.",
+            "explanation": "Names the exact role, cites specific company context, and keeps perspective/spelling spotless."
+          },
+          {
+            "id": "w11d5-lab-2",
+            "prompt": "Thank you for sharing the warehouse bottleneck you ___ during our conversation.",
+            "options": [
+              "had mentioned",
+              "were mention",
+              "have mention",
+              "mentioning"
+            ],
+            "answer": "had mentioned",
+            "explanation": "Referring back to an earlier point in the interview works cleanly with mentioned / had mentioned."
+          },
+          {
+            "id": "w11d5-lab-3",
+            "prompt": "In my current role, I am responsible for ___ regional carrier contracts.",
+            "options": [
+              "managing",
+              "manage",
+              "to manage",
+              "managed"
+            ],
+            "answer": "managing",
+            "explanation": "Responsible for + verb-ing."
+          },
+          {
+            "id": "w11d5-lab-4",
+            "prompt": "Which closing sentence is 100% grammatical?",
+            "options": [
+              "I look forward to hearing from your team next week.",
+              "I look forward to hear from our team next week.",
+              "I looking forward to hearing from your team next week."
+            ],
+            "answer": "I look forward to hearing from your team next week.",
+            "explanation": "Look forward to + verb-ing + accurate 'your team'."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Executive Job Interview: Closing & Follow-Up",
+          "items": [
+            {
+              "id": "w11d5-mb-01",
+              "episode": "executive_job_interview",
+              "speaker": "Mei-Ling Tan, VP of Operations (Singapore)",
+              "line": "We have two minutes left. Why do you feel ready to lead our Kuala Lumpur hub rollout?",
+              "choices": [
+                {
+                  "text": "In my current team, I led two similar hub launches where spoilage had been above seven percent; we cut it below one percent in ninety days, and I am ready to apply that playbook to your Kuala Lumpur rollout.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Compact STAR proof with Past Perfect setup, concrete numbers, and accurate 'your' framing.",
+                  "best": true
+                },
+                {
+                  "text": "Because I am very hardworking and want to grow in our company.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Generic praise and 'our company' slip instead of concrete proof."
+                },
+                {
+                  "text": "I have many experiences opening shops everywhere.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Uncountable 'experience' and sounds unconvincing without specifics."
+                }
+              ]
+            },
+            {
+              "id": "w11d5-mb-02",
+              "episode": "executive_job_interview",
+              "speaker": "Mei-Ling Tan, VP of Operations",
+              "line": "How do you handle expectations if an executive asks for a timeline you know is unrealistic?",
+              "choices": [
+                {
+                  "text": "I immediately say yes so they stay happy, and then explain later if it is late.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Over-promising breaks executive trust."
+                },
+                {
+                  "text": "I present the bottleneck clearly with data, explain what we can deliver safely by the requested date, and offer a phased option so there are no surprises.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Calm, structured, solution-oriented diplomacy.",
+                  "best": true
+                },
+                {
+                  "text": "I tell them their schedule is impossible and walk away.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Too blunt; pair honesty with practical alternatives."
+                }
+              ]
+            },
+            {
+              "id": "w11d5-mb-03",
+              "episode": "executive_job_interview",
+              "speaker": "Mei-Ling Tan, VP of Operations",
+              "line": "Our recruiter will share feedback by Thursday. Is there anything else you want us to keep in mind?",
+              "choices": [
+                {
+                  "text": "Nothing else, bye.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Abrupt close; reaffirm enthusiasm and mention your follow-up."
+                },
+                {
+                  "text": "Thank you again for a thoughtful conversation about your regional cold-chain goals. I will send a short note tomorrow summarizing the insulated-liner case we discussed, and I look forward to hearing from your team.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Warm, organized close using 'your' framing and 'look forward to hearing'.",
+                  "best": true
+                },
+                {
+                  "text": "I look forward to hear good news from our team soon.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Fix both: 'look forward to hearing' and 'your team'."
+                }
+              ]
+            },
+            {
+              "id": "w11d5-mb-04",
+              "episode": "executive_job_interview",
+              "speaker": "Rohan's Peer Coach (Reviewing Your Draft Follow-Up Email)",
+              "line": "Check your closing line before hitting Send. Which version belongs in your 24-hour follow-up?",
+              "choices": [
+                {
+                  "text": "Thank you for taking time yesterday to discuss your customs API transition. As promised, I attached a two-bullet outline of the sync audit my team ran last winter, and I look forward to hearing about the next steps.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Specific callback, concise added value, spotless grammar.",
+                  "best": true
+                },
+                {
+                  "text": "Dear Sir, thanks for the intervew, I am responsable and want worc at our company.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Four fossils: interview, responsible, work, and your company."
+                },
+                {
+                  "text": "Please tell me today if I got the job or not.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Pushy tone undermines an otherwise strong interview."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Final Round Question Radar",
+          "items": [
+            {
+              "id": "w11d5-pr-01",
+              "question": "Why are you applying for this role at our company right now?",
+              "intent": "interview",
+              "signal": "at our company",
+              "replyChunks": [
+                "I applied to your company",
+                "because your quality standards",
+                "match my five years of experience",
+                "in marketplace seller operations."
+              ],
+              "distractorChunks": [
+                "I want to work at our company",
+                "Yesterday I watched TV"
+              ]
+            },
+            {
+              "id": "w11d5-pr-02",
+              "question": "What did the operations lead say about the Q3 launch timeline?",
+              "intent": "interview",
+              "signal": "What did the operations lead say",
+              "replyChunks": [
+                "She told me that the team",
+                "was onboarding twenty new vendors",
+                "and said that packaging tests",
+                "would finish by June."
+              ],
+              "distractorChunks": [
+                "She said me that she is busy",
+                "I will buy a jacket tomorrow"
+              ]
+            },
+            {
+              "id": "w11d5-pr-03",
+              "question": "Can you summarize your biggest career achievement in thirty seconds?",
+              "intent": "interview",
+              "signal": "biggest career achievement",
+              "replyChunks": [
+                "Before I joined, spoilage had hit",
+                "seven percent on summer routes.",
+                "I rolled out plant-fiber liners,",
+                "cutting claims under one percent in ninety days."
+              ],
+              "distractorChunks": [
+                "My biggest achivement was nice",
+                "If I lived in Lisbon, I would surf"
+              ]
+            },
+            {
+              "id": "w11d5-pr-04",
+              "question": "What questions do you have for our hiring panel today?",
+              "intent": "interview",
+              "signal": "questions do you have",
+              "replyChunks": [
+                "Could you share which KPI",
+                "matters most in the first ninety days",
+                "and how your regional hubs",
+                "coordinate weekly seller feedback?"
+              ],
+              "distractorChunks": [
+                "I have no questions at all",
+                "Where was I working last year?"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write BOTH a crisp 4-sentence cover note AND a 3-sentence post-interview follow-up email (7 sentences total) for a Senior Marketplace Operations Lead role.",
+          "minSentences": 7,
+          "checklist": [
+            "Apply for the role + apply to your company accurately",
+            "One quantified STAR achievement with Past Perfect or Past Simple",
+            "Follow-up references one concrete topic discussed in the panel",
+            "Closes with look forward to + -ing and zero spelling fossils"
+          ],
+          "model": "Cover Note: I am applying for the Senior Marketplace Operations Lead role at your company because I closely follow your expansion across sustainable homeware. I bring six years of experience managing artisan vendor onboarding and cold-chain quality standards. In my current team, return rates had climbed to nine percent before I led a molded-packaging pilot that reduced breakage below two percent within one quarter. I would welcome the chance to bring that same operational focus to your regional hubs.\n\nFollow-Up Email: Thank you again for taking time yesterday to discuss your upcoming Baltic launch and customs workflow. Hearing how your warehouse team coordinates weekly audits confirmed how closely your standards match my work style. I look forward to hearing from your team regarding the next steps."
+        },
+        "speaking": {
+          "prompt": "Deliver a 90-second 2-question mini mock interview aloud: first answer 'Why our company?' (35s), then share your proudest career achievement using STAR with a concrete number (55s).",
+          "intent": "interview",
+          "seconds": 90,
+          "prep": {
+            "point": "I want to join your company because your seller quality rules reflect how I build operations.",
+            "reason": "I have six years of experience solving real fulfillment bottlenecks.",
+            "example": "In my team, summer spoilage had hit seven percent; after introducing plant-fiber liners, claims dropped below one percent in ninety days.",
+            "pointAgain": "I am eager to deliver those same measurable results for your regional growth."
+          },
+          "ideaSpark": [
+            "Why Your Company",
+            "STAR Achievement",
+            "Strong Close"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-star-result-numbers",
+          "p3-your-company-perspective",
+          "p3-apply-for",
+          "p3-spelling-achievement"
+        ],
+        "note": "Check your cover note and follow-up email for 'responsible', 'achievement', 'your company', and 'look forward to + -ing'."
+      }
+    },
+    {
+      "day": 80,
+      "week": 11,
+      "dayOfWeek": 6,
+      "phase": 3,
+      "kind": "arena",
+      "title": "Week 11 Arena: Full Mock Interview Panel",
+      "summary": "Face a 6-scene executive mock interview, sweep Q8 & STAR fossils, and nail career spelling X-Rays before preparing your full 4-question interview portfolio.",
+      "objectives": [
+        "Navigate a 6-scene executive interview panel with maximum clarity and politeness",
+        "Eliminate all Past Perfect, reported speech, and perspective pronoun fossils",
+        "Rehearse a complete 4-question mock interview aloud with calm General American [ɹ] pacing"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p3-your-company-perspective",
+        "p3-past-perfect-earlier",
+        "p3-past-perfect-by-the-time",
+        "p3-reported-say-tell",
+        "p3-reported-question-order",
+        "p3-star-result-numbers",
+        "p3-r-career"
+      ],
+      "warmup": {
+        "title": "Arena Interview Warm-up",
+        "items": [
+          {
+            "id": "w11d6-wu-1",
+            "broken": "Because i want to worc at our company, I studied your catalog.",
+            "fixed": "Because I want to work at your company, I studied your catalog.",
+            "focus": "I · work · your company",
+            "lensId": "p3-your-company-perspective"
+          },
+          {
+            "id": "w11d6-wu-2",
+            "broken": "By the time the sale started, we already restocked every size.",
+            "fixed": "By the time the sale started, we had already restocked every size.",
+            "focus": "by the time + Past Simple → had + V3",
+            "lensId": "p3-past-perfect-by-the-time"
+          },
+          {
+            "id": "w11d6-wu-3",
+            "broken": "The panel asked where was I planning to relocate.",
+            "fixed": "The panel asked where I was planning to relocate.",
+            "focus": "reported question statement word order",
+            "lensId": "p3-reported-question-order"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Arena Round: 6-Scene Executive Interview Panel",
+          "items": [
+            {
+              "id": "w11d6-mb-01",
+              "episode": "executive_job_interview",
+              "speaker": "Claire Bennett, Chief Operating Officer",
+              "line": "Good morning! Before we dive into scenarios, why does our company stand out to you?",
+              "choices": [
+                {
+                  "text": "Good morning, Claire. Your company stands out because you invest directly in seller education rather than just running flash discounts, and that matches my five years of experience coaching independent brands.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clean 'Your company', specific value alignment, and uncountable 'experience'.",
+                  "best": true
+                },
+                {
+                  "text": "Becouse our company is big and I want to worc here.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Q8 perspective slip ('our company') plus generic answer."
+                },
+                {
+                  "text": "I applied for your company because I saw an ad yesterday.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Say 'applied to your company' and show deeper research."
+                }
+              ]
+            },
+            {
+              "id": "w11d6-mb-02",
+              "episode": "executive_job_interview",
+              "speaker": "Claire Bennett, Chief Operating Officer",
+              "line": "Tell me about a time you inherited a messy operational process and turned it around.",
+              "choices": [
+                {
+                  "text": "When I joined my current team, catalog onboarding had stretched to twelve days because approvals had no single checklist. I built a four-stage SOP and trained six coordinators; within two months, onboarding dropped to four days.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Textbook STAR story with Past Perfect setup and sharp quantified Result.",
+                  "best": true
+                },
+                {
+                  "text": "Everything was bad before, so I fixed it and everyone was happy.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Missing specific actions, timeline, and numbers."
+                },
+                {
+                  "text": "In your team onboarding had went slow until I helped.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Two slips: 'my team' (not your team) and 'had gone' (not had went)."
+                }
+              ]
+            },
+            {
+              "id": "w11d6-mb-03",
+              "episode": "executive_job_interview",
+              "speaker": "David Kim, Head of Seller Partnerships",
+              "line": "Suppose a VIP ceramic seller threatens to leave after two damaged shipments. How would you respond?",
+              "choices": [
+                {
+                  "text": "First, I would acknowledge their frustration directly and audit the exact packing slips. Then I would offer drop-tested pulp liners for their next fifty orders and follow up after thirty days with breakage numbers.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Empathetic, concrete, and structured step-by-step.",
+                  "best": true
+                },
+                {
+                  "text": "I would tell them that damage is always happened with ceramics.",
+                  "clarity": -2,
+                  "politeness": -2,
+                  "feedback": "Dismissive tone plus impossible passive 'is happened'."
+                },
+                {
+                  "text": "I would give them a voucher and close the ticket quickly.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Treats the symptom without solving the root packaging failure."
+                }
+              ]
+            },
+            {
+              "id": "w11d6-mb-04",
+              "episode": "executive_job_interview",
+              "speaker": "David Kim, Head of Seller Partnerships",
+              "line": "Our recruiter mentioned you completed the take-home KPI case. What was your main takeaway from it?",
+              "choices": [
+                {
+                  "text": "She said me the case was short, so I only read page one.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Grammar slip ('said me') and shows poor preparation."
+                },
+                {
+                  "text": "Although express shipping looked faster on paper, the data showed regional rail lockers cut late deliveries by twenty-two percent at lower unit cost; therefore, I recommended expanding rail hubs first.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Executive synthesis blending concession, data, and clear recommendation.",
+                  "best": true
+                },
+                {
+                  "text": "Although rail was good, but air freight is faster sometimes.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Double contrast ('although... but') and no clear conclusion."
+                }
+              ]
+            },
+            {
+              "id": "w11d6-mb-05",
+              "episode": "executive_job_interview",
+              "speaker": "Elena Rossi, VP of People",
+              "line": "Earlier you spoke with our warehouse director. Did he share anything about how our shifts coordinate?",
+              "choices": [
+                {
+                  "text": "Yes, he told me that your morning and evening leads held a ten-minute handover standup and asked whether I had managed multi-shift teams before.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clean reported speech ('told me', 'held', 'asked whether I had managed').",
+                  "best": true
+                },
+                {
+                  "text": "Yes, he said me that shifts meet and asked did I manage night crews.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Fix 'told me' and 'asked if/whether I had managed'."
+                },
+                {
+                  "text": "He talked a lot about trucks, I think.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Vague recall suggests low engagement."
+                }
+              ]
+            },
+            {
+              "id": "w11d6-mb-06",
+              "episode": "executive_job_interview",
+              "speaker": "Elena Rossi, VP of People",
+              "line": "Thanks so much for your time today. How would you like to wrap up?",
+              "choices": [
+                {
+                  "text": "Thank you all for such an engaging discussion. Learning about your regional expansion reinforced why I want to bring my vendor operations experience to your team, and I look forward to hearing about next steps.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Poised, warm, accurate perspective, and 'look forward to hearing'.",
+                  "best": true
+                },
+                {
+                  "text": "Thanks, I look forward to hear from our team tomorrow.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Fix 'hearing' and 'your team'."
+                },
+                {
+                  "text": "Okay, call me when you decide.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Too abrupt for an executive closing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Arena Round: Interview & STAR Fossil Sweep",
+          "items": [
+            {
+              "id": "w11d6-fh-01",
+              "sentence": "Before I arrived in Oslo, the former lead had took a new position.",
+              "fossil": "had took",
+              "fix": "had taken",
+              "options": [
+                "had taken",
+                "has took",
+                "had taked"
+              ],
+              "explanation": "After had, use the past participle taken (take-took-taken).",
+              "lensId": "p3-past-perfect-form"
+            },
+            {
+              "id": "w11d6-fh-02",
+              "sentence": "The recruiter asked did I know how to audit supplier KPIs.",
+              "fossil": "asked did I know",
+              "fix": "asked if I knew",
+              "options": [
+                "asked if I knew",
+                "asked whether did I know",
+                "asked I knew"
+              ],
+              "explanation": "Yes/no reported questions use if/whether + backshifted verb.",
+              "lensId": "p3-reported-if"
+            },
+            {
+              "id": "w11d6-fh-03",
+              "sentence": "I am responsable for coordinating twelve seasonal seller launches.",
+              "fossil": "responsable",
+              "fix": "responsible",
+              "options": [
+                "responsible",
+                "responsibel",
+                "responcible"
+              ],
+              "explanation": "Responsible ends in -ible.",
+              "lensId": "p3-spelling-responsible"
+            },
+            {
+              "id": "w11d6-fh-04",
+              "sentence": "My proudest achivement was halving parcel claims across winter routes.",
+              "fossil": "achivement",
+              "fix": "achievement",
+              "options": [
+                "achievement",
+                "acheivement",
+                "achievment"
+              ],
+              "explanation": "Achieve + ment keeps both i and e (ie) plus silent e.",
+              "lensId": "p3-spelling-achievement"
+            },
+            {
+              "id": "w11d6-fh-05",
+              "sentence": "When the auditor came in, we already closed all forty open claims.",
+              "fossil": "already closed",
+              "fix": "had already closed",
+              "options": [
+                "had already closed",
+                "have already closed",
+                "were already close"
+              ],
+              "explanation": "Action completed before another past moment needs Past Perfect.",
+              "lensId": "p3-past-perfect-earlier"
+            },
+            {
+              "id": "w11d6-fh-06",
+              "sentence": "She said me that the Singapore role included quarterly travel.",
+              "fossil": "said me",
+              "fix": "told me",
+              "options": [
+                "told me",
+                "said to",
+                "told to me"
+              ],
+              "explanation": "Use tell + person (told me).",
+              "lensId": "p3-reported-say-tell"
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Arena Round: Career Vocabulary X-Ray",
+          "items": [
+            {
+              "id": "w11d6-sx-01",
+              "word": "colleague",
+              "ipa": "/ˈkɑːliːɡ/",
+              "syllables": [
+                "col",
+                "league"
+              ],
+              "trickyLetters": "double l, -eague",
+              "commonError": "collegue",
+              "context": "A former ___ referred me to your operations team."
+            },
+            {
+              "id": "w11d6-sx-02",
+              "word": "leadership",
+              "ipa": "/ˈliːdərʃɪp/",
+              "syllables": [
+                "lead",
+                "er",
+                "ship"
+              ],
+              "trickyLetters": "ea (/iː/), -ship",
+              "commonError": "ledership",
+              "context": "Cross-border launches tested my ___ under tight deadlines."
+            },
+            {
+              "id": "w11d6-sx-03",
+              "word": "negotiate",
+              "ipa": "/nɪˈɡoʊʃieɪt/",
+              "syllables": [
+                "ne",
+                "go",
+                "ti",
+                "ate"
+              ],
+              "trickyLetters": "ti (/ʃ/)",
+              "commonError": "negociate",
+              "context": "I routinely ___ annual freight rates with regional carriers."
+            },
+            {
+              "id": "w11d6-sx-04",
+              "word": "opportunity",
+              "ipa": "/ˌɑːpərˈtuːnəti/",
+              "syllables": [
+                "op",
+                "por",
+                "tu",
+                "ni",
+                "ty"
+              ],
+              "trickyLetters": "double p, -or-",
+              "commonError": "oportunity",
+              "context": "Thank you for the ___ to meet your Nordic leads."
+            },
+            {
+              "id": "w11d6-sx-05",
+              "word": "reference",
+              "ipa": "/ˈrefrəns/",
+              "syllables": [
+                "ref",
+                "er",
+                "ence"
+              ],
+              "trickyLetters": "single r, -ence",
+              "commonError": "refference",
+              "context": "I can provide a ___ from my previous operations director."
+            },
+            {
+              "id": "w11d6-sx-06",
+              "word": "measurable",
+              "ipa": "/ˈmeʒərəbəl/",
+              "syllables": [
+                "meas",
+                "ur",
+                "a",
+                "ble"
+              ],
+              "trickyLetters": "ea (/e/), s (/ʒ/), -able",
+              "commonError": "mesurable",
+              "context": "Always close a STAR answer with one ___ outcome."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a complete 8-sentence job application package: a 5-sentence targeted cover note plus a 3-sentence post-interview thank-you email for your dream role.",
+          "minSentences": 8,
+          "checklist": [
+            "Accurate your company vs my team framing",
+            "Past Perfect + quantified STAR achievement",
+            "Correct spelling of responsible, achievement, career, experience, opportunity",
+            "Polished closing with look forward to + -ing"
+          ],
+          "model": "Cover Note: I am applying for the Marketplace Operations Manager role at your company after reading about your zero-waste shipping initiative. Throughout my career, I have gained six years of experience helping artisan brands scale across regional hubs. In my current team, seasonal return rates had reached ten percent before I launched a seller photo and packaging clinic. As a result, breakage dropped by half and conversion rose nineteen percent within one quarter. I am excited to bring this measurable discipline to your growing vendor network.\n\nFollow-Up Email: Thank you for the opportunity to speak with your leadership panel yesterday afternoon. Discussing how your hubs coordinate seasonal handoffs made me even more enthusiastic about contributing to your spring rollout. I look forward to hearing from your team regarding the next steps."
+        },
+        "speaking": {
+          "prompt": "Rehearse a 2-minute 4-Question Mock Interview aloud: (1) Why our company? (2) Tell me about a challenge you solved (STAR), (3) What are you responsible for now? (4) One question for the panel.",
+          "intent": "interview",
+          "seconds": 120,
+          "prep": {
+            "point": "I applied to your company because your focus on verified quality matches my six years of operations experience.",
+            "reason": "In my current role, I am responsible for onboarding sellers and auditing delivery metrics.",
+            "example": "Last year, breakage had climbed to nine percent before I led a molded-tray pilot that cut claims below two percent in one quarter.",
+            "pointAgain": "I would love to know which operational KPI matters most to your team during the first ninety days."
+          },
+          "ideaSpark": [
+            "Why Your Company",
+            "STAR Story",
+            "Panel Question"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-your-company-perspective",
+          "p3-past-perfect-earlier",
+          "p3-reported-say-tell",
+          "p3-r-career"
+        ],
+        "note": "Replay any interview scene where clarity or politeness scored below +2."
+      },
+      "miniProject": {
+        "title": "4-Question Executive Interview Dossier",
+        "brief": "Prepare a crisp, reusable interview dossier containing your clean Q8 'Why your company?' script, two Past Perfect STAR stories with hard metrics, and a ready-to-adapt cover note and follow-up template.",
+        "steps": [
+          "Draft your 45-second 'Why your company?' script using 'your company' and 'my team' cleanly.",
+          "Outline two STAR stories that open with Past Perfect (had + V3) and finish with exact percentages or days saved.",
+          "Write a 5-sentence cover note and a 3-sentence follow-up email with zero spelling fossils.",
+          "Record all four mock-interview answers in one take (under 2.5 minutes), checking calm pacing and smooth American [ɹ].",
+          "Listen back and mark any rushed phrase to re-record with a deliberate half-beat pause."
+        ]
+      }
+    },
+    {
+      "day": 81,
+      "week": 11,
+      "dayOfWeek": 7,
+      "phase": 3,
+      "kind": "boss",
+      "title": "Week 11 Boss: Final Executive Interview & Checkpoint",
+      "summary": "Pass a high-stakes 6-scene executive interview boss round, sharpen rapid-fire interview instincts, and pass the 10-question Week 11 checkpoint.",
+      "objectives": [
+        "Pass the final 6-scene executive_job_interview boss episode with calm executive poise",
+        "Answer Q8 and STAR prompts accurately without pronoun or tense slips",
+        "Score 75% or higher on the Week 11 checkpoint"
+      ],
+      "estimatedMinutes": 42,
+      "contrastiveLensIds": [
+        "p3-your-company-perspective",
+        "p3-my-team-current",
+        "p3-past-perfect-earlier",
+        "p3-past-perfect-form",
+        "p3-reported-say-tell",
+        "p3-reported-question-order",
+        "p3-reported-if",
+        "p3-star-result-numbers"
+      ],
+      "warmup": {
+        "title": "Final Panel Warm-up",
+        "items": [
+          {
+            "id": "w11d7-wu-1",
+            "broken": "I want to worc at our company because I admire our culture.",
+            "fixed": "I want to work at your company because I admire your culture.",
+            "focus": "work (-rk) · your company · your culture",
+            "lensId": "p3-your-company-perspective"
+          },
+          {
+            "id": "w11d7-wu-2",
+            "broken": "The courier had went bankrupt before our holiday campaign began.",
+            "fixed": "The courier had gone bankrupt before our holiday campaign began.",
+            "focus": "had + V3 (gone)",
+            "lensId": "p3-past-perfect-form"
+          },
+          {
+            "id": "w11d7-wu-3",
+            "broken": "The VP asked whether did I have experience with B2B accounts.",
+            "fixed": "The VP asked whether I had experience with B2B accounts.",
+            "focus": "whether + subject + backshifted verb",
+            "lensId": "p3-reported-if"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Executive Job Interview: Final Board Round",
+          "items": [
+            {
+              "id": "w11d7-mb-01",
+              "episode": "executive_job_interview",
+              "speaker": "Soren Lindberg, CEO (Final Round)",
+              "line": "Welcome to the final round! In one minute, why do you want to join our company at this stage of your career?",
+              "choices": [
+                {
+                  "text": "Thank you, Soren. I applied to your company because your move toward zero-waste fulfillment solves a problem I care deeply about. After six years of experience growing artisan catalogs in my team, I am eager to bring disciplined vendor operations to your regional expansion.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Executive clarity, accurate 'your company' vs 'my team', and crisp career narrative.",
+                  "best": true
+                },
+                {
+                  "text": "Becouse i wannt to worc at our company and grow my carrer.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Repeats the classic Q8 fossil ('our company') without substance."
+                },
+                {
+                  "text": "Your office is near my house and the pay looks good.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Fails to connect your skills to the company's mission."
+                }
+              ]
+            },
+            {
+              "id": "w11d7-mb-02",
+              "episode": "executive_job_interview",
+              "speaker": "Soren Lindberg, CEO",
+              "line": "Give me a real example of a crisis where preparation saved the quarter.",
+              "choices": [
+                {
+                  "text": "Last November, a sudden carrier shutdown hit three routes. Fortunately, by the time the shutdown happened, I had already signed a backup rail partner and had trained our night leads on emergency routing. As a result, ninety-seven percent of orders still arrived on time.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Flawless 'by the time' + Past Perfect + concrete percentage outcome.",
+                  "best": true
+                },
+                {
+                  "text": "A crisis was happened last year, and I fixed it very well.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Impossible passive ('was happened') and zero concrete actions or metrics."
+                },
+                {
+                  "text": "By the time the shutdown hit, we signed a partner and had went fast.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Needs 'had signed' and 'had gone' (not had went)."
+                }
+              ]
+            },
+            {
+              "id": "w11d7-mb-03",
+              "episode": "executive_job_interview",
+              "speaker": "Nadia Benali, VP of Product",
+              "line": "You met our logistics director yesterday. What did she tell you about our Q4 bottlenecks?",
+              "choices": [
+                {
+                  "text": "She told me that returns intake had slowed during peak weekends and said that automated barcode gates were being tested in lane two.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Exact reported speech: told me + Past Perfect, said that + Past Continuous Passive.",
+                  "best": true
+                },
+                {
+                  "text": "She said me that returns are slow right now.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Needs 'told me' and tense backshift ('were slow')."
+                },
+                {
+                  "text": "I did not take notes during yesterday's call.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Shows weak follow-through in a multi-round process."
+                }
+              ]
+            },
+            {
+              "id": "w11d7-mb-04",
+              "episode": "executive_job_interview",
+              "speaker": "Nadia Benali, VP of Product",
+              "line": "And what did she ask you about working alongside engineering?",
+              "choices": [
+                {
+                  "text": "She asked how did I write bug tickets and did I know SQL.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Reported questions keep statement order: 'how I wrote' and 'whether I knew'."
+                },
+                {
+                  "text": "She asked how I prioritized seller dashboard bugs with engineers and whether I had run weekly triage standups before.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Spotless statement word order and 'whether I had run'.",
+                  "best": true
+                },
+                {
+                  "text": "She asked me some computer questions, I answered yes.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Too vague for a product VP."
+                }
+              ]
+            },
+            {
+              "id": "w11d7-mb-05",
+              "episode": "executive_job_interview",
+              "speaker": "Soren Lindberg, CEO",
+              "line": "What would you focus on during your first thirty days if you accepted this role?",
+              "choices": [
+                {
+                  "text": "First, I would shadow your warehouse leads and interview five top merchants to understand real friction points. Then I would map quick wins—like clearer sizing guides—before proposing any larger system changes.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Listens first, uses accurate 'your' framing, and balances quick wins with strategy.",
+                  "best": true
+                },
+                {
+                  "text": "I would immediately replace half of your vendors on week one.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Reckless approach before understanding the business."
+                },
+                {
+                  "text": "I would wait for someone to tell me every small task.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Too passive for a senior operations lead."
+                }
+              ]
+            },
+            {
+              "id": "w11d7-mb-06",
+              "episode": "executive_job_interview",
+              "speaker": "Soren Lindberg, CEO",
+              "line": "That is a very grounded answer. Do you have one closing question for Nadia and me?",
+              "choices": [
+                {
+                  "text": "Yes—looking ahead twelve months, what single achievement would make you feel confident that hiring me was a clear win for your company?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "High-impact executive closing question with accurate 'your company'.",
+                  "best": true
+                },
+                {
+                  "text": "When is lunch usually served in our company?",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Trivial closing question plus 'our company' slip."
+                },
+                {
+                  "text": "No questions at all, thank you.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Missed opportunity to show strategic curiosity."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Boss Gate: Rapid-Fire 4-Question Radar",
+          "items": [
+            {
+              "id": "w11d7-pr-01",
+              "question": "Why should our company hire you for this operations lead role?",
+              "intent": "interview",
+              "signal": "our company hire you",
+              "replyChunks": [
+                "I bring six years of experience",
+                "turning fragile shipping delays",
+                "into reliable SOPs",
+                "that will strengthen your regional hubs."
+              ],
+              "distractorChunks": [
+                "I have many experiences at our company",
+                "Last summer I visited Lisbon"
+              ]
+            },
+            {
+              "id": "w11d7-pr-02",
+              "question": "Tell me about a time you turned around a struggling metric.",
+              "intent": "interview",
+              "signal": "turned around a struggling metric",
+              "replyChunks": [
+                "When I took over, returns had hit",
+                "ten percent.",
+                "I launched photo and fit clinics,",
+                "cutting returns by half in ninety days."
+              ],
+              "distractorChunks": [
+                "Returns are packed in cardboard",
+                "I would choose to live near mountains"
+              ]
+            },
+            {
+              "id": "w11d7-pr-03",
+              "question": "What did the finance partner ask you in round two?",
+              "intent": "interview",
+              "signal": "What did the finance partner ask",
+              "replyChunks": [
+                "He asked how I audited",
+                "carrier invoices each month",
+                "and whether I had renegotiated",
+                "annual freight contracts before."
+              ],
+              "distractorChunks": [
+                "He asked did I audit invoices",
+                "He said me the budget is tight"
+              ]
+            },
+            {
+              "id": "w11d7-pr-04",
+              "question": "How will you follow up after today's final panel?",
+              "intent": "interview",
+              "signal": "follow up after",
+              "replyChunks": [
+                "I will send a brief email tomorrow",
+                "referencing your Baltic launch,",
+                "and I look forward to hearing",
+                "about your team's decision."
+              ],
+              "distractorChunks": [
+                "I look forward to hear soon",
+                "By the time I arrived, I eat lunch"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write your polished Week 11 cover note (4 sentences) + 24-hour post-interview follow-up email (4 sentences) ready for a real senior marketplace application.",
+          "minSentences": 8,
+          "checklist": [
+            "Zero Q8 fossils (because, I, want, work, your company)",
+            "Accurate apply for / apply to and uncountable experience",
+            "Past Perfect + quantified STAR achievement",
+            "Clean reported reference + look forward to + -ing close"
+          ],
+          "model": "Cover Note: I am applying for the Senior Marketplace Operations Lead position at your company because I admire how your platform raises quality standards for independent makers. I bring six years of experience leading vendor onboarding, packaging audits, and carrier performance across regional hubs. In my current team, fragile-goods returns had climbed to nine percent before I introduced drop-tested bio-liners, cutting breakage below two percent within one quarter. I would welcome the chance to apply this same operational discipline to your upcoming European expansion.\n\nFollow-Up Email: Dear Soren and Nadia, thank you for a candid final-round conversation about your Q4 logistics roadmap. Hearing that your morning and evening leads run joint handover standups reinforced how well your culture fits my collaborative style. As promised, I have attached a short two-point outline of the customs triage checklist my team built last winter. I look forward to hearing from your team next week."
+        },
+        "speaking": {
+          "prompt": "Final Week 11 Speaking Showcase: complete a 2-minute 4-Question Mock Interview aloud — (1) Why our company? (2) Past Perfect STAR crisis story, (3) Report what a mentor advised you, (4) Your closing question for the CEO.",
+          "intent": "interview",
+          "seconds": 120,
+          "prep": {
+            "point": "I want to work at your company because your focus on sustainable fulfillment aligns directly with my six years of operations experience.",
+            "reason": "Throughout my career, I have been responsible for turning shipping bottlenecks into measurable results.",
+            "example": "Last winter a carrier had gone offline before peak season, yet because I had already signed a rail backup, ninety-seven percent of orders still arrived on schedule.",
+            "pointAgain": "Looking twelve months ahead, what single achievement would define clear success in this role for your company?"
+          },
+          "ideaSpark": [
+            "Why Your Company",
+            "STAR Result",
+            "CEO Question"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-your-company-perspective",
+          "p3-past-perfect-earlier",
+          "p3-reported-question-order",
+          "p3-r-career",
+          "p3-spelling-responsible"
+        ],
+        "note": "Review every checkpoint question you missed before entering Week 12 Spontaneous Fluency & Final Showcase."
+      },
+      "checkpoint": {
+        "title": "Week 11 Interviews & STAR Storytelling Checkpoint",
+        "passScore": 75,
+        "questions": [
+          {
+            "id": "w11d7-cp-1",
+            "prompt": "An interviewer asks, 'Why do you want to work at our company?' Choose the best opening.",
+            "options": [
+              "Because I want to work at our company to grow fast.",
+              "Because I admire how your company supports independent makers.",
+              "Becouse i want to worc at your company."
+            ],
+            "answerIndex": 1,
+            "explanation": "Switch 'our company' to 'your company' and give a specific reason.",
+            "skill": "pragmatics"
+          },
+          {
+            "id": "w11d7-cp-2",
+            "prompt": "Choose the accurate preposition pair: 'She applied ___ two marketplaces ___ a category lead role.'",
+            "options": [
+              "to / for",
+              "for / to",
+              "at / on",
+              "on / for"
+            ],
+            "answerIndex": 0,
+            "explanation": "Apply to a company; apply for a role.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w11d7-cp-3",
+            "prompt": "Which sentence treats 'experience' correctly?",
+            "options": [
+              "He has many experiences in vendor compliance.",
+              "He has six years of experience in vendor compliance.",
+              "He has several work experiences in logistics."
+            ],
+            "answerIndex": 1,
+            "explanation": "Work experience as skill/background is uncountable.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w11d7-cp-4",
+            "prompt": "By the time the winter storm reached the harbor, the crew ___ ninety-five percent of rare stock.",
+            "options": [
+              "moved",
+              "had moved",
+              "has moved",
+              "were moving"
+            ],
+            "answerIndex": 1,
+            "explanation": "By the time + Past Simple pairs with Past Perfect (had moved).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w11d7-cp-5",
+            "prompt": "Before I joined, our main carrier ___ bankrupt.",
+            "options": [
+              "had went",
+              "had gone",
+              "has gone",
+              "went already"
+            ],
+            "answerIndex": 1,
+            "explanation": "Past Perfect requires the past participle: had gone.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w11d7-cp-6",
+            "prompt": "The hiring manager ___ me that the panel had selected two finalists.",
+            "options": [
+              "said",
+              "told",
+              "spoke",
+              "asked"
+            ],
+            "answerIndex": 1,
+            "explanation": "Use tell + person (told me).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w11d7-cp-7",
+            "prompt": "Report this question accurately: 'Where did you manage cross-border orders?'",
+            "options": [
+              "She asked where did I manage cross-border orders.",
+              "She asked where I had managed cross-border orders.",
+              "She asked where had I managed cross-border orders."
+            ],
+            "answerIndex": 1,
+            "explanation": "Reported questions drop 'did' and keep subject + verb order.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w11d7-cp-8",
+            "prompt": "Report this yes/no question: 'Can you travel quarterly?'",
+            "options": [
+              "He asked could I travel quarterly.",
+              "He asked if I could travel quarterly.",
+              "He asked that I can travel quarterly."
+            ],
+            "answerIndex": 1,
+            "explanation": "Report yes/no questions with if/whether + subject + backshifted modal.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w11d7-cp-9",
+            "prompt": "How is General American [ɹ] produced in 'career' and 'result'?",
+            "options": [
+              "Pull the tongue slightly back so the tip never touches the roof of the mouth.",
+              "Tap the tongue tip sharply behind the upper teeth.",
+              "Press the lower lip gently against the top teeth."
+            ],
+            "answerIndex": 0,
+            "explanation": "General American [ɹ] is smooth and bunched with zero tip tapping.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w11d7-cp-10",
+            "prompt": "Which sentence has 100% accurate spelling?",
+            "options": [
+              "I was responsable for our biggest career achivement.",
+              "I was responsible for our biggest career achievement.",
+              "I was responsible for our biggest carrer acheivement."
+            ],
+            "answerIndex": 1,
+            "explanation": "Correct spellings: responsible (-ible), career, achievement (-ie-).",
+            "skill": "spelling"
+          }
+        ]
+      }
+    }
+  ]
+}

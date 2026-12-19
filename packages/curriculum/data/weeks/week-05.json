@@ -1,0 +1,2713 @@
+{
+  "week": 5,
+  "phase": 2,
+  "theme": "Life Stories & Achievements",
+  "grammarFocus": "Present Perfect (have/has + V3) vs. Past Simple; for vs since; ever, never, already, yet, recently",
+  "pronunciationFocus": "/ɪ/ vs /iː/ (live/leave, ship/sheep, list/least); weak have → /əv/",
+  "outputDeliverable": "Speak: Accomplishment pitch (\"Since...\"). Write: Achievement email update",
+  "featuredGame": "minimal_pair_duel",
+  "days": [
+    {
+      "day": 31,
+      "week": 5,
+      "dayOfWeek": 1,
+      "phase": 2,
+      "kind": "core",
+      "title": "Paths We Have Taken",
+      "summary": "Talk about life and career experiences with have/has + V3, ever, never, and been vs gone.",
+      "objectives": [
+        "Ask and answer life-experience questions with Have you ever + V3?",
+        "Distinguish been (visited and returned) from gone (still away)",
+        "Hear the short /ɪ/ vs long /iː/ contrast in live/leave and ship/sheep"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-pp-life-experience",
+        "p2-pp-never-been",
+        "p2-been-vs-gone",
+        "p2-has-third-person",
+        "p2-irregular-v3",
+        "p2-ih-iy-live-leave"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w05d1-wu-1",
+            "broken": "Did you ever visit a specialty coffee farm?",
+            "fixed": "Have you ever visited a specialty coffee farm?",
+            "focus": "ever in life → Have you ever + V3",
+            "lensId": "p2-pp-life-experience"
+          },
+          {
+            "id": "w05d1-wu-2",
+            "broken": "I never was in Tokyo, though I read about it often.",
+            "fixed": "I have never been to Tokyo, though I read about it often.",
+            "focus": "never + been to (not never was in)",
+            "lensId": "p2-pp-never-been"
+          },
+          {
+            "id": "w05d1-wu-3",
+            "broken": "Our buyer have wrote three supplier briefs today.",
+            "fixed": "Our buyer has written three supplier briefs today.",
+            "focus": "singular subject → has + written (V3)",
+            "lensId": "p2-irregular-v3"
+          },
+          {
+            "id": "w05d1-wu-4",
+            "broken": "Elena has been to Madrid, so her desk is empty all week.",
+            "fixed": "Elena has gone to Madrid, so her desk is empty all week.",
+            "focus": "still away → has gone (not has been)",
+            "lensId": "p2-been-vs-gone"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Ten Years Behind the Roaster",
+        "genre": "interview",
+        "text": "Kenji Takahashi runs Kamo Roasters, a neighborhood coffee workshop near Kyoto's riverfront. Over the past decade, his tiny wholesale label has grown into a respected supplier for independent bakeries across western Japan. We sat down with him between morning batches.\n\nHave you ever worked outside the coffee industry?\nBefore opening Kamo, I spent four years as a sound technician for live jazz clubs. I have never forgotten those late nights because they trained my ear. Roasting relies on listening carefully for the first crack of the beans.\n\nHave you traveled to many origin farms?\nYes, I have been to Ethiopia three times and Colombia twice. In 2019, I visited a small cooperative near Huila where growers dried cherries on raised bamboo beds. That single trip changed how we buy green coffee. My head roaster, Haruka, has gone to Guatemala this month to cup the spring harvest, so I am handling the daily schedule myself.\n\nWhat mistakes have taught you the most?\nEarly on, we chose packaging that looked stylish but let air slip inside. Two cafés returned an entire shipment within days. Since that costly lesson, our team has tested every bag valve in-house before signing a contract. I have written a twelve-page quality manual from those early errors.\n\nHas your routine changed as the business expanded?\nSurprisingly little. I still live ten minutes from the workshop and leave home before dawn. Customers assume expansion means glamour, yet the real reward is consistency. When a regular barista tells me the espresso tasted identical on Monday and Friday, I know we have done our work properly.",
+        "collocations": [
+          "neighborhood coffee workshop",
+          "trained my ear",
+          "raised bamboo beds",
+          "signing a contract",
+          "quality manual",
+          "leave home before dawn"
+        ],
+        "pattern": {
+          "label": "Present Perfect for life experiences (have/has + V3)",
+          "examples": [
+            "Have you ever worked outside the coffee industry?",
+            "I have never forgotten those late nights",
+            "I have been to Ethiopia three times",
+            "Haruka, has gone to Guatemala this month",
+            "I have written a twelve-page quality manual"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w05d1-rq-1",
+            "prompt": "How did Kenji's previous job help him as a coffee roaster?",
+            "options": [
+              "It introduced him to bakery owners in Kyoto.",
+              "It trained his ear to listen for subtle acoustic cues.",
+              "It paid for his flights to South America."
+            ],
+            "answerIndex": 1,
+            "explanation": "Working as a sound technician trained his ear to listen for the first crack of the roasting beans.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d1-rq-2",
+            "prompt": "Where is Haruka right now?",
+            "options": [
+              "Back in Kyoto roasting morning batches",
+              "Still away in Guatemala tasting the harvest",
+              "Visiting a bamboo cooperative in Ethiopia"
+            ],
+            "answerIndex": 1,
+            "explanation": "'Has gone to Guatemala this month' tells us she is still away, which is why Kenji is running the daily schedule.",
+            "skill": "inference"
+          },
+          {
+            "id": "w05d1-rq-3",
+            "prompt": "Why does the interview switch to Past Simple in 'In 2019, I visited a small cooperative'?",
+            "options": [
+              "Because 2019 is a specific finished time in the past",
+              "Because Kenji no longer drinks Colombian coffee",
+              "Because Past Simple is required with every travel verb"
+            ],
+            "answerIndex": 0,
+            "explanation": "General experience uses Present Perfect (I have been to...), while a specific finished year (In 2019) switches to Past Simple.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w05d1-rq-4",
+            "prompt": "What does Kenji view as the true measure of success for his roastery?",
+            "options": [
+              "Opening glamorous flagship cafés across Asia",
+              "Delivering consistent flavor from one day to the next",
+              "Designing stylish bags for wholesale clients"
+            ],
+            "answerIndex": 1,
+            "explanation": "He says the real reward is consistency, when espresso tastes identical on Monday and Friday.",
+            "skill": "comprehension"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Present Perfect Timeline: Life Up to Now",
+        "explanation": "Use Present Perfect (have/has + V3) when an experience connects your past to now and the exact date does not matter: Have you ever visited...? I have never been to.... Use been when someone returned, and gone when they are still away. Switch to Past Simple once you name a finished time like in 2019.",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "in 2019 (closed past)",
+            "position": -0.8,
+            "example": "In 2019, I visited a cooperative in Huila."
+          },
+          {
+            "label": "any time before now",
+            "position": -0.25,
+            "example": "Have you ever worked with overseas growers?"
+          },
+          {
+            "label": "up to now (life record)",
+            "position": 0.1,
+            "example": "I have written a twelve-page quality manual."
+          },
+          {
+            "label": "still away right now",
+            "position": 0.45,
+            "example": "Haruka has gone to Guatemala this month."
+          }
+        ],
+        "items": [
+          {
+            "id": "w05d1-lab-1",
+            "prompt": "___ you ever negotiated directly with a manufacturer?",
+            "options": [
+              "Have",
+              "Did",
+              "Are"
+            ],
+            "answer": "Have",
+            "explanation": "Ever + life experience up to now takes Have/Has + V3."
+          },
+          {
+            "id": "w05d1-lab-2",
+            "prompt": "Our operations director ___ to Berlin for a conference; she returns on Friday.",
+            "options": [
+              "has gone",
+              "has been",
+              "went been"
+            ],
+            "answer": "has gone",
+            "explanation": "Because she has not returned yet, use has gone."
+          },
+          {
+            "id": "w05d1-lab-3",
+            "prompt": "I have never ___ a marathon, though I jog every weekend.",
+            "options": [
+              "ran",
+              "run",
+              "running"
+            ],
+            "answer": "run",
+            "explanation": "The third form (V3) of run is run: run, ran, run."
+          },
+          {
+            "id": "w05d1-lab-4",
+            "prompt": "Tomas ___ three technical manuals for our packaging team.",
+            "options": [
+              "have written",
+              "has wrote",
+              "has written"
+            ],
+            "answer": "has written",
+            "explanation": "Singular third person takes has + V3 (written)."
+          },
+          {
+            "id": "w05d1-lab-5",
+            "prompt": "Yes, I have been to Lisbon! I ___ there in 2022 for a design summit.",
+            "options": [
+              "have flown",
+              "flew",
+              "have been flying"
+            ],
+            "answer": "flew",
+            "explanation": "In 2022 is a finished time, so follow up with Past Simple (flew)."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Short /ɪ/ vs Long /iː/ Duel",
+          "items": [
+            {
+              "id": "w05d1-mp-01",
+              "contrast": "ih_iy",
+              "target": "live",
+              "foil": "leave",
+              "targetIpa": "/lɪv/",
+              "foilIpa": "/liːv/",
+              "sentence": "I live ten minutes from the riverfront roastery."
+            },
+            {
+              "id": "w05d1-mp-02",
+              "contrast": "ih_iy",
+              "target": "leave",
+              "foil": "live",
+              "targetIpa": "/liːv/",
+              "foilIpa": "/lɪv/",
+              "sentence": "The morning couriers leave the depot at six sharp."
+            },
+            {
+              "id": "w05d1-mp-03",
+              "contrast": "ih_iy",
+              "target": "ship",
+              "foil": "sheep",
+              "targetIpa": "/ʃɪp/",
+              "foilIpa": "/ʃiːp/",
+              "sentence": "We ship roasted beans across western Japan every Tuesday."
+            },
+            {
+              "id": "w05d1-mp-04",
+              "contrast": "ih_iy",
+              "target": "list",
+              "foil": "least",
+              "targetIpa": "/lɪst/",
+              "foilIpa": "/liːst/",
+              "sentence": "Please check the supplier list before placing the order."
+            },
+            {
+              "id": "w05d1-mp-05",
+              "contrast": "ih_iy",
+              "target": "fill",
+              "foil": "feel",
+              "targetIpa": "/fɪl/",
+              "foilIpa": "/fiːl/",
+              "sentence": "They fill each sealed pouch right after cooling."
+            },
+            {
+              "id": "w05d1-mp-06",
+              "contrast": "ih_iy",
+              "target": "seat",
+              "foil": "sit",
+              "targetIpa": "/siːt/",
+              "foilIpa": "/sɪt/",
+              "sentence": "She offered me a quiet seat beside the roasting room."
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Experience Connectors",
+          "items": [
+            {
+              "id": "w05d1-pb-01",
+              "sentence": "I have never been ___ South Korea, though I admire its café culture.",
+              "answer": "to",
+              "options": [
+                "to",
+                "in",
+                "at",
+                "into"
+              ],
+              "explanation": "Use been to + place for travel experience."
+            },
+            {
+              "id": "w05d1-pb-02",
+              "sentence": "Before opening the roastery, Kenji worked ___ a sound technician.",
+              "answer": "as",
+              "options": [
+                "as",
+                "at",
+                "for",
+                "like"
+              ],
+              "explanation": "Use work as a + job title."
+            },
+            {
+              "id": "w05d1-pb-03",
+              "sentence": "Our team has never ___ a shipment without checking the valve first.",
+              "answer": "sent",
+              "options": [
+                "sent",
+                "send",
+                "sended",
+                "sending"
+              ],
+              "explanation": "Present Perfect requires the third form (V3): sent."
+            },
+            {
+              "id": "w05d1-pb-04",
+              "sentence": "Haruka has ___ to Guatemala, so she will miss Tuesday's tasting.",
+              "answer": "gone",
+              "options": [
+                "gone",
+                "been",
+                "went",
+                "going"
+              ],
+              "explanation": "Gone shows the person is still away."
+            },
+            {
+              "id": "w05d1-pb-05",
+              "sentence": "We first tested that bamboo drying method ___ 2019.",
+              "answer": "in",
+              "options": [
+                "in",
+                "since",
+                "at",
+                "on"
+              ],
+              "explanation": "Use in + a specific past year with Past Simple."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 sentences about career or travel experiences you have had and one place you have never been to. Include at least one Past Simple follow-up detail with a year or month.",
+          "minSentences": 4,
+          "checklist": [
+            "At least two Present Perfect sentences (have + V3)",
+            "One sentence with have never been to",
+            "One Past Simple follow-up with a finished time (e.g. in 2023)",
+            "Correct irregular V3 forms"
+          ],
+          "model": "I have worked with small e-commerce brands in three countries. I have led two major warehouse transitions, and last October I ran a full inventory audit in Tbilisi. I have also spoken at an industry panel about seller retention. However, I have never been to Japan, and I hope to attend a retail conference in Osaka one day."
+        },
+        "speaking": {
+          "prompt": "Share two memorable career or personal experiences you have had, and give one specific past detail for each (60 seconds).",
+          "intent": "experience",
+          "seconds": 60,
+          "prep": {
+            "point": "I have learned the most from hands-on launches and cross-border trips.",
+            "reason": "Working directly with people teaches lessons you never get from slides.",
+            "example": "For example, I have been to two European trade fairs, and in 2023 I negotiated directly with a ceramics studio in Porto.",
+            "pointAgain": "Those experiences have shaped how I manage partnerships today."
+          },
+          "ideaSpark": [
+            "Career highlight",
+            "Memorable trip",
+            "Never tried yet"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-pp-life-experience",
+          "p2-pp-never-been",
+          "p2-been-vs-gone",
+          "p2-irregular-v3"
+        ],
+        "note": "Practice saying five irregular V3 forms aloud with have: have written, have taken, have chosen, have grown, have spoken."
+      }
+    },
+    {
+      "day": 32,
+      "week": 5,
+      "dayOfWeek": 2,
+      "phase": 2,
+      "kind": "core",
+      "title": "Since January, For Three Years",
+      "summary": "Measure ongoing achievements with for and since, ask How long have you...?, and separate finished past dates.",
+      "objectives": [
+        "Choose for + period vs since + starting point accurately",
+        "Use Present Perfect for states continuing until now instead of Present Simple",
+        "Switch cleanly to Past Simple when mentioning yesterday, last month, or ago"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-since-present-perfect",
+        "p2-for-vs-since",
+        "p2-finished-time-past",
+        "p2-how-long-question",
+        "p2-as-a-role-perfect",
+        "p2-experience-uncountable"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w05d2-wu-1",
+            "broken": "I work at this online platform since 2021.",
+            "fixed": "I have worked at this online platform since 2021.",
+            "focus": "since + start point → Present Perfect",
+            "lensId": "p2-since-present-perfect"
+          },
+          {
+            "id": "w05d2-wu-2",
+            "broken": "Nadia has led the vendor desk since four years.",
+            "fixed": "Nadia has led the vendor desk for four years.",
+            "focus": "length of time → for (not since)",
+            "lensId": "p2-for-vs-since"
+          },
+          {
+            "id": "w05d2-wu-3",
+            "broken": "We have launched the new returns portal last month.",
+            "fixed": "We launched the new returns portal last month.",
+            "focus": "last month → Past Simple",
+            "lensId": "p2-finished-time-past"
+          },
+          {
+            "id": "w05d2-wu-4",
+            "broken": "How long time do you manage the lighting category?",
+            "fixed": "How long have you managed the lighting category?",
+            "focus": "How long have you + V3?",
+            "lensId": "p2-how-long-question"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Quarterly Milestone Update from Vendor Ops",
+        "genre": "email",
+        "text": "Subject: Vendor Operations Progress — January Through May\n\nHi everyone,\n\nI want to share a clear summary of what our Vendor Operations group has accomplished since January. Several colleagues asked how long we have run the new onboarding track, so here are the numbers alongside our key dates.\n\nI have worked as a vendor operations lead here for three years, and this spring has been our most productive stretch so far. Since the start of the year, our specialists have onboarded 148 independent European workshops and cut average catalog approval time from six days to thirty-six hours. Most importantly, we have kept seller satisfaction above ninety-two percent for five consecutive months.\n\nA few specific milestones happened in the first quarter. On February 12, we replaced our manual spreadsheet tracker with an automated photo checker. Two weeks later, Lukas and Mei hosted live clinics in Zurich and Lyon, where forty merchants rebuilt their product descriptions in one afternoon. Those two workshops paid off immediately: listing rejections dropped sharply in March.\n\nOf course, plenty of work remains. We have tested a self-service customs calculator for six weeks, and early merchants love it, though our engineering squad has not connected it to the main checkout yet. Last Friday, we submitted the final specifications, so beta access opens next Tuesday.\n\nEvery teammate has brought real experience to this rollout, and our merchant community feels the difference. Please send any agenda items for Thursday's review before noon tomorrow.\n\nWarm regards,\nNadia Mansour",
+        "collocations": [
+          "onboarding track",
+          "productive stretch",
+          "consecutive months",
+          "paid off immediately",
+          "self-service customs calculator",
+          "final specifications"
+        ],
+        "pattern": {
+          "label": "For / Since + Present Perfect vs. Dated Past Simple",
+          "examples": [
+            "what our Vendor Operations group has accomplished since January",
+            "I have worked as a vendor operations lead here for three years",
+            "we have kept seller satisfaction above ninety-two percent for five consecutive months",
+            "On February 12, we replaced our manual spreadsheet tracker",
+            "Last Friday, we submitted the final specifications"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w05d2-rq-1",
+            "prompt": "How long has Nadia held her role as vendor operations lead?",
+            "options": [
+              "Since February 12",
+              "For five consecutive months",
+              "For three years"
+            ],
+            "answerIndex": 2,
+            "explanation": "Nadia writes: 'I have worked as a vendor operations lead here for three years.'",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d2-rq-2",
+            "prompt": "What happened directly after the workshops in Zurich and Lyon?",
+            "options": [
+              "Listing rejections dropped sharply in March.",
+              "The customs calculator connected to checkout.",
+              "Approval time rose to six days."
+            ],
+            "answerIndex": 0,
+            "explanation": "Nadia explains that the two workshops paid off immediately and listing rejections dropped sharply in March.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d2-rq-3",
+            "prompt": "What is still unfinished regarding the customs calculator?",
+            "options": [
+              "Merchants have not tried it yet.",
+              "Engineers have not linked it to the main checkout yet.",
+              "The team forgot to submit the specifications."
+            ],
+            "answerIndex": 1,
+            "explanation": "She notes that the engineering squad has not connected it to the main checkout yet.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d2-rq-4",
+            "prompt": "Why does the email use 'submitted' instead of 'have submitted' in 'Last Friday, we submitted...'?",
+            "options": [
+              "Last Friday is a completed past time expression.",
+              "Submitted cannot follow the word have.",
+              "Beta access is already over."
+            ],
+            "answerIndex": 0,
+            "explanation": "Finished time markers such as Last Friday, on February 12, and two weeks ago require Past Simple.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "For vs. Since & Finished Time Borders",
+        "explanation": "Use Present Perfect with for + a duration (for three years, for six weeks) and since + a starting point (since January, since 2021, since I joined). Ask about duration up to now with How long have you + V3? Never mix Present Perfect with finished time words like yesterday, last Friday, in 2022, or two weeks ago.",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "since January (start point)",
+            "position": -0.65,
+            "example": "We have onboarded 148 workshops since January."
+          },
+          {
+            "label": "for three years (span)",
+            "position": -0.15,
+            "example": "I have worked as a lead here for three years."
+          },
+          {
+            "label": "last Friday (closed point)",
+            "position": -0.35,
+            "example": "Last Friday, we submitted the specifications."
+          },
+          {
+            "label": "up to today",
+            "position": 0.15,
+            "example": "How long have you tested the calculator?"
+          }
+        ],
+        "items": [
+          {
+            "id": "w05d2-lab-1",
+            "prompt": "We have partnered with that logistics hub ___ 2022.",
+            "options": [
+              "since",
+              "for",
+              "from"
+            ],
+            "answer": "since",
+            "explanation": "2022 is a starting point, so use since."
+          },
+          {
+            "id": "w05d2-lab-2",
+            "prompt": "The regional warehouse has operated seven days a week ___ eighteen months.",
+            "options": [
+              "since",
+              "for",
+              "during"
+            ],
+            "answer": "for",
+            "explanation": "Eighteen months is a length of time, so use for."
+          },
+          {
+            "id": "w05d2-lab-3",
+            "prompt": "Our analysts ___ the pricing model two weeks ago.",
+            "options": [
+              "updated",
+              "have updated",
+              "are updating"
+            ],
+            "answer": "updated",
+            "explanation": "Two weeks ago is a finished past time: use Past Simple."
+          },
+          {
+            "id": "w05d2-lab-4",
+            "prompt": "___ have you worked as a category manager?",
+            "options": [
+              "How long",
+              "How long time",
+              "Since when time"
+            ],
+            "answer": "How long",
+            "explanation": "Ask about duration with How long have you + V3?"
+          },
+          {
+            "id": "w05d2-lab-5",
+            "prompt": "She brings deep ___ in cross-border customs.",
+            "options": [
+              "experience",
+              "an experience",
+              "experiences"
+            ],
+            "answer": "experience",
+            "explanation": "Experience meaning professional skill is uncountable (no a/an)."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Timeline Border Patrol",
+          "items": [
+            {
+              "id": "w05d2-fh-01",
+              "sentence": "I manage the kitchenware merchants here since 2021.",
+              "fossil": "manage",
+              "fix": "have managed",
+              "options": [
+                "have managed",
+                "managed",
+                "am managing"
+              ],
+              "explanation": "An action continuing from 2021 until now needs Present Perfect: have managed.",
+              "lensId": "p2-since-present-perfect"
+            },
+            {
+              "id": "w05d2-fh-02",
+              "sentence": "Our team has tested the automated photo checker since six weeks.",
+              "fossil": "since six weeks",
+              "fix": "for six weeks",
+              "options": [
+                "for six weeks",
+                "from six weeks",
+                "during six weeks"
+              ],
+              "explanation": "Six weeks is a period of time, so use for.",
+              "lensId": "p2-for-vs-since"
+            },
+            {
+              "id": "w05d2-fh-03",
+              "sentence": "Last Tuesday we have hosted a merchant clinic in Lyon.",
+              "fossil": "have hosted",
+              "fix": "hosted",
+              "options": [
+                "hosted",
+                "host",
+                "were hosted"
+              ],
+              "explanation": "Last Tuesday is a closed past time: use Past Simple (hosted).",
+              "lensId": "p2-finished-time-past"
+            },
+            {
+              "id": "w05d2-fh-04",
+              "sentence": "How long time have you lived near the central train station?",
+              "fossil": "How long time",
+              "fix": "How long",
+              "options": [
+                "How long",
+                "What long",
+                "How much time"
+              ],
+              "explanation": "Never add 'time' after 'How long' in duration questions.",
+              "lensId": "p2-how-long-question"
+            },
+            {
+              "id": "w05d2-fh-05",
+              "sentence": "Nadia has worked at operations lead for three years.",
+              "fossil": "at operations lead",
+              "fix": "as an operations lead",
+              "options": [
+                "as an operations lead",
+                "at an operations lead",
+                "like operations lead"
+              ],
+              "explanation": "Use as a / as an before a job title.",
+              "lensId": "p2-as-a-role-perfect"
+            },
+            {
+              "id": "w05d2-fh-06",
+              "sentence": "Every specialist on our floor has a strong experience in retail.",
+              "fossil": "a strong experience",
+              "fix": "strong experience",
+              "options": [
+                "strong experience",
+                "many experience",
+                "strong experiences"
+              ],
+              "explanation": "Experience as skill is uncountable; drop the article a.",
+              "lensId": "p2-experience-uncountable"
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "For, Since & Ago Bridge",
+          "items": [
+            {
+              "id": "w05d2-pb-01",
+              "sentence": "We have held weekly merchant clinics ___ early February.",
+              "answer": "since",
+              "options": [
+                "since",
+                "for",
+                "from",
+                "ago"
+              ],
+              "explanation": "Early February is a starting point → since."
+            },
+            {
+              "id": "w05d2-pb-02",
+              "sentence": "Approval speed has stayed under two days ___ four months.",
+              "answer": "for",
+              "options": [
+                "for",
+                "since",
+                "during",
+                "from"
+              ],
+              "explanation": "Four months is a duration → for."
+            },
+            {
+              "id": "w05d2-pb-03",
+              "sentence": "They replaced the old spreadsheet tracker three months ___.",
+              "answer": "ago",
+              "options": [
+                "ago",
+                "since",
+                "before",
+                "for"
+              ],
+              "explanation": "Past Simple + length of time + ago."
+            },
+            {
+              "id": "w05d2-pb-04",
+              "sentence": "Marcus has worked ___ a compliance specialist at Nordwave.",
+              "answer": "as",
+              "options": [
+                "as",
+                "at",
+                "in",
+                "on"
+              ],
+              "explanation": "Work as a + job title; at + company."
+            },
+            {
+              "id": "w05d2-pb-05",
+              "sentence": "She has built ___ deep experience in European fulfillment.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "a",
+                "an",
+                "many"
+              ],
+              "explanation": "Uncountable experience takes zero article (Ø)."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence achievement update email to your manager covering what you have done since the start of this year, how long you have worked on your main project, and one specific dated win from last month.",
+          "minSentences": 5,
+          "checklist": [
+            "At least one sentence with since + Present Perfect",
+            "At least one sentence with for + duration",
+            "One dated Past Simple sentence (e.g. Last month / On May 4)",
+            "Correct role phrase (worked as a...) or uncountable experience"
+          ],
+          "model": "Hi Daniel, I wanted to share a quick update on what our category desk has achieved since January. I have worked as a marketplace manager on the home-textiles portfolio for two years, and this quarter has brought our strongest retention yet. Since February, we have onboarded thirty-two regional workshops and shortened listing review times. Last month, we hosted a live photography clinic that cut photo rejections in half. Please let me know if you need the full figures before Thursday's review."
+        },
+        "speaking": {
+          "prompt": "Deliver a 60-second accomplishment pitch starting with 'Since...' and backing it up with one specific Past Simple example.",
+          "intent": "experience",
+          "seconds": 60,
+          "prep": {
+            "point": "Since joining my current team, I have improved both speed and seller quality.",
+            "reason": "Clear standards save hours of back-and-forth emails every week.",
+            "example": "For example, I have managed our onboarding checklist for two years, and last March I redesigned the photo guide, which lowered rejections immediately.",
+            "pointAgain": "So steady systems have delivered measurable gains for our merchants."
+          },
+          "ideaSpark": [
+            "Since starting",
+            "For two years",
+            "Last month's win"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-since-present-perfect",
+          "p2-for-vs-since",
+          "p2-finished-time-past",
+          "p2-how-long-question"
+        ],
+        "note": "Write two parallel pairs from your own career: one with since + starting year, and one with for + number of years."
+      }
+    },
+    {
+      "day": 33,
+      "week": 5,
+      "dayOfWeek": 3,
+      "phase": 2,
+      "kind": "core",
+      "title": "Already Done, Not Finished Yet",
+      "summary": "Place already, just, and yet accurately in Present Perfect, master /ɪ/ vs /iː/, and nail received, achieve, and chosen.",
+      "objectives": [
+        "Put already and just between have/has and V3, and yet at the end",
+        "Distinguish lax /ɪ/ (live, ship, list) from tense /iː/ (leave, sheep, least)",
+        "Spell received, achieve, achievement, and chosen without fossils"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p2-already-position",
+        "p2-yet-end-position",
+        "p2-just-position",
+        "p2-received-ei",
+        "p2-achieve-spelling",
+        "p2-chose-chosen",
+        "p2-ih-iy-ship-sheep"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w05d3-wu-1",
+            "broken": "The studio has edited already the opening scene.",
+            "fixed": "The studio has already edited the opening scene.",
+            "focus": "already sits between has and V3",
+            "lensId": "p2-already-position"
+          },
+          {
+            "id": "w05d3-wu-2",
+            "broken": "Have you yet recieved the shipping receipt?",
+            "fixed": "Have you received the shipping receipt yet?",
+            "focus": "yet at the end · ei after c (received)",
+            "lensId": "p2-received-ei"
+          },
+          {
+            "id": "w05d3-wu-3",
+            "broken": "We just have chosse the composer for the film.",
+            "fixed": "We have just chosen the composer for the film.",
+            "focus": "have + just + chosen (V3)",
+            "lensId": "p2-chose-chosen"
+          },
+          {
+            "id": "w05d3-wu-4",
+            "broken": "The crew has achived a zero-waste shoot in Patagonia.",
+            "fixed": "The crew has achieved a zero-waste shoot in Patagonia.",
+            "focus": "ie for /iː/ → achieved",
+            "lensId": "p2-achieve-spelling"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Filming Glaciers Without Leaving a Trace",
+        "genre": "magazine",
+        "text": "Sofia Mendes knows how easily a documentary crew can disturb a fragile landscape. Over the past nine years, the Lisbon-based producer has filmed melting icefields in southern Chile, coastal marshes in northern Portugal, and highland peatlands in Scotland. She has achieved international festival awards, yet she judges every shoot by a stricter measure: how little waste her crew leaves behind.\n\nHer latest feature follows glaciologists tracking summer meltwater near El Calafate. The field unit has just returned from six weeks on the ice, and editors in Lisbon have already assembled a rough cut. Have they locked the final narration yet? Not quite. Sofia has chosen a biologist from Valdivia to verify every scientific caption before sound mixing begins.\n\nMoving fragile cameras across sub-zero terrain demands careful logistics. On previous shoots, crews shipped diesel generators by cargo vessel and burned liters of fuel each night. This time, Sofia's team received lightweight solar batteries from a Dutch engineering partner. Every technician packed reusable insulated bottles, and the kitchen tent followed a strict dry-goods list so at least ninety percent of wrappers were compostable.\n\nDuring one storm, high winds pinned the tents near a valley where local ranchers keep herds of sheep. Even then, the crew packed out every broken strap and dead cable. Sofia laughs when journalists call low-impact filmmaking glamorous. \"Nothing feels glamorous when frost coats your boots,\" she says. \"Still, once you have seen an ice shelf retreat fifty meters in five summers, you stop accepting lazy habits.\"",
+        "collocations": [
+          "fragile landscape",
+          "assembled a rough cut",
+          "sound mixing",
+          "cargo vessel",
+          "reusable insulated bottles",
+          "low-impact filmmaking"
+        ],
+        "pattern": {
+          "label": "Adverbs already, just, and yet with Present Perfect",
+          "examples": [
+            "The field unit has just returned from six weeks on the ice",
+            "editors in Lisbon have already assembled a rough cut",
+            "Have they locked the final narration yet?",
+            "Sofia has chosen a biologist from Valdivia"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w05d3-rq-1",
+            "prompt": "How does Sofia mainly judge the success of a documentary shoot?",
+            "options": [
+              "By the number of festival trophies it wins",
+              "By how little physical waste the crew leaves behind",
+              "By how quickly the editors finish the rough cut"
+            ],
+            "answerIndex": 1,
+            "explanation": "Although she has won festival awards, she measures every shoot by how little waste her crew leaves behind.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d3-rq-2",
+            "prompt": "Why has the team not finished the narration yet?",
+            "options": [
+              "A biologist is checking every scientific caption first.",
+              "The sound mixer is still stranded in Patagonia.",
+              "The Dutch batteries failed during the storm."
+            ],
+            "answerIndex": 0,
+            "explanation": "Sofia has chosen a biologist from Valdivia to verify every scientific caption before sound mixing starts.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d3-rq-3",
+            "prompt": "How did power logistics differ on this project compared to earlier shoots?",
+            "options": [
+              "They rented generators from nearby sheep ranchers.",
+              "They used lightweight solar batteries instead of diesel generators.",
+              "They filmed only during midday without lights or batteries."
+            ],
+            "answerIndex": 1,
+            "explanation": "Earlier shoots shipped diesel generators, whereas this team received lightweight solar batteries.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d3-rq-4",
+            "prompt": "Which sentence shows correct word order for already, just, or yet?",
+            "options": [
+              "Editors have assembled already the rough cut.",
+              "The crew just has returned from Chile.",
+              "Have they locked the final narration yet?"
+            ],
+            "answerIndex": 2,
+            "explanation": "Yet goes at the end of questions and negatives; already and just sit between have/has and V3.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Acoustic Mirror: Short /ɪ/ vs Long /iː/",
+        "explanation": "Short /ɪ/ (live, ship, list) uses a relaxed tongue and a quick drop of the jaw—never stretch it. Long /iː/ (leave, sheep, least, achieve, received) pulls the tongue high and forward with slightly spread lips. Watch spelling clues too: ei after c (received) and ie (achieve) both spell long /iː/.",
+        "tool": "mouth_mirror",
+        "contrast": "ih_iy",
+        "words": [
+          {
+            "word": "live",
+            "ipa": "/lɪv/",
+            "syllables": [
+              "live"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "leave",
+            "ipa": "/liːv/",
+            "syllables": [
+              "leave"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "ship",
+            "ipa": "/ʃɪp/",
+            "syllables": [
+              "ship"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "sheep",
+            "ipa": "/ʃiːp/",
+            "syllables": [
+              "sheep"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "achieve",
+            "ipa": "/əˈtʃiːv/",
+            "syllables": [
+              "a",
+              "chieve"
+            ],
+            "stress": "· ●"
+          },
+          {
+            "word": "received",
+            "ipa": "/rɪˈsiːvd/",
+            "syllables": [
+              "re",
+              "ceived"
+            ],
+            "stress": "· ●"
+          }
+        ],
+        "items": [
+          {
+            "id": "w05d3-lab-1",
+            "prompt": "Which word has the short relaxed /ɪ/ vowel?",
+            "options": [
+              "ship",
+              "sheep",
+              "cheap"
+            ],
+            "answer": "ship",
+            "explanation": "Ship uses short /ɪ/ (/ʃɪp/); sheep and cheap use long /iː/."
+          },
+          {
+            "id": "w05d3-lab-2",
+            "prompt": "Which sentence means 'at a minimum' with long /iː/?",
+            "options": [
+              "At list ninety percent",
+              "At least ninety percent"
+            ],
+            "answer": "At least ninety percent",
+            "explanation": "Least (/liːst/) has the long tense /iː/ sound."
+          },
+          {
+            "id": "w05d3-lab-3",
+            "prompt": "Which spelling follows the 'e before i after c' rule?",
+            "options": [
+              "recieved",
+              "received",
+              "receved"
+            ],
+            "answer": "received",
+            "explanation": "After the letter c, spell ei: receive, received, receipt."
+          },
+          {
+            "id": "w05d3-lab-4",
+            "prompt": "Where does the main stress fall in achieve?",
+            "options": [
+              "A-chieve (● ·)",
+              "a-CHIEVE (· ●)"
+            ],
+            "answer": "a-CHIEVE (· ●)",
+            "explanation": "The first syllable reduces to schwa /ə/, and the second syllable holds /iː/: a-CHIEVE."
+          },
+          {
+            "id": "w05d3-lab-5",
+            "prompt": "Choose the verb with short /ɪ/: We ___ near the harbor.",
+            "options": [
+              "live",
+              "leave"
+            ],
+            "answer": "live",
+            "explanation": "Live (/lɪv/) means reside; leave (/liːv/) means depart."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "spell_xray",
+          "title": "Milestone Word X-Ray",
+          "items": [
+            {
+              "id": "w05d3-sx-01",
+              "word": "received",
+              "ipa": "/rɪˈsiːvd/",
+              "syllables": [
+                "re",
+                "ceived"
+              ],
+              "trickyLetters": "ei after c",
+              "commonError": "recieved",
+              "context": "Sofia's team ___ lightweight solar batteries from a Dutch partner."
+            },
+            {
+              "id": "w05d3-sx-02",
+              "word": "achieve",
+              "ipa": "/əˈtʃiːv/",
+              "syllables": [
+                "a",
+                "chieve"
+              ],
+              "trickyLetters": "ie for /iː/",
+              "commonError": "achive",
+              "context": "Clear weekly goals help small crews ___ reliable results."
+            },
+            {
+              "id": "w05d3-sx-03",
+              "word": "achievement",
+              "ipa": "/əˈtʃiːvmənt/",
+              "syllables": [
+                "a",
+                "chieve",
+                "ment"
+              ],
+              "trickyLetters": "ie + silent e before -ment",
+              "commonError": "achivment",
+              "context": "Cutting studio waste by ninety percent was a major ___."
+            },
+            {
+              "id": "w05d3-sx-04",
+              "word": "chosen",
+              "ipa": "/ˈtʃoʊzən/",
+              "syllables": [
+                "cho",
+                "sen"
+              ],
+              "trickyLetters": "single o, single s (-sen)",
+              "commonError": "chossen",
+              "context": "The producer has ___ a marine biologist to review the script."
+            },
+            {
+              "id": "w05d3-sx-05",
+              "word": "receipt",
+              "ipa": "/rɪˈsiːt/",
+              "syllables": [
+                "re",
+                "ceipt"
+              ],
+              "trickyLetters": "ei after c + silent p",
+              "commonError": "reciept",
+              "context": "Please attach the customs ___ to your expense claim."
+            },
+            {
+              "id": "w05d3-sx-06",
+              "word": "experience",
+              "ipa": "/ɪkˈspɪriəns/",
+              "syllables": [
+                "ex",
+                "pe",
+                "ri",
+                "ence"
+              ],
+              "trickyLetters": "-ience ending",
+              "commonError": "experiance",
+              "context": "She brings nine years of field ___ in sub-zero climates."
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Status & Experience Radar",
+          "items": [
+            {
+              "id": "w05d3-pr-01",
+              "question": "Have you sent the updated rough cut to the sound studio yet?",
+              "intent": "experience",
+              "signal": "Have you sent",
+              "replyChunks": [
+                "Yes, we have",
+                "already uploaded",
+                "the rough cut",
+                "to their server."
+              ],
+              "distractorChunks": [
+                "Yes, we uploaded",
+                "already yesterday."
+              ]
+            },
+            {
+              "id": "w05d3-pr-02",
+              "question": "When did the documentary crew return from southern Chile?",
+              "intent": "past_story",
+              "signal": "When did",
+              "replyChunks": [
+                "They flew back",
+                "to Lisbon",
+                "on Tuesday evening."
+              ],
+              "distractorChunks": [
+                "They have flown",
+                "since Tuesday."
+              ]
+            },
+            {
+              "id": "w05d3-pr-03",
+              "question": "Has Sofia ever filmed in northern Scotland before?",
+              "intent": "experience",
+              "signal": "ever filmed",
+              "replyChunks": [
+                "Yes, she has",
+                "filmed peatlands",
+                "there twice before."
+              ],
+              "distractorChunks": [
+                "Yes, she films",
+                "did filmed there."
+              ]
+            },
+            {
+              "id": "w05d3-pr-04",
+              "question": "How long have you used solar batteries on location?",
+              "intent": "experience",
+              "signal": "How long have",
+              "replyChunks": [
+                "We have used",
+                "solar packs",
+                "for two field seasons."
+              ],
+              "distractorChunks": [
+                "We use them",
+                "since two seasons."
+              ]
+            },
+            {
+              "id": "w05d3-pr-05",
+              "question": "What have you just completed for the autumn festival?",
+              "intent": "experience",
+              "signal": "just completed",
+              "replyChunks": [
+                "I have just",
+                "finished checking",
+                "every scientific caption."
+              ],
+              "distractorChunks": [
+                "I just have",
+                "finish checked."
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 4-sentence project status note using already, just, and yet to tell a colleague what is finished, what happened a moment ago, and what is still pending.",
+          "minSentences": 4,
+          "checklist": [
+            "already placed between have/has and V3",
+            "just placed between have/has and V3",
+            "yet placed at the end of a negative or question",
+            "Accurate spelling of received, achieved, or chosen"
+          ],
+          "model": "Hi team, here is our afternoon status check before the campaign launch. We have already received the final studio photographs from four of our five ceramic sellers. I have just chosen the banner headline with the design desk. However, we haven't received confirmation from the courier about weekend pickup hours yet."
+        },
+        "speaking": {
+          "prompt": "Give a 60-second mid-week progress check: mention two tasks you have already finished, one task you have just completed, and one thing you haven't done yet.",
+          "intent": "experience",
+          "seconds": 60,
+          "prep": {
+            "point": "Our launch preparation is right on schedule this week.",
+            "reason": "We split the checklist early, so nothing piled up on Friday.",
+            "example": "I have already approved twelve seller catalogs and just confirmed the discount banners, though I haven't reviewed the courier schedule yet.",
+            "pointAgain": "Once that final schedule arrives, we will be completely ready."
+          },
+          "ideaSpark": [
+            "Already done",
+            "Just finished",
+            "Not done yet"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-already-position",
+          "p2-yet-end-position",
+          "p2-just-position",
+          "p2-received-ei",
+          "p2-achieve-spelling"
+        ],
+        "note": "Read the six Word X-Ray words aloud, stretching long /iː/ in achieve and received while keeping ship and list crisp and short."
+      }
+    },
+    {
+      "day": 34,
+      "week": 5,
+      "dayOfWeek": 4,
+      "phase": 2,
+      "kind": "core",
+      "title": "Weak Have & Connected Rhythm",
+      "summary": "Reduce have to /əv/ and 've in fluent speech, sharpen /ɪ/ vs /iː/ contrasts, and recycle capital I and -ing habits.",
+      "objectives": [
+        "Use natural contractions (I've, we've, they've) and light /əv/ in speech",
+        "Keep capital I inside contractions (I've, I'm, I'd)",
+        "Link achievements with contrast and result connectors"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-weak-have",
+        "p2-ih-iy-list-least",
+        "p2-capital-i-contractions",
+        "p2-like-ing-perfect",
+        "p2-watch-tv-zero-article"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w05d4-wu-1",
+            "broken": "i've read twelve memoirs since joining the evening circle.",
+            "fixed": "I've read twelve memoirs since joining the evening circle.",
+            "focus": "capital I inside I've",
+            "lensId": "p2-capital-i-contractions"
+          },
+          {
+            "id": "w05d4-wu-2",
+            "broken": "At list twenty members attended Tuesday's discussion.",
+            "fixed": "At least twenty members attended Tuesday's discussion.",
+            "focus": "least /liːst/ vs list /lɪst/",
+            "lensId": "p2-ih-iy-list-least"
+          },
+          {
+            "id": "w05d4-wu-3",
+            "broken": "I have always liked discuss essays over filter coffee.",
+            "fixed": "I have always liked discussing essays over filter coffee.",
+            "focus": "liked + -ing (not base verb)",
+            "lensId": "p2-like-ing-perfect"
+          },
+          {
+            "id": "w05d4-wu-4",
+            "broken": "I've watched less a TV since our book club moved to Tuesdays.",
+            "fixed": "I've watched less TV since our book club moved to Tuesdays.",
+            "focus": "watch TV → no article a",
+            "lensId": "p2-watch-tv-zero-article"
+          }
+        ]
+      },
+      "reading": {
+        "title": "What Three Hundred Book-Club Nights Have Taught Us",
+        "genre": "blog",
+        "text": "When four neighbors started an evening reading circle above a Reykjavik bakery in 2018, nobody expected it to outlast one winter. Seven years later, we've hosted three hundred consecutive Tuesday sessions without canceling a single week, even when Atlantic gales rattled the upstairs windows.\n\nPeople often ask how we've kept adults coming back after long workdays. First, we've never turned discussions into university exams. Nobody prepares a lecture. Instead, each host brings three short questions written on an index card. I've always liked listening to readers disagree gently, because an architect and a pediatric nurse notice completely different scenes in the same novel.\n\nSecond, we've kept our reading list balanced. Every autumn we choose one translated novel, one history book, and one slim collection of essays. At least half of our selections come from libraries rather than bestseller charts, so members discover authors they might never have picked alone. Last November, we read a memoir about Arctic mapmakers that sparked our liveliest debate of the year.\n\nPersonally, the habit has reshaped my evenings. I've watched far less TV since joining the circle, and I've traded aimless scrolling for forty quiet minutes on the sofa before bed. Several newcomers have told me the same story: they came looking for book recommendations and stayed because they found dependable adult friendships.\n\nWe've just posted next season's schedule on the bakery chalkboard. If a tiny room with mismatched chairs can sustain curiosity through seven dark winters, any neighborhood can build something similar.",
+        "collocations": [
+          "evening reading circle",
+          "index card",
+          "bestseller charts",
+          "liveliest debate",
+          "aimless scrolling",
+          "mismatched chairs"
+        ],
+        "pattern": {
+          "label": "Contracted Present Perfect ('ve) in conversational prose",
+          "examples": [
+            "we've hosted three hundred consecutive Tuesday sessions",
+            "we've never turned discussions into university exams",
+            "I've always liked listening to readers disagree gently",
+            "I've watched far less TV since joining the circle",
+            "We've just posted next season's schedule"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w05d4-rq-1",
+            "prompt": "How does the reading circle prevent meetings from feeling like academic exams?",
+            "options": [
+              "Members skip discussions and only swap book summaries.",
+              "Each host brings three short questions on an index card instead of a lecture.",
+              "They limit sessions to twenty minutes before the bakery closes."
+            ],
+            "answerIndex": 1,
+            "explanation": "Nobody gives a lecture; instead, the host guides conversation with three brief questions on an index card.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d4-rq-2",
+            "prompt": "Where do at least half of the club's chosen books come from?",
+            "options": [
+              "Global bestseller charts",
+              "Local libraries",
+              "University reading syllabi"
+            ],
+            "answerIndex": 1,
+            "explanation": "The author notes that at least half of their selections come from libraries rather than bestseller charts.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d4-rq-3",
+            "prompt": "What personal change does the writer credit to the book club?",
+            "options": [
+              "He opened a second bakery across Reykjavik.",
+              "He watches less TV and reads quietly before bed instead of scrolling.",
+              "He started writing memoirs about Arctic mapmakers."
+            ],
+            "answerIndex": 1,
+            "explanation": "He says he has watched far less TV and traded aimless scrolling for forty quiet reading minutes.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d4-rq-4",
+            "prompt": "Why does the author use 'we've' and 'I've' throughout the post?",
+            "options": [
+              "Contractions sound natural and reflect light spoken rhythm.",
+              "Full 'have' is grammatically wrong in Present Perfect.",
+              "Blog posts cannot contain auxiliary verbs."
+            ],
+            "answerIndex": 0,
+            "explanation": "In everyday speech and conversational writing, weak have reduces naturally to 've or /əv/.",
+            "skill": "pronunciation"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Rhythm Metronome: Weak Have → /əv/ and 've",
+        "explanation": "In normal English speech, auxiliary have is rarely stressed. Instead of heavy /hæv/, speakers glide through light /əv/ (Where have you been? /wɛr əv ju bɪn/) or attach 've directly to pronouns (I've /aɪv/, we've /wiːv/, they've /ðeɪv/). Put the strong metronome beat on the main action verb, not on have.",
+        "tool": "metronome",
+        "contrast": "weak_forms",
+        "words": [
+          {
+            "word": "already",
+            "ipa": "/ɔːlˈredi/",
+            "syllables": [
+              "al",
+              "read",
+              "y"
+            ],
+            "stress": "· ● ·"
+          },
+          {
+            "word": "recently",
+            "ipa": "/ˈriːsəntli/",
+            "syllables": [
+              "re",
+              "cent",
+              "ly"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "experience",
+            "ipa": "/ɪkˈspɪriəns/",
+            "syllables": [
+              "ex",
+              "pe",
+              "ri",
+              "ence"
+            ],
+            "stress": "· ● · ·"
+          },
+          {
+            "word": "achievement",
+            "ipa": "/əˈtʃiːvmənt/",
+            "syllables": [
+              "a",
+              "chieve",
+              "ment"
+            ],
+            "stress": "· ● ·"
+          },
+          {
+            "word": "consecutive",
+            "ipa": "/kənˈsekjətɪv/",
+            "syllables": [
+              "con",
+              "sec",
+              "u",
+              "tive"
+            ],
+            "stress": "· ● · ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w05d4-lab-1",
+            "prompt": "In 'We've hosted three hundred nights', which word carries the main beat?",
+            "options": [
+              "We've",
+              "hosted",
+              "have"
+            ],
+            "answer": "hosted",
+            "explanation": "Reduce have to quick 've and stress the main verb: we've HOST-ed."
+          },
+          {
+            "id": "w05d4-lab-2",
+            "prompt": "How does 'have' normally sound in the question 'What have you read recently?'",
+            "options": [
+              "Heavy /hæv/",
+              "Weak /əv/",
+              "Silent completely"
+            ],
+            "answer": "Weak /əv/",
+            "explanation": "Inside questions, auxiliary have reduces to light /əv/."
+          },
+          {
+            "id": "w05d4-lab-3",
+            "prompt": "Which capitalization is right for the contraction of I have?",
+            "options": [
+              "i've",
+              "I've",
+              "I'Ve"
+            ],
+            "answer": "I've",
+            "explanation": "The pronoun I is always uppercase, while 've stays lowercase."
+          },
+          {
+            "id": "w05d4-lab-4",
+            "prompt": "Where is the primary stress in 'recently'?",
+            "options": [
+              "RE-cent-ly (● · ·)",
+              "re-CENT-ly (· ● ·)",
+              "re-cent-LY (· · ●)"
+            ],
+            "answer": "RE-cent-ly (● · ·)",
+            "explanation": "Stress the first syllable with long /iː/: RE-cent-ly."
+          },
+          {
+            "id": "w05d4-lab-5",
+            "prompt": "Which phrase uses the right vowel for 'minimum'?",
+            "options": [
+              "at list half",
+              "at least half"
+            ],
+            "answer": "at least half",
+            "explanation": "Least (/liːst/) has long /iː/; list (/lɪst/) is an itemized sheet."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Vowel Length Sprint (/ɪ/ vs /iː/)",
+          "items": [
+            {
+              "id": "w05d4-mp-01",
+              "contrast": "ih_iy",
+              "target": "least",
+              "foil": "list",
+              "targetIpa": "/liːst/",
+              "foilIpa": "/lɪst/",
+              "sentence": "At least half of our books come from public libraries."
+            },
+            {
+              "id": "w05d4-mp-02",
+              "contrast": "ih_iy",
+              "target": "reach",
+              "foil": "rich",
+              "targetIpa": "/riːtʃ/",
+              "foilIpa": "/rɪtʃ/",
+              "sentence": "We've worked hard to reach readers across every neighborhood."
+            },
+            {
+              "id": "w05d4-mp-03",
+              "contrast": "ih_iy",
+              "target": "bit",
+              "foil": "beat",
+              "targetIpa": "/bɪt/",
+              "foilIpa": "/biːt/",
+              "sentence": "A bit of structure keeps evening conversations lively."
+            },
+            {
+              "id": "w05d4-mp-04",
+              "contrast": "ih_iy",
+              "target": "pitch",
+              "foil": "peach",
+              "targetIpa": "/pɪtʃ/",
+              "foilIpa": "/piːtʃ/",
+              "sentence": "Each member prepares a two-minute book pitch in autumn."
+            },
+            {
+              "id": "w05d4-mp-05",
+              "contrast": "ih_iy",
+              "target": "knit",
+              "foil": "neat",
+              "targetIpa": "/nɪt/",
+              "foilIpa": "/niːt/",
+              "sentence": "Two regulars quietly knit wool scarves while others speak."
+            },
+            {
+              "id": "w05d4-mp-06",
+              "contrast": "ih_iy",
+              "target": "bin",
+              "foil": "bean",
+              "targetIpa": "/bɪn/",
+              "foilIpa": "/biːn/",
+              "sentence": "Please drop spare paper cups in the recycling bin downstairs."
+            }
+          ]
+        },
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Habit & Result Linkers",
+          "items": [
+            {
+              "id": "w05d4-ll-01",
+              "claim": "We've kept the discussion questions short and informal.",
+              "second": "Busy adults keep showing up every Tuesday evening.",
+              "relation": "result",
+              "answer": "therefore",
+              "options": [
+                "therefore",
+                "although",
+                "however"
+              ],
+              "combined": "We've kept the discussion questions short and informal; therefore, busy adults keep showing up every Tuesday evening."
+            },
+            {
+              "id": "w05d4-ll-02",
+              "claim": "Atlantic storms often rattle the windows in January.",
+              "second": "The circle has never canceled a single Tuesday night.",
+              "relation": "concession",
+              "answer": "although",
+              "options": [
+                "although",
+                "therefore",
+                "so"
+              ],
+              "combined": "Although Atlantic storms often rattle the windows in January, the circle has never canceled a single Tuesday night."
+            },
+            {
+              "id": "w05d4-ll-03",
+              "claim": "Many newcomers arrive searching only for book tips.",
+              "second": "They stay because they find dependable adult friendships.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "therefore",
+                "as a result"
+              ],
+              "combined": "Many newcomers arrive searching only for book tips; however, they stay because they find dependable adult friendships."
+            },
+            {
+              "id": "w05d4-ll-04",
+              "claim": "I've traded phone scrolling for forty quiet reading minutes.",
+              "second": "I've finished eighteen novels since last autumn.",
+              "relation": "result",
+              "answer": "as a result",
+              "options": [
+                "as a result",
+                "although",
+                "however"
+              ],
+              "combined": "I've traded phone scrolling for forty quiet reading minutes; as a result, I've finished eighteen novels since last autumn."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 sentences about a personal habit, club, or skill you have kept up over the past year, using contractions (I've, we've) and one contrast or result linker.",
+          "minSentences": 4,
+          "checklist": [
+            "Capital I in I've",
+            "At least two Present Perfect verbs",
+            "like / enjoy + -ing if mentioning preferences",
+            "One linker (although, however, therefore, or as a result)"
+          ],
+          "model": "I've attended a Saturday documentary discussion group for fourteen months. I've always enjoyed hearing engineers and teachers react to the same film. Although winter mornings feel cold, I've only missed two sessions since last October. As a result, I've watched much less random TV and built a circle of thoughtful friends."
+        },
+        "speaking": {
+          "prompt": "Talk for 60 seconds about a routine or hobby you have kept going since last year. Keep 'I've' and 'we've' light and stress the main action verbs.",
+          "intent": "experience",
+          "seconds": 60,
+          "prep": {
+            "point": "I've kept a steady evening reading habit since last autumn.",
+            "reason": "Putting my phone in another room helps my mind slow down.",
+            "example": "I've finished fourteen books so far, and I've liked discussing biographies with colleagues at lunch.",
+            "pointAgain": "So one small boundary has brought big rewards."
+          },
+          "ideaSpark": [
+            "Since last year",
+            "I've finished",
+            "Biggest benefit"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-weak-have",
+          "p2-ih-iy-list-least",
+          "p2-capital-i-contractions",
+          "p2-like-ing-perfect"
+        ],
+        "note": "Record yourself reading 'I've checked the list, and at least three items have arrived' smoothly with light 've and /əv/."
+      }
+    },
+    {
+      "day": 35,
+      "week": 5,
+      "dayOfWeek": 5,
+      "phase": 2,
+      "kind": "core",
+      "title": "Your Accomplishment Pitch",
+      "summary": "Combine a Present Perfect headline with Past Simple proof, recycle verb magnets, and spell marketplace cleanly.",
+      "objectives": [
+        "Open an accomplishment pitch with Present Perfect (Since..., I've...)",
+        "Prove your headline with dated Past Simple metrics",
+        "Keep verb magnets (enjoy/like + -ing; choose/want + to V) accurate inside Present Perfect"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-experience-uncountable",
+        "p2-as-a-role-perfect",
+        "p2-marketplace-k-spelling",
+        "p2-finished-time-past",
+        "p2-since-present-perfect",
+        "p2-like-ing-perfect"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w05d5-wu-1",
+            "broken": "Our ceramic line has grown on the marcetplace since spring.",
+            "fixed": "Our ceramic line has grown on the marketplace since spring.",
+            "focus": "k before e → marketplace",
+            "lensId": "p2-marketplace-k-spelling"
+          },
+          {
+            "id": "w05d5-wu-2",
+            "broken": "Priya has worked at creative director for four years.",
+            "fixed": "Priya has worked as a creative director for four years.",
+            "focus": "worked as a + role",
+            "lensId": "p2-as-a-role-perfect"
+          },
+          {
+            "id": "w05d5-wu-3",
+            "broken": "I have gained a valuable experience in cross-border shipping.",
+            "fixed": "I have gained valuable experience in cross-border shipping.",
+            "focus": "experience (skill) takes no article a",
+            "lensId": "p2-experience-uncountable"
+          },
+          {
+            "id": "w05d5-wu-4",
+            "broken": "In 2023 we have signed our first Canadian department store.",
+            "fixed": "In 2023 we signed our first Canadian department store.",
+            "focus": "In 2023 → Past Simple (signed)",
+            "lensId": "p2-finished-time-past"
+          }
+        ]
+      },
+      "reading": {
+        "title": "From Backyard Kiln to Cross-Border Brand",
+        "genre": "newsletter",
+        "text": "Dear supporters,\n\nFour years ago this week, I wheeled a secondhand kiln into a converted garage in east Toronto and hoped to sell twenty mugs a month. Today I am writing our fourth anniversary note to celebrate what our six-person studio has built together.\n\nSince 2022, we have shipped more than nine thousand stoneware bowls, pitchers, and espresso cups across Canada and the United States. I have worked as a full-time studio director for three years now, and I have gained deep experience in packaging fragile pottery for winter freight. At least ninety-eight percent of our parcels have arrived intact, a figure our tiny packing bench guards with pride.\n\nOur biggest turning point arrived in October 2023, when we joined a curated home-goods marketplace. Within sixty days, wholesale inquiries doubled, and we hired two apprentice potters from a local community college. Last August, we launched our speckled linen glaze, which sold out its initial production run in forty-eight hours.\n\nI have always enjoyed sketching new silhouettes early on Sunday mornings, yet growing a craft business also means choosing to learn unglamorous skills. Over the past year, we have already automated our customs invoices and simplified our seasonal price list. We have not opened a downtown showroom yet, because we want to expand kiln capacity first.\n\nThank you for backing slow craft and patient growth. Whether you bought one teacup at our first street market or stocked an entire restaurant dining room, you have helped turn a backyard experiment into lasting work.\n\nWith gratitude,\nPriya Nair",
+        "collocations": [
+          "secondhand kiln",
+          "converted garage",
+          "turning point",
+          "initial production run",
+          "unglamorous skills",
+          "kiln capacity"
+        ],
+        "pattern": {
+          "label": "Headline (Present Perfect) + Proof (Past Simple)",
+          "examples": [
+            "Since 2022, we have shipped more than nine thousand stoneware bowls",
+            "I have worked as a full-time studio director for three years now",
+            "Our biggest turning point arrived in October 2023",
+            "Last August, we launched our speckled linen glaze",
+            "I have always enjoyed sketching new silhouettes"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w05d5-rq-1",
+            "prompt": "What statistic makes the packing team especially proud?",
+            "options": [
+              "They make twenty mugs every week.",
+              "At least ninety-eight percent of their fragile parcels have arrived intact.",
+              "They hired six apprentices in one month."
+            ],
+            "answerIndex": 1,
+            "explanation": "Priya notes that at least ninety-eight percent of their parcels have arrived without breakage.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d5-rq-2",
+            "prompt": "What triggered a doubling of wholesale inquiries in late 2023?",
+            "options": [
+              "Opening a flagship downtown showroom",
+              "Joining a curated home-goods marketplace",
+              "Lowering their seasonal price list"
+            ],
+            "answerIndex": 1,
+            "explanation": "In October 2023 they joined a curated home-goods marketplace, and wholesale inquiries doubled within sixty days.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d5-rq-3",
+            "prompt": "Why hasn't the studio opened a downtown showroom yet?",
+            "options": [
+              "They want to expand kiln capacity first.",
+              "Toronto rents doubled in October.",
+              "Their apprentices prefer street markets."
+            ],
+            "answerIndex": 0,
+            "explanation": "She explains they haven't opened a showroom yet because they want to expand kiln capacity first.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w05d5-rq-4",
+            "prompt": "How does the newsletter combine tenses to pitch achievements effectively?",
+            "options": [
+              "It uses Present Continuous for past sales.",
+              "It opens milestones in Present Perfect and backs them up with dated Past Simple events.",
+              "It avoids specific months and years completely."
+            ],
+            "answerIndex": 1,
+            "explanation": "Strong accomplishment pitches pair Present Perfect summaries (Since 2022, we have shipped...) with dated Past Simple proof (Last August, we launched...).",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: Headline + Proof Pitch Formula",
+        "explanation": "Strong career updates follow a two-step pattern: (1) Present Perfect headline for the ongoing achievement (Since 2022, I have led...), then (2) Past Simple proof with a specific date or metric (Last August, we launched...). Keep verb magnets active inside Present Perfect (have enjoyed + -ing; have chosen + to V) and drop 'a' before uncountable experience.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w05d5-lab-1",
+            "prompt": "Headline: Since 2022, our studio ___ nine thousand bowls.",
+            "options": [
+              "has shipped",
+              "shipped",
+              "ships"
+            ],
+            "answer": "has shipped",
+            "explanation": "Since 2022 connects past to present: Present Perfect (has shipped)."
+          },
+          {
+            "id": "w05d5-lab-2",
+            "prompt": "Proof: Last August, our new speckled glaze ___ out in two days.",
+            "options": [
+              "has sold",
+              "sold",
+              "sells"
+            ],
+            "answer": "sold",
+            "explanation": "Last August is a finished time: switch to Past Simple (sold)."
+          },
+          {
+            "id": "w05d5-lab-3",
+            "prompt": "I have always enjoyed ___ directly with independent makers.",
+            "options": [
+              "working",
+              "to work",
+              "work"
+            ],
+            "answer": "working",
+            "explanation": "Enjoy always pulls -ing, even after have/has."
+          },
+          {
+            "id": "w05d5-lab-4",
+            "prompt": "We have chosen ___ kiln capacity before signing a retail lease.",
+            "options": [
+              "to expand",
+              "expanding",
+              "expand"
+            ],
+            "answer": "to expand",
+            "explanation": "Choose pulls to + base verb: chosen to expand."
+          },
+          {
+            "id": "w05d5-lab-5",
+            "prompt": "Priya has worked ___ a studio director for three years.",
+            "options": [
+              "as",
+              "at",
+              "like"
+            ],
+            "answer": "as",
+            "explanation": "Job titles require work as a / as an."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "verb_magnet",
+          "title": "Achievement Verb Magnets",
+          "items": [
+            {
+              "id": "w05d5-vm-01",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "Priya has always enjoyed ___ (sketch) new ceramic silhouettes on Sundays.",
+              "answer": "sketching",
+              "bonus": [
+                "Priya",
+                "has",
+                "always",
+                "enjoyed",
+                "sketching",
+                "new",
+                "ceramic",
+                "silhouettes"
+              ]
+            },
+            {
+              "id": "w05d5-vm-02",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "The studio has chosen ___ (delay) its showroom opening until next year.",
+              "answer": "to delay",
+              "bonus": [
+                "The",
+                "studio",
+                "has",
+                "chosen",
+                "to",
+                "delay",
+                "its",
+                "showroom"
+              ]
+            },
+            {
+              "id": "w05d5-vm-03",
+              "verb": "want",
+              "magnet": "to",
+              "sentence": "We want ___ (double) our kiln capacity before autumn.",
+              "answer": "to double"
+            },
+            {
+              "id": "w05d5-vm-04",
+              "verb": "like",
+              "magnet": "ing",
+              "sentence": "I have always liked ___ (pack) fragile stoneware with recycled paper.",
+              "answer": "packing"
+            },
+            {
+              "id": "w05d5-vm-05",
+              "verb": "decide",
+              "magnet": "to",
+              "sentence": "Our team has decided ___ (automate) customs paperwork this quarter.",
+              "answer": "to automate"
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Pitch Precision Bridge",
+          "items": [
+            {
+              "id": "w05d5-pb-01",
+              "sentence": "Our pottery brand has sold on the marketplace ___ October 2023.",
+              "answer": "since",
+              "options": [
+                "since",
+                "for",
+                "from",
+                "at"
+              ],
+              "explanation": "October 2023 is a start point → since."
+            },
+            {
+              "id": "w05d5-pb-02",
+              "sentence": "She has gained valuable ___ experience in winter freight packaging.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "a",
+                "an",
+                "the"
+              ],
+              "explanation": "Uncountable experience needs zero article (Ø)."
+            },
+            {
+              "id": "w05d5-pb-03",
+              "sentence": "We have maintained a ninety-eight percent safe-delivery rate ___ two years.",
+              "answer": "for",
+              "options": [
+                "for",
+                "since",
+                "during",
+                "ago"
+              ],
+              "explanation": "Two years is a duration → for."
+            },
+            {
+              "id": "w05d5-pb-04",
+              "sentence": "They hired two apprentices from a local college ___ 2023.",
+              "answer": "in",
+              "options": [
+                "in",
+                "on",
+                "at",
+                "since"
+              ],
+              "explanation": "Past Simple + finished year takes in."
+            },
+            {
+              "id": "w05d5-pb-05",
+              "sentence": "Since spring, he has worked ___ a logistics coordinator in Toronto.",
+              "answer": "as",
+              "options": [
+                "as",
+                "at",
+                "for",
+                "like"
+              ],
+              "explanation": "Use as before a job title."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence achievement update email to stakeholders: open with a 'Since...' headline, give one 'for...' duration, add two dated Past Simple wins, and close with one thing you haven't launched yet.",
+          "minSentences": 5,
+          "checklist": [
+            "Present Perfect headline with since",
+            "Duration with for + period",
+            "At least one dated Past Simple proof",
+            "yet at the end of a negative sentence",
+            "Correct spelling of marketplace / achieved / received"
+          ],
+          "model": "Hello everyone, I am pleased to share our spring milestone summary. Since January, our marketplace team has onboarded sixty independent home-goods makers and achieved a ninety-six percent on-time dispatch rate. I have led the quality audit for eighteen months, and our sellers have received noticeably fewer damage claims. Last April, we launched a new packaging checklist that cut broken parcels by forty percent in four weeks. We haven't rolled out the automated customs form yet, as we want to finish testing with our top ten exporters first."
+        },
+        "speaking": {
+          "prompt": "Record a 75-second Accomplishment Pitch starting with 'Since...'—state your headline achievement, prove it with a dated Past Simple example, and explain what you have learned.",
+          "intent": "experience",
+          "seconds": 75,
+          "prep": {
+            "point": "Since joining the marketplace team, I have helped turn seller onboarding into a smooth system.",
+            "reason": "Clear visual standards save both merchants and editors hours each week.",
+            "example": "I have managed catalog quality for two years, and last autumn we ran three live photo workshops that doubled first-pass approvals.",
+            "pointAgain": "So building repeatable habits has created lasting growth for our sellers."
+          },
+          "ideaSpark": [
+            "Since headline",
+            "Dated proof",
+            "Key lesson"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-marketplace-k-spelling",
+          "p2-experience-uncountable",
+          "p2-as-a-role-perfect",
+          "p2-finished-time-past"
+        ],
+        "note": "Check your draft email for two classic traps: 'a experience' (drop a) and 'in 2023 we have...' (use Past Simple)."
+      }
+    },
+    {
+      "day": 36,
+      "week": 5,
+      "dayOfWeek": 6,
+      "phase": 2,
+      "kind": "arena",
+      "title": "Week 5 Game Arena: Vowel Duel & Milestone Sprint",
+      "summary": "Lock in /ɪ/ vs /iː/, Present Perfect vs Past Simple, and time-frame precision across three high-tempo games.",
+      "objectives": [
+        "Hit high accuracy across eight /ɪ/ vs /iː/ minimal pairs",
+        "Eliminate for/since, already/yet, and V3 fossils under time pressure",
+        "Draft and rehearse your Week 5 achievement email and pitch"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p2-ih-iy-live-leave",
+        "p2-ih-iy-ship-sheep",
+        "p2-ih-iy-list-least",
+        "p2-weak-have",
+        "p2-for-vs-since",
+        "p2-already-position",
+        "p2-yet-end-position",
+        "p2-finished-time-past"
+      ],
+      "warmup": {
+        "title": "Arena Warm-up",
+        "items": [
+          {
+            "id": "w05d6-wu-1",
+            "broken": "We sheep orders daily and at list ninety arrive early.",
+            "fixed": "We ship orders daily, and at least ninety arrive early.",
+            "focus": "ship /ɪ/ · least /iː/",
+            "lensId": "p2-ih-iy-ship-sheep"
+          },
+          {
+            "id": "w05d6-wu-2",
+            "broken": "i've already recieved the signed supplier brief.",
+            "fixed": "I've already received the signed supplier brief.",
+            "focus": "capital I · received (ei)",
+            "lensId": "p2-received-ei"
+          },
+          {
+            "id": "w05d6-wu-3",
+            "broken": "Has the courier picked up the pallets yet? No, he didn't came.",
+            "fixed": "Has the courier picked up the pallets yet? No, he hasn't come yet.",
+            "focus": "hasn't + V3 (come) + yet",
+            "lensId": "p2-yet-end-position"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Arena Showdown: /ɪ/ vs /iː/ Championship",
+          "items": [
+            {
+              "id": "w05d6-mp-01",
+              "contrast": "ih_iy",
+              "target": "chip",
+              "foil": "cheap",
+              "targetIpa": "/tʃɪp/",
+              "foilIpa": "/tʃiːp/",
+              "sentence": "Check every ceramic rim for a tiny chip before packing."
+            },
+            {
+              "id": "w05d6-mp-02",
+              "contrast": "ih_iy",
+              "target": "cheap",
+              "foil": "chip",
+              "targetIpa": "/tʃiːp/",
+              "foilIpa": "/tʃɪp/",
+              "sentence": "Cheap tape peeled open during the cold winter trip."
+            },
+            {
+              "id": "w05d6-mp-03",
+              "contrast": "ih_iy",
+              "target": "peak",
+              "foil": "pick",
+              "targetIpa": "/piːk/",
+              "foilIpa": "/pɪk/",
+              "sentence": "Orders reached a new peak in early December."
+            },
+            {
+              "id": "w05d6-mp-04",
+              "contrast": "ih_iy",
+              "target": "fit",
+              "foil": "feet",
+              "targetIpa": "/fɪt/",
+              "foilIpa": "/fiːt/",
+              "sentence": "These foam inserts fit standard stoneware boxes tightly."
+            },
+            {
+              "id": "w05d6-mp-05",
+              "contrast": "ih_iy",
+              "target": "deep",
+              "foil": "dip",
+              "targetIpa": "/diːp/",
+              "foilIpa": "/dɪp/",
+              "sentence": "She has deep experience in international logistics."
+            },
+            {
+              "id": "w05d6-mp-06",
+              "contrast": "ih_iy",
+              "target": "heat",
+              "foil": "hit",
+              "targetIpa": "/hiːt/",
+              "foilIpa": "/hɪt/",
+              "sentence": "High kiln heat turns the matte glaze into speckled stone."
+            },
+            {
+              "id": "w05d6-mp-07",
+              "contrast": "ih_iy",
+              "target": "slip",
+              "foil": "sleep",
+              "targetIpa": "/slɪp/",
+              "foilIpa": "/sliːp/",
+              "sentence": "Tuck the printed return slip inside every outgoing parcel."
+            },
+            {
+              "id": "w05d6-mp-08",
+              "contrast": "ih_iy",
+              "target": "sheep",
+              "foil": "ship",
+              "targetIpa": "/ʃiːp/",
+              "foilIpa": "/ʃɪp/",
+              "sentence": "A small Welsh farm weaves wool from two hundred sheep."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Present Perfect Audit Line",
+          "items": [
+            {
+              "id": "w05d6-fh-01",
+              "sentence": "Did you ever met a supplier from northern Portugal?",
+              "fossil": "Did you ever met",
+              "fix": "Have you ever met",
+              "options": [
+                "Have you ever met",
+                "Did you ever meet",
+                "Have you ever meet"
+              ],
+              "explanation": "Life experience with ever takes Have you ever + V3.",
+              "lensId": "p2-pp-life-experience"
+            },
+            {
+              "id": "w05d6-fh-02",
+              "sentence": "Our regional analyst has wrote four quarterly briefings since January.",
+              "fossil": "has wrote",
+              "fix": "has written",
+              "options": [
+                "has written",
+                "have written",
+                "has write"
+              ],
+              "explanation": "Use V3 (written) after has.",
+              "lensId": "p2-irregular-v3"
+            },
+            {
+              "id": "w05d6-fh-03",
+              "sentence": "We have sent already the revised contract to Zurich.",
+              "fossil": "have sent already",
+              "fix": "have already sent",
+              "options": [
+                "have already sent",
+                "already have sent",
+                "have already send"
+              ],
+              "explanation": "Place already between have and V3.",
+              "lensId": "p2-already-position"
+            },
+            {
+              "id": "w05d6-fh-04",
+              "sentence": "Have the photographers yet delivered the autumn banners?",
+              "fossil": "yet delivered the autumn banners",
+              "fix": "delivered the autumn banners yet",
+              "options": [
+                "delivered the autumn banners yet",
+                "delivered yet the autumn banners",
+                "already delivered the banners yet"
+              ],
+              "explanation": "Place yet at the end of questions.",
+              "lensId": "p2-yet-end-position"
+            },
+            {
+              "id": "w05d6-fh-05",
+              "sentence": "We have operated our Toronto studio since four years.",
+              "fossil": "since four years",
+              "fix": "for four years",
+              "options": [
+                "for four years",
+                "from four years",
+                "in four years"
+              ],
+              "explanation": "Four years is a period, so use for.",
+              "lensId": "p2-for-vs-since"
+            },
+            {
+              "id": "w05d6-fh-06",
+              "sentence": "Our merchant desk has achieved zero delays last November.",
+              "fossil": "has achieved",
+              "fix": "achieved",
+              "options": [
+                "achieved",
+                "have achieved",
+                "achieves"
+              ],
+              "explanation": "Last November is a finished time: use Past Simple (achieved).",
+              "lensId": "p2-finished-time-past"
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Career Q&A Radar",
+          "items": [
+            {
+              "id": "w05d6-pr-01",
+              "question": "How long have you worked as a marketplace manager?",
+              "intent": "experience",
+              "signal": "How long have you",
+              "replyChunks": [
+                "I've worked as",
+                "a marketplace manager",
+                "for three years."
+              ],
+              "distractorChunks": [
+                "I work at",
+                "since three years."
+              ]
+            },
+            {
+              "id": "w05d6-pr-02",
+              "question": "What major milestone have you achieved since January?",
+              "intent": "experience",
+              "signal": "since January",
+              "replyChunks": [
+                "Since January,",
+                "we've cut approval",
+                "times in half."
+              ],
+              "distractorChunks": [
+                "Since January,",
+                "we cutted times."
+              ]
+            },
+            {
+              "id": "w05d6-pr-03",
+              "question": "When did your team launch the new packaging guide?",
+              "intent": "past_story",
+              "signal": "When did",
+              "replyChunks": [
+                "We published",
+                "the packaging guide",
+                "in early March."
+              ],
+              "distractorChunks": [
+                "We have published",
+                "since March."
+              ]
+            },
+            {
+              "id": "w05d6-pr-04",
+              "question": "Have you ever visited one of your partner workshops?",
+              "intent": "experience",
+              "signal": "ever visited",
+              "replyChunks": [
+                "Yes, I've been",
+                "to two workshops",
+                "in northern Italy."
+              ],
+              "distractorChunks": [
+                "Yes, I've gone",
+                "did visited two."
+              ]
+            },
+            {
+              "id": "w05d6-pr-05",
+              "question": "Have you received feedback from the beta sellers yet?",
+              "intent": "experience",
+              "signal": "received feedback",
+              "replyChunks": [
+                "Yes, we've already",
+                "collected replies",
+                "from twenty merchants."
+              ],
+              "distractorChunks": [
+                "Yes, we collected",
+                "already yet."
+              ]
+            },
+            {
+              "id": "w05d6-pr-06",
+              "question": "What have you just handed over to the engineering team?",
+              "intent": "experience",
+              "signal": "just handed over",
+              "replyChunks": [
+                "I've just sent",
+                "the final specs",
+                "for the customs tool."
+              ],
+              "distractorChunks": [
+                "I just have",
+                "send the specs."
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence half-year achievement summary for a portfolio or LinkedIn update using 'Since...', 'for...', one Past Simple proof with a date, and one 'yet' next step.",
+          "minSentences": 5,
+          "checklist": [
+            "Present Perfect + since / for",
+            "Dated Past Simple metric",
+            "No 'a' before uncountable experience",
+            "Zero spelling fossils (received, achieved, marketplace, chosen)"
+          ],
+          "model": "Since last September, I've led seller quality initiatives across our home-goods marketplace. I have worked as a category lead for nearly three years and built deep experience in merchant coaching. Over the past two quarters, our team has achieved a thirty-percent drop in return tickets. In February, we ran a series of lighting workshops that lifted first-pass photo approvals immediately. We haven't launched our automated size guide yet, and that project is next on my desk."
+        },
+        "speaking": {
+          "prompt": "Rehearse your 75-second Accomplishment Pitch aloud. Start with 'Since...', add a 'for...' duration, and finish with one dated win.",
+          "intent": "experience",
+          "seconds": 75,
+          "prep": {
+            "point": "Since taking over the home-goods portfolio, I've focused on practical merchant support.",
+            "reason": "When sellers understand clear photo and shipping rules, customer complaints fall quickly.",
+            "example": "I've led this portfolio for two years, and last spring we introduced a one-page packing guide that lowered breakage by a third.",
+            "pointAgain": "Those steady improvements have made our category one of the strongest on the platform."
+          },
+          "ideaSpark": [
+            "Since...",
+            "For duration",
+            "Dated win"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-ih-iy-live-leave",
+          "p2-ih-iy-ship-sheep",
+          "p2-ih-iy-list-least",
+          "p2-weak-have"
+        ],
+        "note": "Replay any minimal_pair_duel round where /ɪ/ and /iː/ sounded close, exaggerating lip spread on /iː/."
+      },
+      "miniProject": {
+        "title": "Two-Format Achievement Brief",
+        "brief": "Real managers need to share milestones both in writing and out loud. Turn one real or realistic project from the past six months into an email update and a spoken pitch.",
+        "steps": [
+          "List two ongoing outcomes (Present Perfect with since/for) and two dated facts (Past Simple).",
+          "Draft a crisp five-sentence achievement email including already, just, or yet.",
+          "Scan your draft for fossils: capital I in I've, no 'a' before experience, and correct spelling of achieved and received.",
+          "Convert the same facts into a 60-second spoken pitch using light I've and we've contractions."
+        ]
+      }
+    },
+    {
+      "day": 37,
+      "week": 5,
+      "dayOfWeek": 7,
+      "phase": 2,
+      "kind": "boss",
+      "title": "Week 5 Checkpoint: Experience & Achievements",
+      "summary": "Prove your mastery of Present Perfect vs Past Simple, /ɪ/ vs /iː/, and milestone writing on the Week 5 checkpoint.",
+      "objectives": [
+        "Clear the final /ɪ/ vs /iː/ minimal pair duel cleanly",
+        "Pass the 10-question Week 5 checkpoint at 75% or higher",
+        "Deliver your final Accomplishment Pitch and Achievement Email Update"
+      ],
+      "estimatedMinutes": 42,
+      "contrastiveLensIds": [
+        "p2-pp-life-experience",
+        "p2-since-present-perfect",
+        "p2-for-vs-since",
+        "p2-finished-time-past",
+        "p2-already-position",
+        "p2-yet-end-position",
+        "p2-ih-iy-live-leave",
+        "p2-received-ei"
+      ],
+      "warmup": {
+        "title": "Checkpoint Warm-up",
+        "items": [
+          {
+            "id": "w05d7-wu-1",
+            "broken": "I work as a category lead here since 2022.",
+            "fixed": "I have worked as a category lead here since 2022.",
+            "focus": "since 2022 → have worked",
+            "lensId": "p2-since-present-perfect"
+          },
+          {
+            "id": "w05d7-wu-2",
+            "broken": "Have you yet achived your spring onboarding target?",
+            "fixed": "Have you achieved your spring onboarding target yet?",
+            "focus": "achieved (ie) · yet at end",
+            "lensId": "p2-achieve-spelling"
+          },
+          {
+            "id": "w05d7-wu-3",
+            "broken": "Last month we have chosen a faster freight carrier.",
+            "fixed": "Last month we chose a faster freight carrier.",
+            "focus": "Last month → Past Simple (chose)",
+            "lensId": "p2-finished-time-past"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Boss Duel: /ɪ/ vs /iː/ Final Gate",
+          "items": [
+            {
+              "id": "w05d7-mp-01",
+              "contrast": "ih_iy",
+              "target": "still",
+              "foil": "steal",
+              "targetIpa": "/stɪl/",
+              "foilIpa": "/stiːl/",
+              "sentence": "We still hold weekly merchant calls every Tuesday morning."
+            },
+            {
+              "id": "w05d7-mp-02",
+              "contrast": "ih_iy",
+              "target": "meal",
+              "foil": "mill",
+              "targetIpa": "/miːl/",
+              "foilIpa": "/mɪl/",
+              "sentence": "The team shared a celebratory meal after hitting its quarterly goal."
+            },
+            {
+              "id": "w05d7-mp-03",
+              "contrast": "ih_iy",
+              "target": "lid",
+              "foil": "lead",
+              "targetIpa": "/lɪd/",
+              "foilIpa": "/liːd/",
+              "sentence": "Make sure the glass lid sits snugly inside the box."
+            },
+            {
+              "id": "w05d7-mp-04",
+              "contrast": "ih_iy",
+              "target": "lead",
+              "foil": "lid",
+              "targetIpa": "/liːd/",
+              "foilIpa": "/lɪd/",
+              "sentence": "Nadia has helped lead our vendor desk for three years."
+            },
+            {
+              "id": "w05d7-mp-05",
+              "contrast": "ih_iy",
+              "target": "green",
+              "foil": "grin",
+              "targetIpa": "/ɡriːn/",
+              "foilIpa": "/ɡrɪn/",
+              "sentence": "Kenji inspects green coffee beans before every morning roast."
+            },
+            {
+              "id": "w05d7-mp-06",
+              "contrast": "ih_iy",
+              "target": "hill",
+              "foil": "heel",
+              "targetIpa": "/hɪl/",
+              "foilIpa": "/hiːl/",
+              "sentence": "Our ceramics studio sits halfway up a quiet cedar hill."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Boss Gate: Final Milestone Inspection",
+          "items": [
+            {
+              "id": "w05d7-fh-01",
+              "sentence": "My colleague Marta has been to Lisbon, so she won't return until Sunday.",
+              "fossil": "has been",
+              "fix": "has gone",
+              "options": [
+                "has gone",
+                "went",
+                "is gone"
+              ],
+              "explanation": "Still away → has gone (been means she already returned).",
+              "lensId": "p2-been-vs-gone"
+            },
+            {
+              "id": "w05d7-fh-02",
+              "sentence": "The finance team just has approved our travel budget.",
+              "fossil": "just has approved",
+              "fix": "has just approved",
+              "options": [
+                "has just approved",
+                "has approved just",
+                "just approved has"
+              ],
+              "explanation": "Just goes between has and V3.",
+              "lensId": "p2-just-position"
+            },
+            {
+              "id": "w05d7-fh-03",
+              "sentence": "We have recieved positive reviews from forty new exporters.",
+              "fossil": "recieved",
+              "fix": "received",
+              "options": [
+                "received",
+                "receved",
+                "resieved"
+              ],
+              "explanation": "After c, write ei: received.",
+              "lensId": "p2-received-ei"
+            },
+            {
+              "id": "w05d7-fh-04",
+              "sentence": "Our new merchandise planner have chosen three eco-friendly suppliers.",
+              "fossil": "have chosen",
+              "fix": "has chosen",
+              "options": [
+                "has chosen",
+                "have chose",
+                "has chose"
+              ],
+              "explanation": "Singular third person takes has + V3 (chosen).",
+              "lensId": "p2-has-third-person"
+            },
+            {
+              "id": "w05d7-fh-05",
+              "sentence": "At list fifteen merchants joined our spring clinic in Zurich.",
+              "fossil": "At list",
+              "fix": "At least",
+              "options": [
+                "At least",
+                "At lest",
+                "In least"
+              ],
+              "explanation": "At least means at a minimum (/liːst/).",
+              "lensId": "p2-ih-iy-list-least"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Final Week 5 Writing: Write a 6-sentence Achievement Email Update to your director summarizing progress since January, one major win from last month, and one pending task.",
+          "minSentences": 6,
+          "checklist": [
+            "Opening headline with Since... + Present Perfect",
+            "Duration with for + period",
+            "Dated Past Simple proof",
+            "already / just / yet in exact word order",
+            "Zero spelling fossils (marketplace, received, achieved, chosen)"
+          ],
+          "model": "Subject: Spring Achievement Update — Home Goods Portfolio\n\nHi Clara, I am writing to share our main results since January. I have worked as a marketplace manager on this portfolio for two years, and our team has just achieved its highest seller retention score yet. Since February, we have onboarded eighty-four independent brands and received strong feedback on our simplified onboarding guide. Last month, we ran two live photography clinics that cut listing rejections by thirty-five percent in three weeks. Our analysts have already updated the quarterly forecast based on these gains. We haven't finalized the summer courier contract yet, and I will send that summary on Friday."
+        },
+        "speaking": {
+          "prompt": "Final Week 5 Speaking: Deliver a confident 90-second Accomplishment Pitch beginning with 'Since...' and blending Present Perfect achievements with Past Simple proof.",
+          "intent": "experience",
+          "seconds": 90,
+          "prep": {
+            "point": "Since stepping into my current role, I've built faster, clearer systems for our sellers.",
+            "reason": "Consistent standards let small merchants scale without constant support tickets.",
+            "example": "I've led catalog onboarding for two years, and last quarter we launched an automated photo check that cut approval wait times in half.",
+            "pointAgain": "Those achievements have earned trust from both our leadership and our partner brands."
+          },
+          "ideaSpark": [
+            "Since...",
+            "Key metric",
+            "Next milestone"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-pp-life-experience",
+          "p2-for-vs-since",
+          "p2-finished-time-past",
+          "p2-ih-iy-live-leave",
+          "p2-weak-have"
+        ],
+        "note": "Add any missed checkpoint rules to your Review Deck before starting Week 6 diplomacy."
+      },
+      "checkpoint": {
+        "title": "Week 5 Checkpoint",
+        "passScore": 75,
+        "questions": [
+          {
+            "id": "w05d7-cp-1",
+            "prompt": "Choose the correct life-experience question.",
+            "options": [
+              "Did you ever visited a fulfillment center?",
+              "Have you ever visited a fulfillment center?",
+              "Have you ever visit a fulfillment center?"
+            ],
+            "answerIndex": 1,
+            "explanation": "Use Have you ever + V3 (visited) for life experience.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w05d7-cp-2",
+            "prompt": "We have partnered with this ceramics studio ___ 2021.",
+            "options": [
+              "for",
+              "since",
+              "ago"
+            ],
+            "answerIndex": 1,
+            "explanation": "2021 is a starting point, so use since.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w05d7-cp-3",
+            "prompt": "Two weeks ago, our team ___ the revised customs guide.",
+            "options": [
+              "has published",
+              "published",
+              "publishes"
+            ],
+            "answerIndex": 1,
+            "explanation": "Two weeks ago is a finished past time → Past Simple.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w05d7-cp-4",
+            "prompt": "Which sentence has correct word order for already and yet?",
+            "options": [
+              "We have already sent the invoice, but they haven't replied yet.",
+              "We have sent already the invoice, but they haven't yet replied.",
+              "Already we sent have the invoice, yet they didn't reply."
+            ],
+            "answerIndex": 0,
+            "explanation": "Already sits between have and V3; yet sits at the end.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w05d7-cp-5",
+            "prompt": "Elena is currently in Vienna for a trade fair. Which sentence is accurate?",
+            "options": [
+              "Elena has been to Vienna this week.",
+              "Elena has gone to Vienna this week.",
+              "Elena has went to Vienna this week."
+            ],
+            "answerIndex": 1,
+            "explanation": "Has gone means she is still away there.",
+            "skill": "vocabulary"
+          },
+          {
+            "id": "w05d7-cp-6",
+            "prompt": "Which pair contrasts short /ɪ/ first and long /iː/ second?",
+            "options": [
+              "leave / live",
+              "ship / sheep",
+              "least / list"
+            ],
+            "answerIndex": 1,
+            "explanation": "Ship (/ʃɪp/) has short /ɪ/, and sheep (/ʃiːp/) has long /iː/.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w05d7-cp-7",
+            "prompt": "How is auxiliary 'have' usually pronounced in 'Where have you been?'",
+            "options": [
+              "Heavy /hæv/",
+              "Light /əv/",
+              "Long /hiːv/"
+            ],
+            "answerIndex": 1,
+            "explanation": "In connected speech, auxiliary have weakens to /əv/.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w05d7-cp-8",
+            "prompt": "Select the correctly spelled sentence.",
+            "options": [
+              "We have recieved the receipt and achived our target.",
+              "We have received the receipt and achieved our target.",
+              "We have received the reciept and achieved our target."
+            ],
+            "answerIndex": 1,
+            "explanation": "ei after c (received, receipt) and ie in achieved.",
+            "skill": "spelling"
+          },
+          {
+            "id": "w05d7-cp-9",
+            "prompt": "Which sentence uses 'experience' correctly?",
+            "options": [
+              "She has a wide experience in vendor operations.",
+              "She has wide experience in vendor operations.",
+              "She has many experience in vendor operations."
+            ],
+            "answerIndex": 1,
+            "explanation": "Experience as professional skill is uncountable (no 'a').",
+            "skill": "grammar"
+          },
+          {
+            "id": "w05d7-cp-10",
+            "prompt": "Your director asks, 'How long have you led the onboarding team?' What is the clearest reply?",
+            "options": [
+              "I lead it since two years.",
+              "I've led the team for two years, since April 2024.",
+              "I led it since April 2024."
+            ],
+            "answerIndex": 1,
+            "explanation": "Match the Present Perfect question with have/has + V3 + for/since.",
+            "skill": "pragmatics"
+          }
+        ]
+      }
+    }
+  ]
+}

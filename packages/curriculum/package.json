@@ -1,0 +1,20 @@
+{
+  "name": "@fluentforge/curriculum",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FluentForge 90-day curriculum data, Zod content contract, validator, shared API contract and LocalDeterministicCoach.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts",
+    "./data/*": "./data/*"
+  },
+  "scripts": {
+    "validate": "tsx src/cli/validate.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  }
+}

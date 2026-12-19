@@ -1,0 +1,1859 @@
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import type { RecapExerciseKind } from '@fluentforge/curriculum';
+import { api, errorMessage } from '../api/client';
+import { useApp } from '../context/AppContext';
+import { getLessonByDay, SECTION_COUNT, type GapItem, type LessonDefinition, type Rule } from '../lessons';
+import { announcePlay, useOnOtherAudio } from '../lib/audioBus';
+import { localTodayIso } from '../lib/date';
+import { matchesAny } from '../lib/lessonCheck';
+import { useLessonState, type SaveStatus } from '../lib/useLessonState';
+import { IconArrowLeft, IconCheck, IconPlus } from '../components/Icons';
+import { LessonInterviewSection, type LessonInterviewState } from '../components/LessonInterviewSection';
+
+export type { InterviewMessage, LessonInterviewState } from '../components/LessonInterviewSection';
+
+// ---------------------------------------------------------------------------
+// Saved lesson state (every field here is autosaved to SQLite — REQ-03)
+// ---------------------------------------------------------------------------
+
+export interface AiFeedback {
+  source: 'ai' | 'local';
+  model?: string;
+  offlineReason?: string;
+  summary?: string;
+  improved?: string;
+  corrections: { from: string; to: string; why: string }[];
+  worked: string[];
+  nextTip: string;
+}
+
+export interface LessonSavedState {
+  textShown: boolean;
+  savedWords: number[];
+  matched: string[];
+  tf: Record<string, boolean>;
+  mc: Record<string, number>;
+  notice: Record<string, Rule>;
+  pick: Record<string, number>;
+  typed: Record<string, string>;
+  /** Value of each typed answer at the moment "Check answers" was pressed. */
+  checked: Record<string, string>;
+  order: Record<string, string[]>;
+  aiDraft: string;
+  aiFeedback: AiFeedback | null;
+  interview?: LessonInterviewState | null;
+}
+
+const DEFAULTS: LessonSavedState = {
+  textShown: false,
+  savedWords: [],
+  matched: [],
+  tf: {},
+  mc: {},
+  notice: {},
+  pick: {},
+  typed: {},
+  checked: {},
+  order: {},
+  aiDraft: '',
+  aiFeedback: null,
+  interview: null,
+};
+
+// ---------------------------------------------------------------------------
+// Audio helpers — only one sound plays at a time
+// ---------------------------------------------------------------------------
+
+function makeAudio(src: string, rate: number): HTMLAudioElement {
+  const a = new Audio(src);
+  a.preload = 'metadata';
+  a.preservesPitch = true;
+  a.playbackRate = rate;
+  return a;
+}
+
+function splitForTts(text: string, max = 560): string[] {
+  const sentences = text.match(/[^.!?]+[.!?]+['’"]?\s*/g) ?? [text];
+  const out: string[] = [];
+  let cur = '';
+  for (const s of sentences) {
+    if ((cur + s).length > max && cur) {
+      out.push(cur.trim());
+      cur = '';
+    }
+    cur += s;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
+const fmtTime = (s: number) => {
+  const t = Math.max(0, Math.floor(s || 0));
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+};
+
+const ICON_PLAY = (
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+    <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" />
+  </svg>
+);
+const ICON_PAUSE = (
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
+    <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+  </svg>
+);
+const ICON_STOP = (
+  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" />
+  </svg>
+);
+const ICON_RESTART = (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 12a9 9 0 1 0 3-6.7" />
+    <polyline points="3 4 3 10 9 10" />
+  </svg>
+);
+const ICON_SOUND = (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M11 5L6 9H3v6h3l5 4V5z" />
+    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+  </svg>
+);
+
+type PlayerState = 'stopped' | 'playing' | 'paused' | 'loading';
+
+const AUDIO_SPEEDS: readonly [number, string, string][] = [
+  [0.5, '0.5×', '0.5× Very slow'],
+  [0.85, '0.85×', '0.85× Slow'],
+  [1, '1×', '1× Normal'],
+  [1.2, '1.2×', '1.2× Fast'],
+  [1.5, '1.5×', '1.5× Very fast'],
+];
+
+function chapterLabel(heading: string | null, index: number): string {
+  if (!heading) return index === 0 ? 'Intro' : `Part ${index + 1}`;
+  return heading.split(',')[0]?.trim() || heading;
+}
+
+function TextAudioPlayer({ lesson, onParagraph }: { lesson: LessonDefinition; onParagraph: (i: number | null) => void }) {
+  const tracks = useRef<(HTMLAudioElement | null)[]>([]);
+  const blobUrls = useRef<string[]>([]);
+  const idxRef = useRef(0);
+  const rateRef = useRef(1);
+  const [state, setState] = useState<PlayerState>('stopped');
+  const stateRef = useRef<PlayerState>('stopped');
+  stateRef.current = state;
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [rate, setRate] = useState(1);
+  const [elapsed, setElapsed] = useState(0);
+  const [total, setTotal] = useState(0);
+  const [trackDurs, setTrackDurs] = useState<number[]>([]);
+  const [audioNotice, setAudioNotice] = useState<string | null>(null);
+
+  const getDurs = useCallback(
+    () => tracks.current.map((a) => (a && Number.isFinite(a.duration) ? a.duration : 0)),
+    [],
+  );
+
+  const refreshTime = useCallback(() => {
+    const durs = getDurs();
+    const sum = durs.reduce((t, d) => t + d, 0);
+    setTrackDurs(durs);
+    setTotal(sum);
+    const i = idxRef.current;
+    const before = durs.slice(0, i).reduce((t, d) => t + d, 0);
+    setElapsed(before + (tracks.current[i]?.currentTime ?? 0));
+  }, [getDurs]);
+
+  const stop = useCallback(() => {
+    tracks.current.forEach((a) => {
+      if (!a) return;
+      a.pause();
+      a.currentTime = 0;
+    });
+    idxRef.current = 0;
+    setState('stopped');
+    setActiveIdx(null);
+    onParagraph(null);
+    refreshTime();
+  }, [onParagraph, refreshTime]);
+
+  const attachEvents = useCallback(
+    (a: HTMLAudioElement, i: number, playNext: (nextIdx: number) => void) => {
+      a.addEventListener('loadedmetadata', refreshTime);
+      a.addEventListener('durationchange', refreshTime);
+      a.addEventListener('timeupdate', refreshTime);
+      a.addEventListener('ended', () => {
+        a.currentTime = 0;
+        if (i + 1 < lesson.text.length) playNext(i + 1);
+        else stop();
+      });
+      if (a.readyState >= 1) refreshTime();
+    },
+    [lesson.text.length, refreshTime, stop],
+  );
+
+  const ensureTrack = useCallback(
+    async (i: number, playNext: (nextIdx: number) => void): Promise<HTMLAudioElement | null> => {
+      if (tracks.current[i]) return tracks.current[i]!;
+      const part = lesson.text[i];
+      if (!part) return null;
+      if (part.audio) {
+        const a = makeAudio(part.audio, rateRef.current);
+        attachEvents(a, i, playNext);
+        tracks.current[i] = a;
+        return a;
+      }
+      // On-demand Gemini TTS (cached permanently on disk by /api/tts)
+      const spoken = part.heading ? `${part.heading}. ${part.text}` : part.text;
+      const chunks = splitForTts(spoken, 580);
+      const blob = await api.tts(chunks[0] ?? spoken).catch(() => null);
+      if (!blob) return null;
+      const url = URL.createObjectURL(blob);
+      blobUrls.current.push(url);
+      const a = makeAudio(url, rateRef.current);
+      attachEvents(a, i, playNext);
+      tracks.current[i] = a;
+      return a;
+    },
+    [attachEvents, lesson.text],
+  );
+
+  const playTrack = useCallback(
+    async (i: number) => {
+      setAudioNotice(null);
+      if (!tracks.current[i]) setState('loading');
+      const a = await ensureTrack(i, (nextIdx) => void playTrack(nextIdx));
+      if (!a) {
+        setState('stopped');
+        setActiveIdx(null);
+        onParagraph(null);
+        setAudioNotice(
+          'Your free daily Gemini voice limit is full right now. Audio for this lesson will generate and cache automatically once the quota resets — you can show the text and read along below.',
+        );
+        return;
+      }
+      idxRef.current = i;
+      a.playbackRate = rateRef.current;
+      announcePlay('text');
+      try {
+        await a.play();
+        setState('playing');
+        setActiveIdx(i);
+        onParagraph(i);
+      } catch {
+        setState('stopped');
+        setActiveIdx(null);
+        onParagraph(null);
+        setAudioNotice('Could not start audio playback. Please try clicking Play again.');
+      }
+    },
+    [ensureTrack, onParagraph],
+  );
+
+  const playTrackRef = useRef(playTrack);
+  playTrackRef.current = playTrack;
+
+  useEffect(() => {
+    const urls = blobUrls.current;
+    const list: (HTMLAudioElement | null)[] = lesson.text.map((p) => (p.audio ? makeAudio(p.audio, rateRef.current) : null));
+    tracks.current = list;
+    list.forEach((a, i) => {
+      if (a) attachEvents(a, i, (nextIdx) => void playTrackRef.current(nextIdx));
+    });
+    idxRef.current = 0;
+    setElapsed(0);
+    setTotal(0);
+    setTrackDurs([]);
+    setState('stopped');
+    setActiveIdx(null);
+    setAudioNotice(null);
+    return () => {
+      list.forEach((a) => {
+        if (!a) return;
+        a.pause();
+        a.src = '';
+      });
+      urls.forEach((u) => URL.revokeObjectURL(u));
+      blobUrls.current = [];
+    };
+  }, [attachEvents, lesson]);
+
+  const pause = useCallback(() => {
+    const a = tracks.current[idxRef.current];
+    if (a && !a.paused) {
+      a.pause();
+      setState('paused');
+    }
+  }, []);
+  useOnOtherAudio('text', pause);
+
+  const seekTo = useCallback(
+    (targetSeconds: number) => {
+      const durs = getDurs();
+      const sum = durs.reduce((t, d) => t + d, 0);
+      if (sum <= 0) return;
+
+      const clamped = Math.max(0, Math.min(sum, targetSeconds));
+      let acc = 0;
+      let targetIdx = durs.length - 1;
+      let offset = 0;
+      for (let i = 0; i < durs.length; i++) {
+        const d = durs[i] ?? 0;
+        if (clamped < acc + d || i === durs.length - 1) {
+          targetIdx = i;
+          offset = Math.max(0, Math.min(Math.max(0, d - 0.05), clamped - acc));
+          break;
+        }
+        acc += d;
+      }
+
+      const targetAudio = tracks.current[targetIdx];
+      if (!targetAudio) return;
+
+      const prevIdx = idxRef.current;
+      tracks.current.forEach((a, j) => {
+        if (!a || j === targetIdx) return;
+        if (!a.paused) a.pause();
+        a.currentTime = 0;
+      });
+
+      idxRef.current = targetIdx;
+      targetAudio.playbackRate = rateRef.current;
+      targetAudio.currentTime = offset;
+      setElapsed(clamped);
+      setActiveIdx(targetIdx);
+      onParagraph(targetIdx);
+
+      if (stateRef.current === 'playing') {
+        if (targetIdx !== prevIdx || targetAudio.paused) {
+          announcePlay('text');
+          void targetAudio.play().catch(() => {});
+        }
+      } else if (stateRef.current === 'stopped') {
+        announcePlay('text');
+        void targetAudio
+          .play()
+          .then(() => setState('playing'))
+          .catch(() => setState('paused'));
+      }
+      // If currently paused, remain paused right at the exact chosen timestamp.
+    },
+    [getDurs, onParagraph],
+  );
+
+  const onPlayPause = () => {
+    if (state === 'loading') return;
+    if (state === 'playing') pause();
+    else if (state === 'paused') void playTrack(idxRef.current);
+    else void playTrack(0);
+  };
+
+  const changeRate = (r: number) => {
+    rateRef.current = r;
+    setRate(r);
+    tracks.current.forEach((a) => {
+      if (a) a.playbackRate = r;
+    });
+  };
+
+  const pct = total > 0 ? Math.max(0, Math.min(100, (elapsed / total) * 100)) : 0;
+  const chapterStarts: number[] = [];
+  let run = 0;
+  for (let i = 0; i < lesson.text.length; i++) {
+    chapterStarts.push(run);
+    run += trackDurs[i] ?? 0;
+  }
+
+  return (
+    <div className="ffl-band ffl-stack" data-testid="text-audio-player">
+      <div className="ffl-row" style={{ gap: 10 }}>
+        <button
+          type="button"
+          className="ff-btn ff-btn-primary"
+          onClick={onPlayPause}
+          disabled={state === 'loading'}
+          data-testid="audio-play"
+          aria-label={state === 'playing' ? 'Pause audio' : 'Play audio'}
+        >
+          {state === 'playing' ? ICON_PAUSE : ICON_PLAY}
+          <span>{state === 'loading' ? 'Loading voice…' : state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Play'}</span>
+        </button>
+        <button
+          type="button"
+          className="ff-btn"
+          onClick={() => {
+            stop();
+            void playTrack(0);
+          }}
+          disabled={state === 'loading'}
+          data-testid="audio-restart"
+        >
+          {ICON_RESTART}
+          <span>Start again</span>
+        </button>
+        <button type="button" className="ff-btn" onClick={stop} disabled={state === 'stopped' || state === 'loading'} data-testid="audio-stop">
+          {ICON_STOP}
+          <span>Stop</span>
+        </button>
+        <span className="ffl-meta" style={{ fontVariantNumeric: 'tabular-nums' }} data-testid="audio-time">
+          {fmtTime(elapsed)} / {fmtTime(total)}
+        </span>
+        <span className="ffl-row" role="group" aria-label="Audio speed" style={{ gap: 0, marginLeft: 'auto' }}>
+          {AUDIO_SPEEDS.map(([r, label, ariaLabel]) => (
+            <button
+              key={r}
+              type="button"
+              className={`ffl-speed${rate === r ? ' on' : ''}`}
+              onClick={() => changeRate(r)}
+              aria-label={ariaLabel}
+              title={ariaLabel}
+              aria-pressed={rate === r}
+              data-testid={`audio-speed-${r}`}
+            >
+              {label}
+            </button>
+          ))}
+        </span>
+      </div>
+
+      {/* Interactive click-to-seek timeline across all lesson tracks */}
+      <div className="ffl-seek-wrap" data-testid="audio-seek-wrap">
+        <input
+          type="range"
+          className="ffl-seek-input"
+          min={0}
+          max={total > 0 ? Number(total.toFixed(2)) : 0}
+          step={0.1}
+          value={total > 0 ? Math.min(elapsed, total) : 0}
+          disabled={total <= 0 || state === 'loading'}
+          onChange={(e) => seekTo(Number(e.target.value))}
+          aria-label="Seek lesson audio"
+          aria-valuetext={`${fmtTime(elapsed)} of ${fmtTime(total)}`}
+          data-testid="audio-seek"
+        />
+        <div className="ffl-seek-track" aria-hidden="true">
+          <div className="ffl-seek-fill" style={{ width: `${pct.toFixed(1)}%` }} />
+          {total > 0 &&
+            chapterStarts.slice(1).map((startSec, idx) => (
+              <span
+                key={idx}
+                className="ffl-seek-mark"
+                style={{ left: `${((startSec / total) * 100).toFixed(2)}%` }}
+              />
+            ))}
+          <span className="ffl-seek-thumb" style={{ left: `${pct.toFixed(1)}%` }} />
+        </div>
+      </div>
+
+      {/* Quick speaker / section jump buttons */}
+      <div className="ffl-chapter-row" role="group" aria-label="Jump to speaker">
+        <span className="ffl-meta" style={{ fontSize: '0.78rem', fontWeight: 500 }}>
+          Jump to:
+        </span>
+        {lesson.text.map((part, i) => (
+          <button
+            key={i}
+            type="button"
+            className={`ffl-chapter-btn${activeIdx === i ? ' on' : ''}`}
+            disabled={total <= 0 || state === 'loading'}
+            onClick={() => seekTo(chapterStarts[i] ?? 0)}
+            data-testid={`audio-chapter-${i}`}
+          >
+            <span>{chapterLabel(part.heading, i)}</span>
+            {total > 0 && (
+              <span style={{ opacity: activeIdx === i ? 0.85 : 0.7, fontVariantNumeric: 'tabular-nums' }}>
+                {fmtTime(chapterStarts[i] ?? 0)}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {audioNotice && (
+        <div className="ffl-meta" style={{ fontWeight: 400 }} data-testid="audio-notice">
+          {audioNotice}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Plays one vocabulary clip; falls back to the app's Gemini voice (/api/tts) for words without a static file. */
+function useWordAudio(lesson: LessonDefinition) {
+  const current = useRef<HTMLAudioElement | null>(null);
+  const urls = useRef(new Map<number, string>());
+  const [missing, setMissing] = useState<Set<number>>(new Set());
+  const stopCurrent = useCallback(() => current.current?.pause(), []);
+  useOnOtherAudio('word', stopCurrent);
+
+  useEffect(() => {
+    const map = urls.current;
+    setMissing(new Set());
+    return () => {
+      current.current?.pause();
+      map.forEach((u) => {
+        if (u.startsWith('blob:')) URL.revokeObjectURL(u);
+      });
+      map.clear();
+    };
+  }, [lesson]);
+
+  const play = useCallback(
+    async (i: number) => {
+      const item = lesson.vocab[i];
+      if (!item) return;
+      let src = urls.current.get(i) ?? item.audio ?? null;
+      if (!src) {
+        const blob = await api.tts(`${item.word}. ${item.example}`).catch(() => null);
+        if (!blob) {
+          setMissing((prev) => new Set(prev).add(i));
+          return;
+        }
+        src = URL.createObjectURL(blob);
+        urls.current.set(i, src);
+      }
+      current.current?.pause();
+      const a = makeAudio(src, 1);
+      current.current = a;
+      announcePlay('word');
+      void a.play().catch(() => {});
+    },
+    [lesson.vocab],
+  );
+
+  return { play, missing };
+}
+
+// ---------------------------------------------------------------------------
+// Visual grammar diagrams (Clothbound Blue inline SVG)
+// ---------------------------------------------------------------------------
+
+function GrammarVisual({ visual }: { visual: LessonDefinition['grammar']['visual'] }) {
+  if (visual.kind === 'frequency_scale') {
+    return (
+      <div>
+        <div className="ffl-row ffl-meta" style={{ justifyContent: 'space-between' }}>
+          <span>100%</span>
+          <span>0%</span>
+        </div>
+        <div className="ffl-scale-bar" />
+        <div className="ffl-scale">
+          {visual.words.map((w) => (
+            <span key={w}>{w}</span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'future_compare') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="future-compare-diagram">
+        <svg viewBox="0 0 640 164" style={{ width: '100%', height: 'auto', display: 'block' }} role="img" aria-label="Future plans diagram comparing be going to and Present Continuous arrangements">
+          {/* Two contrasting coursebook panels */}
+          <rect x="18" y="14" width="290" height="78" rx="10" fill="#FFFFFF" stroke="#183B7E" strokeWidth="1.8" />
+          <rect x="332" y="14" width="290" height="78" rx="10" fill="#FFFFFF" stroke="#157A4B" strokeWidth="1.8" />
+          {/* Panel A */}
+          <text x="34" y="37" fill="#183B7E" fontSize="12.5" fontWeight="800">
+            Rule A · Personal Plan (be going to)
+          </text>
+          <text x="34" y="57" fill="#4E5B70" fontSize="11.5" fontWeight="600">
+            Your intention or goal — flexible timing
+          </text>
+          <text x="34" y="77" fill="#141B29" fontSize="12" fontWeight="700">
+            {visual.goingToExample}
+          </text>
+          {/* Panel B */}
+          <text x="348" y="37" fill="#157A4B" fontSize="12.5" fontWeight="800">
+            Rule B · Fixed Arrangement (be + -ing)
+          </text>
+          <text x="348" y="57" fill="#4E5B70" fontSize="11.5" fontWeight="600">
+            On your calendar — date, time, or person set
+          </text>
+          <text x="348" y="77" fill="#141B29" fontSize="12" fontWeight="700">
+            {visual.arrangementExample}
+          </text>
+          {/* Future timeline arrow underneath */}
+          <line x1="28" y1="124" x2="606" y2="124" stroke="#B5C4DC" strokeWidth="2.5" strokeLinecap="round" />
+          <polygon points="604,118 618,124 604,130" fill="#183B7E" />
+          <line x1="112" y1="124" x2="604" y2="124" stroke="#183B7E" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="112" cy="124" r="6" fill="#C93B2B" />
+          <text x="112" y="112" textAnchor="middle" fill="#C93B2B" fontSize="11.5" fontWeight="800">
+            NOW
+          </text>
+          {visual.markers.map((marker, idx) => {
+            const x = 212 + idx * 124;
+            return (
+              <g key={marker}>
+                <circle cx={x} cy="124" r="5" fill={idx % 2 === 1 ? '#157A4B' : '#183B7E'} />
+                <text x={x} y="150" textAnchor="middle" fill="#4E5B70" fontSize="11.5" fontWeight="600">
+                  {marker}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'compare_ladder') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="compare-ladder-diagram">
+        <svg
+          viewBox="0 0 700 218"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Comparison ladder showing Base adjective, Rule A Comparative for two things, and Rule B Superlative for number one in a group"
+        >
+          {/* Header pill row */}
+          <rect x="8" y="8" width="684" height="36" rx="8" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <text x="22" y="30" fill="#4E5B70" fontSize="11.5" fontWeight="700">
+            Pattern
+          </text>
+          <text x="128" y="30" fill="#141B29" fontSize="11.5" fontWeight="700">
+            Base
+          </text>
+          <text x="280" y="30" fill="#183B7E" fontSize="11.5" fontWeight="800">
+            Rule A · Comparative (2)
+          </text>
+          <text x="488" y="30" fill="#157A4B" fontSize="11.5" fontWeight="800">
+            Rule B · Superlative (#1)
+          </text>
+          {/* Ladder rows */}
+          {visual.rows.map((row, idx) => {
+            const y = 52 + idx * 40;
+            const textY = y + 21;
+            const isIrreg = idx === visual.rows.length - 1;
+            return (
+              <g key={row.label}>
+                <rect
+                  x="8"
+                  y={y}
+                  width="684"
+                  height="32"
+                  rx="7"
+                  fill={isIrreg ? '#FDEEEB' : '#FFFFFF'}
+                  stroke={isIrreg ? '#F3C0B9' : '#E4EAF4'}
+                  strokeWidth="1.1"
+                />
+                <text x="22" y={textY} fill={isIrreg ? '#C93B2B' : '#4E5B70'} fontSize="11" fontWeight="700">
+                  {row.label}
+                </text>
+                <text x="128" y={textY} fill="#141B29" fontSize="11.5" fontWeight="600">
+                  {row.base}
+                </text>
+                <text x="260" y={textY} fill="#B5C4DC" fontSize="12" fontWeight="700">
+                  →
+                </text>
+                <text x="280" y={textY} fill="#183B7E" fontSize="11.5" fontWeight="700">
+                  {row.comparative}
+                </text>
+                <text x="468" y={textY} fill="#B5C4DC" fontSize="12" fontWeight="700">
+                  →
+                </text>
+                <text x="488" y={textY} fill="#157A4B" fontSize="11.5" fontWeight="700">
+                  {row.superlative}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'experience_bridge') {
+    return (
+      <div className="ffl-stack-lg" data-testid="experience-bridge-diagram">
+        <div className="ffl-band" style={{ padding: '18px 20px' }}>
+          <svg
+            viewBox="0 0 660 156"
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+            role="img"
+            aria-label="Timeline contrasting Present Perfect life experiences up to now with Past Simple specific finished times"
+          >
+            {/* Present Perfect life-up-to-now span */}
+            <rect x="28" y="16" width="490" height="50" rx="10" fill="#FFFFFF" stroke="#183B7E" strokeWidth="1.8" />
+            <text x="44" y="36" fill="#183B7E" fontSize="12" fontWeight="800">
+              Rule A · Life Up to NOW (Present Perfect — have / has + V3)
+            </text>
+            <text x="44" y="54" fill="#4E5B70" fontSize="10.8" fontWeight="600">
+              No fixed date · &quot;Have you ever tried a kayak?&quot; / &quot;I have never been abroad.&quot;
+            </text>
+            {/* Base timeline */}
+            <line x1="28" y1="102" x2="626" y2="102" stroke="#B5C4DC" strokeWidth="2.5" strokeLinecap="round" />
+            <polygon points="624,96 638,102 624,108" fill="#B5C4DC" />
+            <line x1="28" y1="102" x2="518" y2="102" stroke="#183B7E" strokeWidth="4" strokeLinecap="round" />
+            {/* Experience dots */}
+            <circle cx="110" cy="102" r="5" fill="#183B7E" />
+            <circle cx="385" cy="102" r="5" fill="#183B7E" />
+            {/* Specific Past Simple moment pin */}
+            <line x1="242" y1="84" x2="242" y2="122" stroke="#157A4B" strokeWidth="2.2" strokeDasharray="3 3" />
+            <circle cx="242" cy="102" r="7" fill="#157A4B" stroke="#FFFFFF" strokeWidth="2" />
+            <text x="242" y="140" textAnchor="middle" fill="#157A4B" fontSize="11.5" fontWeight="800">
+              Rule B · Exact Past Time: Last July / Two months ago (Past Simple)
+            </text>
+            {/* NOW marker */}
+            <line x1="518" y1="74" x2="518" y2="124" stroke="#C93B2B" strokeWidth="2.4" strokeDasharray="4 3" />
+            <circle cx="518" cy="102" r="6" fill="#C93B2B" />
+            <text x="518" y="140" textAnchor="middle" fill="#C93B2B" fontSize="12" fontWeight="800">
+              NOW
+            </text>
+            <text x="596" y="92" textAnchor="middle" fill="#4E5B70" fontSize="11.5" fontWeight="600">
+              Future
+            </text>
+          </svg>
+        </div>
+
+        <div>
+          <div className="ffl-meta" style={{ marginBottom: 8 }}>
+            Key irregular verbs in today’s stories (Base → Past Simple → Past Participle V3)
+          </div>
+          <div className="ffl-irreg-grid">
+            {visual.participles.map(([base, past, v3]) => (
+              <div key={base} className="ffl-irreg-cell" style={{ fontSize: '0.84rem', gap: 5 }}>
+                <span className="ffl-meta" style={{ fontWeight: 500 }}>
+                  {base}
+                </span>
+                <span aria-hidden="true" style={{ color: 'var(--ff-border-strong)' }}>
+                  →
+                </span>
+                <span style={{ color: 'var(--ff-ink)', fontWeight: 600 }}>{past}</span>
+                <span aria-hidden="true" style={{ color: 'var(--ff-border-strong)' }}>
+                  →
+                </span>
+                <strong style={{ color: 'var(--ff-cloth)' }}>{v3}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'modal_scale') {
+    const toneStyle = {
+      blue: { bg: '#EEF3FA', border: '#C6D5EE', accent: '#183B7E' },
+      green: { bg: '#EBF6F0', border: '#B7DFCA', accent: '#157A4B' },
+      teal: { bg: '#ECFEFF', border: '#A5F3FC', accent: '#0E7490' },
+      red: { bg: '#FDEEEB', border: '#F3C0B9', accent: '#C93B2B' },
+    } as const;
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="modal-scale-diagram">
+        <svg
+          viewBox="0 0 700 226"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Modal strength scale comparing Advice (should), Required rules (have to / must), Optional choice (don't have to), and Forbidden actions (mustn't)"
+        >
+          {/* Header row */}
+          <rect x="8" y="8" width="684" height="32" rx="8" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <text x="22" y="28" fill="#4E5B70" fontSize="11" fontWeight="700">
+            Level &amp; Rule
+          </text>
+          <text x="150" y="28" fill="#183B7E" fontSize="11" fontWeight="800">
+            Modal Form
+          </text>
+          <text x="336" y="28" fill="#4E5B70" fontSize="11" fontWeight="700">
+            Meaning
+          </text>
+          <text x="504" y="28" fill="#141B29" fontSize="11" fontWeight="700">
+            Example
+          </text>
+          {/* Four color-coded strength rows */}
+          {visual.rows.map((row, idx) => {
+            const y = 48 + idx * 44;
+            const palette = toneStyle[row.tone];
+            return (
+              <g key={row.tag}>
+                <rect x="8" y={y} width="684" height="36" rx="8" fill="#FFFFFF" stroke="#E4EAF4" strokeWidth="1.1" />
+                <rect
+                  x="16"
+                  y={y + 7}
+                  width="124"
+                  height="22"
+                  rx="6"
+                  fill={palette.bg}
+                  stroke={palette.border}
+                  strokeWidth="1"
+                />
+                <text x="78" y={y + 22} textAnchor="middle" fill={palette.accent} fontSize="10.2" fontWeight="800">
+                  {row.tag}
+                </text>
+                <text x="150" y={y + 22} fill={palette.accent} fontSize="10.8" fontWeight="700">
+                  {row.forms}
+                </text>
+                <text x="336" y={y + 22} fill="#4E5B70" fontSize="10.6" fontWeight="600">
+                  {row.meaning}
+                </text>
+                <text x="504" y={y + 22} fill="#141B29" fontSize="10.6" fontWeight="600">
+                  {row.example}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'verb_patterns') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="verb-patterns-diagram">
+        <svg
+          viewBox="0 0 700 234"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Two-column verb pattern organizer comparing Rule A verb plus -ing with Rule B verb plus to-infinitive and common mix-ups"
+        >
+          {/* Left column: Rule A — Verb + -ing */}
+          <rect x="8" y="8" width="334" height="148" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="20" width="310" height="28" rx="7" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="175" y="38" textAnchor="middle" fill="#183B7E" fontSize="11.5" fontWeight="800">
+            Rule A · Verb + -ing
+          </text>
+          {visual.ingVerbs.map((verb, idx) => {
+            const col = idx % 4;
+            const row = Math.floor(idx / 4);
+            const x = 20 + col * 79;
+            const y = 58 + row * 32;
+            return (
+              <g key={verb}>
+                <rect x={x} y={y} width="72" height="24" rx="6" fill="#F8FAFD" stroke="#C6D5EE" strokeWidth="1" />
+                <text x={x + 36} y={y + 16} textAnchor="middle" fill="#183B7E" fontSize="10.8" fontWeight="700">
+                  {verb}
+                </text>
+              </g>
+            );
+          })}
+          <text x="175" y="142" textAnchor="middle" fill="#4E5B70" fontSize="10.8" fontWeight="600">
+            &quot;I enjoy planting herbs and avoid rushing.&quot;
+          </text>
+
+          {/* Right column: Rule B — Verb + to + base verb */}
+          <rect x="358" y="8" width="334" height="148" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="20" width="310" height="28" rx="7" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="525" y="38" textAnchor="middle" fill="#157A4B" fontSize="11.5" fontWeight="800">
+            Rule B · Verb + to + base verb
+          </text>
+          {visual.toVerbs.map((verb, idx) => {
+            const col = idx % 4;
+            const row = Math.floor(idx / 4);
+            const x = 370 + col * 79;
+            const y = 58 + row * 32;
+            return (
+              <g key={verb}>
+                <rect x={x} y={y} width="72" height="24" rx="6" fill="#F6FBF8" stroke="#B7DFCA" strokeWidth="1" />
+                <text x={x + 36} y={y + 16} textAnchor="middle" fill="#157A4B" fontSize="10.5" fontWeight="700">
+                  {verb}
+                </text>
+              </g>
+            );
+          })}
+          <text x="525" y="142" textAnchor="middle" fill="#4E5B70" fontSize="10.8" fontWeight="600">
+            &quot;I decided to join and hope to learn more.&quot;
+          </text>
+
+          {/* Bottom Watch Out bar (2x2 generous columns) */}
+          <rect x="8" y="166" width="684" height="60" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="183" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Watch out — common mix-ups
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = col === 0 ? 22 : 366;
+            const y = row === 0 ? 201 : 219;
+            return (
+              <text key={pair.bad} x={x} y={y} fontSize="10.6" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  // Past Simple Timeline SVG + Compact Irregular Verbs Table
+  return (
+    <div className="ffl-stack-lg" data-testid="past-timeline-diagram">
+      <div className="ffl-band" style={{ padding: '18px 20px' }}>
+        <svg viewBox="0 0 640 112" style={{ width: '100%', height: 'auto', display: 'block' }} role="img" aria-label="Past Simple timeline showing finished events before now">
+          {/* Base timeline line */}
+          <line x1="28" y1="54" x2="606" y2="54" stroke="#B5C4DC" strokeWidth="2.5" strokeLinecap="round" />
+          <polygon points="604,48 618,54 604,60" fill="#B5C4DC" />
+          {/* Finished past highlight segment */}
+          <line x1="90" y1="54" x2="360" y2="54" stroke="#183B7E" strokeWidth="4" strokeLinecap="round" />
+          {/* Event dots in finished past */}
+          <circle cx="150" cy="54" r="8" fill="#183B7E" />
+          <circle cx="290" cy="54" r="8" fill="#183B7E" />
+          <circle cx="150" cy="54" r="14" fill="none" stroke="#183B7E" strokeOpacity="0.22" strokeWidth="2" />
+          {/* NOW vertical marker */}
+          <line x1="470" y1="24" x2="470" y2="82" stroke="#C93B2B" strokeWidth="2.5" strokeDasharray="4 3" />
+          <circle cx="470" cy="54" r="6" fill="#C93B2B" />
+          {/* Labels */}
+          <text x="150" y="28" textAnchor="middle" fill="#183B7E" fontSize="13" fontWeight="700">
+            Finished Past
+          </text>
+          <text x="290" y="28" textAnchor="middle" fill="#183B7E" fontSize="12" fontWeight="600">
+            booked · missed · met
+          </text>
+          <text x="470" y="18" textAnchor="middle" fill="#C93B2B" fontSize="13" fontWeight="800">
+            NOW
+          </text>
+          <text x="560" y="42" textAnchor="middle" fill="#4E5B70" fontSize="12" fontWeight="600">
+            Future
+          </text>
+          {/* Time markers underneath */}
+          {visual.markers.map((marker, idx) => (
+            <text key={marker} x={78 + idx * 105} y="96" textAnchor="middle" fill="#4E5B70" fontSize="12" fontWeight="600">
+              {marker}
+            </text>
+          ))}
+        </svg>
+      </div>
+
+      <div>
+        <div className="ffl-meta" style={{ marginBottom: 8 }}>
+          Common irregular past verbs in today’s story
+        </div>
+        <div className="ffl-irreg-grid">
+          {visual.irregulars.map(([base, past]) => (
+            <div key={base} className="ffl-irreg-cell">
+              <span className="ffl-meta" style={{ fontWeight: 500 }}>
+                {base}
+              </span>
+              <span aria-hidden="true" style={{ color: 'var(--ff-border-strong)' }}>
+                →
+              </span>
+              <strong style={{ color: 'var(--ff-cloth)' }}>{past}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Page
+// ---------------------------------------------------------------------------
+
+function SavedIndicator({ status, savedAt }: { status: SaveStatus; savedAt: Date | null }) {
+  const time = savedAt?.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  if (status === 'saving')
+    return (
+      <span className="ffl-saved saving" data-testid="save-status">
+        Saving…
+      </span>
+    );
+  if (status === 'error')
+    return (
+      <span className="ffl-saved error" data-testid="save-status">
+        Not saved yet. Trying again…
+      </span>
+    );
+  return (
+    <span className="ffl-saved" data-testid="save-status" aria-live="polite">
+      <IconCheck size={15} />
+      {time ? `Saved on this laptop · ${time}` : 'Your answers save automatically'}
+    </span>
+  );
+}
+
+function highlightMatches(text: string, regex: RegExp): ReactNode[] {
+  return text.split(regex).map((part, i) =>
+    i % 2 === 1 ? (
+      <mark key={i} className="ffl-adv">
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
+}
+
+export function LessonPage({ lesson }: { lesson: LessonDefinition }) {
+  const { profile, quota, refreshVault, refreshRecap } = useApp();
+  const { data, update, saveNow, status, savedAt, loadError } = useLessonState<LessonSavedState>(lesson.id, DEFAULTS);
+  const [flagged, setFlagged] = useState<Rule | null>(null);
+  const flagTimer = useRef<number | null>(null);
+  const [highlight, setHighlight] = useState(false);
+  const [playingPara, setPlayingPara] = useState<number | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [matchMsg, setMatchMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [notebookErr, setNotebookErr] = useState<string | null>(null);
+  const resumed = useRef(false);
+  const wordAudio = useWordAudio(lesson);
+
+  const scrollTo = (n: number) => document.getElementById(`sec-${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Reset per-lesson transient UI flags when navigating between Day 1 and Day 2
+  useEffect(() => {
+    resumed.current = false;
+    setFlagged(null);
+    setHighlight(false);
+    setPlayingPara(null);
+    setPicked(null);
+    setMatchMsg(null);
+    setNotebookErr(null);
+  }, [lesson.id]);
+
+  // Resume: jump to the section the learner was last working in
+  useEffect(() => {
+    if (!data || resumed.current) return;
+    resumed.current = true;
+    if (data.currentSection > 1) window.setTimeout(() => scrollTo(data.currentSection), 150);
+  }, [data]);
+
+  useEffect(
+    () => () => {
+      if (flagTimer.current !== null) window.clearTimeout(flagTimer.current);
+    },
+    [],
+  );
+
+  const flagRule = (r: Rule) => {
+    setFlagged(r);
+    if (flagTimer.current !== null) window.clearTimeout(flagTimer.current);
+    flagTimer.current = window.setTimeout(() => setFlagged(null), 4000);
+  };
+
+  const setIn = (section: number, fn: (s: LessonSavedState) => LessonSavedState) =>
+    update((prev) => ({ ...prev, currentSection: section, state: fn(prev.state) }));
+
+  const finishSection = (n: number) => {
+    update((prev) => ({
+      ...prev,
+      sectionsDone: [...new Set([...prev.sectionsDone, n])].sort((a, b) => a - b),
+      currentSection: Math.min(SECTION_COUNT, n + 1),
+    }));
+    saveNow();
+    if (n < SECTION_COUNT) window.setTimeout(() => scrollTo(n + 1), 50);
+  };
+
+  const onParagraph = useCallback((i: number | null) => setPlayingPara(i), []);
+
+  const topics = profile?.interests ?? [];
+
+  if (loadError) {
+    return (
+      <div className="ffl" style={{ paddingTop: 32 }}>
+        <div className="ff-banner ff-banner-error">{loadError}</div>
+      </div>
+    );
+  }
+  if (!data) {
+    return (
+      <div className="ffl ffl-meta" style={{ paddingTop: 32 }}>
+        Loading Day {lesson.day}…
+      </div>
+    );
+  }
+
+  const s = data.state;
+  const done = new Set(data.sectionsDone);
+  const allDone = done.size === SECTION_COUNT;
+  const ex = lesson.exercises;
+
+  const ruleText = (r: Rule) => lesson.grammar.rules[r].wrongHint;
+
+  // Quietly collect real mistakes into Daily Recap (uppercase/lowercase & punctuation differences are never collected)
+  const recordRecap = (kind: RecapExerciseKind, refId: string, lastWrong: string) => {
+    void api
+      .recordRecap({
+        lessonId: lesson.id,
+        kind,
+        refId,
+        lastWrong: lastWrong.slice(0, 240),
+        date: localTodayIso(),
+      })
+      .then(() => refreshRecap())
+      .catch(() => {});
+  };
+
+  // ----- typed answer helpers -----
+  const typedResult = (key: string, answers: readonly string[]): boolean | null => {
+    const value = s.typed[key] ?? '';
+    if (!value.trim() || s.checked[key] !== value) return null;
+    return matchesAny(value, answers);
+  };
+
+  const checkGroup = (section: number, keys: { key: string; answers: readonly string[]; rule?: Rule }[]) => {
+    setIn(section, (st) => {
+      const checked = { ...st.checked };
+      for (const k of keys) {
+        const v = st.typed[k.key] ?? '';
+        if (v.trim()) checked[k.key] = v;
+      }
+      return { ...st, checked };
+    });
+    saveNow();
+    const wrongItems: { kind: RecapExerciseKind; refId: string; lastWrong: string; rule?: Rule }[] = [];
+    for (const k of keys) {
+      const v = (s.typed[k.key] ?? '').trim();
+      if (!v || matchesAny(v, k.answers)) continue;
+      const [prefix, refId] = k.key.split('-');
+      if ((prefix === 'rw' || prefix === 'vf' || prefix === 'q' || prefix === 'e2') && refId !== undefined) {
+        wrongItems.push({ kind: prefix, refId, lastWrong: v, rule: k.rule });
+      }
+    }
+    const firstRule = wrongItems.find((w) => w.rule)?.rule;
+    if (firstRule) flagRule(firstRule);
+    if (wrongItems.length > 0) {
+      const today = localTodayIso();
+      void Promise.allSettled(
+        wrongItems.map((w) =>
+          api.recordRecap({
+            lessonId: lesson.id,
+            kind: w.kind,
+            refId: w.refId,
+            lastWrong: w.lastWrong.slice(0, 240),
+            date: today,
+          }),
+        ),
+      ).then(() => refreshRecap());
+    }
+  };
+
+  const groupScore = (keys: { key: string; answers: readonly string[] }[]) => {
+    const results = keys.map((k) => typedResult(k.key, k.answers));
+    const answered = results.filter((r) => r !== null).length;
+    return answered ? `${results.filter((r) => r === true).length} / ${keys.length} correct` : '';
+  };
+
+  const typedInput = (section: number, key: string, answers: readonly string[], opts: { width?: number; full?: boolean; label: string }) => {
+    const r = typedResult(key, answers);
+    return (
+      <input
+        className={`ffl-inp${opts.full ? ' full' : ''}${r === true ? ' right' : r === false ? ' wrong' : ''}`}
+        style={opts.width ? { width: opts.width } : undefined}
+        value={s.typed[key] ?? ''}
+        onChange={(e) => {
+          const value = e.target.value;
+          setIn(section, (st) => ({ ...st, typed: { ...st.typed, [key]: value } }));
+        }}
+        aria-label={opts.label}
+        autoComplete="off"
+        spellCheck={false}
+        data-testid={`typed-${key}`}
+      />
+    );
+  };
+
+  const gapLine = (section: number, prefix: string, items: readonly GapItem[], i: number, width: number) => {
+    const g = items[i]!;
+    const key = `${prefix}-${i}`;
+    const r = typedResult(key, g.answers);
+    const joinAfter = g.after.startsWith(',') || g.after.startsWith('.') || g.after.startsWith('?') ? '' : ' ';
+    const answerShown = prefix === 'q' ? `${g.before ? `${g.before} ` : ''}${g.answers[0]}${joinAfter}${g.after}` : g.answers[0];
+    return (
+      <div key={key}>
+        <div className="ffl-row">
+          <span className="ffl-item-num">{i + 1}.</span>
+          {g.before && <span>{g.before}</span>}
+          {typedInput(section, key, g.answers, { width, label: `Gap ${i + 1}` })}
+          {g.hint && <span className="ffl-meta">({g.hint})</span>}
+          <span>{g.after}</span>
+        </div>
+        {g.answerLine && (
+          <div className="ffl-meta" style={{ marginLeft: 26, fontWeight: 400 }}>
+            Answer: <em>{g.answerLine}</em>
+          </div>
+        )}
+        {r === true && (
+          <div className="ffl-fb ok" style={{ marginLeft: 26 }}>
+            Correct
+          </div>
+        )}
+        {r === false && (
+          <div className="ffl-fb no" style={{ marginLeft: 26 }}>
+            {g.rule ? `${ruleText(g.rule)} ` : prefix === 'q' ? ex.questionsWrongHint : ''}
+            Answer: {answerShown}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const keysFor = (prefix: string, items: readonly { answers: readonly string[]; rule?: Rule }[]) =>
+    items.map((it, i) => ({ key: `${prefix}-${i}`, answers: it.answers, rule: it.rule }));
+
+  // ----- AI Coach Interview (Section 5) -----
+  const handleInterviewUpdate = (next: LessonInterviewState | null, opts?: { markComplete?: boolean }) => {
+    update((prev) => ({
+      ...prev,
+      currentSection: 5,
+      sectionsDone: opts?.markComplete
+        ? [...new Set([...prev.sectionsDone, 5])].sort((a, b) => a - b)
+        : prev.sectionsDone,
+      state: { ...prev.state, interview: next },
+    }));
+    saveNow();
+  };
+
+  const sectionHead = (n: number, title: string, lead: ReactNode) => (
+    <div>
+      <h2 className="ffl-h2">{title}</h2>
+      <p className="ffl-lead">
+        About {lesson.sectionMinutes[n - 1]} minutes · {lead}
+      </p>
+    </div>
+  );
+
+  const finishButton = (n: number, label: string) => (
+    <div className="ffl-end">
+      <button type="button" className="ff-btn ff-btn-primary" onClick={() => finishSection(n)} data-testid={`finish-${n}`}>
+        {done.has(n) && <IconCheck size={15} />}
+        <span>{done.has(n) ? `${label} · Done` : label}</span>
+      </button>
+    </div>
+  );
+
+  return (
+    <div data-testid="day-player-page" data-lesson-id={lesson.id}>
+      {/* Sticky lesson header */}
+      <div className="ffl-head">
+        <div className="ffl-head-inner">
+          <div className="ffl-row" style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
+            <div>
+              <div className="ffl-meta">
+                <Link to="/" className="ffl-meta" style={{ textDecoration: 'none' }} data-testid="day-back-course">
+                  <span className="ffl-row" style={{ display: 'inline-flex', gap: 4 }}>
+                    <IconArrowLeft size={13} /> Course
+                  </span>
+                </Link>{' '}
+                · Day {lesson.day} · Pre-Intermediate → Intermediate · About {lesson.minutes} minutes
+              </div>
+              <h1 className="ffl-title">{lesson.title}</h1>
+            </div>
+            <SavedIndicator status={status} savedAt={savedAt} />
+          </div>
+          <nav className="ffl-nav" aria-label="Lesson sections">
+            {lesson.sections.map((name, i) => {
+              const n = i + 1;
+              return (
+                <button
+                  key={name}
+                  type="button"
+                  className={`ffl-nav-item${done.has(n) ? ' done' : ''}${data.currentSection === n ? ' current' : ''}`}
+                  onClick={() => {
+                    update((prev) => ({ ...prev, currentSection: n }));
+                    scrollTo(n);
+                  }}
+                  data-testid={`nav-section-${n}`}
+                >
+                  <span className="ffl-dot">{done.has(n) ? <IconCheck size={12} /> : n}</span>
+                  {name}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
+
+      <div className="ffl">
+        {/* 1 VOCABULARY */}
+        <section className="ffl-sec" id="sec-1" data-testid="section-1">
+          <div className="ffl-num">1</div>
+          <div className="ffl-body">
+            {sectionHead(1, 'Vocabulary', lesson.vocabLead)}
+            <div>
+              <div className="ffl-task-title">A · Listen and learn</div>
+              <div style={{ borderTop: '1px solid var(--ff-border)' }}>
+                {lesson.vocab.map((v, i) => {
+                  const isSaved = s.savedWords.includes(i);
+                  return (
+                    <div className="ffl-word-row" key={v.word}>
+                      <button
+                        type="button"
+                        className="ff-btn ff-btn-sm"
+                        onClick={() => void wordAudio.play(i)}
+                        disabled={wordAudio.missing.has(i)}
+                        aria-label={`Listen to ${v.word}`}
+                        title={wordAudio.missing.has(i) ? 'Audio for this word is not available right now' : undefined}
+                        data-testid={`word-audio-${i}`}
+                      >
+                        {ICON_SOUND}
+                      </button>
+                      <div style={{ flex: '1 1 260px', minWidth: 0 }}>
+                        <div>
+                          <strong style={{ fontSize: '1.02rem' }}>{v.word}</strong>{' '}
+                          <span className="ffl-meta" style={{ fontWeight: 400 }}>
+                            · {v.meaning}
+                          </span>
+                        </div>
+                        <div className="ffl-meta" style={{ fontWeight: 400, fontStyle: 'italic' }}>
+                          {v.example}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="ff-btn ff-btn-sm"
+                        style={isSaved ? { color: 'var(--ff-emerald)' } : undefined}
+                        disabled={isSaved}
+                        onClick={() => {
+                          setNotebookErr(null);
+                          void api
+                            .capture({ wrong: v.word, right: v.meaning, note: v.example, source: 'reading' })
+                            .then(() => {
+                              setIn(1, (st) => ({
+                                ...st,
+                                savedWords: st.savedWords.includes(i) ? st.savedWords : [...st.savedWords, i],
+                              }));
+                              saveNow();
+                              void refreshVault();
+                            })
+                            .catch((err) => setNotebookErr(errorMessage(err)));
+                        }}
+                        data-testid={`word-save-${i}`}
+                      >
+                        {isSaved ? <IconCheck size={14} /> : <IconPlus size={14} />}
+                        <span>{isSaved ? 'In Word Notebook' : 'Word Notebook'}</span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+              {notebookErr && <div className="ffl-fb no">{notebookErr}</div>}
+            </div>
+
+            <div>
+              <div className="ffl-task-title">B · Match each word to its meaning</div>
+              <p className="ffl-hint">Tap a word, then tap its meaning.</p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20 }}>
+                <div className="ffl-stack">
+                  {lesson.match.map((w) => {
+                    const isMatched = s.matched.includes(w);
+                    return (
+                      <button
+                        key={w}
+                        type="button"
+                        className={`ffl-opt${isMatched ? ' right' : picked === w ? ' picked' : ''}`}
+                        style={{ fontWeight: 600 }}
+                        disabled={isMatched}
+                        onClick={() => setPicked(w)}
+                        data-testid={`match-word-${w}`}
+                      >
+                        {w}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="ffl-stack">
+                  {lesson.matchMeaningOrder.map((w) => {
+                    const isMatched = s.matched.includes(w);
+                    const meaning = lesson.vocab.find((v) => v.word === w)?.meaning ?? '';
+                    return (
+                      <button
+                        key={w}
+                        type="button"
+                        className={`ffl-opt${isMatched ? ' right' : ''}`}
+                        disabled={isMatched}
+                        onClick={() => {
+                          if (!picked) {
+                            setMatchMsg({ ok: false, text: 'Tap a word on the left first.' });
+                            return;
+                          }
+                          if (picked === w) {
+                            const totalMatched = s.matched.length + 1;
+                            setIn(1, (st) => ({ ...st, matched: [...st.matched, w] }));
+                            setMatchMsg({
+                              ok: true,
+                              text: totalMatched === lesson.match.length ? 'All 6 matched. Nice work!' : 'Correct!',
+                            });
+                            setPicked(null);
+                          } else {
+                            setMatchMsg({ ok: false, text: 'Not quite. Try another meaning.' });
+                            recordRecap('match', picked, meaning);
+                          }
+                        }}
+                        data-testid={`match-meaning-${w}`}
+                      >
+                        {meaning}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              {matchMsg && <div className={`ffl-fb ${matchMsg.ok ? 'ok' : 'no'}`}>{matchMsg.text}</div>}
+            </div>
+            {finishButton(1, 'Finish Vocabulary')}
+          </div>
+        </section>
+
+        {/* 2 LISTEN & READ */}
+        <section className="ffl-sec" id="sec-2" data-testid="section-2">
+          <div className="ffl-num">2</div>
+          <div className="ffl-body">
+            {sectionHead(2, 'Listen & Read', 'Listen first with the text hidden. Then show the text and read along.')}
+            <TextAudioPlayer lesson={lesson} onParagraph={onParagraph} />
+            <div>
+              <button
+                type="button"
+                className="ff-btn ff-btn-sm"
+                onClick={() => setIn(2, (st) => ({ ...st, textShown: !st.textShown }))}
+                data-testid="toggle-text"
+              >
+                {s.textShown ? 'Hide text' : 'Show text'}
+              </button>
+            </div>
+            {s.textShown && (
+              <article className="ffl-article" data-testid="reading-text">
+                {lesson.text.map((p, i) => (
+                  <div key={i}>
+                    {p.heading && <h3>{p.heading}</h3>}
+                    <p
+                      className={`ffl-para${playingPara === i ? ' playing' : ''}`}
+                      style={i === 0 ? { fontStyle: 'italic', color: 'var(--ff-muted)' } : undefined}
+                    >
+                      {highlight ? highlightMatches(p.text, lesson.grammar.highlightRegex) : p.text}
+                    </p>
+                  </div>
+                ))}
+                {lesson.helpfulWords.length > 0 && (
+                  <div className="ffl-band" style={{ marginTop: 16, fontSize: '0.9rem' }}>
+                    <strong>Helpful words: </strong>
+                    {lesson.helpfulWords.map((h, i) => (
+                      <span key={h.word} className="ffl-meta" style={{ fontWeight: 400 }}>
+                        <strong style={{ color: 'var(--ff-ink)' }}>{h.word}</strong> {h.meaning}
+                        {i < lesson.helpfulWords.length - 1 ? ' · ' : ''}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </article>
+            )}
+
+            <div>
+              <div className="ffl-task-title">A · True or false?</div>
+              <div className="ffl-stack-lg">
+                {lesson.trueFalse.map((t, i) => {
+                  const chosen = s.tf[i];
+                  const answered = chosen !== undefined;
+                  const ok = answered && chosen === t.answer;
+                  return (
+                    <div key={i} style={{ paddingBottom: 12, borderBottom: '1px solid var(--ff-border)' }}>
+                      <div style={{ marginBottom: 6 }}>
+                        {i + 1}. {t.statement}
+                      </div>
+                      <div className="ffl-row">
+                        {[true, false].map((v) => (
+                          <button
+                            key={String(v)}
+                            type="button"
+                            className={`ffl-opt${chosen === v ? (ok ? ' right' : ' wrong') : ''}`}
+                            style={{ width: 'auto', padding: '6px 14px' }}
+                            onClick={() => {
+                              setIn(2, (st) => ({ ...st, tf: { ...st.tf, [i]: v } }));
+                              if (v !== t.answer) recordRecap('tf', String(i), v ? 'True' : 'False');
+                            }}
+                            data-testid={`tf-${i}-${v ? 'true' : 'false'}`}
+                          >
+                            {v ? 'True' : 'False'}
+                          </button>
+                        ))}
+                      </div>
+                      {answered && <div className={`ffl-fb ${ok ? 'ok' : 'no'}`}>{(ok ? 'Correct. ' : 'Not quite. ') + t.why}</div>}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <div className="ffl-task-title">B · Choose the best answer</div>
+              <div className="ffl-stack-lg">
+                {lesson.choice.map((m, i) => {
+                  const chosen = s.mc[i];
+                  return (
+                    <div key={i}>
+                      <div style={{ marginBottom: 8, fontWeight: 600 }}>
+                        {lesson.trueFalse.length + i + 1}. {m.question}
+                      </div>
+                      <div className="ffl-stack">
+                        {m.options.map((o, k) => (
+                          <button
+                            key={o}
+                            type="button"
+                            className={`ffl-opt${chosen === k ? (k === m.answer ? ' right' : ' wrong') : ''}`}
+                            onClick={() => {
+                              setIn(2, (st) => ({ ...st, mc: { ...st.mc, [i]: k } }));
+                              if (k !== m.answer) recordRecap('mc', String(i), o);
+                            }}
+                            data-testid={`mc-${i}-${k}`}
+                          >
+                            {o}
+                          </button>
+                        ))}
+                      </div>
+                      {chosen !== undefined && (
+                        <div className={`ffl-fb ${chosen === m.answer ? 'ok' : 'no'}`}>
+                          {chosen === m.answer ? `Correct. ${m.why}` : 'Try again.'}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            {finishButton(2, 'Finish Listen & Read')}
+          </div>
+        </section>
+
+        {/* 3 GRAMMAR */}
+        <section className="ffl-sec" id="sec-3" data-testid="section-3">
+          <div className="ffl-num">3</div>
+          <div className="ffl-body">
+            {sectionHead(3, lesson.grammar.heading, lesson.grammar.subtitle)}
+            <GrammarVisual visual={lesson.grammar.visual} />
+
+            <div className="ffl-stack-lg">
+              {(['A', 'B'] as const).map((r) => {
+                const rule = lesson.grammar.rules[r];
+                return (
+                  <div key={r} className="ffl-row" style={{ alignItems: 'flex-start', gap: 16, flexWrap: 'nowrap' }}>
+                    <span className={`ffl-rule${flagged === r ? ' flag' : ''}`} data-testid={`rule-${r}`}>
+                      {r}
+                    </span>
+                    <div>
+                      <div style={{ fontWeight: 700 }}>{rule.title}</div>
+                      <div className="ffl-meta" style={{ fontWeight: 400 }}>
+                        {rule.formula}
+                      </div>
+                      <ul style={{ marginTop: 6, paddingLeft: 18 }}>
+                        {rule.examples.map((exSentence) => (
+                          <li key={exSentence}>{exSentence}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {lesson.grammar.notes.map((note) => (
+                <div key={note.lead} className="ffl-band" style={{ fontSize: '0.92rem' }}>
+                  <strong>{note.lead}</strong> {note.body}
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <div className="ffl-task-title">Find it in the text</div>
+              <p className="ffl-hint">{lesson.grammar.noticePrompt}</p>
+              <button
+                type="button"
+                className="ff-btn ff-btn-sm"
+                style={{ marginBottom: 12 }}
+                onClick={() => {
+                  const next = !highlight;
+                  setHighlight(next);
+                  if (next) {
+                    setIn(3, (st) => ({ ...st, textShown: true }));
+                    window.setTimeout(
+                      () => document.querySelector('[data-testid="reading-text"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+                      50,
+                    );
+                  }
+                }}
+                data-testid="highlight-adverbs"
+              >
+                {highlight ? 'Remove highlights' : lesson.grammar.highlightButton}
+              </button>
+              <div className="ffl-stack">
+                {lesson.grammar.notice.map((n, i) => {
+                  const chosen = s.notice[i];
+                  const ok = chosen === n.rule;
+                  return (
+                    <div key={i} className="ffl-row" style={{ paddingBottom: 10, borderBottom: '1px solid var(--ff-border)' }}>
+                      <span style={{ flex: '1 1 240px' }}>{n.sentence}</span>
+                      {(['A', 'B'] as const).map((r) => (
+                        <button
+                          key={r}
+                          type="button"
+                          className={`ffl-opt${chosen === r ? (ok ? ' right' : ' wrong') : ''}`}
+                          style={{ width: 'auto', padding: '6px 14px' }}
+                          onClick={() => {
+                            setIn(3, (st) => ({ ...st, notice: { ...st.notice, [i]: r } }));
+                            if (r !== n.rule) recordRecap('notice', String(i), `Rule ${r}`);
+                          }}
+                          data-testid={`notice-${i}-${r}`}
+                        >
+                          Rule {r}
+                        </button>
+                      ))}
+                      {chosen && (
+                        <span className={`ffl-fb ${ok ? 'ok' : 'no'}`} style={{ marginTop: 0 }}>
+                          {ok ? 'Correct' : lesson.grammar.rules[n.rule].noticeWrongHint}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            {finishButton(3, 'Finish Grammar')}
+          </div>
+        </section>
+
+        {/* 4 EXERCISES */}
+        <section className="ffl-sec" id="sec-4" data-testid="section-4">
+          <div className="ffl-num">4</div>
+          <div className="ffl-body" style={{ gap: 36 }}>
+            {sectionHead(4, 'Exercises', 'Four grammar exercises (A–D), today’s words (E), and word order (F).')}
+
+            <div>
+              <div className="ffl-task-title">A · Which sentence is correct?</div>
+              <p className="ffl-hint">If you choose the wrong one, the rule you need lights up in red in section 3.</p>
+              <div className="ffl-stack-lg">
+                {ex.pickSentence.map((e, i) => {
+                  const chosen = s.pick[i];
+                  return (
+                    <div key={i}>
+                      <div className="ffl-item-num" style={{ marginBottom: 6 }}>
+                        {i + 1}.
+                      </div>
+                      <div className="ffl-stack">
+                        {e.options.map((o, k) => (
+                          <button
+                            key={o}
+                            type="button"
+                            className={`ffl-opt${chosen === k ? (k === e.answer ? ' right' : ' wrong') : ''}`}
+                            onClick={() => {
+                              setIn(4, (st) => ({ ...st, pick: { ...st.pick, [i]: k } }));
+                              if (k !== e.answer) {
+                                flagRule(e.rule);
+                                recordRecap('pick', String(i), o);
+                              }
+                            }}
+                            data-testid={`pick-${i}-${k}`}
+                          >
+                            {o}
+                          </button>
+                        ))}
+                      </div>
+                      {chosen !== undefined && (
+                        <div className={`ffl-fb ${chosen === e.answer ? 'ok' : 'no'}`}>
+                          {chosen === e.answer ? `Correct. Rule ${e.rule}.` : `Not quite. ${ruleText(e.rule)}`}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <div className="ffl-task-title">{ex.rewriteTitle}</div>
+              <p className="ffl-hint">{ex.rewriteHint}</p>
+              <div className="ffl-stack-lg">
+                {ex.rewrite.map((e, i) => {
+                  const key = `rw-${i}`;
+                  const r = typedResult(key, e.answers);
+                  return (
+                    <div key={key}>
+                      <div style={{ marginBottom: 6 }}>
+                        <span className="ffl-item-num">{i + 1}.</span> {e.sentence}{' '}
+                        <strong style={{ color: 'var(--ff-cloth)' }}>({e.word})</strong>
+                      </div>
+                      {typedInput(4, key, e.answers, { full: true, label: `Rewrite sentence ${i + 1}` })}
+                      {r === true && <div className="ffl-fb ok">Correct</div>}
+                      {r === false && (
+                        <div className="ffl-fb no">
+                          {ruleText(e.rule)} Answer: {e.answers[0]}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="ffl-row" style={{ marginTop: 12 }}>
+                <button type="button" className="ff-btn" onClick={() => checkGroup(4, keysFor('rw', ex.rewrite))} data-testid="check-rw">
+                  Check answers
+                </button>
+                <span className="ffl-meta" data-testid="score-rw">
+                  {groupScore(keysFor('rw', ex.rewrite))}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <div className="ffl-task-title">{ex.verbFormTitle}</div>
+              <p className="ffl-hint">{ex.verbFormHint}</p>
+              <div className="ffl-stack">{ex.verbForm.map((_, i) => gapLine(4, 'vf', ex.verbForm, i, 180))}</div>
+              <div className="ffl-row" style={{ marginTop: 12 }}>
+                <button type="button" className="ff-btn" onClick={() => checkGroup(4, keysFor('vf', ex.verbForm))} data-testid="check-vf">
+                  Check answers
+                </button>
+                <span className="ffl-meta" data-testid="score-vf">
+                  {groupScore(keysFor('vf', ex.verbForm))}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <div className="ffl-task-title">{ex.questionsTitle}</div>
+              <p className="ffl-hint">{ex.questionsHint}</p>
+              <div className="ffl-stack-lg">{ex.questions.map((_, i) => gapLine(4, 'q', ex.questions, i, 200))}</div>
+              <div className="ffl-row" style={{ marginTop: 12 }}>
+                <button type="button" className="ff-btn" onClick={() => checkGroup(4, keysFor('q', ex.questions))} data-testid="check-q">
+                  Check answers
+                </button>
+                <span className="ffl-meta" data-testid="score-q">
+                  {groupScore(keysFor('q', ex.questions))}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <div className="ffl-task-title">E · Complete the sentences with today’s words</div>
+              <p className="ffl-hint">Use these words and phrases:</p>
+              <div className="ffl-row" style={{ marginBottom: 14 }}>
+                {ex.wordBank.map((w) => (
+                  <span key={w} className="ffl-chip">
+                    {w}
+                  </span>
+                ))}
+              </div>
+              <div className="ffl-stack">{ex.vocabGaps.map((_, i) => gapLine(4, 'e2', ex.vocabGaps, i, 200))}</div>
+              <div className="ffl-row" style={{ marginTop: 12 }}>
+                <button type="button" className="ff-btn" onClick={() => checkGroup(4, keysFor('e2', ex.vocabGaps))} data-testid="check-e2">
+                  Check answers
+                </button>
+                <span className="ffl-meta" data-testid="score-e2">
+                  {groupScore(keysFor('e2', ex.vocabGaps))}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <div className="ffl-task-title">F · Put the words in order</div>
+              <p className="ffl-hint">Tap the words in the right order. Tap a word in your sentence to remove it.</p>
+              <div className="ffl-stack-lg">
+                {ex.order.map((o, i) => {
+                  const built = s.order[i] ?? [];
+                  const complete = built.length === o.words.length;
+                  const ok = complete && built.join('|') === o.answer.join('|');
+                  return (
+                    <div key={i}>
+                      <div className="ffl-item-num" style={{ marginBottom: 6 }}>
+                        {i + 1}.
+                      </div>
+                      <div className="ffl-order-box" data-testid={`order-box-${i}`}>
+                        {built.length === 0 && (
+                          <span className="ffl-meta" style={{ fontWeight: 400 }}>
+                            Your sentence appears here
+                          </span>
+                        )}
+                        {built.map((w, k) => (
+                          <button
+                            key={`${w}-${k}`}
+                            type="button"
+                            className="ffl-chip on"
+                            onClick={() =>
+                              setIn(4, (st) => ({
+                                ...st,
+                                order: { ...st.order, [i]: (st.order[i] ?? []).filter((_, idx) => idx !== k) },
+                              }))
+                            }
+                          >
+                            {w}
+                          </button>
+                        ))}
+                        {complete && <strong>{o.end}</strong>}
+                      </div>
+                      <div className="ffl-row" style={{ marginTop: 8 }}>
+                        {(() => {
+                          const remaining = new Map<string, number>();
+                          for (const bw of built) remaining.set(bw, (remaining.get(bw) ?? 0) + 1);
+                          return o.words.map((w, wi) => {
+                            const usedCount = remaining.get(w) ?? 0;
+                            const isUsed = usedCount > 0;
+                            if (isUsed) remaining.set(w, usedCount - 1);
+                            return (
+                              <button
+                                key={`${w}-${wi}`}
+                                type="button"
+                                className={`ffl-chip${isUsed ? ' used' : ''}`}
+                                disabled={isUsed}
+                                onClick={() => {
+                                  if (isUsed) return;
+                                  const next = [...built, w];
+                                  setIn(4, (st) => ({ ...st, order: { ...st.order, [i]: next } }));
+                                  if (next.length === o.words.length && next.join('|') !== o.answer.join('|')) {
+                                    flagRule(o.rule);
+                                    recordRecap('order', String(i), next.join(' '));
+                                  }
+                                }}
+                                data-testid={`order-${i}-${w}`}
+                              >
+                                {w}
+                              </button>
+                            );
+                          });
+                        })()}
+                      </div>
+                      {complete && (
+                        <div className={`ffl-fb ${ok ? 'ok' : 'no'}`}>
+                          {ok ? `Correct: ${o.answer.join(' ')}${o.end}` : 'Not quite. Tap a word to remove it and try again.'}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            {finishButton(4, 'Finish Exercises')}
+          </div>
+        </section>
+
+        {/* 5 AI COACH INTERVIEW */}
+        <section className="ffl-sec" id="sec-5" data-testid="section-5">
+          <div className="ffl-num">5</div>
+          <div className="ffl-body">
+            {sectionHead(5, lesson.aiTask.heading, 'Your AI coach asks focused questions on one topic, corrects mistakes gently, and wraps up when you hit today’s goals.')}
+            <LessonInterviewSection
+              lesson={lesson}
+              interview={s.interview ?? null}
+              learnerName={profile?.displayName ?? 'You'}
+              topics={topics}
+              aiOnline={quota?.aiMode === 'online'}
+              onUpdate={handleInterviewUpdate}
+            />
+            {finishButton(5, `Finish Day ${lesson.day}`)}
+          </div>
+        </section>
+
+        {allDone && (
+          <div className="ffl-done-banner" data-testid="day-complete-banner">
+            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--ff-emerald)' }}>Day {lesson.day} complete</div>
+            <p style={{ marginTop: 4 }}>
+              You finished all 5 sections
+              {s.savedWords.length ? ` and saved ${s.savedWords.length} word${s.savedWords.length === 1 ? '' : 's'} to your Word Notebook` : ''}.
+              Everything is saved on this laptop.
+            </p>
+            <div className="ffl-row" style={{ marginTop: 12 }}>
+              <Link to="/profile" className="ff-btn ff-btn-sm">
+                View Progress in Profile
+              </Link>
+              {getLessonByDay(lesson.day + 1) && (
+                <Link to={`/day/${lesson.day + 1}`} className="ff-btn ff-btn-primary ff-btn-sm">
+                  Continue to Day {lesson.day + 1}
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

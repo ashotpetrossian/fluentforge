@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Local runtime data (SQLite DB, secrets, uploads, TTS cache) — never commit
+apps/server/.data/
+apps/server/.data-*/
+.data/
+.data-*/
+**/.data/
+**/.data-*/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Test artifacts
+playwright-report/
+test-results/
+blob-report/
+coverage/
+
+# Local agent / editor tooling — never commit
+.agents/
+skills-lock.json
+.tools/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

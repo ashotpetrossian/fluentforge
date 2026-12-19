@@ -1,0 +1,2607 @@
+{
+  "week": 10,
+  "phase": 3,
+  "theme": "Persuasion, Opinions & Clear Arguments",
+  "grammarFocus": "Linkers: although, even though, despite + -ing/noun, however, therefore, as a result; Preposition + Gerund (responsible for managing, look forward to meeting)",
+  "pronunciationFocus": "Thought-group pausing & contrast stress; /ŋ/ (managing, reading) without hard /g/",
+  "outputDeliverable": "Speak: 2-min opinion talk on remote work / e-commerce. Write: Persuasive 2-paragraph recommendation",
+  "featuredGame": "logic_linker_towers",
+  "days": [
+    {
+      "day": 68,
+      "week": 10,
+      "dayOfWeek": 1,
+      "phase": 3,
+      "kind": "core",
+      "title": "Concession Linkers: although, even though & despite",
+      "summary": "Acknowledge opposing viewpoints gracefully with although, even though, and despite + noun/-ing without pairing although with but.",
+      "objectives": [
+        "Connect contrasting clauses with although and even though (never + but)",
+        "Use despite directly before a noun or verb-ing (never despite of)",
+        "Weigh trade-offs convincingly in business and lifestyle opinions"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p3-although-no-but",
+        "p3-despite-no-of",
+        "p3-despite-ing-noun",
+        "p3-even-though"
+      ],
+      "warmup": {
+        "title": "Concession Warm-up",
+        "items": [
+          {
+            "id": "w10d1-wu-1",
+            "broken": "Although the espresso bar is small, but regulars return daily.",
+            "fixed": "Although the espresso bar is small, regulars return daily.",
+            "focus": "although OR but, never both",
+            "lensId": "p3-although-no-but"
+          },
+          {
+            "id": "w10d1-wu-2",
+            "broken": "Despite of the steep hill, travelers walk there at sunrise.",
+            "fixed": "Despite the steep hill, travelers walk there at sunrise.",
+            "focus": "despite takes no of",
+            "lensId": "p3-despite-no-of"
+          },
+          {
+            "id": "w10d1-wu-3",
+            "broken": "Despite they raised bean prices, subscriptions climbed steadily.",
+            "fixed": "Despite raising bean prices, they grew subscriptions steadily.",
+            "focus": "despite + verb-ing or noun, not a full clause",
+            "lensId": "p3-despite-ing-noun"
+          },
+          {
+            "id": "w10d1-wu-4",
+            "broken": "Even the weather turned stormy, the terrace stayed lively.",
+            "fixed": "Even though the weather turned stormy, the terrace stayed lively.",
+            "focus": "even though + clause (keep though)",
+            "lensId": "p3-even-though"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Why Our Lisbon Roastery Kept Its Quiet Morning Hours",
+        "genre": "magazine",
+        "text": "When Tiago Ferreira and Ines Almeida opened their corner roastery in Lisbon's Príncipe Real neighborhood, hospitality consultants urged them to install bright power strips along every oak bench and play upbeat playlists from eight o'clock onward. The logic sounded obvious: remote workers buy extra pastries and fill slow weekday tables. Yet Tiago and Ines chose the opposite policy. Every morning until eleven, laptops stay closed and the speakers stay silent.\n\nAlthough morning ticket averages dipped slightly during their first autumn, neighborhood loyalty surged faster than any forecast predicted. Retired architects, hospital nurses coming off night shifts, and bookshop clerks began treating the tiled counter as a calm refuge before city traffic peaked. Even though dozens of trendy cafés nearby advertised gigabit Wi-Fi and bottomless filter pots, guests kept returning to hear ceramic cups clink and roasted beans crackle.\n\nDespite facing skeptical landlord questions during year one, the co-founders held firm. They discovered an unexpected financial edge: table turnover improved dramatically. Someone reading a printed newspaper or chatting quietly over a cortado usually finishes within twenty-five minutes, whereas a laptop camper often nurses one latte for three hours. Despite serving fewer seated patrons per morning than rival lounges, the bar sold forty percent more whole-bean retail bags before noon.\n\nAt eleven sharp, Ines unlocks the garden courtyard for laptops and acoustic vinyl records. That clear boundary gives both crowds what they genuinely want. As Tiago puts it, good retail hospitality is rarely about copying every trend; it is about protecting the exact atmosphere your community values most.",
+        "collocations": [
+          "hospitality consultants",
+          "neighborhood loyalty",
+          "table turnover",
+          "clear boundary",
+          "whole-bean retail"
+        ],
+        "pattern": {
+          "label": "Concession Linkers (Although, Even though, Despite)",
+          "examples": [
+            "Although morning ticket averages dipped slightly",
+            "Even though dozens of trendy cafés nearby advertised gigabit Wi-Fi",
+            "Despite facing skeptical landlord questions during year one",
+            "Despite serving fewer seated patrons per morning"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w10d1-rq-1",
+            "prompt": "What rule does the Lisbon roastery enforce every morning until eleven?",
+            "options": [
+              "Only whole-bean bags may be purchased before noon.",
+              "Laptops stay closed and speakers remain silent.",
+              "Consultants are not allowed on the oak benches."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one explains that every morning until eleven, laptops stay closed and speakers stay silent.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d1-rq-2",
+            "prompt": "What unexpected financial advantage came from banning laptops before eleven?",
+            "options": [
+              "Table turnover improved and whole-bean bag sales rose forty percent.",
+              "Electricity bills dropped to zero.",
+              "The landlord lowered their monthly rent."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph three notes that non-laptop guests finished in about twenty-five minutes, improving turnover and driving 40% higher retail bean sales.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d1-rq-3",
+            "prompt": "Why does the article mention unlocking the garden courtyard at eleven sharp?",
+            "options": [
+              "To show that the founders compromised so both quiet guests and remote workers are served.",
+              "To prove that remote workers never buy coffee.",
+              "Because city law bans music before eleven."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph four highlights that the eleven o'clock boundary gives both crowds what they genuinely want.",
+            "skill": "inference"
+          },
+          {
+            "id": "w10d1-rq-4",
+            "prompt": "Which structure correctly follows 'Despite' in paragraph three?",
+            "options": [
+              "Despite + subject + verb",
+              "Despite + verb-ing (facing / serving)",
+              "Despite of + noun"
+            ],
+            "answerIndex": 1,
+            "explanation": "Despite is a preposition, so it takes a noun or verb-ing ('Despite facing...', 'Despite serving...'), never 'of' or a subject+verb clause.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Concession Blueprint: Clause vs Noun/-ing",
+        "explanation": "Use although or even though before a full clause (subject + verb), and never add but in the second half. Use despite before a noun phrase or verb-ing (never despite of). Even though adds stronger surprise than although.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w10d1-lab-1",
+            "prompt": "___ the courier fee rose slightly, repeat orders stayed strong.",
+            "options": [
+              "Although",
+              "Despite",
+              "Despite of",
+              "However"
+            ],
+            "answer": "Although",
+            "explanation": "A full clause ('the courier fee rose') follows although."
+          },
+          {
+            "id": "w10d1-lab-2",
+            "prompt": "___ having a lean marketing budget, the café built a loyal following.",
+            "options": [
+              "Despite",
+              "Although",
+              "Even though",
+              "Despite of"
+            ],
+            "answer": "Despite",
+            "explanation": "Verb-ing ('having') follows despite with no 'of'."
+          },
+          {
+            "id": "w10d1-lab-3",
+            "prompt": "Choose the clean sentence without double contrast.",
+            "options": [
+              "Even though the launch ran late, buyers praised the quality.",
+              "Even though the launch ran late, but buyers praised the quality.",
+              "Even the launch ran late, buyers praised the quality."
+            ],
+            "answer": "Even though the launch ran late, buyers praised the quality.",
+            "explanation": "Keep 'though' in even though, and drop 'but'."
+          },
+          {
+            "id": "w10d1-lab-4",
+            "prompt": "___ the heavy November rain, attendance at the artisan fair broke records.",
+            "options": [
+              "Despite",
+              "Although",
+              "Even though",
+              "Despite of"
+            ],
+            "answer": "Despite",
+            "explanation": "Noun phrase ('the heavy November rain') takes despite."
+          },
+          {
+            "id": "w10d1-lab-5",
+            "prompt": "Although remote meetings save travel time, ___.",
+            "options": [
+              "spontaneous brainstorming can feel slower",
+              "but spontaneous brainstorming can feel slower",
+              "however spontaneous brainstorming can feel slower"
+            ],
+            "answer": "spontaneous brainstorming can feel slower",
+            "explanation": "Never pair although with but or however in the same sentence."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Concession Tower Builder",
+          "items": [
+            {
+              "id": "w10d1-ll-01",
+              "claim": "The neighborhood roastery kept its laptops-off rule",
+              "second": "consultants warned of slower mornings",
+              "relation": "concession",
+              "answer": "although",
+              "options": [
+                "although",
+                "despite",
+                "therefore",
+                "however"
+              ],
+              "combined": "The neighborhood roastery kept its laptops-off rule although consultants warned of slower mornings."
+            },
+            {
+              "id": "w10d1-ll-02",
+              "claim": "the higher freight rates this quarter",
+              "second": "our store kept standard shipping free",
+              "relation": "concession",
+              "answer": "Despite",
+              "options": [
+                "Despite",
+                "Although",
+                "Even though",
+                "Therefore"
+              ],
+              "combined": "Despite the higher freight rates this quarter, our store kept standard shipping free."
+            },
+            {
+              "id": "w10d1-ll-03",
+              "claim": "the payment gateway froze twice on opening night",
+              "second": "the craft fair exceeded its revenue target",
+              "relation": "concession",
+              "answer": "Even though",
+              "options": [
+                "Even though",
+                "Despite",
+                "Therefore",
+                "Because of"
+              ],
+              "combined": "Even though the payment gateway froze twice on opening night, the craft fair exceeded its revenue target."
+            },
+            {
+              "id": "w10d1-ll-04",
+              "claim": "starting with only four artisan bakers",
+              "second": "the subscription box expanded across three cities",
+              "relation": "concession",
+              "answer": "Despite",
+              "options": [
+                "Despite",
+                "Although",
+                "Even though",
+                "However"
+              ],
+              "combined": "Despite starting with only four artisan bakers, the subscription box expanded across three cities."
+            },
+            {
+              "id": "w10d1-ll-05",
+              "claim": "our new coffee subscription costs slightly more",
+              "second": "subscribers appreciate direct harvest dates on every bag",
+              "relation": "concession",
+              "answer": "Although",
+              "options": [
+                "Although",
+                "Despite",
+                "Despite of",
+                "Therefore"
+              ],
+              "combined": "Although our new coffee subscription costs slightly more, subscribers appreciate direct harvest dates on every bag."
+            },
+            {
+              "id": "w10d1-ll-06",
+              "claim": "facing strong competition from supermarket chains",
+              "second": "independent roasters retained ninety percent of members",
+              "relation": "concession",
+              "answer": "Despite",
+              "options": [
+                "Despite",
+                "Although",
+                "Even though",
+                "As a result"
+              ],
+              "combined": "Despite facing strong competition from supermarket chains, independent roasters retained ninety percent of members."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Concession Inspector",
+          "items": [
+            {
+              "id": "w10d1-fh-01",
+              "sentence": "Although our catalog grew rapidly, but return rates stayed below three percent.",
+              "fossil": ", but",
+              "fix": ",",
+              "options": [
+                ",",
+                ", however",
+                ", yet but"
+              ],
+              "explanation": "Never combine although with but in the same sentence.",
+              "lensId": "p3-although-no-but"
+            },
+            {
+              "id": "w10d1-fh-02",
+              "sentence": "Despite of the narrow street, cyclists reach our showroom easily.",
+              "fossil": "Despite of",
+              "fix": "Despite",
+              "options": [
+                "Despite",
+                "Although of",
+                "Even despite"
+              ],
+              "explanation": "Say despite (or in spite of), never despite of.",
+              "lensId": "p3-despite-no-of"
+            },
+            {
+              "id": "w10d1-fh-03",
+              "sentence": "Despite we shortened store hours on Sundays, monthly revenue grew.",
+              "fossil": "Despite we shortened",
+              "fix": "Despite shortening",
+              "options": [
+                "Despite shortening",
+                "Despite of shortening",
+                "Despite shortened"
+              ],
+              "explanation": "Despite requires verb-ing or a noun, not a subject + verb clause.",
+              "lensId": "p3-despite-ing-noun"
+            },
+            {
+              "id": "w10d1-fh-04",
+              "sentence": "Even the packaging looked minimal, customers called it memorable.",
+              "fossil": "Even the packaging",
+              "fix": "Even though the packaging",
+              "options": [
+                "Even though the packaging",
+                "Despite the packaging",
+                "Even if of the packaging"
+              ],
+              "explanation": "Keep 'though' in 'Even though + clause'.",
+              "lensId": "p3-even-though"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence balanced opinion on whether neighborhood cafés should restrict laptops during busy morning hours, using although, even though, and despite.",
+          "minSentences": 5,
+          "checklist": [
+            "At least one although clause with no 'but'",
+            "At least one even though clause",
+            "At least one despite + noun or verb-ing (zero 'despite of')"
+          ],
+          "model": "Although remote workers bring steady weekday foot traffic, cafés should protect quiet laptop-free hours during the morning rush. Even though some regulars might complain at first, fast table turnover helps small owners cover rising rent. Despite losing a few long-stay laptop orders before eleven, a calm café often attracts neighbors who buy retail coffee and pastries. Opening a dedicated work area after midday gives freelancers a fair compromise. Clear boundaries allow local businesses to stay welcoming and profitable."
+        },
+        "speaking": {
+          "prompt": "In 90 seconds, give a balanced view on one e-commerce or workplace trade-off (such as free returns vs sustainability, or quiet hours vs open workspaces), acknowledging the counterargument first.",
+          "intent": "opinion",
+          "seconds": 90,
+          "prep": {
+            "point": "Although free unlimited returns boost checkout clicks, marketplaces should encourage smarter sizing guides instead.",
+            "reason": "High return volume strains warehouses and raises carbon costs.",
+            "example": "Despite charging a small fee for oversized returns, our partner brand kept loyal buyers by adding clear fit videos.",
+            "pointAgain": "So honest product detail beats careless free shipping."
+          },
+          "ideaSpark": [
+            "Counterargument",
+            "Real Trade-off",
+            "Better Balance"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-although-no-but",
+          "p3-despite-no-of",
+          "p3-despite-ing-noun",
+          "p3-even-though"
+        ],
+        "note": "Check every 'despite' to ensure a noun or -ing form follows directly, never 'of' or a subject + verb."
+      }
+    },
+    {
+      "day": 69,
+      "week": 10,
+      "dayOfWeek": 2,
+      "phase": 3,
+      "kind": "core",
+      "title": "Contrast & Result Linkers: however, therefore, as a result",
+      "summary": "Structure persuasive cause-and-effect arguments with accurate punctuation for However, Therefore, On the other hand, As a result (of), and because of.",
+      "objectives": [
+        "Start new sentences with However, Therefore, and On the other hand followed by a comma",
+        "Distinguish as a result + clause from as a result of + noun",
+        "Distinguish because + clause from because of + noun"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-however-punctuation",
+        "p3-therefore-result",
+        "p3-as-a-result-of",
+        "p3-because-of-noun",
+        "p3-on-the-other-hand"
+      ],
+      "warmup": {
+        "title": "Cause & Contrast Warm-up",
+        "items": [
+          {
+            "id": "w10d2-wu-1",
+            "broken": "Cargo bikes cut fuel bills, however battery range shrinks in winter.",
+            "fixed": "Cargo bikes cut fuel bills. However, battery range shrinks in winter.",
+            "focus": "full stop before However + comma after",
+            "lensId": "p3-however-punctuation"
+          },
+          {
+            "id": "w10d2-wu-2",
+            "broken": "Downtown streets narrowed, therefore that vans lost twenty minutes per route.",
+            "fixed": "Downtown streets narrowed. Therefore, vans lost twenty minutes per route.",
+            "focus": "Therefore, + clause (no that)",
+            "lensId": "p3-therefore-result"
+          },
+          {
+            "id": "w10d2-wu-3",
+            "broken": "As a result the new cycle lanes, inner-city parcels arrived faster.",
+            "fixed": "As a result of the new cycle lanes, inner-city parcels arrived faster.",
+            "focus": "as a result of + noun",
+            "lensId": "p3-as-a-result-of"
+          },
+          {
+            "id": "w10d2-wu-4",
+            "broken": "In other hand, diesel trucks still carry heavy appliances better.",
+            "fixed": "On the other hand, diesel trucks still carry heavy appliances better.",
+            "focus": "fixed phrase: On the other hand",
+            "lensId": "p3-on-the-other-hand"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Quarterly Transit Brief: Electric Cargo Bikes Across Ghent",
+        "genre": "report",
+        "text": "Prepared by Pieter Peeters and Lotte Maes, Urban Mobility Evaluation Unit, Ghent.\n\nOver the past twelve months, our municipal logistics pilot replaced fourteen diesel courier vans with electric cargo trikes inside Ghent's historic canal ring. Earlier trials had stalled because of steep cobblestone bridges and limited charging lockers. However, newer mid-drive motors and swappable lithium packs removed both technical barriers before spring testing began, allowing couriers to climb every bridge without losing torque.\n\nThe operational numbers proved compelling right away. Inside the pedestrian core, delivery vans previously spent thirty-eight percent of each shift circling for legal parking spaces. Electric cargo trikes glide past bollards and stop directly outside shop doorways. As a result, average drop-off speed across central postcodes rose by twenty-seven percent during peak business hours. Because of zero tailpipe exhaust and quiet hubs, merchant complaints about morning street noise fell by nearly two-thirds.\n\nOn the other hand, cargo bikes are not a universal cure for every urban shipment. Each insulated box holds at most one hundred eighty kilograms, and range drops noticeably during freezing January winds. Therefore, oversized furniture, commercial kitchen ovens, and bulk restaurant crates still require low-emission electric vans operating on timed early-morning permits.\n\nAs a result of this mixed evidence, our unit recommends a two-tier urban hub model rather than an all-or-nothing fleet swap. Micro-depots near ring-road tram stops should transfer small parcels onto cargo bikes each dawn, keeping heavy vehicles clear of medieval lanes. Therefore, Ghent can preserve calm historic plazas while keeping heavy commercial deliveries dependable all winter long.",
+        "collocations": [
+          "swappable lithium packs",
+          "peak business hours",
+          "universal cure",
+          "mixed evidence",
+          "historic plazas"
+        ],
+        "pattern": {
+          "label": "Contrast & Result Linkers (However, Therefore, As a result, On the other hand)",
+          "examples": [
+            "because of steep cobblestone bridges",
+            "However, newer mid-drive motors",
+            "As a result, average drop-off speed",
+            "On the other hand, cargo bikes are not a universal cure",
+            "Therefore, oversized furniture"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w10d2-rq-1",
+            "prompt": "Why had earlier cargo-bike trials in Ghent stalled?",
+            "options": [
+              "Shop owners refused to open before noon.",
+              "Steep cobblestone bridges and limited charging lockers held them back.",
+              "Electric vans were banned from the ring road."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one states that earlier trials had stalled because of steep cobblestone bridges and limited charging lockers.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d2-rq-2",
+            "prompt": "Why were cargo trikes twenty-seven percent faster inside the pedestrian core?",
+            "options": [
+              "They have higher highway top speeds than diesel vans.",
+              "They bypass bollards and stop directly outside doorways instead of hunting for parking.",
+              "They carry four times as much freight per trip."
+            ],
+            "answerIndex": 1,
+            "explanation": "Vans wasted 38% of shifts circling for parking, while trikes glide past bollards and stop right outside shop doors.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d2-rq-3",
+            "prompt": "What is the unit's final recommendation based on the mixed evidence?",
+            "options": [
+              "Replace every delivery vehicle in Belgium with bicycles immediately.",
+              "Return exclusively to diesel vans during winter months.",
+              "Adopt a two-tier model using micro-depots for bikes plus electric vans for heavy goods."
+            ],
+            "answerIndex": 2,
+            "explanation": "Paragraph four recommends a two-tier model pairing ring-road micro-depots for small parcels with timed electric vans for oversized freight.",
+            "skill": "inference"
+          },
+          {
+            "id": "w10d2-rq-4",
+            "prompt": "Why does paragraph four write 'As a result of this mixed evidence' instead of 'As a result this mixed evidence'?",
+            "options": [
+              "Because a noun phrase ('this mixed evidence') requires 'as a result of'.",
+              "Because 'evidence' is plural.",
+              "Because 'of' is optional before nouns."
+            ],
+            "answerIndex": 0,
+            "explanation": "Use 'As a result,' before a full clause, and 'As a result of' before a noun phrase.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Linker Mechanics: Punctuation & Noun vs Clause",
+        "explanation": "Sentence connectors (However, Therefore, As a result, On the other hand) begin a new sentence after a period (or semicolon) and take a comma right after them. Before a noun phrase instead of a clause, add of: because of + noun, as a result of + noun.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w10d2-lab-1",
+            "prompt": "Choose the correctly punctuated contrast sentence.",
+            "options": [
+              "Battery costs fell sharply. However, charging space remains tight.",
+              "Battery costs fell sharply, however charging space remains tight.",
+              "Battery costs fell sharply. However charging space remains tight."
+            ],
+            "answer": "Battery costs fell sharply. However, charging space remains tight.",
+            "explanation": "Put a period before However and a comma directly after it."
+          },
+          {
+            "id": "w10d2-lab-2",
+            "prompt": "Two flights were rerouted ___ dense coastal fog.",
+            "options": [
+              "because of",
+              "because",
+              "therefore",
+              "as a result"
+            ],
+            "answer": "because of",
+            "explanation": "A noun phrase ('dense coastal fog') needs because of."
+          },
+          {
+            "id": "w10d2-lab-3",
+            "prompt": "___ the new micro-depot, same-day parcel delivery reached ninety-five percent.",
+            "options": [
+              "As a result of",
+              "As a result",
+              "Therefore",
+              "However"
+            ],
+            "answer": "As a result of",
+            "explanation": "Before a noun phrase ('the new micro-depot'), use As a result of."
+          },
+          {
+            "id": "w10d2-lab-4",
+            "prompt": "Remote hiring widens our talent pool. ___, onboarding across time zones requires extra documentation.",
+            "options": [
+              "On the other hand",
+              "In other hand",
+              "Because of",
+              "Therefore"
+            ],
+            "answer": "On the other hand",
+            "explanation": "Use the exact fixed phrase 'On the other hand,' to introduce a contrasting side."
+          },
+          {
+            "id": "w10d2-lab-5",
+            "prompt": "Our pilot lowered delivery costs by eighteen percent. ___, we plan to expand it next spring.",
+            "options": [
+              "Therefore",
+              "Therefore that",
+              "Because of",
+              "On the other hand"
+            ],
+            "answer": "Therefore",
+            "explanation": "Therefore (followed by a comma, never 'that') introduces a logical conclusion."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Cause & Contrast Tower",
+          "items": [
+            {
+              "id": "w10d2-ll-01",
+              "claim": "Electric trikes glide past pedestrian barriers effortlessly.",
+              "second": "their payload limit cannot handle commercial ovens",
+              "relation": "contrast",
+              "answer": "However",
+              "options": [
+                "However",
+                "Therefore",
+                "As a result",
+                "Because of"
+              ],
+              "combined": "Electric trikes glide past pedestrian barriers effortlessly. However, their payload limit cannot handle commercial ovens."
+            },
+            {
+              "id": "w10d2-ll-02",
+              "claim": "Our micro-depot cut courier mileage by forty percent.",
+              "second": "weekly fuel spending dropped dramatically",
+              "relation": "result",
+              "answer": "Therefore",
+              "options": [
+                "Therefore",
+                "However",
+                "On the other hand",
+                "Although"
+              ],
+              "combined": "Our micro-depot cut courier mileage by forty percent. Therefore, weekly fuel spending dropped dramatically."
+            },
+            {
+              "id": "w10d2-ll-03",
+              "claim": "the clearer sizing chart on every jacket page",
+              "second": "size-exchange requests fell by thirty percent",
+              "relation": "result",
+              "answer": "As a result of",
+              "options": [
+                "As a result of",
+                "As a result",
+                "However",
+                "On the other hand"
+              ],
+              "combined": "As a result of the clearer sizing chart on every jacket page, size-exchange requests fell by thirty percent."
+            },
+            {
+              "id": "w10d2-ll-04",
+              "claim": "Hybrid schedules reduce daily commuting stress.",
+              "second": "junior analysts sometimes miss quick desk coaching",
+              "relation": "contrast",
+              "answer": "On the other hand",
+              "options": [
+                "On the other hand",
+                "Therefore",
+                "As a result",
+                "Because of"
+              ],
+              "combined": "Hybrid schedules reduce daily commuting stress. On the other hand, junior analysts sometimes miss quick desk coaching."
+            },
+            {
+              "id": "w10d2-ll-05",
+              "claim": "Two bridge repairs closed the southern highway overnight.",
+              "second": "morning parcels reached the depot forty minutes late",
+              "relation": "result",
+              "answer": "As a result",
+              "options": [
+                "As a result",
+                "As a result of",
+                "However",
+                "Despite"
+              ],
+              "combined": "Two bridge repairs closed the southern highway overnight. As a result, morning parcels reached the depot forty minutes late."
+            },
+            {
+              "id": "w10d2-ll-06",
+              "claim": "The supplier switched to thinner cardboard without warning.",
+              "second": "we paused their catalog pending a packaging review",
+              "relation": "result",
+              "answer": "Therefore",
+              "options": [
+                "Therefore",
+                "However",
+                "On the other hand",
+                "Despite"
+              ],
+              "combined": "The supplier switched to thinner cardboard without warning. Therefore, we paused their catalog pending a packaging review."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence short business brief weighing the pros and cons of electric bike delivery or flexible workdays, using However, On the other hand, Therefore, and because of.",
+          "minSentences": 5,
+          "checklist": [
+            "Period before However and Therefore, comma after",
+            "On the other hand spelled accurately",
+            "because of + noun (or as a result of + noun)"
+          ],
+          "model": "Electric cargo bikes speed up city deliveries because of direct curbside access. As a result, inner-city merchants receive restocks before morning rush hour. On the other hand, freezing rain reduces battery range during January. However, adding heated charging hubs near tram lines solves most winter downtime. Therefore, our operations group recommends expanding the bike fleet to six more districts."
+        },
+        "speaking": {
+          "prompt": "Speak for 90 seconds explaining one change you recommend at work or in city life, clearly presenting one benefit, one limitation (However / On the other hand), and your final conclusion (Therefore).",
+          "intent": "opinion",
+          "seconds": 90,
+          "prep": {
+            "point": "A hybrid three-day office policy works better than full-time office attendance.",
+            "reason": "Employees save hours each week because of shorter commuting schedules.",
+            "example": "On the other hand, new hires still need face-to-face mentoring, so Tuesday and Wednesday anchor days help. Therefore, structured hybrid work balances focus and teamwork.",
+            "pointAgain": "As a result, both output and retention improve."
+          },
+          "ideaSpark": [
+            "Key Benefit",
+            "One Trade-off",
+            "Clear Conclusion"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-however-punctuation",
+          "p3-therefore-result",
+          "p3-as-a-result-of",
+          "p3-because-of-noun",
+          "p3-on-the-other-hand"
+        ],
+        "note": "Always check punctuation around However and Therefore: full stop before, comma right after."
+      }
+    },
+    {
+      "day": 70,
+      "week": 10,
+      "dayOfWeek": 3,
+      "phase": 3,
+      "kind": "core",
+      "title": "Preposition + Gerund Mastery (Gerunds II)",
+      "summary": "Lock in high-frequency workplace expressions where prepositions—including 'to' in look forward to and be used to—always attract verb-ing.",
+      "objectives": [
+        "Use verb-ing automatically after responsible for, interested in, good at, and instead of",
+        "Recognize when 'to' is a preposition (look forward to meeting, be used to working)",
+        "Contrast preposition + gerund magnets against infinitive verbs (plan/decide + to V)"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p3-responsible-for-ing",
+        "p3-look-forward-to-ing",
+        "p3-interested-in-ing",
+        "p3-used-to-ing",
+        "p3-instead-of-ing",
+        "p3-good-at-ing"
+      ],
+      "warmup": {
+        "title": "Preposition + Gerund Warm-up",
+        "items": [
+          {
+            "id": "w10d3-wu-1",
+            "broken": "I am responsible for coordinate thirty vendor accounts.",
+            "fixed": "I am responsible for coordinating thirty vendor accounts.",
+            "focus": "responsible for + verb-ing",
+            "lensId": "p3-responsible-for-ing"
+          },
+          {
+            "id": "w10d3-wu-2",
+            "broken": "We look forward to meet your design team next Thursday.",
+            "fixed": "We look forward to meeting your design team next Thursday.",
+            "focus": "look forward to + verb-ing",
+            "lensId": "p3-look-forward-to-ing"
+          },
+          {
+            "id": "w10d3-wu-3",
+            "broken": "She is used to run meetings across four time zones.",
+            "fixed": "She is used to running meetings across four time zones.",
+            "focus": "be used to + verb-ing (familiar with)",
+            "lensId": "p3-used-to-ing"
+          },
+          {
+            "id": "w10d3-wu-4",
+            "broken": "Send a brief memo instead of to book a forty-minute call.",
+            "fixed": "Send a brief memo instead of booking a forty-minute call.",
+            "focus": "instead of + verb-ing",
+            "lensId": "p3-instead-of-ing"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Three Months Inside a Distributed Design Guild",
+        "genre": "blog",
+        "text": "When I left a downtown agency tower in Montevideo to join a distributed product guild spanning six time zones, friends assumed I would miss whiteboard rooms within a week. Three months later, I am completely used to working asynchronously, and my calendar has never felt cleaner or more protective of deep concentration.\n\nIn my previous job, I was responsible for managing status decks that nobody read until Friday evening. Today, instead of calling three colleagues for a quick alignment chat, I record a crisp two-minute screen walkthrough and post it to our shared board. Everyone watches it when their local workday starts, leaving thoughtful notes rather than rushed reactions. My partner in Helsinki, Diego Silva, is exceptionally good at spotting subtle navigation bugs in those short clips before engineers write a single line of code, saving our sprint team whole afternoons of rework.\n\nTransitioning to written-first teamwork did take patience. Early on, I caught myself checking notifications at midnight simply because I was interested in seeing immediate replies from Europe. Once I turned off late pings and trusted clear handoff docs, my evenings returned to normal. Now I spend weekday mornings on deep research and reserve late afternoons for overlapping live reviews with product designers and frontend leads.\n\nNext month, our fourteen-person guild is gathering in Lisbon for our annual workshop. Although remote rhythms serve everyday execution remarkably well, I truly look forward to meeting teammates in person, sketching future features over lunch, swapping favorite city bookstores, and celebrating a productive year together.",
+        "collocations": [
+          "shared board",
+          "deep research",
+          "written-first teamwork",
+          "annual workshop",
+          "in person"
+        ],
+        "pattern": {
+          "label": "Preposition + Gerund (-ing)",
+          "examples": [
+            "used to working asynchronously",
+            "responsible for managing status decks",
+            "instead of calling three colleagues",
+            "good at spotting subtle navigation bugs",
+            "interested in seeing immediate replies",
+            "look forward to meeting teammates"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w10d3-rq-1",
+            "prompt": "What does the writer do now instead of booking quick alignment calls?",
+            "options": [
+              "She travels to Helsinki once a month.",
+              "She records a two-minute screen walkthrough and posts it to a shared board.",
+              "She sends slide decks on Friday evening."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph two explains that instead of calling colleagues, she posts a two-minute screen walkthrough to their shared board.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d3-rq-2",
+            "prompt": "What habit did the writer have to break during her first weeks of remote work?",
+            "options": [
+              "Checking notifications at midnight for European replies.",
+              "Sketching features on paper notebooks.",
+              "Attending too many in-person lunches."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph three notes she caught herself checking notifications at midnight before turning off late pings.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d3-rq-3",
+            "prompt": "Why does 'look forward to' take 'meeting' instead of 'meet'?",
+            "options": [
+              "Because 'to' here is a preposition followed by a noun or gerund (-ing).",
+              "Because 'meeting' is always a past tense verb.",
+              "Because 'forward' requires present continuous."
+            ],
+            "answerIndex": 0,
+            "explanation": "In look forward to and be used to, 'to' is a preposition, so any verb after it becomes a gerund (-ing).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w10d3-rq-4",
+            "prompt": "How does the author view in-person gatherings compared with daily remote work?",
+            "options": [
+              "She thinks annual workshops are a waste of budget.",
+              "She values daily remote rhythm while still welcoming periodic face-to-face workshops.",
+              "She plans to move back into a downtown agency tower immediately."
+            ],
+            "answerIndex": 1,
+            "explanation": "The final paragraph shows she values everyday remote work while looking forward to meeting teammates annually.",
+            "skill": "inference"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Preposition + -ing Magnet Sandbox",
+        "explanation": "Golden rule of English verb patterns: EVERY preposition (for, in, at, of, without, before, after) attracts verb-ing! That includes 'to' when it acts as a preposition in look forward to + -ing and be used to + -ing. Contrast those with decide / plan / choose + to + base verb.",
+        "tool": "magnet",
+        "items": [
+          {
+            "id": "w10d3-lab-1",
+            "prompt": "Our operations lead is responsible for ___ carrier contracts.",
+            "options": [
+              "negotiating",
+              "negotiate",
+              "to negotiate",
+              "negotiated"
+            ],
+            "answer": "negotiating",
+            "explanation": "For is a preposition, so the verb becomes negotiating."
+          },
+          {
+            "id": "w10d3-lab-2",
+            "prompt": "We look forward to ___ your final proposal on Monday.",
+            "options": [
+              "reviewing",
+              "review",
+              "to review",
+              "reviewed"
+            ],
+            "answer": "reviewing",
+            "explanation": "Look forward to + verb-ing: reviewing."
+          },
+          {
+            "id": "w10d3-lab-3",
+            "prompt": "He is interested ___ into supply-chain analytics next year.",
+            "options": [
+              "in moving",
+              "to move",
+              "at moving",
+              "for move"
+            ],
+            "answer": "in moving",
+            "explanation": "Use interested in + verb-ing."
+          },
+          {
+            "id": "w10d3-lab-4",
+            "prompt": "After six months in Berlin, she is used to ___ in winter rain.",
+            "options": [
+              "cycling",
+              "cycle",
+              "to cycle",
+              "cycled"
+            ],
+            "answer": "cycling",
+            "explanation": "Be used to (familiar with) takes verb-ing."
+          },
+          {
+            "id": "w10d3-lab-5",
+            "prompt": "Diego is remarkably good ___ UX bottlenecks early.",
+            "options": [
+              "at spotting",
+              "in spotting",
+              "at spot",
+              "to spot"
+            ],
+            "answer": "at spotting",
+            "explanation": "Say good at + verb-ing (not good in)."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "verb_magnet",
+          "title": "Preposition + Gerund Magnet",
+          "items": [
+            {
+              "id": "w10d3-vm-01",
+              "verb": "responsible for",
+              "magnet": "ing",
+              "sentence": "Camila is responsible for ___ (lead) weekly design critiques.",
+              "answer": "leading",
+              "bonus": [
+                "Camila",
+                "is",
+                "responsible",
+                "for",
+                "leading",
+                "weekly",
+                "design",
+                "critiques."
+              ]
+            },
+            {
+              "id": "w10d3-vm-02",
+              "verb": "look forward to",
+              "magnet": "ing",
+              "sentence": "I look forward to ___ (visit) the Lisbon workshop in May.",
+              "answer": "visiting",
+              "bonus": [
+                "I",
+                "look",
+                "forward",
+                "to",
+                "visiting",
+                "the",
+                "Lisbon",
+                "workshop."
+              ]
+            },
+            {
+              "id": "w10d3-vm-03",
+              "verb": "interested in",
+              "magnet": "ing",
+              "sentence": "Our junior analyst is interested in ___ (study) warehouse automation.",
+              "answer": "studying"
+            },
+            {
+              "id": "w10d3-vm-04",
+              "verb": "be used to",
+              "magnet": "ing",
+              "sentence": "Our Helsinki designer is used to ___ (host) asynchronous reviews.",
+              "answer": "hosting"
+            },
+            {
+              "id": "w10d3-vm-05",
+              "verb": "instead of",
+              "magnet": "ing",
+              "sentence": "Post a short Loom video instead of ___ (schedule) an extra meeting.",
+              "answer": "scheduling"
+            },
+            {
+              "id": "w10d3-vm-06",
+              "verb": "decide",
+              "magnet": "to",
+              "sentence": "The guild decided ___ (keep) Fridays completely meeting-free.",
+              "answer": "to keep",
+              "bonus": [
+                "The",
+                "guild",
+                "decided",
+                "to",
+                "keep",
+                "Fridays",
+                "meeting-free."
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Gerund II Inspector",
+          "items": [
+            {
+              "id": "w10d3-fh-01",
+              "sentence": "She is good in negotiating seasonal freight discounts with air carriers.",
+              "fossil": "good in negotiating",
+              "fix": "good at negotiating",
+              "options": [
+                "good at negotiating",
+                "good for negotiating",
+                "good at negotiate"
+              ],
+              "explanation": "Use good at + verb-ing.",
+              "lensId": "p3-good-at-ing"
+            },
+            {
+              "id": "w10d3-fh-02",
+              "sentence": "I am interested to learn about sustainable plant-fiber packaging.",
+              "fossil": "interested to learn",
+              "fix": "interested in learning",
+              "options": [
+                "interested in learning",
+                "interested for learning",
+                "interested at learning"
+              ],
+              "explanation": "Use interested in + verb-ing for ongoing interests.",
+              "lensId": "p3-interested-in-ing"
+            },
+            {
+              "id": "w10d3-fh-03",
+              "sentence": "We look forward to welcome your textile collection this autumn.",
+              "fossil": "to welcome",
+              "fix": "to welcoming",
+              "options": [
+                "to welcoming",
+                "welcoming",
+                "for welcoming"
+              ],
+              "explanation": "Look forward to is followed by verb-ing.",
+              "lensId": "p3-look-forward-to-ing"
+            },
+            {
+              "id": "w10d3-fh-04",
+              "sentence": "Our regional lead is responsible for audit every new return depot.",
+              "fossil": "for audit",
+              "fix": "for auditing",
+              "options": [
+                "for auditing",
+                "to audit",
+                "for audited"
+              ],
+              "explanation": "Preposition for always takes verb-ing.",
+              "lensId": "p3-responsible-for-ing"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence professional intro email to a remote partner team using responsible for + -ing, good at + -ing, used to + -ing, instead of + -ing, and look forward to + -ing.",
+          "minSentences": 5,
+          "checklist": [
+            "responsible for + verb-ing",
+            "good at + verb-ing or interested in + verb-ing",
+            "used to + verb-ing",
+            "look forward to + verb-ing at the close"
+          ],
+          "model": "Hello team, I am excited to join this cross-border retail pilot. In my current role, I am responsible for onboarding specialty sellers and tracking delivery scores. Because I have worked with distributed teams for two years, I am used to coordinating updates across three time zones. Instead of holding long status calls, I prefer sharing clear written checklists, and I am good at resolving catalog bottlenecks quickly. I look forward to collaborating with everyone on Monday."
+        },
+        "speaking": {
+          "prompt": "In 90 seconds, explain what makes remote or hybrid teamwork succeed, naturally weaving in at least three preposition + gerund phrases.",
+          "intent": "opinion",
+          "seconds": 90,
+          "prep": {
+            "point": "Remote teams thrive when people rely on clear written updates instead of holding constant calls.",
+            "reason": "Asynchronous notes protect deep focus while keeping everyone aligned across time zones.",
+            "example": "When each lead is responsible for posting a brief Friday summary, teammates quickly get used to finding answers on their own.",
+            "pointAgain": "So deliberate communication habits make distributed work genuinely rewarding."
+          },
+          "ideaSpark": [
+            "Written Habits",
+            "Team Roles",
+            "Looking Ahead"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-responsible-for-ing",
+          "p3-look-forward-to-ing",
+          "p3-interested-in-ing",
+          "p3-used-to-ing",
+          "p3-good-at-ing"
+        ],
+        "note": "Read your email closing aloud: 'I look forward to working with you' — never 'to work'."
+      }
+    },
+    {
+      "day": 71,
+      "week": 10,
+      "dayOfWeek": 4,
+      "phase": 3,
+      "kind": "core",
+      "title": "Thought-Group Pausing, Contrast Stress & Clean /ŋ/",
+      "summary": "Sound persuasive and calm by pausing at thought-group boundaries, stressing contrasting words, and finishing -ing words with pure /ŋ/ (no hard /g/).",
+      "objectives": [
+        "Pause briefly at commas and linkers instead of rushing flat sentences",
+        "Highlight key contrasts with vocal stress (FAST delivery, not CHEAP delivery)",
+        "Pronounce final -ing (/ŋ/) smoothly in managing, reading, and streaming without adding /g/"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-ng-no-g",
+        "p3-thought-groups",
+        "p3-contrast-stress",
+        "p3-opinion-hedging"
+      ],
+      "warmup": {
+        "title": "Rhythm & /ŋ/ Warm-up",
+        "items": [
+          {
+            "id": "w10d4-wu-1",
+            "broken": "I am managin-g the stream-in-g schedule this morning (hard /g/).",
+            "fixed": "I am managing the streaming schedule this morning (/ˈmænɪdʒɪŋ/, /ˈstriːmɪŋ/).",
+            "focus": "pure nasal /ŋ/ — never release a hard /g/",
+            "lensId": "p3-ng-no-g"
+          },
+          {
+            "id": "w10d4-wu-2",
+            "broken": "Althoughthedocumentarywaslongnobodycheckedtheirphone.",
+            "fixed": "Although the documentary was long | nobody checked their phone.",
+            "focus": "pause cleanly between thought groups",
+            "lensId": "p3-thought-groups"
+          },
+          {
+            "id": "w10d4-wu-3",
+            "broken": "Streaming is great. Finish.",
+            "fixed": "In my view, streaming widens discovery for niche filmmakers.",
+            "focus": "open persuasive views with In my view / I would argue",
+            "lensId": "p3-opinion-hedging"
+          },
+          {
+            "id": "w10d4-wu-4",
+            "broken": "We need smarter curation not bigger catalogs (flat stress).",
+            "fixed": "We need SMARTER curation, | not BIGGER catalogs.",
+            "focus": "stress the exact two contrasting words",
+            "lensId": "p3-contrast-stress"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Debate Night at Montreal's Documentary Salon",
+        "genre": "newsletter",
+        "text": "Montreal Cinema Club — Monthly Dispatch by Chloé Bouchard\n\nLast Thursday, sixty-five members packed our Mile End screening room for our liveliest autumn debate: are global streaming algorithms helping independent documentary makers, or quietly squeezing them out? Rather than letting speakers ramble, our moderator Samuel Osei asked each panelist to deliver crisp two-minute arguments with clear pauses between ideas.\n\nOpening for the optimistic side, film editor Priya Patel spoke calmly and highlighted key contrasts. \"In my view,\" she argued, \"the real shift is not about LOWER quality; it is about WIDER reach.\" Before streaming platforms existed, a portrait of urban beekeepers or northern mariners rarely screened outside three festival theaters. Today, managing international licensing takes weeks instead of years, and curious viewers in Warsaw or Seoul can discover a Quebec film on a Tuesday night.\n\nResponding for the skeptics, festival programmer Marc Tremblay offered an equally measured counterweight. \"I would argue that discovery means little without sustainable funding,\" he said, pausing after each thought group so the room stayed hooked. Although streaming catalogs look enormous, automated feeds heavily favor sensational crime series over patient observational essays. As a result, directors spending three years filming one quiet coastal town often struggle to recover basic editing costs.\n\nBy the final vote, nobody walked away thinking the issue was simple. Most members concluded that audiences need BOTH broad digital access and fiercely curated neighborhood cinemas that keep local storytelling financially alive. Next month's salon turns to architecture podcasts—come early if you want front-row seating and cardamom tea.",
+        "collocations": [
+          "screening room",
+          "measured counterweight",
+          "sustainable funding",
+          "observational essays",
+          "front-row seating"
+        ],
+        "pattern": {
+          "label": "Opinion Hedging, Contrast Stress & Clean -ing (/ŋ/)",
+          "examples": [
+            "In my view",
+            "not about LOWER quality; it is about WIDER reach",
+            "managing international licensing",
+            "I would argue that discovery means little without sustainable funding"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w10d4-rq-1",
+            "prompt": "What central benefit of streaming platforms did Priya Patel emphasize?",
+            "options": [
+              "Streaming gives niche documentaries wider international reach much faster.",
+              "Streaming replaces the need for film editors.",
+              "Streaming pays higher ticket shares than neighborhood cinemas."
+            ],
+            "answerIndex": 0,
+            "explanation": "Priya highlighted wider reach and faster international licensing so viewers worldwide can discover regional films.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d4-rq-2",
+            "prompt": "What concern did Marc Tremblay raise about streaming algorithms?",
+            "options": [
+              "Algorithms delete subtitles after three months.",
+              "Automated feeds favor sensational crime series over patient observational films, hurting funding.",
+              "Viewers in Seoul cannot access Quebec documentaries."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph three explains that automated feeds favor sensational crime series, leaving patient observational directors struggling to cover editing costs.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d4-rq-3",
+            "prompt": "How did Samuel Osei prevent panelists from rambling during the debate?",
+            "options": [
+              "He banned all counterarguments.",
+              "He asked each speaker for crisp two-minute arguments with clear pauses between ideas.",
+              "He required panelists to read silently from slides."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one states that Samuel asked panelists for crisp two-minute arguments with clear pauses between ideas.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d4-rq-4",
+            "prompt": "Which phrase models confident B1+ opinion hedging?",
+            "options": [
+              "Streaming is best. Finish.",
+              "I would argue that discovery means little without sustainable funding.",
+              "Everyone must agree with me right now."
+            ],
+            "answerIndex": 1,
+            "explanation": "'I would argue that...' and 'In my view...' frame persuasive opinions professionally.",
+            "skill": "pragmatics"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Velar Nasal /ŋ/ (No Hard /g/) & Contrast Rhythm",
+        "explanation": "To produce clean English /ŋ/ in managing, reading, and funding, raise the back of your tongue to the soft palate, let air resonate through your nose, and release quietly—never snap into a hard /g/ or /k/. Pair clean -ing endings with brief thought-group pauses (|) and bold stress on contrasting words.",
+        "tool": "mouth_mirror",
+        "contrast": "ng",
+        "words": [
+          {
+            "word": "managing",
+            "ipa": "/ˈmænɪdʒɪŋ/",
+            "syllables": [
+              "man",
+              "ag",
+              "ing"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "reading",
+            "ipa": "/ˈriːdɪŋ/",
+            "syllables": [
+              "read",
+              "ing"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "streaming",
+            "ipa": "/ˈstriːmɪŋ/",
+            "syllables": [
+              "stream",
+              "ing"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "funding",
+            "ipa": "/ˈfʌndɪŋ/",
+            "syllables": [
+              "fund",
+              "ing"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "editing",
+            "ipa": "/ˈedɪtɪŋ/",
+            "syllables": [
+              "ed",
+              "it",
+              "ing"
+            ],
+            "stress": "● · ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w10d4-lab-1",
+            "prompt": "What happens to the tongue at the end of 'managing' (/ˈmænɪdʒɪŋ/)?",
+            "options": [
+              "The back of the tongue rises and hums through the nose with no /g/ pop.",
+              "The back of the tongue releases a loud /g/ stop.",
+              "The tongue tip taps behind the upper teeth like /n/."
+            ],
+            "answer": "The back of the tongue rises and hums through the nose with no /g/ pop.",
+            "explanation": "Final -ing ends in pure nasal /ŋ/ without releasing /g/."
+          },
+          {
+            "id": "w10d4-lab-2",
+            "prompt": "Where should the strongest contrast stress fall in: 'We need clear photos, not deeper discounts'?",
+            "options": [
+              "PHOTOS and DISCOUNTS",
+              "WE and NOT",
+              "NEED and DEEPER"
+            ],
+            "answer": "PHOTOS and DISCOUNTS",
+            "explanation": "Stress the opposing ideas (PHOTOS vs DISCOUNTS, or CLEAR vs DEEPER depending on the exact pair)."
+          },
+          {
+            "id": "w10d4-lab-3",
+            "prompt": "Where is the most natural thought-group pause (|) in this sentence?",
+            "options": [
+              "Although shipping takes three days | customers appreciate free tracking.",
+              "Although | shipping takes three days customers appreciate free tracking.",
+              "Although shipping takes | three days customers appreciate free tracking."
+            ],
+            "answer": "Although shipping takes three days | customers appreciate free tracking.",
+            "explanation": "Pause cleanly at the clause boundary right after 'days'."
+          },
+          {
+            "id": "w10d4-lab-4",
+            "prompt": "Which word contains a clean final /ŋ/ with NO audible /k/ or /g/ release?",
+            "options": [
+              "thing",
+              "think",
+              "finger",
+              "single"
+            ],
+            "answer": "thing",
+            "explanation": "'Thing' ends in pure /ŋ/ (/θɪŋ/); think adds /k/, and finger/single keep internal /ɡ/."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Clean /ŋ/ vs Stop Duel",
+          "items": [
+            {
+              "id": "w10d4-mp-01",
+              "contrast": "ng",
+              "target": "thing",
+              "foil": "think",
+              "targetIpa": "/θɪŋ/",
+              "foilIpa": "/θɪŋk/",
+              "sentence": "One thing stood out during last night's debate."
+            },
+            {
+              "id": "w10d4-mp-02",
+              "contrast": "ng",
+              "target": "sing",
+              "foil": "sink",
+              "targetIpa": "/sɪŋ/",
+              "foilIpa": "/sɪŋk/",
+              "sentence": "Choir members sing inside the stone hall on Sundays."
+            },
+            {
+              "id": "w10d4-mp-03",
+              "contrast": "ng",
+              "target": "wing",
+              "foil": "wink",
+              "targetIpa": "/wɪŋ/",
+              "foilIpa": "/wɪŋk/",
+              "sentence": "The east wing houses our new documentary archive."
+            },
+            {
+              "id": "w10d4-mp-04",
+              "contrast": "ng",
+              "target": "rang",
+              "foil": "rank",
+              "targetIpa": "/ræŋ/",
+              "foilIpa": "/ræŋk/",
+              "sentence": "The lobby bell rang five minutes before the screening."
+            },
+            {
+              "id": "w10d4-mp-05",
+              "contrast": "ng",
+              "target": "long",
+              "foil": "log",
+              "targetIpa": "/lɔːŋ/",
+              "foilIpa": "/lɔːɡ/",
+              "sentence": "Long observational films require patient funding."
+            },
+            {
+              "id": "w10d4-mp-06",
+              "contrast": "ng",
+              "target": "bang",
+              "foil": "bank",
+              "targetIpa": "/bæŋ/",
+              "foilIpa": "/bæŋk/",
+              "sentence": "The heavy studio door shut with a quiet bang."
+            }
+          ]
+        },
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Debate Logic Tower",
+          "items": [
+            {
+              "id": "w10d4-ll-01",
+              "claim": "automated recommendations widen audience reach",
+              "second": "niche documentaries still depend on human curators",
+              "relation": "concession",
+              "answer": "Although",
+              "options": [
+                "Although",
+                "Despite",
+                "Therefore",
+                "Because of"
+              ],
+              "combined": "Although automated recommendations widen audience reach, niche documentaries still depend on human curators."
+            },
+            {
+              "id": "w10d4-ll-02",
+              "claim": "Streaming licensing moves much faster than theater tours.",
+              "second": "per-view royalties rarely cover multi-year filming budgets",
+              "relation": "contrast",
+              "answer": "However",
+              "options": [
+                "However",
+                "Therefore",
+                "As a result",
+                "Because of"
+              ],
+              "combined": "Streaming licensing moves much faster than theater tours. However, per-view royalties rarely cover multi-year filming budgets."
+            },
+            {
+              "id": "w10d4-ll-03",
+              "claim": "Each speaker paused clearly between contrasting points.",
+              "second": "listeners followed complex budget data effortlessly",
+              "relation": "result",
+              "answer": "As a result",
+              "options": [
+                "As a result",
+                "As a result of",
+                "Despite",
+                "However"
+              ],
+              "combined": "Each speaker paused clearly between contrasting points. As a result, listeners followed complex budget data effortlessly."
+            },
+            {
+              "id": "w10d4-ll-04",
+              "claim": "having a modest venue in Mile End",
+              "second": "the documentary club sold out twelve consecutive evenings",
+              "relation": "concession",
+              "answer": "Despite",
+              "options": [
+                "Despite",
+                "Although",
+                "Even though",
+                "Therefore"
+              ],
+              "combined": "Despite having a modest venue in Mile End, the documentary club sold out twelve consecutive evenings."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence opinion paragraph on whether online marketplaces should rely more on human editors or automated algorithms, opening with 'In my view' or 'I would argue' and marking one clear contrast.",
+          "minSentences": 5,
+          "checklist": [
+            "Measured opinion opener (In my view / I would argue)",
+            "At least one clear contrast linker (Although / However / On the other hand)",
+            "At least two -ing words (managing, browsing, curating, reading)"
+          ],
+          "model": "In my view, online marketplaces succeed best when human editors guide automated search tools. Although algorithms are fast at sorting thousands of listings, they often bury small independent makers. Managing a curated weekly spotlight gives shoppers stories behind each craft rather than endless clones. On the other hand, automated filters remain essential for tracking stock and shipping speeds. Therefore, blending thoughtful curation with smart data builds far stronger buyer trust."
+        },
+        "speaking": {
+          "prompt": "Deliver a 2-minute opinion talk on remote work or e-commerce curation, using deliberate thought-group pauses, clear contrast stress, and pure /ŋ/ endings on managing, reading, and shopping.",
+          "intent": "opinion",
+          "seconds": 120,
+          "prep": {
+            "point": "I would argue that hybrid work works best when teams protect both focus time and live collaboration.",
+            "reason": "The real issue is not WHERE people sit; it is HOW clearly teams share decisions.",
+            "example": "Although managing updates across time zones takes discipline, pausing to write concise briefs helps everyone stay aligned.",
+            "pointAgain": "Therefore, thoughtful communication habits matter far more than daily desk attendance."
+          },
+          "ideaSpark": [
+            "Clear Stance",
+            "Contrast Stress",
+            "Real Example"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-ng-no-g",
+          "p3-thought-groups",
+          "p3-contrast-stress",
+          "p3-opinion-hedging"
+        ],
+        "note": "Listen back to your recording: pause briefly after linkers and soften the end of every -ing word."
+      }
+    },
+    {
+      "day": 72,
+      "week": 10,
+      "dayOfWeek": 5,
+      "phase": 3,
+      "kind": "core",
+      "title": "Drafting a Persuasive 2-Paragraph Recommendation",
+      "summary": "Combine concession linkers, cause-and-effect proof, preposition + gerunds, and measured hedging to write executive-ready recommendations.",
+      "objectives": [
+        "Structure a persuasive recommendation: Problem & Concession → Solution, Proof & Next Step",
+        "Acknowledge costs upfront with Although or Despite before proving ROI with Therefore",
+        "Close professionally with look forward to + -ing"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-opinion-hedging",
+        "p3-although-no-but",
+        "p3-therefore-result",
+        "p3-instead-of-ing",
+        "p3-look-forward-to-ing"
+      ],
+      "warmup": {
+        "title": "Persuasion Structure Warm-up",
+        "items": [
+          {
+            "id": "w10d5-wu-1",
+            "broken": "Despite of higher unit prices, molded trays reduce ceramic breakage.",
+            "fixed": "Despite higher unit prices, molded trays reduce ceramic breakage.",
+            "focus": "despite + noun (no of)",
+            "lensId": "p3-despite-no-of"
+          },
+          {
+            "id": "w10d5-wu-2",
+            "broken": "Instead of to ship foam peanuts, we should pilot mushroom inserts.",
+            "fixed": "Instead of shipping foam peanuts, we should pilot mushroom inserts.",
+            "focus": "instead of + verb-ing",
+            "lensId": "p3-instead-of-ing"
+          },
+          {
+            "id": "w10d5-wu-3",
+            "broken": "Breakage fell by sixty percent, therefore that our net margin grew.",
+            "fixed": "Breakage fell by sixty percent. Therefore, our net margin grew.",
+            "focus": "Period + Therefore, + clause",
+            "lensId": "p3-therefore-result"
+          },
+          {
+            "id": "w10d5-wu-4",
+            "broken": "I look forward to discuss this pilot on Tuesday.",
+            "fixed": "I look forward to discussing this pilot on Tuesday.",
+            "focus": "look forward to + verb-ing",
+            "lensId": "p3-look-forward-to-ing"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Proposal: Replacing Single-Use Foam With Molded Plant-Fiber",
+        "genre": "email",
+        "text": "Subject: Packaging Recommendation — Ceramic Homeware Pilot (Q3)\nFrom: Fabian Keller, Sustainability Analyst, Zurich\nTo: Anja Lindner, VP of Marketplace Operations\n\nHi Anja,\n\nIn my view, our ceramic homeware category should replace expanded polystyrene foam with molded plant-fiber inserts before peak autumn gifting. Although foam blocks cost twelve cents less per parcel at initial checkout, they create two expensive headaches downstream. First, customers increasingly leave three-star reviews specifically criticizing non-recyclable white pellets that crumble across kitchen floors and clog household vacuum filters. Second, because of uneven foam tolerances, delicate espresso cups still suffer a five-percent breakage rate during multi-stop parcel sorting. As a result, replacement shipping and manual support tickets quietly erase that twelve-cent savings every month.\n\nInstead of absorbing rising refund fees, I would argue for launching a ninety-day pilot with Helvetia BioPack, a regional producer whose hemp-and-plant-fiber trays dissolve in garden soil within six weeks. Despite requiring a modest tooling deposit upfront, our drop-test bench confirmed that snug molded contours cut ceramic breakage to under one percent across forty simulated parcel drops. Furthermore, warehouse packers are already used to nesting rigid paper trays, so training takes under ten minutes per shift and requires zero floor-layout changes. Therefore, our twelve-month forecast shows a net saving of eighteen thousand francs once lower claims, reduced trash haulage, faster station packing, and stronger repeat purchases are factored in. I am responsible for tracking the pilot metrics, and I look forward to reviewing the vendor quote with you at Thursday's operations committee.\n\nWarm regards,\nFabian",
+        "collocations": [
+          "peak autumn gifting",
+          "expensive headaches",
+          "breakage rate",
+          "tooling deposit",
+          "net saving"
+        ],
+        "pattern": {
+          "label": "Persuasive Recommendation Flow (Hedging + Concession + Result + Gerund)",
+          "examples": [
+            "In my view, our ceramic homeware category should replace",
+            "Although foam blocks cost twelve cents less",
+            "Instead of absorbing rising refund fees",
+            "Despite requiring a modest tooling deposit upfront",
+            "Therefore, our twelve-month forecast shows a net saving"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w10d5-rq-1",
+            "prompt": "Why does Fabian say the twelve-cent savings on foam blocks is misleading?",
+            "options": [
+              "Because foam blocks are banned from Swiss trains.",
+              "Because five-percent breakage and replacement tickets erase the upfront savings.",
+              "Because customers refuse to open ceramic parcels."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one explains that replacement shipping and support tickets from 5% breakage quietly erase the twelve-cent unit savings.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d5-rq-2",
+            "prompt": "Why will switching to plant-fiber trays not slow down warehouse staff?",
+            "options": [
+              "Because packers are already used to nesting rigid paper trays, so training takes under ten minutes.",
+              "Because the trays arrive pre-filled with espresso cups.",
+              "Because robots will pack every autumn gift order."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph two states packers are already used to nesting rigid paper trays, keeping training under ten minutes.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w10d5-rq-3",
+            "prompt": "Why is acknowledging the upfront tooling deposit a strong persuasion technique?",
+            "options": [
+              "It hides the true cost from finance.",
+              "It shows realism and builds executive trust before proving the twelve-month net saving.",
+              "It proves the pilot should be delayed until next year."
+            ],
+            "answerIndex": 1,
+            "explanation": "Conceding the modest upfront deposit ('Despite requiring...') pre-empts objections and makes the net-saving proof far more credible.",
+            "skill": "inference"
+          },
+          {
+            "id": "w10d5-rq-4",
+            "prompt": "How does Fabian close the recommendation email professionally?",
+            "options": [
+              "With 'I look forward to reviewing the vendor quote with you...'",
+              "With 'I look forward to review the vendor quote...'",
+              "With 'Please buy it now. Finish.'"
+            ],
+            "answerIndex": 0,
+            "explanation": "He uses the exact B1+ pattern 'look forward to + verb-ing' ('reviewing') paired with a clear next meeting.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Persuasive Email Architecture",
+        "explanation": "Strong two-paragraph business recommendations follow four moves: (1) Open with a clear hedged thesis (In my view / I would argue), (2) Concede the obvious objection (Although / Despite), (3) Propose the alternative (Instead of + -ing) with data, and (4) Close with Therefore + look forward to + -ing.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w10d5-lab-1",
+            "prompt": "___ paying rush air-freight fees each Friday, we should hold a two-day regional buffer.",
+            "options": [
+              "Instead of",
+              "Although",
+              "Therefore",
+              "Because of"
+            ],
+            "answer": "Instead of",
+            "explanation": "Instead of + verb-ing ('paying') directly contrasts the old habit with the better proposal."
+          },
+          {
+            "id": "w10d5-lab-2",
+            "prompt": "___ testing takes three extra days, it eliminates ninety percent of sizing returns.",
+            "options": [
+              "Although",
+              "Despite",
+              "However",
+              "Therefore"
+            ],
+            "answer": "Although",
+            "explanation": "Full clause ('testing takes three extra days') requires Although."
+          },
+          {
+            "id": "w10d5-lab-3",
+            "prompt": "Our pilot trimmed customer wait times in half. ___, we recommend rolling it out to all regions.",
+            "options": [
+              "Therefore",
+              "Although",
+              "Despite",
+              "Instead of"
+            ],
+            "answer": "Therefore",
+            "explanation": "Therefore introduces the logical recommendation after supporting proof."
+          },
+          {
+            "id": "w10d5-lab-4",
+            "prompt": "___, shifting onboarding videos to short five-minute modules will double seller completion.",
+            "options": [
+              "In my view",
+              "Finish",
+              "Despite of",
+              "In other hand"
+            ],
+            "answer": "In my view",
+            "explanation": "In my view frames a professional business recommendation cleanly."
+          },
+          {
+            "id": "w10d5-lab-5",
+            "prompt": "I am responsible for drafting the pilot budget, and I look forward to ___ your questions.",
+            "options": [
+              "answering",
+              "answer",
+              "to answer",
+              "answered"
+            ],
+            "answer": "answering",
+            "explanation": "Look forward to takes verb-ing: answering."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Executive Recommendation Tower",
+          "items": [
+            {
+              "id": "w10d5-ll-01",
+              "claim": "plant-fiber trays require a modest upfront mold deposit",
+              "second": "lower breakage returns recover the cost within four months",
+              "relation": "concession",
+              "answer": "Although",
+              "options": [
+                "Although",
+                "Despite",
+                "Therefore",
+                "As a result"
+              ],
+              "combined": "Although plant-fiber trays require a modest upfront mold deposit, lower breakage returns recover the cost within four months."
+            },
+            {
+              "id": "w10d5-ll-02",
+              "claim": "facing initial hesitation from two legacy glass vendors",
+              "second": "the drop-test demonstration won unanimous committee backing",
+              "relation": "concession",
+              "answer": "Despite",
+              "options": [
+                "Despite",
+                "Although",
+                "Even though",
+                "However"
+              ],
+              "combined": "Despite facing initial hesitation from two legacy glass vendors, the drop-test demonstration won unanimous committee backing."
+            },
+            {
+              "id": "w10d5-ll-03",
+              "claim": "Short five-minute video guides cut seller support tickets by thirty-five percent.",
+              "second": "our onboarding leads gained six free hours every week",
+              "relation": "result",
+              "answer": "As a result",
+              "options": [
+                "As a result",
+                "As a result of",
+                "However",
+                "On the other hand"
+              ],
+              "combined": "Short five-minute video guides cut seller support tickets by thirty-five percent. As a result, our onboarding leads gained six free hours every week."
+            },
+            {
+              "id": "w10d5-ll-04",
+              "claim": "Automated chat widgets answer tracking questions immediately.",
+              "second": "complex warranty disputes still require an empathetic human specialist",
+              "relation": "contrast",
+              "answer": "However",
+              "options": [
+                "However",
+                "Therefore",
+                "Because of",
+                "Despite"
+              ],
+              "combined": "Automated chat widgets answer tracking questions immediately. However, complex warranty disputes still require an empathetic human specialist."
+            },
+            {
+              "id": "w10d5-ll-05",
+              "claim": "The ninety-day Zurich pilot beat every durability benchmark.",
+              "second": "we propose adopting molded bio-inserts across all homeware SKUs",
+              "relation": "result",
+              "answer": "Therefore",
+              "options": [
+                "Therefore",
+                "However",
+                "Despite",
+                "Although"
+              ],
+              "combined": "The ninety-day Zurich pilot beat every durability benchmark. Therefore, we propose adopting molded bio-inserts across all homeware SKUs."
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Opinion & Persuasion Radar",
+          "items": [
+            {
+              "id": "w10d5-pr-01",
+              "question": "What is your view on switching our team to a structured hybrid schedule?",
+              "intent": "opinion",
+              "signal": "your view on",
+              "replyChunks": [
+                "In my view, a hybrid model works well.",
+                "Although remote days boost deep focus,",
+                "two shared office days keep mentoring strong."
+              ],
+              "distractorChunks": [
+                "Yesterday the office was packed",
+                "I work as a marketplace manager"
+              ]
+            },
+            {
+              "id": "w10d5-pr-02",
+              "question": "Do you think marketplaces should charge a small fee for repeated sizing returns?",
+              "intent": "opinion",
+              "signal": "Do you think",
+              "replyChunks": [
+                "I would argue that better fit videos",
+                "should come first.",
+                "However, a modest return fee",
+                "discourages careless bulk ordering."
+              ],
+              "distractorChunks": [
+                "First, scan the parcel label",
+                "Last week I returned a jacket"
+              ]
+            },
+            {
+              "id": "w10d5-pr-03",
+              "question": "Why do you recommend replacing plastic foam with molded paper inserts?",
+              "intent": "opinion",
+              "signal": "Why do you recommend",
+              "replyChunks": [
+                "Despite higher upfront mold costs,",
+                "breakage drops under one percent.",
+                "Therefore, we save money",
+                "and improve customer reviews."
+              ],
+              "distractorChunks": [
+                "We launched the shop in 2021",
+                "My favorite café is in Lisbon"
+              ]
+            },
+            {
+              "id": "w10d5-pr-04",
+              "question": "How would you convince leadership to invest in seller photography workshops?",
+              "intent": "opinion",
+              "signal": "How would you convince",
+              "replyChunks": [
+                "Instead of discounting slow products,",
+                "bright daylight photos lift conversion.",
+                "As a result, both sellers",
+                "and our marketplace earn higher margins."
+              ],
+              "distractorChunks": [
+                "The photographer arrived at nine",
+                "She told me she was busy"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a persuasive 2-paragraph recommendation (at least 7 sentences total) proposing one practical improvement to an online marketplace or workplace (such as eco-packaging, hybrid anchor days, or seller photo workshops).",
+          "minSentences": 7,
+          "checklist": [
+            "Measured opinion opener (In my view / I would argue)",
+            "At least two concession or contrast linkers (Although / Despite / However / On the other hand)",
+            "At least one result linker (Therefore / As a result)",
+            "At least two preposition + gerund phrases (instead of, responsible for, look forward to)"
+          ],
+          "model": "In my view, our marketplace should introduce optional photography workshops for new artisan sellers next quarter. Although our current written guide lists image sizes clearly, many independent makers still upload dim phone snapshots. Because of poor lighting, handmade rugs and stoneware receive far fewer clicks than comparable brands. As a result, talented vendors leave the platform early even though their craft is outstanding.\n\nInstead of spending more ad budget on weak listings, I would argue for hosting monthly ninety-minute photo clinics led by our studio editor. Despite requiring a modest lighting kit stipend, our spring pilot proved that refreshed thumbnails lifted product conversion by twenty-four percent. Therefore, the program pays for itself within sixty days while strengthening seller retention. I am responsible for coordinating the pilot roster, and I look forward to reviewing the budget with leadership on Friday."
+        },
+        "speaking": {
+          "prompt": "Deliver a 2-minute persuasive pitch on remote work or e-commerce operations, balancing a realistic concession with measurable results and clean thought-group pauses.",
+          "intent": "opinion",
+          "seconds": 120,
+          "prep": {
+            "point": "In my view, offering short photography clinics is the highest-return investment we can make for small sellers.",
+            "reason": "Although our written upload guide is thorough, dim photos quietly hurt conversion every week.",
+            "example": "Despite a small workshop cost, our pilot lifted sales by twenty-four percent. Therefore, stronger imagery beats expensive discounting.",
+            "pointAgain": "As a result, both our sellers and our marketplace grow sustainably."
+          },
+          "ideaSpark": [
+            "The Problem",
+            "Honest Trade-off",
+            "Clear ROI"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-opinion-hedging",
+          "p3-although-no-but",
+          "p3-therefore-result",
+          "p3-instead-of-ing",
+          "p3-look-forward-to-ing"
+        ],
+        "note": "Read your two-paragraph recommendation aloud and check every transition between concession and proof."
+      }
+    },
+    {
+      "day": 73,
+      "week": 10,
+      "dayOfWeek": 6,
+      "phase": 3,
+      "kind": "arena",
+      "title": "Week 10 Arena: Persuasion & Linker Marathon",
+      "summary": "Stack logic towers, sort preposition + gerund magnets, and hunt linker fossils across three arena challenges plus a recommendation mini-project.",
+      "objectives": [
+        "Complete three high-intensity rounds covering linkers, gerunds II, and fossil repair",
+        "Polish a two-paragraph persuasive memo ready for executive sign-off",
+        "Deliver a confident 2-minute opinion talk with pause control and pure /ŋ/"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p3-although-no-but",
+        "p3-despite-ing-noun",
+        "p3-however-punctuation",
+        "p3-as-a-result-of",
+        "p3-responsible-for-ing",
+        "p3-look-forward-to-ing",
+        "p3-ng-no-g"
+      ],
+      "warmup": {
+        "title": "Arena Linker Warm-up",
+        "items": [
+          {
+            "id": "w10d6-wu-1",
+            "broken": "Even the remote pilot cut office rent, some managers worried about speed.",
+            "fixed": "Even though the remote pilot cut office rent, some managers worried about speed.",
+            "focus": "keep though in even though",
+            "lensId": "p3-even-though"
+          },
+          {
+            "id": "w10d6-wu-2",
+            "broken": "We delayed the campaign because the supplier shortage.",
+            "fixed": "We delayed the campaign because of the supplier shortage.",
+            "focus": "because of + noun",
+            "lensId": "p3-because-of-noun"
+          },
+          {
+            "id": "w10d6-wu-3",
+            "broken": "Our buyer is good in spotting seasonal lighting trends early.",
+            "fixed": "Our buyer is good at spotting seasonal lighting trends early.",
+            "focus": "good at + verb-ing",
+            "lensId": "p3-good-at-ing"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Arena Round: Persuasion Linker Towers",
+          "items": [
+            {
+              "id": "w10d6-ll-01",
+              "claim": "the subscription box launched during a quiet winter month",
+              "second": "member renewals topped eighty-five percent",
+              "relation": "concession",
+              "answer": "Even though",
+              "options": [
+                "Even though",
+                "Despite",
+                "Therefore",
+                "Because of"
+              ],
+              "combined": "Even though the subscription box launched during a quiet winter month, member renewals topped eighty-five percent."
+            },
+            {
+              "id": "w10d6-ll-02",
+              "claim": "switching from glossy flyers to digital QR care cards",
+              "second": "the homeware team reduced printing waste by seventy percent",
+              "relation": "result",
+              "answer": "As a result of",
+              "options": [
+                "As a result of",
+                "As a result",
+                "However",
+                "Although"
+              ],
+              "combined": "As a result of switching from glossy flyers to digital QR care cards, the homeware team reduced printing waste by seventy percent."
+            },
+            {
+              "id": "w10d6-ll-03",
+              "claim": "Four-day office schedules feel lively for creative workshops.",
+              "second": "analysts finish dense quarterly models faster from quiet home desks",
+              "relation": "contrast",
+              "answer": "On the other hand",
+              "options": [
+                "On the other hand",
+                "Therefore",
+                "As a result",
+                "Despite"
+              ],
+              "combined": "Four-day office schedules feel lively for creative workshops. On the other hand, analysts finish dense quarterly models faster from quiet home desks."
+            },
+            {
+              "id": "w10d6-ll-04",
+              "claim": "having zero paid social ads in Portugal",
+              "second": "word-of-mouth referrals doubled our Lisbon coffee subscribers",
+              "relation": "concession",
+              "answer": "Despite",
+              "options": [
+                "Despite",
+                "Although",
+                "Even though",
+                "Therefore"
+              ],
+              "combined": "Despite having zero paid social ads in Portugal, word-of-mouth referrals doubled our Lisbon coffee subscribers."
+            },
+            {
+              "id": "w10d6-ll-05",
+              "claim": "Customers abandoned carts whenever shipping fees appeared on the final screen.",
+              "second": "we moved delivery estimates directly onto every product page",
+              "relation": "result",
+              "answer": "Therefore",
+              "options": [
+                "Therefore",
+                "However",
+                "Despite",
+                "Although"
+              ],
+              "combined": "Customers abandoned carts whenever shipping fees appeared on the final screen. Therefore, we moved delivery estimates directly onto every product page."
+            },
+            {
+              "id": "w10d6-ll-06",
+              "claim": "Live chat resolves order tracking questions in two minutes.",
+              "second": "phone callbacks still calm frustrated VIP buyers faster",
+              "relation": "contrast",
+              "answer": "However",
+              "options": [
+                "However",
+                "Therefore",
+                "As a result",
+                "Because of"
+              ],
+              "combined": "Live chat resolves order tracking questions in two minutes. However, phone callbacks still calm frustrated VIP buyers faster."
+            }
+          ]
+        },
+        {
+          "gameId": "verb_magnet",
+          "title": "Arena Round: Gerund II vs Infinitive",
+          "items": [
+            {
+              "id": "w10d6-vm-01",
+              "verb": "responsible for",
+              "magnet": "ing",
+              "sentence": "Tariq is responsible for ___ (audit) packaging compliance across Europe.",
+              "answer": "auditing"
+            },
+            {
+              "id": "w10d6-vm-02",
+              "verb": "look forward to",
+              "magnet": "ing",
+              "sentence": "Our merchandising team looks forward to ___ (test) the eco-mailers.",
+              "answer": "testing"
+            },
+            {
+              "id": "w10d6-vm-03",
+              "verb": "good at",
+              "magnet": "ing",
+              "sentence": "Anja is remarkably good at ___ (translate) data into clear proposals.",
+              "answer": "translating"
+            },
+            {
+              "id": "w10d6-vm-04",
+              "verb": "be used to",
+              "magnet": "ing",
+              "sentence": "After two winters in Montreal, he is used to ___ (commute) through snow.",
+              "answer": "commuting"
+            },
+            {
+              "id": "w10d6-vm-05",
+              "verb": "plan",
+              "magnet": "to",
+              "sentence": "We plan ___ (launch) our ring-road bike micro-depot in April.",
+              "answer": "to launch"
+            },
+            {
+              "id": "w10d6-vm-06",
+              "verb": "instead of",
+              "magnet": "ing",
+              "sentence": "Invest in clearer size charts instead of ___ (absorb) endless return postage.",
+              "answer": "absorbing"
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Arena Round: Persuasion Fossil Sweep",
+          "items": [
+            {
+              "id": "w10d6-fh-01",
+              "sentence": "Although delivery speeds rose sharply, but customer satisfaction lagged behind.",
+              "fossil": ", but",
+              "fix": ",",
+              "options": [
+                ",",
+                ", however",
+                ", therefore"
+              ],
+              "explanation": "Use although OR but, never both together.",
+              "lensId": "p3-although-no-but"
+            },
+            {
+              "id": "w10d6-fh-02",
+              "sentence": "Despite of the quiet autumn market, artisan tea sales rose fifteen percent.",
+              "fossil": "Despite of",
+              "fix": "Despite",
+              "options": [
+                "Despite",
+                "Although of",
+                "Despite that"
+              ],
+              "explanation": "Never add 'of' after despite.",
+              "lensId": "p3-despite-no-of"
+            },
+            {
+              "id": "w10d6-fh-03",
+              "sentence": "The checkout page simplified, therefore that mobile conversion jumped.",
+              "fossil": ", therefore that",
+              "fix": ". Therefore,",
+              "options": [
+                ". Therefore,",
+                ", therefore of",
+                ". Therefore that"
+              ],
+              "explanation": "Start a new sentence with Therefore, and drop 'that'.",
+              "lensId": "p3-therefore-result"
+            },
+            {
+              "id": "w10d6-fh-04",
+              "sentence": "As a result the firmware patch, scanner crashes stopped completely.",
+              "fossil": "As a result the",
+              "fix": "As a result of the",
+              "options": [
+                "As a result of the",
+                "As result of the",
+                "Therefore the"
+              ],
+              "explanation": "Add 'of' before a noun phrase.",
+              "lensId": "p3-as-a-result-of"
+            },
+            {
+              "id": "w10d6-fh-05",
+              "sentence": "In other hand, smaller sellers often lack studio lighting equipment.",
+              "fossil": "In other hand",
+              "fix": "On the other hand",
+              "options": [
+                "On the other hand",
+                "At other hand",
+                "In the other hand"
+              ],
+              "explanation": "The fixed English phrase is On the other hand.",
+              "lensId": "p3-on-the-other-hand"
+            },
+            {
+              "id": "w10d6-fh-06",
+              "sentence": "We are used to handle high gift volume in late November.",
+              "fossil": "used to handle",
+              "fix": "used to handling",
+              "options": [
+                "used to handling",
+                "used for handling",
+                "used handling"
+              ],
+              "explanation": "Be used to (accustomed to) takes verb-ing.",
+              "lensId": "p3-used-to-ing"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 2-paragraph recommendation (8 sentences minimum) arguing for or against a 4-day remote / 1-day office rhythm for a growing e-commerce team.",
+          "minSentences": 8,
+          "checklist": [
+            "Open with In my view or I would argue",
+            "Include although, despite + -ing/noun, However, and Therefore",
+            "Use at least three preposition + gerund forms",
+            "Punctuate However and Therefore cleanly"
+          ],
+          "model": "In my view, our growing e-commerce division should adopt a structured four-day remote and one-day studio rhythm next quarter. Although senior leads sometimes worry about losing spontaneous desk chats, our recent survey showed that analysts finish deep forecast work twice as fast at home. Because of reduced commuting hours, team members start morning standups more energized and focused. Despite working apart Monday through Thursday, squads kept every campaign deadline on track last spring.\n\nOn the other hand, new hires and cross-functional launches genuinely benefit from shared whiteboard time. Instead of forcing five daily commutes, I would argue for designating Wednesdays as our collaborative anchor day for vendor reviews and mentoring. Our coordinators are already used to documenting decisions asynchronously, so shifting live workshops into one dedicated day fits our culture smoothly. Therefore, this balanced schedule protects productivity while keeping human connection strong, and I look forward to reviewing the trial data after ninety days."
+        },
+        "speaking": {
+          "prompt": "Give a polished 2-minute opinion talk on remote work or sustainable e-commerce, deliberately pausing at thought groups and pronouncing every -ing ending with pure /ŋ/.",
+          "intent": "opinion",
+          "seconds": 120,
+          "prep": {
+            "point": "In my view, one shared studio day plus four remote days is the smartest schedule for digital teams.",
+            "reason": "The real driver of teamwork is not DAILY desk hours; it is INTENTIONAL collaboration.",
+            "example": "Despite working remotely most of the week, squads stay aligned by sharing concise briefs instead of booking endless meetings. Therefore, Wednesday anchor days focus purely on creative problem-solving.",
+            "pointAgain": "As a result, both focus and morale rise together."
+          },
+          "ideaSpark": [
+            "Anchor Day",
+            "Deep Focus",
+            "Measurable Gain"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-although-no-but",
+          "p3-however-punctuation",
+          "p3-therefore-result",
+          "p3-look-forward-to-ing"
+        ],
+        "note": "Check any logic tower item where you confused a clause linker (although) with a noun/-ing preposition (despite)."
+      },
+      "miniProject": {
+        "title": "Executive Recommendation Brief",
+        "brief": "Your operations director asked for a two-paragraph decision memo comparing two real alternatives (for example, plastic foam vs molded bio-trays, or full-time office vs structured hybrid work).",
+        "steps": [
+          "Write a single-sentence hedged thesis opening with 'In my view' or 'I would argue'.",
+          "Draft Paragraph 1 conceding the main cost or objection (Although / Despite) and detailing the hidden downside of the status quo (Because of / As a result).",
+          "Draft Paragraph 2 proposing the cleaner alternative (Instead of + -ing) with one concrete metric and a conclusion (Therefore).",
+          "Close with a clear owner statement ('I am responsible for...') and 'I look forward to... -ing'.",
+          "Read the memo aloud in 2 minutes, marking thought-group pauses with '|' and stressing contrasting keywords."
+        ]
+      }
+    },
+    {
+      "day": 74,
+      "week": 10,
+      "dayOfWeek": 7,
+      "phase": 3,
+      "kind": "boss",
+      "title": "Week 10 Boss: KPI Committee Pitch & Checkpoint",
+      "summary": "Defend a strategic recommendation in a live KPI committee episode and pass the 10-question Week 10 checkpoint.",
+      "objectives": [
+        "Defend an e-commerce proposal diplomatically against budget pushback",
+        "Use all concession, contrast, and result linkers accurately under pressure",
+        "Score 75% or higher on the Week 10 checkpoint"
+      ],
+      "estimatedMinutes": 42,
+      "contrastiveLensIds": [
+        "p3-although-no-but",
+        "p3-despite-ing-noun",
+        "p3-however-punctuation",
+        "p3-therefore-result",
+        "p3-as-a-result-of",
+        "p3-responsible-for-ing",
+        "p3-look-forward-to-ing",
+        "p3-ng-no-g"
+      ],
+      "warmup": {
+        "title": "Committee Pitch Warm-up",
+        "items": [
+          {
+            "id": "w10d7-wu-1",
+            "broken": "Although the upfront tooling fee is high, but breakage drops under one percent.",
+            "fixed": "Although the upfront tooling fee is high, breakage drops under one percent.",
+            "focus": "drop 'but' after although",
+            "lensId": "p3-although-no-but"
+          },
+          {
+            "id": "w10d7-wu-2",
+            "broken": "As a result the new sizing video, returns fell by a quarter.",
+            "fixed": "As a result of the new sizing video, returns fell by a quarter.",
+            "focus": "as a result of + noun",
+            "lensId": "p3-as-a-result-of"
+          },
+          {
+            "id": "w10d7-wu-3",
+            "broken": "I am responsible for track every KPI during the ninety-day test.",
+            "fixed": "I am responsible for tracking every KPI during the ninety-day test.",
+            "focus": "responsible for + verb-ing",
+            "lensId": "p3-responsible-for-ing"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Boss Gate: Executive Logic Stack",
+          "items": [
+            {
+              "id": "w10d7-ll-01",
+              "claim": "express air shipping looks faster on paper",
+              "second": "regional rail hubs deliver ninety-six percent of parcels on time at half the cost",
+              "relation": "concession",
+              "answer": "Although",
+              "options": [
+                "Although",
+                "Despite",
+                "Therefore",
+                "Because of"
+              ],
+              "combined": "Although express air shipping looks faster on paper, regional rail hubs deliver ninety-six percent of parcels on time at half the cost."
+            },
+            {
+              "id": "w10d7-ll-02",
+              "claim": "facing tight fourth-quarter budgets",
+              "second": "the committee approved the seller photography clinics",
+              "relation": "concession",
+              "answer": "Despite",
+              "options": [
+                "Despite",
+                "Although",
+                "Even though",
+                "However"
+              ],
+              "combined": "Despite facing tight fourth-quarter budgets, the committee approved the seller photography clinics."
+            },
+            {
+              "id": "w10d7-ll-03",
+              "claim": "Clear daylight thumbnails raised category click-through rates by twenty-two percent.",
+              "second": "smaller artisans doubled their monthly orders",
+              "relation": "result",
+              "answer": "As a result",
+              "options": [
+                "As a result",
+                "As a result of",
+                "However",
+                "On the other hand"
+              ],
+              "combined": "Clear daylight thumbnails raised category click-through rates by twenty-two percent. As a result, smaller artisans doubled their monthly orders."
+            },
+            {
+              "id": "w10d7-ll-04",
+              "claim": "Automated chatbots trim response times during holiday peaks.",
+              "second": "delicate damage disputes still need personal follow-up",
+              "relation": "contrast",
+              "answer": "On the other hand",
+              "options": [
+                "On the other hand",
+                "Therefore",
+                "As a result",
+                "Because of"
+              ],
+              "combined": "Automated chatbots trim response times during holiday peaks. On the other hand, delicate damage disputes still need personal follow-up."
+            },
+            {
+              "id": "w10d7-ll-05",
+              "claim": "The ninety-day hybrid schedule preserved every launch deadline.",
+              "second": "HR recommends making the policy permanent next year",
+              "relation": "result",
+              "answer": "Therefore",
+              "options": [
+                "Therefore",
+                "However",
+                "Despite",
+                "Although"
+              ],
+              "combined": "The ninety-day hybrid schedule preserved every launch deadline. Therefore, HR recommends making the policy permanent next year."
+            },
+            {
+              "id": "w10d7-ll-06",
+              "claim": "the courier strike disrupted two coastal routes",
+              "second": "backup rail lockers protected our weekend promises",
+              "relation": "concession",
+              "answer": "Even though",
+              "options": [
+                "Even though",
+                "Despite",
+                "Therefore",
+                "As a result"
+              ],
+              "combined": "Even though the courier strike disrupted two coastal routes, backup rail lockers protected our weekend promises."
+            }
+          ]
+        },
+        {
+          "gameId": "marketplace_boss",
+          "title": "KPI Review: Defending Your Recommendation",
+          "items": [
+            {
+              "id": "w10d7-mb-01",
+              "episode": "kpi_review",
+              "speaker": "Martin Lindqvist, Finance Director",
+              "line": "Your eco-packaging proposal costs twelve cents more per parcel than foam. Why should Finance approve a higher unit cost right before peak season?",
+              "choices": [
+                {
+                  "text": "Although the unit cost is twelve cents higher, foam currently causes a five-percent breakage rate. As a result, replacement shipping erases that upfront saving, whereas molded trays cut damage below one percent.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Concedes the finance point upfront, then pivots cleanly to hard cause-and-effect ROI.",
+                  "best": true
+                },
+                {
+                  "text": "Although foam is cheaper, but foam is bad for nature. Finish.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Double contrast ('although... but') and abrupt tone without financial evidence."
+                },
+                {
+                  "text": "Despite of the twelve cents, customers hate foam so we must switch.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Fossil 'despite of' and misses the breakage cost data Finance cares about."
+                }
+              ]
+            },
+            {
+              "id": "w10d7-mb-02",
+              "episode": "kpi_review",
+              "speaker": "Martin Lindqvist, Finance Director",
+              "line": "What about warehouse speed? Will retraining forty packers slow down our afternoon cutoff?",
+              "choices": [
+                {
+                  "text": "Our packers are already used to nesting rigid paper trays, so onboarding takes under ten minutes per shift. Therefore, our afternoon cutoff stays completely intact.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Accurate 'used to + -ing' plus calm logical conclusion with 'Therefore'.",
+                  "best": true
+                },
+                {
+                  "text": "Packers are used to nest trays, therefore that it is very fast.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Needs 'used to nesting' and 'Therefore,' without 'that'."
+                },
+                {
+                  "text": "Do not worry, packers will figure it fast somehow.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Vague reassurance with no operational evidence."
+                }
+              ]
+            },
+            {
+              "id": "w10d7-mb-03",
+              "episode": "kpi_review",
+              "speaker": "Martin Lindqvist, Finance Director",
+              "line": "Fair enough. Still, rolling out to every category at once feels risky. How do we cap our downside?",
+              "choices": [
+                {
+                  "text": "In other hand, big risks bring big rewards, so let us convert all categories Monday.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Wrong phrase ('In other hand') and ignores Finance's risk concern."
+                },
+                {
+                  "text": "I would argue for testing fragile ceramics first instead of converting the entire warehouse at once. Despite a modest tooling deposit, a ninety-day pilot proves real savings before we scale.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Measured hedging, 'instead of + -ing', and 'despite + noun' to de-risk the decision.",
+                  "best": true
+                },
+                {
+                  "text": "Instead of to change everything, we change ceramics because the risk.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Two fossils: 'instead of changing' and 'because of the risk'."
+                }
+              ]
+            },
+            {
+              "id": "w10d7-mb-04",
+              "episode": "kpi_review",
+              "speaker": "Martin Lindqvist, Finance Director",
+              "line": "A ninety-day ceramic pilot makes sense. Who owns the weekly scorecard?",
+              "choices": [
+                {
+                  "text": "I am responsible for tracking weekly breakage and margin metrics, and I look forward to sharing our thirty-day checkpoint with you next month.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Flawless ownership with 'responsible for + -ing' and 'look forward to + -ing'.",
+                  "best": true
+                },
+                {
+                  "text": "I am responsible for track the metrics and look forward to meet you.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Both 'responsible for' and 'look forward to' require verb-ing."
+                },
+                {
+                  "text": "Maybe operations will send some numbers later.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Weak ownership; executives expect one named owner and a clear date."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write your final Week 10 persuasive 2-paragraph recommendation (8 sentences) summarizing an approved pilot for leadership, clearly framing the trade-off, evidence, ownership, and next checkpoint.",
+          "minSentences": 8,
+          "checklist": [
+            "Hedged opening (In my view / I would argue)",
+            "Concession (Although / Even though / Despite)",
+            "Contrast & Result (However / Therefore / As a result)",
+            "Preposition + Gerund ownership & closing (responsible for + -ing, look forward to + -ing)"
+          ],
+          "model": "In my view, launching a ninety-day sustainable packaging pilot in our ceramic category is the smartest way to protect both margin and brand reputation. Although molded bio-trays cost twelve cents more per parcel initially, our current foam blocks trigger a five-percent breakage rate. Because of repeated replacements and support tickets, those low upfront prices quietly cost us more each quarter. Despite a modest tooling deposit, lab drop tests proved that fitted inserts cut breakage under one percent.\n\nInstead of converting every warehouse lane overnight, I would argue for testing ceramics first while tracking weekly damage and packing speed. On the other hand, we will keep a small foam reserve strictly for oversized lamps until custom molds arrive. Therefore, this phased rollout limits financial risk while proving measurable twelve-month savings. I am responsible for publishing the weekly KPI dashboard, and I look forward to reviewing our thirty-day checkpoint with Finance next month."
+        },
+        "speaking": {
+          "prompt": "Final Week 10 speaking showcase: deliver a 2-minute persuasive opinion talk on remote work or e-commerce strategy, using smooth thought-group pauses, contrast stress, and pure /ŋ/ endings.",
+          "intent": "opinion",
+          "seconds": 120,
+          "prep": {
+            "point": "I would argue that transparent shipping estimates matter more than flashy checkout discounts.",
+            "reason": "Although big banners draw clicks, hidden delivery fees destroy customer trust at the last second.",
+            "example": "Despite lowering our promo codes last quarter, showing honest delivery dates raised completed orders by fourteen percent. Therefore, clarity outperforms gimmicks.",
+            "pointAgain": "As a result, building honest buyer habits drives lasting growth."
+          },
+          "ideaSpark": [
+            "Clear Claim",
+            "Honest Concession",
+            "Strong Result"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-although-no-but",
+          "p3-despite-ing-noun",
+          "p3-however-punctuation",
+          "p3-responsible-for-ing",
+          "p3-look-forward-to-ing"
+        ],
+        "note": "Log any missed Week 10 linkers or preposition + gerund pairs into your Review Deck before Week 11 interviews."
+      },
+      "checkpoint": {
+        "title": "Week 10 Persuasion, Linkers & Gerunds II Checkpoint",
+        "passScore": 75,
+        "questions": [
+          {
+            "id": "w10d7-cp-1",
+            "prompt": "Choose the grammatically correct sentence.",
+            "options": [
+              "Although shipping fees rose, but subscribers stayed loyal.",
+              "Although shipping fees rose, subscribers stayed loyal.",
+              "Despite shipping fees rose, subscribers stayed loyal."
+            ],
+            "answerIndex": 1,
+            "explanation": "Although takes a clause with no 'but'; despite cannot precede a full clause.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w10d7-cp-2",
+            "prompt": "___ losing two suppliers in March, our catalog hit its spring target.",
+            "options": [
+              "Despite",
+              "Despite of",
+              "Although",
+              "Even though"
+            ],
+            "answerIndex": 0,
+            "explanation": "Despite directly precedes verb-ing ('losing') with no 'of'.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w10d7-cp-3",
+            "prompt": "Choose the correctly punctuated contrast.",
+            "options": [
+              "Remote hiring widens talent pools, however onboarding takes extra care.",
+              "Remote hiring widens talent pools. However, onboarding takes extra care.",
+              "Remote hiring widens talent pools. However onboarding takes extra care."
+            ],
+            "answerIndex": 1,
+            "explanation": "Use a period before However and a comma right after it.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w10d7-cp-4",
+            "prompt": "___ the new micro-depot, inner-city drop-off times fell by a quarter.",
+            "options": [
+              "As a result",
+              "As a result of",
+              "Therefore",
+              "However"
+            ],
+            "answerIndex": 1,
+            "explanation": "A noun phrase ('the new micro-depot') requires 'As a result of'.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w10d7-cp-5",
+            "prompt": "Two coastal ferries stopped running ___ high winds.",
+            "options": [
+              "because",
+              "because of",
+              "therefore",
+              "although"
+            ],
+            "answerIndex": 1,
+            "explanation": "Use because of before a noun phrase ('high winds').",
+            "skill": "grammar"
+          },
+          {
+            "id": "w10d7-cp-6",
+            "prompt": "I am responsible for ___ twenty-five artisan accounts.",
+            "options": [
+              "manage",
+              "to manage",
+              "managing",
+              "managed"
+            ],
+            "answerIndex": 2,
+            "explanation": "Preposition for always attracts verb-ing.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w10d7-cp-7",
+            "prompt": "We look forward to ___ your product samples on Tuesday.",
+            "options": [
+              "receive",
+              "receiving",
+              "to receive",
+              "received"
+            ],
+            "answerIndex": 1,
+            "explanation": "In 'look forward to', 'to' is a preposition → verb-ing.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w10d7-cp-8",
+            "prompt": "Our analyst is exceptionally good ___ pricing anomalies early.",
+            "options": [
+              "in spotting",
+              "at spotting",
+              "at spot",
+              "to spot"
+            ],
+            "answerIndex": 1,
+            "explanation": "Fixed pattern: good at + verb-ing.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w10d7-cp-9",
+            "prompt": "How should the final sound of 'managing' (/ˈmænɪdʒɪŋ/) be pronounced?",
+            "options": [
+              "Pure nasal /ŋ/ with no hard /g/ release.",
+              "A crisp /g/ pop at the very end.",
+              "A sharp /k/ release like 'think'."
+            ],
+            "answerIndex": 0,
+            "explanation": "Final -ing ends in smooth velar nasal /ŋ/ without releasing /g/.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w10d7-cp-10",
+            "prompt": "Which sentence models confident, professional opinion hedging?",
+            "options": [
+              "Hybrid work is the best. Finish.",
+              "In other hand, hybrid work is nice.",
+              "In my view, structured hybrid schedules balance focus and mentoring."
+            ],
+            "answerIndex": 2,
+            "explanation": "'In my view' opens an opinion professionally without sounding blunt.",
+            "skill": "pragmatics"
+          }
+        ]
+      }
+    }
+  ]
+}

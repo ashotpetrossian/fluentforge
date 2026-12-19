@@ -1,0 +1,3576 @@
+{
+  "week": 4,
+  "phase": 1,
+  "theme": "Future Plans, Goals & Milestone 1",
+  "grammarFocus": "Future forms: be going to (decided plans), will (quick decisions, promises, predictions), would like to / plan to / hope to; Question Radar (matching tense to prompt: nowadays + Present Simple vs in five years + Future)",
+  "pronunciationFocus": "Diphthongs /aɪ/ (time, five), /eɪ/ (change, scale), /ɔː/ (because, more, important); silent -e rules (hop → hope, plan → plane); Day 30 A2+ Mastery Exam",
+  "outputDeliverable": "Speak: 5-Year Career Vision & Why English Matters Nowadays. Write: Quarterly goals memo",
+  "featuredGame": "prompt_radar",
+  "days": [
+    {
+      "day": 22,
+      "week": 4,
+      "dayOfWeek": 1,
+      "phase": 1,
+      "kind": "core",
+      "title": "Plans vs Quick Decisions: Going to & Will",
+      "summary": "Separate decided future plans (be going to) from on-the-spot promises (will), pair hope/plan with to + V, and say 'in five years'.",
+      "objectives": [
+        "Use be going to + verb for plans you have already decided",
+        "Use will ('ll) for instant offers, promises and predictions",
+        "Say 'in five years' (not 'after five years') and pair hope/plan with to + verb"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-going-to-plan",
+        "p1-will-decision",
+        "p1-in-five-years",
+        "p1-hope-to",
+        "p1-plan-to-career"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w04d1-wu-1",
+            "broken": "Next quarter I am study supply-chain analytics at night.",
+            "fixed": "Next quarter I am going to study supply-chain analytics at night.",
+            "focus": "decided plan → am going to + verb",
+            "lensId": "p1-going-to-plan"
+          },
+          {
+            "id": "w04d1-wu-2",
+            "broken": "No problem, I send you the revised budget right now.",
+            "fixed": "No problem, I'll send you the revised budget right now.",
+            "focus": "quick promise → I'll + verb",
+            "lensId": "p1-will-decision"
+          },
+          {
+            "id": "w04d1-wu-3",
+            "broken": "After five years I hope leading a regional retail branch.",
+            "fixed": "In five years I hope to lead a regional retail branch.",
+            "focus": "in five years · hope to + verb",
+            "lensId": "p1-in-five-years"
+          },
+          {
+            "id": "w04d1-wu-4",
+            "broken": "Our bookstore team plans launching bicycle couriers in July.",
+            "fixed": "Our bookstore team plans to launch bicycle couriers in July.",
+            "focus": "plan + to + verb",
+            "lensId": "p1-plan-to-career"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Quarterly Roadmap for an Independent Bookstore Network",
+        "genre": "report",
+        "text": "Internal Strategy Brief — Banyan Leaf Books, Bangalore\nPrepared by: Priya Nair, Retail Operations Lead\n\nOver the past eighteen months, our four neighborhood bookshops stayed profitable despite rising print costs. For the upcoming quarter, we are going to focus on three practical upgrades rather than opening a fifth branch prematurely.\n\nFirst, in July we are going to convert the mezzanine at our Indiranagar shop into an audio-listening corner. Readers frequently tell our clerks that they love discovering independent science podcasts and regional audiobooks. We plan to install six cedar booths with studio headphones, and we hope to host monthly live author interviews there before autumn.\n\nSecond, our logistics partner is going to launch same-day bicycle delivery across three southern postal codes. Traffic congestion slows motorized vans every evening, so electric cargo bikes will cut average delivery times in half while lowering fuel expenses. If a corporate client places a bulk gift order before noon, our dispatch desk will confirm the drop-off slot within fifteen minutes.\n\nThird, we plan to partner with twelve local illustrators to print limited cloth bookmarks and neighborhood reading maps. Within two years, we hope to double repeat membership renewals across all four shops. In five years, Banyan Leaf will operate as both a thriving print network and a cultural publishing hub for southern India.\n\nPlease review the draft equipment quotes attached below. If any store supervisor spots a missing fixture, email me by Thursday and I will adjust the final budget immediately.",
+        "collocations": [
+          "practical upgrades",
+          "same-day bicycle delivery",
+          "traffic congestion",
+          "bulk gift order",
+          "cultural publishing hub"
+        ],
+        "pattern": {
+          "label": "Future forms: be going to, will, plan to and hope to",
+          "examples": [
+            "we are going to focus",
+            "we are going to convert",
+            "We plan to install",
+            "we hope to host",
+            "electric cargo bikes will cut",
+            "Banyan Leaf will operate",
+            "I will adjust"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w04d1-rq-1",
+            "prompt": "Why is Banyan Leaf Books NOT opening a fifth store this quarter?",
+            "options": [
+              "They lost money over the past eighteen months.",
+              "They are going to focus on three practical upgrades to existing stores first.",
+              "Bangalore banned new bookstores in Indiranagar."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one states they are going to focus on three practical upgrades rather than opening a fifth branch prematurely.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d1-rq-2",
+            "prompt": "Why does Priya predict electric cargo bikes will outperform motorized vans?",
+            "options": [
+              "Motorized vans are slowed down by heavy evening traffic congestion.",
+              "Cargo bikes can travel across all of India overnight.",
+              "Local illustrators designed the bicycle frames."
+            ],
+            "answerIndex": 0,
+            "explanation": "Traffic congestion slows motorized vans every evening, so cargo bikes will cut delivery times in half.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d1-rq-3",
+            "prompt": "Why does the last sentence use 'I will adjust' instead of 'I am going to adjust'?",
+            "options": [
+              "It describes a completed past event.",
+              "It is a conditional promise made on the spot if a supervisor flags a missing item.",
+              "Will is only used with budgets."
+            ],
+            "answerIndex": 1,
+            "explanation": "Promises and quick decisions responding to a future message naturally use will.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d1-rq-4",
+            "prompt": "Which phrase correctly expresses five years from today?",
+            "options": [
+              "After five years",
+              "In five years",
+              "Since five years"
+            ],
+            "answerIndex": 1,
+            "explanation": "For a future point measured from now, English uses 'in five years'.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Future Timeline: Decided Plans vs Instant Decisions",
+        "explanation": "Use be going to + verb (or plan to / hope to) when the decision was made BEFORE you spoke: 'Next month I'm going to start a finance course.' Use will ('ll) for quick decisions made RIGHT NOW, promises, and predictions: 'Wait, I'll check the invoice for you.' Use 'in + time' (in five years, in two weeks) to measure forward from today.",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "Right now (instant offer)",
+            "position": 0,
+            "example": "Your laptop died? I'll share my charger."
+          },
+          {
+            "label": "Next month (decided plan)",
+            "position": 0.4,
+            "example": "I'm going to launch six listening booths in July."
+          },
+          {
+            "label": "In five years (vision)",
+            "position": 0.9,
+            "example": "In five years I hope to direct regional operations."
+          }
+        ],
+        "items": [
+          {
+            "id": "w04d1-lab-1",
+            "prompt": "We already booked the trainer. Next Monday our team ___ a pricing workshop.",
+            "options": [
+              "is going to attend",
+              "attends yesterday",
+              "is attend"
+            ],
+            "answer": "is going to attend",
+            "explanation": "An already-decided future plan takes be going to + verb."
+          },
+          {
+            "id": "w04d1-lab-2",
+            "prompt": "Oh, the projector cable is loose — hold on, I ___ another one from reception.",
+            "options": [
+              "am going to fetched",
+              "will grab",
+              "grabbed"
+            ],
+            "answer": "will grab",
+            "explanation": "An instant decision or quick offer made on the spot uses will."
+          },
+          {
+            "id": "w04d1-lab-3",
+            "prompt": "___ three years, I hope to manage cross-border logistics for our brand.",
+            "options": [
+              "After",
+              "In",
+              "Ago"
+            ],
+            "answer": "In",
+            "explanation": "Measure time forward from today with in: In three years."
+          },
+          {
+            "id": "w04d1-lab-4",
+            "prompt": "Priya hopes ___ monthly author interviews before the autumn festival.",
+            "options": [
+              "hosting",
+              "host",
+              "to host"
+            ],
+            "answer": "to host",
+            "explanation": "Hope is followed by to + base verb: hopes to host."
+          },
+          {
+            "id": "w04d1-lab-5",
+            "prompt": "Our analyst predicts cargo bikes ___ fuel costs by forty percent.",
+            "options": [
+              "will cut",
+              "are cutting yesterday",
+              "cutted"
+            ],
+            "answer": "will cut",
+            "explanation": "Predictions about future results naturally use will + base verb."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "prompt_radar",
+          "title": "Future Horizon Radar",
+          "items": [
+            {
+              "id": "w04d1-pr-01",
+              "question": "What are your career plans for the next five years?",
+              "intent": "future_goal",
+              "signal": "next five years",
+              "replyChunks": [
+                "In five years",
+                "I hope to lead",
+                "an international retail team",
+                "across three markets."
+              ],
+              "distractorChunks": [
+                "After five years",
+                "I am working as coordinator"
+              ]
+            },
+            {
+              "id": "w04d1-pr-02",
+              "question": "What new skill are you going to study next quarter?",
+              "intent": "future_goal",
+              "signal": "next quarter",
+              "replyChunks": [
+                "Next quarter I'm going to",
+                "take an evening course",
+                "in spreadsheet modeling",
+                "and financial forecasting."
+              ],
+              "distractorChunks": [
+                "I studied last year",
+                "I am study"
+              ]
+            },
+            {
+              "id": "w04d1-pr-03",
+              "question": "The client just emailed a wrong invoice total — what will you do right now?",
+              "intent": "future_goal",
+              "signal": "will you do",
+              "replyChunks": [
+                "Don't worry,",
+                "I'll check the figures",
+                "and send a corrected file",
+                "within ten minutes."
+              ],
+              "distractorChunks": [
+                "I checked yesterday",
+                "I sending now"
+              ]
+            },
+            {
+              "id": "w04d1-pr-04",
+              "question": "How do you plan to upgrade your neighborhood store this July?",
+              "intent": "future_goal",
+              "signal": "this July",
+              "replyChunks": [
+                "In July we plan",
+                "to build six listening booths",
+                "and launch bicycle delivery",
+                "for local readers."
+              ],
+              "distractorChunks": [
+                "plan building",
+                "we launched in 2020"
+              ]
+            },
+            {
+              "id": "w04d1-pr-05",
+              "question": "Where would you like to expand your business in two years?",
+              "intent": "future_goal",
+              "signal": "in two years",
+              "replyChunks": [
+                "In two years",
+                "we would like to open",
+                "a regional warehouse",
+                "near the coast."
+              ],
+              "distractorChunks": [
+                "would like opening",
+                "After two years"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "verb_magnet",
+          "title": "Career Goal Magnets",
+          "items": [
+            {
+              "id": "w04d1-vm-01",
+              "verb": "hope",
+              "magnet": "to",
+              "sentence": "Priya hopes ___ (double) repeat bookstore memberships within two years.",
+              "answer": "to double",
+              "bonus": [
+                "Priya",
+                "hopes",
+                "to",
+                "double",
+                "repeat",
+                "memberships"
+              ]
+            },
+            {
+              "id": "w04d1-vm-02",
+              "verb": "plan",
+              "magnet": "to",
+              "sentence": "We plan ___ (partner) with twelve illustrators for cloth bookmarks.",
+              "answer": "to partner",
+              "bonus": [
+                "We",
+                "plan",
+                "to",
+                "partner",
+                "with",
+                "twelve",
+                "illustrators"
+              ]
+            },
+            {
+              "id": "w04d1-vm-03",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "Local readers enjoy ___ (discover) independent science podcasts in store.",
+              "answer": "discovering",
+              "bonus": [
+                "Readers",
+                "enjoy",
+                "discovering",
+                "science",
+                "podcasts",
+                "in",
+                "store"
+              ]
+            },
+            {
+              "id": "w04d1-vm-04",
+              "verb": "would like",
+              "magnet": "to",
+              "sentence": "Our dispatch lead would like ___ (test) electric cargo bicycles in July.",
+              "answer": "to test",
+              "bonus": [
+                "Our",
+                "lead",
+                "would",
+                "like",
+                "to",
+                "test",
+                "cargo",
+                "bicycles"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 sentences outlining your professional plans for the next quarter and next five years using be going to, will, plan to, and in [time].",
+          "minSentences": 4,
+          "checklist": [
+            "Use be going to + verb for one decided plan",
+            "Use will for one promise or prediction",
+            "Use plan to or hope to + base verb",
+            "Use 'in [number] years' instead of 'after'"
+          ],
+          "model": "Next quarter I am going to complete an intermediate data-reporting course every Tuesday evening. At work, I plan to reorganize our top fifty vendor scorecards before August. Clearer metrics will help our whole category team spot shipping delays faster. In five years, I hope to lead cross-border partnerships for an international marketplace."
+        },
+        "speaking": {
+          "prompt": "Talk for 60 seconds about your concrete plans for the next three months using be going to and plan to.",
+          "intent": "future_goal",
+          "seconds": 60,
+          "prep": {
+            "point": "Over the next three months, I am going to sharpen two core career skills.",
+            "reason": "Stronger English speaking and cleaner analytics will prepare me for bigger leadership projects.",
+            "example": "For example, I plan to record three spoken updates each week and take an evening spreadsheet course.",
+            "pointAgain": "So following a clear ninety-day plan will deliver real results by autumn."
+          },
+          "ideaSpark": [
+            "Decided plan",
+            "Work upgrade",
+            "Expected result"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-going-to-plan",
+          "p1-will-decision",
+          "p1-in-five-years",
+          "p1-hope-to"
+        ],
+        "note": "Check every future sentence: did you use 'in five years' (not 'after') and include 'to' after plan and hope?"
+      }
+    },
+    {
+      "day": 23,
+      "week": 4,
+      "dayOfWeek": 2,
+      "phase": 1,
+      "kind": "core",
+      "title": "Question Radar: Stop Tense Drift (Fixes Q5 & Q6)",
+      "summary": "Lock the interviewer's time signal before speaking — nowadays → Present Simple, in 5 years → Future — and eliminate 'a am' and lowercase 'yes'.",
+      "objectives": [
+        "Match future questions ('in five years') strictly with future verbs, never Present Continuous",
+        "Pair 'nowadays' with Present Simple ('nowadays it is more important'), never Past Simple",
+        "Repair 'a am → I am' and 'yes becouse → Yes, because'"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-future-prompt-drift",
+        "p1-nowadays-present",
+        "p1-match-prompt-tense",
+        "p1-a-am-i-am",
+        "p1-yes-comma",
+        "p1-why-english-reason"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w04d2-wu-1",
+            "broken": "a am working at marcetplace menager in five years.",
+            "fixed": "In five years I would like to work as a senior marketplace manager.",
+            "focus": "I am (not a am) · future tense for 5-year goal · as a",
+            "lensId": "p1-future-prompt-drift"
+          },
+          {
+            "id": "w04d2-wu-2",
+            "broken": "yes becouse in this taime it was mor importatnt.",
+            "fixed": "Yes, because nowadays it is more important.",
+            "focus": "Yes, · nowadays + Present Simple (is) · spelling",
+            "lensId": "p1-nowadays-present"
+          },
+          {
+            "id": "w04d2-wu-3",
+            "broken": "a am responsible for twenty regional vendors right now.",
+            "fixed": "I am responsible for twenty regional vendors right now.",
+            "focus": "I am, never a am",
+            "lensId": "p1-a-am-i-am"
+          },
+          {
+            "id": "w04d2-wu-4",
+            "broken": "no the vendor catalog is not ready yet.",
+            "fixed": "No, the vendor catalog is not ready yet.",
+            "focus": "Capital No + comma",
+            "lensId": "p1-yes-comma"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Inside a Bilingual Tech Recruitment Fair",
+        "genre": "interview",
+        "text": "Interviewer: Samuel, you screen over three hundred candidates a year at Dublin's bilingual tech recruitment fair. What is the single fastest mistake that drops an otherwise strong adult applicant?\n\nSamuel Boateng: Surprisingly, it is not advanced vocabulary — it is tense drift. A recruiter asks, 'What are your goals for the next five years?' and the candidate panics and answers, 'I am working as a coordinator in my current office.' They just answered a future question with a present-tense job description!\n\nInterviewer: Why does that happen so often under interview pressure?\n\nSamuel: People memorize one safe self-introduction and play it back no matter what the interviewer actually asked. I tell every applicant to run a two-second Question Radar before opening their mouth. Spot the time signal first. If you hear 'nowadays' or 'these days', lock into Present Simple: 'Nowadays English is essential because global teams share live dashboards.' If you hear 'last year' or 'in your previous role', lock into Past Simple. If you hear 'in five years', switch immediately to 'I plan to', 'I am going to', or 'I would like to'.\n\nInterviewer: What about yes-or-no opinion questions, like 'Is English important for your industry?'\n\nSamuel: Never stop at a flat 'Yes.' Start clearly — 'Yes, because…' — and give one concrete reason from daily work. Strong candidates sound calm because their grammar matches the exact clock of the question.",
+        "collocations": [
+          "tense drift",
+          "two-second Question Radar",
+          "time signal",
+          "live dashboards",
+          "concrete reason"
+        ],
+        "pattern": {
+          "label": "Matching time signals to exact verb tenses",
+          "examples": [
+            "for the next five years",
+            "Nowadays English is essential",
+            "last year",
+            "in five years",
+            "I plan to",
+            "I am going to",
+            "I would like to"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w04d2-rq-1",
+            "prompt": "According to Samuel Boateng, what is the fastest mistake strong applicants make?",
+            "options": [
+              "Forgetting to bring printed paper résumés.",
+              "Tense drift — answering a future question with a present-tense bio.",
+              "Using too many technical software abbreviations."
+            ],
+            "answerIndex": 1,
+            "explanation": "Samuel identifies tense drift as the single fastest mistake that drops strong adult applicants.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d2-rq-2",
+            "prompt": "Why do candidates fall into tense drift during interviews?",
+            "options": [
+              "They memorize one safe self-introduction and repeat it regardless of the question.",
+              "Recruiters always ask trick grammar questions.",
+              "They cannot hear the interviewer in noisy rooms."
+            ],
+            "answerIndex": 0,
+            "explanation": "He explains that candidates memorize one safe intro and play it back no matter what was asked.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d2-rq-3",
+            "prompt": "Which tense should you lock into when a question uses 'nowadays' or 'these days'?",
+            "options": [
+              "Past Simple (it was)",
+              "Present Simple (it is)",
+              "Future with will (it will be)"
+            ],
+            "answerIndex": 1,
+            "explanation": "Nowadays and these days describe current reality, so lock into Present Simple.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d2-rq-4",
+            "prompt": "How should a candidate answer a yes-or-no opinion question at a fair?",
+            "options": [
+              "Reply with a single word so the interview stays brief.",
+              "Say 'Yes, because…' and add a concrete workplace reason.",
+              "Change the subject back to their hobbies."
+            ],
+            "answerIndex": 1,
+            "explanation": "Samuel advises starting with 'Yes, because…' and supplying one concrete reason from daily work.",
+            "skill": "pragmatics"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Question Radar: Lock the Clock Before You Speak",
+        "explanation": "Every prompt contains a hidden clock signal. Scan it in two seconds before replying: 'last year / ago' → Past Simple; 'usually / nowadays / these days' → Present Simple; 'right now / this month' → Present Continuous; 'in five years / next year' → will, be going to, or would like to. Never answer a 5-year goal in the present tense!",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "Last year (Past)",
+            "position": -0.8,
+            "example": "Last year I managed twenty ceramic vendors."
+          },
+          {
+            "label": "Nowadays (Present Simple)",
+            "position": 0,
+            "example": "Nowadays English is vital for daily partner calls."
+          },
+          {
+            "label": "In five years (Future)",
+            "position": 0.85,
+            "example": "In five years I would like to lead a regional team."
+          }
+        ],
+        "items": [
+          {
+            "id": "w04d2-lab-1",
+            "prompt": "Q: What are your goals for the next five years? Choose the zero-drift answer:",
+            "options": [
+              "I am working as a marketplace manager.",
+              "In five years I would like to lead our European vendor team.",
+              "Last year I worked with forty sellers."
+            ],
+            "answer": "In five years I would like to lead our European vendor team.",
+            "explanation": "The prompt asks about the next five years, so your answer must use a future form."
+          },
+          {
+            "id": "w04d2-lab-2",
+            "prompt": "Q: Is English important nowadays? Choose the zero-drift answer:",
+            "options": [
+              "Yes, because nowadays it was more important.",
+              "Yes, because nowadays it is essential for cross-border teamwork.",
+              "yes becouse in this taime it was mor important."
+            ],
+            "answer": "Yes, because nowadays it is essential for cross-border teamwork.",
+            "explanation": "Nowadays takes Present Simple (is), with capital Yes + comma."
+          },
+          {
+            "id": "w04d2-lab-3",
+            "prompt": "Which opener fixes the pronoun typo in 'a am building a supplier guide'?",
+            "options": [
+              "I am building a supplier guide.",
+              "A am building a supplier guide.",
+              "Am building a supplier guide."
+            ],
+            "answer": "I am building a supplier guide.",
+            "explanation": "Always write the pronoun I (never the article a) before am."
+          },
+          {
+            "id": "w04d2-lab-4",
+            "prompt": "Q: What did you improve in your previous role? Which tense matches?",
+            "options": [
+              "Past Simple: I cut order delays by thirty percent.",
+              "Future: I will cut order delays next year.",
+              "Present Continuous: I am cutting order delays."
+            ],
+            "answer": "Past Simple: I cut order delays by thirty percent.",
+            "explanation": "'Did you' + 'previous role' signals finished past time → Past Simple."
+          },
+          {
+            "id": "w04d2-lab-5",
+            "prompt": "Which punctuation and capitalization are correct after Yes or No?",
+            "options": [
+              "yes because it saves time.",
+              "Yes, because it saves time.",
+              "YES because it saves time."
+            ],
+            "answer": "Yes, because it saves time.",
+            "explanation": "Capitalize Yes/No and place a comma immediately after it."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "prompt_radar",
+          "title": "Recruitment Fair Clock Lock",
+          "items": [
+            {
+              "id": "w04d2-pr-01",
+              "question": "Why is English important for professionals nowadays?",
+              "intent": "opinion",
+              "signal": "nowadays",
+              "replyChunks": [
+                "Yes, because nowadays",
+                "English is essential",
+                "when global teams",
+                "share live reports."
+              ],
+              "distractorChunks": [
+                "nowadays it was",
+                "in this taime"
+              ]
+            },
+            {
+              "id": "w04d2-pr-02",
+              "question": "Where do you see yourself in five years?",
+              "intent": "future_goal",
+              "signal": "in five years",
+              "replyChunks": [
+                "In five years",
+                "I would like to work",
+                "as a senior director",
+                "for an e-commerce brand."
+              ],
+              "distractorChunks": [
+                "a am working at",
+                "Last year I worked"
+              ]
+            },
+            {
+              "id": "w04d2-pr-03",
+              "question": "What major project did you finish last quarter?",
+              "intent": "past_story",
+              "signal": "last quarter",
+              "replyChunks": [
+                "Last quarter",
+                "I redesigned our",
+                "seller onboarding checklist",
+                "and trained twelve vendors."
+              ],
+              "distractorChunks": [
+                "I am going to train",
+                "I train every day"
+              ]
+            },
+            {
+              "id": "w04d2-pr-04",
+              "question": "What are you focusing on this month at work?",
+              "intent": "present_now",
+              "signal": "this month",
+              "replyChunks": [
+                "This month",
+                "I am testing",
+                "a faster return portal",
+                "with our engineering squad."
+              ],
+              "distractorChunks": [
+                "I tested two years ago",
+                "I test every Monday"
+              ]
+            },
+            {
+              "id": "w04d2-pr-05",
+              "question": "How do you usually prepare for weekly stakeholder meetings?",
+              "intent": "present_routine",
+              "signal": "usually",
+              "replyChunks": [
+                "I usually review",
+                "the delivery dashboard",
+                "and write three bullet points",
+                "before ten o'clock."
+              ],
+              "distractorChunks": [
+                "I will write next year",
+                "I reviewed yesterday"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Q5 & Q6 Baseline Repair",
+          "items": [
+            {
+              "id": "w04d2-fh-01",
+              "sentence": "a am planning to lead our electronics category within three years.",
+              "fossil": "a am",
+              "fix": "I am",
+              "options": [
+                "I am",
+                "A am",
+                "Me am"
+              ],
+              "explanation": "Write I am, never a am.",
+              "lensId": "p1-a-am-i-am"
+            },
+            {
+              "id": "w04d2-fh-02",
+              "sentence": "yes becouse our international buyers write every inquiry in English.",
+              "fossil": "yes becouse",
+              "fix": "Yes, because",
+              "options": [
+                "Yes, because",
+                "yes, because",
+                "Yes becouse"
+              ],
+              "explanation": "Capital Yes + comma + because (au).",
+              "lensId": "p1-yes-comma"
+            },
+            {
+              "id": "w04d2-fh-03",
+              "sentence": "Nowadays English was far more important for remote careers.",
+              "fossil": "was",
+              "fix": "is",
+              "options": [
+                "is",
+                "were",
+                "will was"
+              ],
+              "explanation": "Nowadays describes the present, so use Present Simple: is.",
+              "lensId": "p1-nowadays-present"
+            },
+            {
+              "id": "w04d2-fh-04",
+              "sentence": "After five years I will manage suppliers across Eastern Europe.",
+              "fossil": "After five years",
+              "fix": "In five years",
+              "options": [
+                "In five years",
+                "Before five years",
+                "Ago five years"
+              ],
+              "explanation": "Say in five years for a time measured forward from now.",
+              "lensId": "p1-in-five-years"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Answer BOTH Q5 and Q6 cleanly in 5 sentences total: (1) What are your goals for the next five years? (2) Is English important nowadays? Why?",
+          "minSentences": 5,
+          "checklist": [
+            "Answer the 5-year goal strictly in Future (going to / will / would like to)",
+            "Answer 'nowadays' strictly in Present Simple (nowadays it is…)",
+            "Start the opinion with 'Yes, because…'",
+            "Zero 'a am', 'becouse', 'taime', 'mor', or 'importatnt' fossils"
+          ],
+          "model": "In five years I would like to work as a senior category director for an international marketplace. To get there, I am going to complete a leadership certificate and master data forecasting. I also hope to mentor junior managers across two regional offices. Yes, because nowadays English is essential for reading industry research and speaking clearly with overseas suppliers. Without strong English, good ideas stay locked inside a single local market."
+        },
+        "speaking": {
+          "prompt": "Speak for 60 seconds answering the exact Q5 interview prompt: 'Where do you see yourself in five years?' Keep 100% future focus — zero tense drift!",
+          "intent": "future_goal",
+          "seconds": 60,
+          "prep": {
+            "point": "In five years I would like to lead a regional marketplace category team.",
+            "reason": "I enjoy coaching sellers, and leadership will let me shape wider strategy.",
+            "example": "For example, I am going to study analytics this year and plan to take on cross-border accounts next year.",
+            "pointAgain": "So in five years I will be ready to guide both sellers and junior managers."
+          },
+          "ideaSpark": [
+            "5-year role",
+            "Skills to build",
+            "Team impact"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-future-prompt-drift",
+          "p1-nowadays-present",
+          "p1-a-am-i-am",
+          "p1-yes-comma"
+        ],
+        "note": "Whenever you hear a question today, pause one beat and whisper the clock word: Past, Present, or Future."
+      }
+    },
+    {
+      "day": 24,
+      "week": 4,
+      "dayOfWeek": 3,
+      "phase": 1,
+      "kind": "core",
+      "title": "Diphthong Glides & The Silent -e Rule",
+      "summary": "Glide smoothly through /aɪ/ (time), /eɪ/ (change) and /ɔː/ (because, more) and decode silent -e to cure taime, cheange, mor and becouse forever.",
+      "objectives": [
+        "Pronounce and spell silent -e diphthongs: time /aɪ/, change /eɪ/, more /ɔː/, hope /oʊ/",
+        "Spell because (b-e-c-a-u-s-e) and important (im-por-tant) accurately every time",
+        "Hear how final silent -e turns short vowels into glides (hop → hope, plan → plane)"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-time-silent-e",
+        "p1-change-spelling",
+        "p1-more-spelling",
+        "p1-important-spelling",
+        "p1-because-spelling",
+        "p1-silent-e-name",
+        "p1-diphthong-glide"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w04d3-wu-1",
+            "broken": "In this taime clear emails save mor hours.",
+            "fixed": "At this time clear emails save more hours.",
+            "focus": "taime → time (/aɪ/) · mor → more (silent -e)",
+            "lensId": "p1-time-silent-e"
+          },
+          {
+            "id": "w04d3-wu-2",
+            "broken": "Can we cheange the shipping rate becouse fuel rose?",
+            "fixed": "Can we change the shipping rate because fuel rose?",
+            "focus": "cheange → change · becouse → because (au)",
+            "lensId": "p1-change-spelling"
+          },
+          {
+            "id": "w04d3-wu-3",
+            "broken": "Accurate timing is very importatnt for watchmakers.",
+            "fixed": "Accurate timing is very important for watchmakers.",
+            "focus": "im-por-tant (3 clean parts)",
+            "lensId": "p1-important-spelling"
+          },
+          {
+            "id": "w04d3-wu-4",
+            "broken": "I hop to scale our repair workshop next spring.",
+            "fixed": "I hope to scale our repair workshop next spring.",
+            "focus": "silent -e changes hop → hope",
+            "lensId": "p1-silent-e-name"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Why Watchmakers Still Measure by Hand",
+        "genre": "magazine",
+        "text": "Inside a tall sunlit studio overlooking the Rhine in Basel, Clara Weber rests a brass pocket watch from 1912 under a steel magnifier. Every tiny gear inside weighs less than a grain of rice. In an era of disposable smartwatches, Clara's waiting list stretches nine months ahead.\n\n“People ask why mechanical timepieces still matter,” Clara says as she lifts a delicate hairspring with tweezers. “Because something built to last a hundred years teaches you to respect time differently. You do not throw it away when a battery dies; you clean it, oil it, and change one worn pin.”\n\nBecoming a master restorer is never quick. Clara completed a five-year apprenticeship in Geneva before opening her own bench. Each morning she sets her plan on a paper card: calibrate two wristwatches before lunch, polish one silver case in the afternoon, and answer restoration inquiries at five. Accuracy is far more important than speed. One slipped screwdriver can scratch an enamel dial that took an artist weeks to bake.\n\nAlthough modern laser lathes help shape replacement screws faster, Clara still tests balance wheels by ear and touch. She hopes to train two younger apprentices next autumn so rare handcraft knowledge does not vanish when older masters retire.\n\n“Technology will keep evolving,” she smiles, closing the hinged lid with a crisp click. “Yet careful human skill becomes more valuable every decade, not less.”",
+        "collocations": [
+          "pocket watch",
+          "waiting list",
+          "five-year apprenticeship",
+          "enamel dial",
+          "human skill"
+        ],
+        "pattern": {
+          "label": "Silent -e glides and Q6 spelling targets (time, change, because, more, important)",
+          "examples": [
+            "respect time",
+            "change one worn pin",
+            "five-year apprenticeship",
+            "far more important",
+            "She hopes to train",
+            "more valuable"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w04d3-rq-1",
+            "prompt": "Why does Clara Weber have a nine-month waiting list?",
+            "options": [
+              "She only works one day per week.",
+              "Customers value careful mechanical restoration that makes heirlooms last a century.",
+              "She imports cheap smartwatches from Geneva."
+            ],
+            "answerIndex": 1,
+            "explanation": "Clients value restoring durable mechanical timepieces instead of throwing them away.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d3-rq-2",
+            "prompt": "Why is accuracy more important than speed at Clara's workbench?",
+            "options": [
+              "A single slipped screwdriver can permanently scratch an enamel dial.",
+              "Customers pay extra per hour for slow service.",
+              "Her studio has no overhead lighting."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph three explains that one slipped screwdriver can scratch an enamel dial that took weeks to bake.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d3-rq-3",
+            "prompt": "What does Clara hope to do next autumn?",
+            "options": [
+              "Close her studio and move to a laser factory.",
+              "Train two younger apprentices so rare handcraft knowledge survives.",
+              "Sell her collection of silver cases online."
+            ],
+            "answerIndex": 1,
+            "explanation": "She hopes to train two younger apprentices next autumn so rare handcraft knowledge does not vanish.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d3-rq-4",
+            "prompt": "Which group of words all use a final silent -e to create a long vowel or diphthong?",
+            "options": [
+              "plan, bit, hop",
+              "time, five, hope, scale",
+              "list, pin, card"
+            ],
+            "answerIndex": 1,
+            "explanation": "Final silent -e makes the vowel glide: time /aɪ/, five /aɪ/, hope /oʊ/, scale /eɪ/.",
+            "skill": "spelling"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "X-Ray Lab: Silent -e Glides & Q6 Spelling",
+        "explanation": "A final silent -e is a signal: it tells the earlier vowel to glide to its alphabet name! That is why 'time' needs NO 'a' (never taime) — the silent e makes i glide /aɪ/. Similarly, 'change' has one 'a' before -nge (/eɪ/), 'more' keeps silent -e (/ɔː/), and 'because' spells /ɔː/ with au (be-cause).",
+        "tool": "xray",
+        "contrast": "diphthongs",
+        "words": [
+          {
+            "word": "time",
+            "ipa": "/taɪm/",
+            "syllables": [
+              "time"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "change",
+            "ipa": "/tʃeɪndʒ/",
+            "syllables": [
+              "change"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "because",
+            "ipa": "/bɪˈkɔːz/",
+            "syllables": [
+              "be",
+              "cause"
+            ],
+            "stress": "· ●"
+          },
+          {
+            "word": "more",
+            "ipa": "/mɔːr/",
+            "syllables": [
+              "more"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "important",
+            "ipa": "/ɪmˈpɔːrtənt/",
+            "syllables": [
+              "im",
+              "por",
+              "tant"
+            ],
+            "stress": "· ● ·"
+          },
+          {
+            "word": "hope",
+            "ipa": "/hoʊp/",
+            "syllables": [
+              "hope"
+            ],
+            "stress": "●"
+          }
+        ],
+        "items": [
+          {
+            "id": "w04d3-lab-1",
+            "prompt": "Why does 'time' sound like /taɪm/ without the letter 'a'?",
+            "options": [
+              "The final silent -e tells the letter 'i' to glide as /aɪ/.",
+              "The letter 'm' always adds an /a/ sound.",
+              "It is borrowed from German."
+            ],
+            "answer": "The final silent -e tells the letter 'i' to glide as /aɪ/.",
+            "explanation": "Silent -e makes i say its name /aɪ/: time, five, line, price."
+          },
+          {
+            "id": "w04d3-lab-2",
+            "prompt": "Which letters spell the /ɔː/ vowel inside 'because'?",
+            "options": [
+              "ou (becouse)",
+              "au (because)",
+              "aw (becawse)"
+            ],
+            "answer": "au (because)",
+            "explanation": "Remember: be + cause (a-u)."
+          },
+          {
+            "id": "w04d3-lab-3",
+            "prompt": "Choose the clean spelling of /tʃeɪndʒ/:",
+            "options": [
+              "cheange",
+              "change",
+              "chainge"
+            ],
+            "answer": "change",
+            "explanation": "One vowel letter 'a' before -nge: c-h-a-n-g-e."
+          },
+          {
+            "id": "w04d3-lab-4",
+            "prompt": "Where does primary stress fall in 'important'?",
+            "options": [
+              "IM-por-tant (● · ·)",
+              "im-POR-tant (· ● ·)",
+              "im-por-TANT (· · ●)"
+            ],
+            "answer": "im-POR-tant (· ● ·)",
+            "explanation": "Stress the middle syllable: im-POR-tant."
+          },
+          {
+            "id": "w04d3-lab-5",
+            "prompt": "Adding silent -e to 'plan' (/plæn/) creates 'plane' with which glide?",
+            "options": [
+              "/eɪ/ (plane)",
+              "/aɪ/ (pline)",
+              "/ɔː/ (plorn)"
+            ],
+            "answer": "/eɪ/ (plane)",
+            "explanation": "Silent -e turns short /æ/ into the alphabet glide /eɪ/: plan → plane."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "spell_xray",
+          "title": "Q6 & Silent -e X-Ray",
+          "items": [
+            {
+              "id": "w04d3-sx-01",
+              "word": "because",
+              "ipa": "/bɪˈkɔːz/",
+              "syllables": [
+                "be",
+                "cause"
+              ],
+              "trickyLetters": "au (/ɔː/), silent e",
+              "commonError": "becouse",
+              "context": "Clients wait nine months ___ mechanical restoration lasts decades."
+            },
+            {
+              "id": "w04d3-sx-02",
+              "word": "time",
+              "ipa": "/taɪm/",
+              "syllables": [
+                "time"
+              ],
+              "trickyLetters": "i + silent e (/aɪ/)",
+              "commonError": "taime",
+              "context": "A five-year apprenticeship takes ___ and steady focus."
+            },
+            {
+              "id": "w04d3-sx-03",
+              "word": "change",
+              "ipa": "/tʃeɪndʒ/",
+              "syllables": [
+                "change"
+              ],
+              "trickyLetters": "single a (/eɪ/) before -nge",
+              "commonError": "cheange",
+              "context": "Instead of tossing a watch, repairers ___ one worn pin."
+            },
+            {
+              "id": "w04d3-sx-04",
+              "word": "more",
+              "ipa": "/mɔːr/",
+              "syllables": [
+                "more"
+              ],
+              "trickyLetters": "silent final e",
+              "commonError": "mor",
+              "context": "Precision is ___ valuable than rushing an enamel dial."
+            },
+            {
+              "id": "w04d3-sx-05",
+              "word": "important",
+              "ipa": "/ɪmˈpɔːrtənt/",
+              "syllables": [
+                "im",
+                "por",
+                "tant"
+              ],
+              "trickyLetters": "-por- + -tant (one t before a)",
+              "commonError": "importatnt",
+              "context": "Clear spoken English is ___ for international leadership."
+            }
+          ]
+        },
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Silent -e Glide Duel",
+          "items": [
+            {
+              "id": "w04d3-mp-01",
+              "contrast": "diphthongs",
+              "target": "hope",
+              "foil": "hop",
+              "targetIpa": "/hoʊp/",
+              "foilIpa": "/hɑːp/",
+              "sentence": "We hope to train two new apprentices next autumn."
+            },
+            {
+              "id": "w04d3-mp-02",
+              "contrast": "diphthongs",
+              "target": "plane",
+              "foil": "plan",
+              "targetIpa": "/pleɪn/",
+              "foilIpa": "/plæn/",
+              "sentence": "Our regional flight left on a quiet evening plane."
+            },
+            {
+              "id": "w04d3-mp-03",
+              "contrast": "diphthongs",
+              "target": "bite",
+              "foil": "bit",
+              "targetIpa": "/baɪt/",
+              "foilIpa": "/bɪt/",
+              "sentence": "Let's grab a quick bite before the supplier webinar."
+            },
+            {
+              "id": "w04d3-mp-04",
+              "contrast": "diphthongs",
+              "target": "rate",
+              "foil": "rat",
+              "targetIpa": "/reɪt/",
+              "foilIpa": "/ræt/",
+              "sentence": "The courier offered a better flat rate for winter cartons."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 sentences explaining why long-term craftsmanship or clear English matters more than speed today, using because, time, change, more, and important.",
+          "minSentences": 4,
+          "checklist": [
+            "Spell because, time, change, more and important with zero typos",
+            "Use 'nowadays' with Present Simple once",
+            "Include one silent -e glide word like hope, five, or scale",
+            "Clear adult workplace or real-world example"
+          ],
+          "model": "Nowadays clear communication is far more important than sending fast, messy messages. Taking extra time to check spelling helps prevent costly errors because international suppliers rely on exact details. When we change one unclear line in a contract, we save our team hours of follow-up calls. I hope to bring that same quiet craftsmanship to every report I write this year."
+        },
+        "speaking": {
+          "prompt": "Answer Q6 aloud for 60 seconds: 'Is English important nowadays? Why?' Hit crisp glides in time, change, because, more and important.",
+          "intent": "opinion",
+          "seconds": 60,
+          "prep": {
+            "point": "Yes, nowadays English is more important for professionals than ever before.",
+            "reason": "Because modern marketplaces, software tools and supplier networks run across borders every day.",
+            "example": "For example, when a delivery issue happens, speaking clearly saves time and lets you change a route immediately.",
+            "pointAgain": "So investing time in English opens far more career opportunities."
+          },
+          "ideaSpark": [
+            "Yes, because…",
+            "Workplace example",
+            "Career payoff"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-because-spelling",
+          "p1-time-silent-e",
+          "p1-change-spelling",
+          "p1-more-spelling",
+          "p1-important-spelling"
+        ],
+        "note": "Write these five cured words from memory on paper: because, time, change, more, important."
+      }
+    },
+    {
+      "day": 25,
+      "week": 4,
+      "dayOfWeek": 4,
+      "phase": 1,
+      "kind": "core",
+      "title": "Why English Matters Nowadays: Reasons & Results",
+      "summary": "Build persuasive multi-sentence arguments using because, so, therefore, however and although — introducing Logic Linker Towers.",
+      "objectives": [
+        "Join claims with reasons, contrasts, concessions and results cleanly",
+        "Expand 'Yes, because…' answers into balanced adult arguments",
+        "Answer 'nowadays' prompts without sliding into past tense"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-why-english-reason",
+        "p1-nowadays-present",
+        "p1-yes-comma",
+        "p1-because-spelling",
+        "p1-prep-expansion"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w04d4-wu-1",
+            "broken": "English is useful. Yes.",
+            "fixed": "Yes, English is useful because our crew shares safety logs globally.",
+            "focus": "Yes, + because + real reason",
+            "lensId": "p1-why-english-reason"
+          },
+          {
+            "id": "w04d4-wu-2",
+            "broken": "Nowadays sailors used plain radio checklists at sea.",
+            "fixed": "Nowadays sailors use plain radio checklists at sea.",
+            "focus": "nowadays + Present Simple (use)",
+            "lensId": "p1-nowadays-present"
+          },
+          {
+            "id": "w04d4-wu-3",
+            "broken": "We trained for six weeks becouse clear radio calls prevent errors.",
+            "fixed": "We trained for six weeks because clear radio calls prevent errors.",
+            "focus": "because (au)",
+            "lensId": "p1-because-spelling"
+          },
+          {
+            "id": "w04d4-wu-4",
+            "broken": "yes we compare sea temperatures across four oceans.",
+            "fixed": "Yes, we compare sea temperatures across four oceans.",
+            "focus": "Yes, + capital + comma",
+            "lensId": "p1-yes-comma"
+          }
+        ]
+      },
+      "reading": {
+        "title": "One Common Language Across Four Time Zones",
+        "genre": "newsletter",
+        "text": "North Atlantic Research Vessel Polarstern — Monthly Crew Dispatch\n\nAboard an ocean-mapping vessel, twenty-eight specialists from Bergen, Santiago, Cape Town and Osaka share one steel hull for six weeks at a time. Four native languages echo in the dining hall during dinner; however, the moment anyone steps onto the bridge or lowers a deep-sea sensor, the crew switches to plain international English.\n\nWhy does plain English matter so much nowadays at sea? First, deck safety leaves zero room for guesswork. When heavy waves roll across the stern, a winch operator must understand every command on the first try. Although every scientist holds an advanced degree, nobody shows off rare academic jargon on deck. Short, exact verbs prevent tangled cables and injured hands.\n\nSecond, live climate sensors stream temperature readings straight to partner universities across four time zones. Therefore, writing clean daily logbooks in one shared language lets marine biologists in Chile and Japan spot warming currents within hours instead of waiting weeks for translations.\n\nIn addition, shared language builds quiet trust during long winter voyages. When engineers explain a generator fault plainly, the kitchen crew knows when ovens will restart, and deck technicians adjust battery schedules immediately.\n\nBack on shore, the exact same principle drives modern remote careers. Clear English is not about sounding like a textbook; it is a practical bridge that keeps international teams calm, fast and safe.",
+        "collocations": [
+          "plain international English",
+          "deep-sea sensor",
+          "advanced degree",
+          "warming currents",
+          "practical bridge"
+        ],
+        "pattern": {
+          "label": "Logical linkers: however, although, therefore and in addition",
+          "examples": [
+            "however, the moment anyone steps",
+            "Although every scientist holds",
+            "Therefore, writing clean daily logbooks",
+            "In addition, shared language builds"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w04d4-rq-1",
+            "prompt": "When does the ship's crew switch strictly to plain international English?",
+            "options": [
+              "Only during dinner in the dining hall.",
+              "Whenever anyone steps onto the bridge or handles deck and sensor operations.",
+              "Only after returning to shore in Bergen."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one explains they switch to plain English the moment anyone steps onto the bridge or lowers a sensor.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d4-rq-2",
+            "prompt": "Why do scientists avoid rare academic jargon on deck?",
+            "options": [
+              "Short, exact verbs prevent misunderstandings, tangled cables and injuries in rough waves.",
+              "The radio system deletes long words automatically.",
+              "Only the captain is allowed to use technical nouns."
+            ],
+            "answerIndex": 0,
+            "explanation": "Deck safety leaves zero room for guesswork, so short exact verbs keep operations safe.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d4-rq-3",
+            "prompt": "What benefit does writing logbooks in one shared language create for universities?",
+            "options": [
+              "Biologists in Chile and Japan can spot warming currents within hours without waiting for translations.",
+              "Universities pay lower fuel costs for the ship.",
+              "Students can read dinner menus online."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph three notes partner universities spot warming currents within hours instead of waiting weeks for translations.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d4-rq-4",
+            "prompt": "Which linker introduces a logical result in paragraph three?",
+            "options": [
+              "Although",
+              "However",
+              "Therefore"
+            ],
+            "answerIndex": 2,
+            "explanation": "Therefore links a cause (live data streaming across time zones) to its result (fast spotting of currents).",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: Linking Claims, Contrasts & Results",
+        "explanation": "Level up from choppy one-clause replies by choosing the exact bridge between two ideas: use 'however' or 'but' for a contrast, 'although' for a surprising concession, 'so' or 'therefore' for a logical result, and 'in addition' or 'also' to add a second supporting point.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w04d4-lab-1",
+            "prompt": "Our crew speaks four languages at dinner; ___, we always use English on deck.",
+            "options": [
+              "therefore",
+              "however",
+              "in addition"
+            ],
+            "answer": "however",
+            "explanation": "However signals a contrast between dinner chat and bridge rules."
+          },
+          {
+            "id": "w04d4-lab-2",
+            "prompt": "___ every scientist holds an advanced degree, nobody uses complex jargon during storms.",
+            "options": [
+              "Although",
+              "Therefore",
+              "So"
+            ],
+            "answer": "Although",
+            "explanation": "Although introduces a surprising concession before a clause."
+          },
+          {
+            "id": "w04d4-lab-3",
+            "prompt": "Sensors stream readings in English; ___, overseas labs react within hours.",
+            "options": [
+              "although",
+              "but",
+              "therefore"
+            ],
+            "answer": "therefore",
+            "explanation": "Therefore introduces a direct result."
+          },
+          {
+            "id": "w04d4-lab-4",
+            "prompt": "Clear English prevents shipping errors. ___, it builds trust with international sellers.",
+            "options": [
+              "In addition",
+              "However",
+              "Although"
+            ],
+            "answer": "In addition",
+            "explanation": "In addition adds a second supporting benefit."
+          },
+          {
+            "id": "w04d4-lab-5",
+            "prompt": "The generator stopped at dawn, ___ the kitchen shifted breakfast by twenty minutes.",
+            "options": [
+              "although",
+              "so",
+              "however"
+            ],
+            "answer": "so",
+            "explanation": "So links a cause directly to its immediate result."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Argument Bridge Builder",
+          "items": [
+            {
+              "id": "w04d4-ll-01",
+              "claim": "Four native languages echo in the ship's dining hall.",
+              "second": "Everyone switches to plain English on the bridge.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "therefore",
+                "in addition"
+              ],
+              "combined": "Four native languages echo in the ship's dining hall; however, everyone switches to plain English on the bridge."
+            },
+            {
+              "id": "w04d4-ll-02",
+              "claim": "Live ocean sensors stream reports in one shared language.",
+              "second": "Labs in Chile and Japan spot warming currents within hours.",
+              "relation": "result",
+              "answer": "therefore",
+              "options": [
+                "therefore",
+                "although",
+                "however"
+              ],
+              "combined": "Live ocean sensors stream reports in one shared language; therefore, labs in Chile and Japan spot warming currents within hours."
+            },
+            {
+              "id": "w04d4-ll-03",
+              "claim": "Every researcher on board holds an advanced science degree.",
+              "second": "Nobody uses rare academic jargon during rough deck work.",
+              "relation": "concession",
+              "answer": "although",
+              "options": [
+                "although",
+                "therefore",
+                "so"
+              ],
+              "combined": "Although every researcher on board holds an advanced science degree, nobody uses rare academic jargon during rough deck work."
+            },
+            {
+              "id": "w04d4-ll-04",
+              "claim": "Plain English checklists prevent radio confusion during storms.",
+              "second": "Shared terminology builds daily trust across international crews.",
+              "relation": "addition",
+              "answer": "in addition",
+              "options": [
+                "in addition",
+                "however",
+                "although"
+              ],
+              "combined": "Plain English checklists prevent radio confusion during storms. In addition, shared terminology builds daily trust across international crews."
+            },
+            {
+              "id": "w04d4-ll-05",
+              "claim": "Heavy evening traffic slowed motorized delivery vans.",
+              "second": "The bookstore network switched to electric cargo bicycles.",
+              "relation": "result",
+              "answer": "so",
+              "options": [
+                "so",
+                "although",
+                "however"
+              ],
+              "combined": "Heavy evening traffic slowed motorized delivery vans, so the bookstore network switched to electric cargo bicycles."
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Opinion & Reason Radar",
+          "items": [
+            {
+              "id": "w04d4-pr-01",
+              "question": "Why do international crews prefer plain English over rare jargon nowadays?",
+              "intent": "opinion",
+              "signal": "nowadays",
+              "replyChunks": [
+                "Nowadays plain English",
+                "is far safer",
+                "because short verbs",
+                "prevent costly mistakes."
+              ],
+              "distractorChunks": [
+                "was safer nowadays",
+                "Yes, nothing else."
+              ]
+            },
+            {
+              "id": "w04d4-pr-02",
+              "question": "Does learning English help people who stay in their home country today?",
+              "intent": "opinion",
+              "signal": "today",
+              "replyChunks": [
+                "Yes, because even",
+                "local managers read",
+                "global software guides",
+                "and email overseas vendors."
+              ],
+              "distractorChunks": [
+                "yes becouse it helped",
+                "No, I worked yesterday."
+              ]
+            },
+            {
+              "id": "w04d4-pr-03",
+              "question": "How do remote colleagues build trust across different time zones these days?",
+              "intent": "opinion",
+              "signal": "these days",
+              "replyChunks": [
+                "These days teams",
+                "write clear daily updates,",
+                "so every office knows",
+                "what happens next."
+              ],
+              "distractorChunks": [
+                "wrote clear updates these days",
+                "will writing updates"
+              ]
+            },
+            {
+              "id": "w04d4-pr-04",
+              "question": "What happens when a marketplace ignores clear seller guidelines?",
+              "intent": "opinion",
+              "signal": "What happens",
+              "replyChunks": [
+                "When guidelines are unclear,",
+                "shipments arrive late;",
+                "therefore, customer trust",
+                "drops very quickly."
+              ],
+              "distractorChunks": [
+                "shipments arrived tomorrow",
+                "although trust drops"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence opinion paragraph answering 'Why does clear English matter nowadays?' using because, however or although, and so or therefore.",
+          "minSentences": 5,
+          "checklist": [
+            "Open with 'Yes, nowadays…' in Present Simple",
+            "Use 'because' (spelled au) to give a real reason",
+            "Include at least one contrast/concession (however / although) and one result (so / therefore)",
+            "Avoid one-word 'Yes.' or past-tense drift"
+          ],
+          "model": "Yes, nowadays clear English is more important than ever for adult professionals. Most e-commerce platforms, technical manuals and international suppliers share updates in English; therefore, reading and writing cleanly saves hours every week. Although translation apps improve every year, live calls still demand fast human judgment. You do not need rare academic vocabulary; however, accurate tenses and polite clarity build instant trust. In addition, confident speaking opens doors to regional leadership roles."
+        },
+        "speaking": {
+          "prompt": "Deliver a persuasive 90-second talk on 'Why English Matters Nowadays' using PREP plus at least two linkers (because, however, therefore, although).",
+          "intent": "opinion",
+          "seconds": 90,
+          "prep": {
+            "point": "Nowadays plain, confident English is one of the most practical career bridges you can build.",
+            "reason": "Because modern teams collaborate across cities and time zones every single day.",
+            "example": "For example, although software can translate emails, live vendor calls need fast clarity; therefore, speaking directly prevents expensive delays.",
+            "pointAgain": "So mastering clear everyday English makes you more reliable in any global workplace."
+          },
+          "ideaSpark": [
+            "Global teamwork",
+            "Live call example",
+            "Long-term benefit"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-why-english-reason",
+          "p1-nowadays-present",
+          "p1-because-spelling",
+          "p1-prep-expansion"
+        ],
+        "note": "Practice pausing cleanly before however and therefore when speaking aloud — a short pause gives your point authority."
+      }
+    },
+    {
+      "day": 26,
+      "week": 4,
+      "dayOfWeek": 5,
+      "phase": 1,
+      "kind": "core",
+      "title": "Drafting Your Quarterly Career Memo",
+      "summary": "Combine Present role, Past result, Q3 going-to plans and a 5-year vision into a polished Quarterly Goals Memo and 90-second pitch.",
+      "objectives": [
+        "Move smoothly across Past, Present and Future tenses inside one memo without drift",
+        "Stress key career words cleanly (im-POR-tant, ca-REER, STRAT-e-gy, de-CI-sion)",
+        "Deliver both Week 4 outputs: Quarterly Goals Memo and 5-Year Career Vision"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p1-plan-to-career",
+        "p1-going-to-plan",
+        "p1-future-prompt-drift",
+        "p1-important-spelling",
+        "p1-more-spelling",
+        "p1-match-prompt-tense"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w04d5-wu-1",
+            "broken": "This quarter I plan reducing response time to four hours.",
+            "fixed": "This quarter I plan to reduce response time to four hours.",
+            "focus": "plan + to + verb",
+            "lensId": "p1-plan-to-career"
+          },
+          {
+            "id": "w04d5-wu-2",
+            "broken": "Clear goals are mor importatnt than working late every night.",
+            "fixed": "Clear goals are more important than working late every night.",
+            "focus": "more · important",
+            "lensId": "p1-important-spelling"
+          },
+          {
+            "id": "w04d5-wu-3",
+            "broken": "In five years I am leading regional vendor growth.",
+            "fixed": "In five years I hope to lead regional vendor growth.",
+            "focus": "5-year horizon → future (hope to / will)",
+            "lensId": "p1-future-prompt-drift"
+          },
+          {
+            "id": "w04d5-wu-4",
+            "broken": "Next month I am take an evening spreadsheet certificate.",
+            "fixed": "Next month I am going to take an evening spreadsheet certificate.",
+            "focus": "be going to + base verb",
+            "lensId": "p1-going-to-plan"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Q3 Growth Memo: From Coordinator to Category Lead",
+        "genre": "email",
+        "text": "Subject: Q3 Goals & Career Roadmap — Omar Al-Rashid\nTo: Nadia Khoury, Director of Operations, Amman\n\nHi Nadia,\n\nAhead of our mid-year check-in on Thursday, here is a concise summary of my Q2 results, my Q3 priorities and my longer career strategy.\n\nIn Q2, I managed onboarding for thirty-eight home-textile vendors across Jordan and Lebanon. Because photo quality slowed down early approvals in April, I created a one-page lighting guide with our studio lead. As a result, average listing approval dropped from six days to forty-eight hours, and repeat seller satisfaction climbed sharply.\n\nFor Q3, I am going to focus on two measurable improvements. First, I plan to cut late-shipment escalations by twenty percent by auditing our five busiest regional couriers before September. Second, I am going to enroll in an evening SQL reporting course so I can build weekly KPI dashboards without waiting for engineering support. Although the evening classes will make Tuesdays busy, stronger data skills are far more important for my next step.\n\nLooking further ahead, in five years I would like to lead a multi-country marketplace category team. Nowadays regional e-commerce moves quickly; therefore, combining hands-on seller empathy with sharp analytical strategy will make our branch much stronger.\n\nPlease let me know which Q3 target you want to prioritize first, and I will bring a detailed milestone calendar to our Thursday call.\n\nBest regards,\nOmar",
+        "collocations": [
+          "mid-year check-in",
+          "measurable improvements",
+          "weekly KPI dashboards",
+          "analytical strategy",
+          "milestone calendar"
+        ],
+        "pattern": {
+          "label": "Three-Timeframe Memo: Past result → Q3 going to/plan to → 5-Year Vision",
+          "examples": [
+            "In Q2, I managed",
+            "I created a one-page lighting guide",
+            "I am going to focus",
+            "I plan to cut",
+            "I am going to enroll",
+            "in five years I would like to lead",
+            "I will bring"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w04d5-rq-1",
+            "prompt": "How did Omar speed up vendor listing approvals in Q2?",
+            "options": [
+              "He lowered product quality standards.",
+              "He created a one-page lighting guide with the studio lead.",
+              "He hired six new freelance photographers."
+            ],
+            "answerIndex": 1,
+            "explanation": "He created a one-page lighting guide, cutting approval times from six days to forty-eight hours.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d5-rq-2",
+            "prompt": "Why is Omar enrolling in an evening SQL reporting course?",
+            "options": [
+              "So he can build weekly KPI dashboards without waiting for engineering support.",
+              "Because he wants to quit marketplace operations immediately.",
+              "Because Nadia ordered all coordinators to study coding."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph three explains it lets him build weekly KPI dashboards independently.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w04d5-rq-3",
+            "prompt": "Notice how Omar shifts tenses across paragraphs 2, 3, and 4. Which sequence does he follow?",
+            "options": [
+              "Future → Past → Present Continuous",
+              "Past Simple (Q2 results) → be going to / plan to (Q3) → would like to (5 years) + Present Simple (nowadays)",
+              "Present Simple throughout the entire memo"
+            ],
+            "answerIndex": 1,
+            "explanation": "Each paragraph locks onto the exact verb tense for its timeframe with zero drift.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d5-rq-4",
+            "prompt": "Why does Omar close with 'I will bring a detailed milestone calendar'?",
+            "options": [
+              "It is a cooperative offer/promise linked to Nadia's reply.",
+              "It happened in April.",
+              "It describes a general habit."
+            ],
+            "answerIndex": 0,
+            "explanation": "A direct offer or commitment responding to a colleague uses will.",
+            "skill": "pragmatics"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Metronome Lab: Career & Strategy Stress Patterns",
+        "explanation": "English rhythm relies on one strong beat per word and softer schwa /ə/ syllables around it. Notice how im-POR-tant (· ● ·), ca-REER (· ●) and de-CI-sion (· ● ·) stress the middle or second beat, whereas STRAT-e-gy (● · ·) hits the first beat.",
+        "tool": "metronome",
+        "contrast": "stress",
+        "words": [
+          {
+            "word": "important",
+            "ipa": "/ɪmˈpɔːrtənt/",
+            "syllables": [
+              "im",
+              "por",
+              "tant"
+            ],
+            "stress": "· ● ·"
+          },
+          {
+            "word": "because",
+            "ipa": "/bɪˈkɔːz/",
+            "syllables": [
+              "be",
+              "cause"
+            ],
+            "stress": "· ●"
+          },
+          {
+            "word": "career",
+            "ipa": "/kəˈrɪr/",
+            "syllables": [
+              "ca",
+              "reer"
+            ],
+            "stress": "· ●"
+          },
+          {
+            "word": "strategy",
+            "ipa": "/ˈstrætədʒi/",
+            "syllables": [
+              "strat",
+              "e",
+              "gy"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "decision",
+            "ipa": "/dɪˈsɪʒən/",
+            "syllables": [
+              "de",
+              "ci",
+              "sion"
+            ],
+            "stress": "· ● ·"
+          },
+          {
+            "word": "international",
+            "ipa": "/ˌɪntərˈnæʃənəl/",
+            "syllables": [
+              "in",
+              "ter",
+              "na",
+              "tion",
+              "al"
+            ],
+            "stress": "· · ● · ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w04d5-lab-1",
+            "prompt": "Where does primary stress land in 'career'?",
+            "options": [
+              "CA-reer (● ·)",
+              "ca-REER (· ●)"
+            ],
+            "answer": "ca-REER (· ●)",
+            "explanation": "Reduce the first syllable to /kə/ and stress -REER."
+          },
+          {
+            "id": "w04d5-lab-2",
+            "prompt": "Which word follows the first-syllable stress pattern ● · ·?",
+            "options": [
+              "strategy",
+              "important",
+              "decision"
+            ],
+            "answer": "strategy",
+            "explanation": "STRAT-e-gy stresses syllable 1; im-POR-tant and de-CI-sion stress syllable 2."
+          },
+          {
+            "id": "w04d5-lab-3",
+            "prompt": "Where is primary stress in 'international'?",
+            "options": [
+              "IN-ter-na-tion-al",
+              "in-ter-NA-tion-al",
+              "in-ter-na-tion-AL"
+            ],
+            "answer": "in-ter-NA-tion-al",
+            "explanation": "Right before -tion: in-ter-NA-tion-al (· · ● · ·)."
+          },
+          {
+            "id": "w04d5-lab-4",
+            "prompt": "Which stress pattern matches 'because'?",
+            "options": [
+              "BE-cause (● ·)",
+              "be-CAUSE (· ●)"
+            ],
+            "answer": "be-CAUSE (· ●)",
+            "explanation": "Stress the second syllable with the /ɔː/ vowel: /bɪˈkɔːz/."
+          },
+          {
+            "id": "w04d5-lab-5",
+            "prompt": "Which syllable is stressed in 'decision'?",
+            "options": [
+              "DE-ci-sion",
+              "de-CI-sion",
+              "de-ci-SION"
+            ],
+            "answer": "de-CI-sion",
+            "explanation": "Right before -sion: de-CI-sion (· ● ·)."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Career Memo Final Polish",
+          "items": [
+            {
+              "id": "w04d5-fh-01",
+              "sentence": "This quarter I plan cutting seller response times to three hours.",
+              "fossil": "plan cutting",
+              "fix": "plan to cut",
+              "options": [
+                "plan to cut",
+                "plan cut",
+                "planning cut"
+              ],
+              "explanation": "Plan takes to + base verb: plan to cut.",
+              "lensId": "p1-plan-to-career"
+            },
+            {
+              "id": "w04d5-fh-02",
+              "sentence": "Next autumn we are study courier performance across four cities.",
+              "fossil": "are study",
+              "fix": "are going to study",
+              "options": [
+                "are going to study",
+                "are studied",
+                "studying"
+              ],
+              "explanation": "Decided future plans use be going to + verb.",
+              "lensId": "p1-going-to-plan"
+            },
+            {
+              "id": "w04d5-fh-03",
+              "sentence": "Strong seller empathy is mor important than flashing discounts.",
+              "fossil": "mor",
+              "fix": "more",
+              "options": [
+                "more",
+                "moar",
+                "moor"
+              ],
+              "explanation": "More ends with silent -e: m-o-r-e.",
+              "lensId": "p1-more-spelling"
+            },
+            {
+              "id": "w04d5-fh-04",
+              "sentence": "Clear analytics are importatnt for every category lead today.",
+              "fossil": "importatnt",
+              "fix": "important",
+              "options": [
+                "important",
+                "importent",
+                "improtant"
+              ],
+              "explanation": "Three clean syllables: im-por-tant.",
+              "lensId": "p1-important-spelling"
+            },
+            {
+              "id": "w04d5-fh-05",
+              "sentence": "In five years I work at category director for a fashion retailer.",
+              "fossil": "I work at category director",
+              "fix": "I would like to work as a category director",
+              "options": [
+                "I would like to work as a category director",
+                "I am working at category director",
+                "I worked as a category director"
+              ],
+              "explanation": "Match the 5-year timeframe with future 'would like to' and role 'as a'.",
+              "lensId": "p1-future-prompt-drift"
+            }
+          ]
+        },
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Memo Cohesion Towers",
+          "items": [
+            {
+              "id": "w04d5-ll-01",
+              "claim": "Evening SQL classes will make Omar's Tuesdays very busy.",
+              "second": "Stronger data skills are vital for his next leadership role.",
+              "relation": "concession",
+              "answer": "although",
+              "options": [
+                "although",
+                "therefore",
+                "in addition"
+              ],
+              "combined": "Although evening SQL classes will make Omar's Tuesdays very busy, stronger data skills are vital for his next leadership role."
+            },
+            {
+              "id": "w04d5-ll-02",
+              "claim": "Omar built a simple one-page photo lighting guide for sellers.",
+              "second": "Listing approvals dropped from six days to forty-eight hours.",
+              "relation": "result",
+              "answer": "therefore",
+              "options": [
+                "therefore",
+                "however",
+                "although"
+              ],
+              "combined": "Omar built a simple one-page photo lighting guide for sellers; therefore, listing approvals dropped from six days to forty-eight hours."
+            },
+            {
+              "id": "w04d5-ll-03",
+              "claim": "Regional e-commerce expands rapidly every year.",
+              "second": "Many small shops still struggle with basic shipping labels.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "so",
+                "therefore"
+              ],
+              "combined": "Regional e-commerce expands rapidly every year; however, many small shops still struggle with basic shipping labels."
+            },
+            {
+              "id": "w04d5-ll-04",
+              "claim": "Next quarter we plan to audit our five busiest couriers.",
+              "second": "We will launch weekly scorecards for warehouse teams.",
+              "relation": "addition",
+              "answer": "in addition",
+              "options": [
+                "in addition",
+                "although",
+                "however"
+              ],
+              "combined": "Next quarter we plan to audit our five busiest couriers. In addition, we will launch weekly scorecards for warehouse teams."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write your Week 4 deliverable: a 6-sentence Quarterly Goals Memo to your manager covering 1 recent Q2 result (Past), 2 Q3 plans (going to / plan to), and your 5-year vision.",
+          "minSentences": 6,
+          "checklist": [
+            "1 Past Simple sentence for a recent result",
+            "2 Future sentences using be going to and plan to",
+            "1 five-year goal sentence using 'in five years' + would like to / hope to",
+            "1 logical linker (however, therefore, although, or in addition)",
+            "Zero Q5/Q6 fossils (a am, becouse, taime, cheange, mor, importatnt)"
+          ],
+          "model": "Hi team, ahead of our quarterly check-in, here is my roadmap for Q3 and beyond. Last quarter I improved onboarding templates for twenty local vendors, and listing errors dropped by half. For Q3, I am going to audit our slowest delivery routes and launch a cleaner pickup schedule. In addition, I plan to complete an evening analytics course so I can build weekly dashboards myself. Although the coursework will take extra evening time, stronger reporting skills are more important for our team's growth. In five years, I would like to lead regional category strategy across three international markets."
+        },
+        "speaking": {
+          "prompt": "Deliver your 90-second combined Week 4 pitch: your 5-Year Career Vision AND why English matters nowadays for reaching it.",
+          "intent": "future_goal",
+          "seconds": 90,
+          "prep": {
+            "point": "In five years I would like to lead a regional marketplace category team, and strong English is essential to get there.",
+            "reason": "Nowadays suppliers, analytics tools and partners operate across borders; therefore, clear communication accelerates every decision.",
+            "example": "For example, this quarter I am going to complete an analytics course and present our vendor metrics in English every Friday.",
+            "pointAgain": "So building both data strategy and fluent English will turn my five-year vision into reality."
+          },
+          "ideaSpark": [
+            "5-year target",
+            "Q3 action step",
+            "Why English now"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-plan-to-career",
+          "p1-going-to-plan",
+          "p1-future-prompt-drift",
+          "p1-important-spelling"
+        ],
+        "note": "Read your Quarterly Goals Memo aloud and check every stress beat: im-POR-tant, ca-REER, STRAT-e-gy, be-CAUSE."
+      }
+    },
+    {
+      "day": 27,
+      "week": 4,
+      "dayOfWeek": 6,
+      "phase": 1,
+      "kind": "arena",
+      "title": "Prompt Radar Arena: Zero Tense Drift",
+      "summary": "Lock every time signal in Prompt Radar at speed, X-ray silent -e & career words, and cross six Phase 1 preposition bridges.",
+      "objectives": [
+        "Match 6 rapid mixed-tense prompts without a single tense drift",
+        "Spell 6 diphthong and career words accurately from audio and context",
+        "Bridge 6 Phase 1 workplace, travel and future prepositions accurately"
+      ],
+      "estimatedMinutes": 42,
+      "contrastiveLensIds": [
+        "p1-match-prompt-tense",
+        "p1-future-prompt-drift",
+        "p1-nowadays-present",
+        "p1-going-to-plan",
+        "p1-will-decision",
+        "p1-in-five-years",
+        "p1-diphthong-glide",
+        "p1-silent-e-name"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w04d6-wu-1",
+            "broken": "a am going to scale my craft brand after three years.",
+            "fixed": "I am going to scale my craft brand in three years.",
+            "focus": "I am · in three years",
+            "lensId": "p1-in-five-years"
+          },
+          {
+            "id": "w04d6-wu-2",
+            "broken": "yes becouse in this taime remote teams need fast clarity.",
+            "fixed": "Yes, because nowadays remote teams need fast clarity.",
+            "focus": "Yes, · because · nowadays",
+            "lensId": "p1-nowadays-present"
+          },
+          {
+            "id": "w04d6-wu-3",
+            "broken": "We hop to cheange our return policy next month.",
+            "fixed": "We hope to change our return policy next month.",
+            "focus": "hope (silent -e) · change",
+            "lensId": "p1-silent-e-name"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "prompt_radar",
+          "title": "Arena Round: Zero-Drift Radar",
+          "items": [
+            {
+              "id": "w04d6-pr-01",
+              "question": "What kind of leader do you hope to become in five years?",
+              "intent": "future_goal",
+              "signal": "in five years",
+              "replyChunks": [
+                "In five years",
+                "I hope to become",
+                "a calm category lead",
+                "who mentors new buyers."
+              ],
+              "distractorChunks": [
+                "hope becoming",
+                "I was a buyer"
+              ]
+            },
+            {
+              "id": "w04d6-pr-02",
+              "question": "Why is data literacy more important for managers nowadays?",
+              "intent": "opinion",
+              "signal": "nowadays",
+              "replyChunks": [
+                "Nowadays data literacy",
+                "is essential",
+                "because teams track",
+                "live shipping trends daily."
+              ],
+              "distractorChunks": [
+                "was essential nowadays",
+                "becouse teams tracked"
+              ]
+            },
+            {
+              "id": "w04d6-pr-03",
+              "question": "Which course are you going to enroll in this autumn?",
+              "intent": "future_goal",
+              "signal": "this autumn",
+              "replyChunks": [
+                "This autumn",
+                "I am going to enroll",
+                "in a practical SQL class",
+                "on Tuesday evenings."
+              ],
+              "distractorChunks": [
+                "I enrolled in 2021",
+                "I am enroll"
+              ]
+            },
+            {
+              "id": "w04d6-pr-04",
+              "question": "Our keynote speaker just missed her train — what will you do?",
+              "intent": "future_goal",
+              "signal": "what will you do",
+              "replyChunks": [
+                "Stay calm,",
+                "I'll open the session",
+                "with our Q2 highlights",
+                "until she arrives."
+              ],
+              "distractorChunks": [
+                "I opened yesterday",
+                "I am open now"
+              ]
+            },
+            {
+              "id": "w04d6-pr-05",
+              "question": "What changed your perspective during your trip two years ago?",
+              "intent": "past_story",
+              "signal": "two years ago",
+              "replyChunks": [
+                "Two years ago",
+                "visiting small artisans",
+                "taught me how much",
+                "careful packaging matters."
+              ],
+              "distractorChunks": [
+                "Before two years",
+                "it teaches me tomorrow"
+              ]
+            },
+            {
+              "id": "w04d6-pr-06",
+              "question": "What are you currently updating for the summer launch?",
+              "intent": "present_now",
+              "signal": "currently",
+              "replyChunks": [
+                "Right now",
+                "I am rewriting",
+                "the sizing tables",
+                "for our linen vendors."
+              ],
+              "distractorChunks": [
+                "I rewrote in 2022",
+                "I rewrite every year"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Arena Round: Glides & Career X-Ray",
+          "items": [
+            {
+              "id": "w04d6-sx-01",
+              "word": "hope",
+              "ipa": "/hoʊp/",
+              "syllables": [
+                "hope"
+              ],
+              "trickyLetters": "o + silent e (/oʊ/)",
+              "commonError": "hop",
+              "context": "We ___ to double repeat seller retention next year."
+            },
+            {
+              "id": "w04d6-sx-02",
+              "word": "scale",
+              "ipa": "/skeɪl/",
+              "syllables": [
+                "scale"
+              ],
+              "trickyLetters": "c before a, silent e (/eɪ/)",
+              "commonError": "skail",
+              "context": "Our studio plans to ___ output after testing winter boxes."
+            },
+            {
+              "id": "w04d6-sx-03",
+              "word": "trade",
+              "ipa": "/treɪd/",
+              "syllables": [
+                "trade"
+              ],
+              "trickyLetters": "a + silent e (/eɪ/)",
+              "commonError": "traid",
+              "context": "Cross-border ___ relies on clean customs paperwork."
+            },
+            {
+              "id": "w04d6-sx-04",
+              "word": "career",
+              "ipa": "/kəˈrɪr/",
+              "syllables": [
+                "ca",
+                "reer"
+              ],
+              "trickyLetters": "c before a, double e",
+              "commonError": "kareer",
+              "context": "Mentoring others is a major goal in my ___."
+            },
+            {
+              "id": "w04d6-sx-05",
+              "word": "five",
+              "ipa": "/faɪv/",
+              "syllables": [
+                "five"
+              ],
+              "trickyLetters": "i + silent e (/aɪ/), biting /v/",
+              "commonError": "faive",
+              "context": "Where do you see your retail team in ___ years?"
+            },
+            {
+              "id": "w04d6-sx-06",
+              "word": "strategy",
+              "ipa": "/ˈstrætədʒi/",
+              "syllables": [
+                "strat",
+                "e",
+                "gy"
+              ],
+              "trickyLetters": "g sounds /dʒ/, stress ● · ·",
+              "commonError": "stratedgy",
+              "context": "Omar shared his quarterly pricing ___ on Thursday."
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Arena Round: Phase 1 Preposition Sweep",
+          "items": [
+            {
+              "id": "w04d6-pb-01",
+              "sentence": "In five years she hopes to work ___ a regional retail director.",
+              "answer": "as",
+              "options": [
+                "as",
+                "at",
+                "like",
+                "for"
+              ],
+              "explanation": "Use work as a + job title."
+            },
+            {
+              "id": "w04d6-pb-02",
+              "sentence": "___ three years, our electric bike fleet will cover the whole city.",
+              "answer": "In",
+              "options": [
+                "In",
+                "After",
+                "Ago",
+                "On"
+              ],
+              "explanation": "Future duration measured from today takes In: In three years."
+            },
+            {
+              "id": "w04d6-pb-03",
+              "sentence": "Omar is responsible ___ thirty-eight home-textile vendors.",
+              "answer": "for",
+              "options": [
+                "for",
+                "about",
+                "of",
+                "with"
+              ],
+              "explanation": "Always say responsible for + noun or verb-ing."
+            },
+            {
+              "id": "w04d6-pb-04",
+              "sentence": "Our director scheduled the mid-year review ___ Thursday at 2:30.",
+              "answer": "on",
+              "options": [
+                "on",
+                "in",
+                "at",
+                "Ø"
+              ],
+              "explanation": "Named days of the week take on."
+            },
+            {
+              "id": "w04d6-pb-05",
+              "sentence": "Last winter Clara spoke ___ a watchmaking symposium in Geneva.",
+              "answer": "at",
+              "options": [
+                "at",
+                "on",
+                "to",
+                "Ø"
+              ],
+              "explanation": "Events and conferences take at: at a symposium."
+            },
+            {
+              "id": "w04d6-pb-06",
+              "sentence": "Spending quiet mornings in ___ nature sharpens strategic thinking.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "the",
+                "a",
+                "an"
+              ],
+              "explanation": "General nature takes zero article (Ø)."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Rewrite this fossil-heavy interview note into 5 crisp sentences: 'Q: 5-year goals? a am working at marcetplace menager after five years. Q: Is English important? yes becouse in this taime it was mor importatnt. i whant cheange my skills.'",
+          "minSentences": 5,
+          "checklist": [
+            "Zero 'a am', 'at marketplace manager', 'after five years'",
+            "Correct Future form for 5-year vision",
+            "Correct 'Yes, because nowadays it is more important'",
+            "Correct 'I want to change' + one concrete action plan"
+          ],
+          "model": "In five years I would like to work as a senior marketplace manager leading a cross-border team. To reach that role, I am going to strengthen my analytics and presentation skills over the next twelve months. Yes, because nowadays English is much more important for collaborating with international suppliers and software teams. I want to change how I practice speaking by recording short weekly updates. With steady habits, I will handle executive meetings calmly."
+        },
+        "speaking": {
+          "prompt": "Practice switching clocks cleanly in 60 seconds: 1 sentence on Last Year (Past), 1 on Nowadays (Present), and 2 on In Five Years (Future).",
+          "intent": "future_goal",
+          "seconds": 60,
+          "prep": {
+            "point": "My career roadmap connects what I built last year with where I want to be in five years.",
+            "reason": "Looking across all three timelines keeps my daily choices focused.",
+            "example": "Last year I managed twenty vendors; nowadays I focus on faster delivery metrics; in five years I plan to lead regional expansion.",
+            "pointAgain": "So matching clear goals to steady quarterly habits will get me there."
+          },
+          "ideaSpark": [
+            "Last year (Past)",
+            "Nowadays (Present)",
+            "5-year future"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-match-prompt-tense",
+          "p1-future-prompt-drift",
+          "p1-nowadays-present",
+          "p1-in-five-years"
+        ],
+        "note": "Replay Prompt Radar until you hit a 6/6 streak locking Past, Present, and Future signals."
+      },
+      "miniProject": {
+        "title": "Personal 5-Year Career & Language Roadmap",
+        "brief": "Create a one-page four-quadrant career roadmap connecting your Past Achievements, Present Role, Next-Quarter Plans and 5-Year Vision with zero tense drift.",
+        "steps": [
+          "Draft 2 Past Simple bullets summarizing a concrete win from last year.",
+          "Draft 2 Present Simple / Continuous bullets describing your role today and current project.",
+          "Draft 2 Next-Quarter bullets using 'am going to' and 'plan to' with measurable numbers.",
+          "Draft 2 Five-Year Vision bullets using 'In five years, I would like to / hope to / will…'.",
+          "Audit every spelling fossil (because, time, change, more, important, manager, marketplace) and record a 90-second walkthrough."
+        ]
+      }
+    },
+    {
+      "day": 28,
+      "week": 4,
+      "dayOfWeek": 7,
+      "phase": 1,
+      "kind": "boss",
+      "title": "Week 4 Mini-Boss: Executive Vision Check-in",
+      "summary": "Present your Q3 goals and 5-year vision to your operations director without tense drift, then complete the Week 4 Checkpoint.",
+      "objectives": [
+        "Handle live executive questions switching between Past, Present and Future cleanly",
+        "Defend why English and analytics matter nowadays using linkers",
+        "Score 75% or higher on the Week 4 Checkpoint"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p1-going-to-plan",
+        "p1-will-decision",
+        "p1-future-prompt-drift",
+        "p1-nowadays-present",
+        "p1-in-five-years",
+        "p1-because-spelling",
+        "p1-important-spelling",
+        "p1-match-prompt-tense"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w04d7-wu-1",
+            "broken": "In five years I am working as senior lead for two regions.",
+            "fixed": "In five years I would like to work as a senior lead for two regions.",
+            "focus": "5-year goal → future · as a",
+            "lensId": "p1-future-prompt-drift"
+          },
+          {
+            "id": "w04d7-wu-2",
+            "broken": "Yes, becouse nowadays clear English was vital for vendors.",
+            "fixed": "Yes, because nowadays clear English is vital for vendors.",
+            "focus": "because · nowadays + is",
+            "lensId": "p1-nowadays-present"
+          },
+          {
+            "id": "w04d7-wu-3",
+            "broken": "Don't worry, I sending the updated roadmap right after lunch.",
+            "fixed": "Don't worry, I'll send the updated roadmap right after lunch.",
+            "focus": "promise → I'll + base verb",
+            "lensId": "p1-will-decision"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "prompt_radar",
+          "title": "Boss Gate: Executive Clock Lock",
+          "items": [
+            {
+              "id": "w04d7-pr-01",
+              "question": "How are you going to cut late-shipment complaints next quarter?",
+              "intent": "future_goal",
+              "signal": "next quarter",
+              "replyChunks": [
+                "Next quarter",
+                "I am going to audit",
+                "our top five couriers",
+                "and tighten pickup cutoffs."
+              ],
+              "distractorChunks": [
+                "I audited last year",
+                "I am audit"
+              ]
+            },
+            {
+              "id": "w04d7-pr-02",
+              "question": "Why does clear written English matter so much for our vendors nowadays?",
+              "intent": "opinion",
+              "signal": "nowadays",
+              "replyChunks": [
+                "Nowadays clear English",
+                "matters because overseas buyers",
+                "expect accurate size guides",
+                "and fast return updates."
+              ],
+              "distractorChunks": [
+                "mattered nowadays",
+                "becouse buyers expected"
+              ]
+            },
+            {
+              "id": "w04d7-pr-03",
+              "question": "What measurable result did your lighting guide achieve in Q2?",
+              "intent": "past_story",
+              "signal": "in Q2",
+              "replyChunks": [
+                "In Q2 our guide",
+                "cut listing approval times",
+                "from six days",
+                "down to forty-eight hours."
+              ],
+              "distractorChunks": [
+                "is cutting in Q2",
+                "will cut last April"
+              ]
+            },
+            {
+              "id": "w04d7-pr-04",
+              "question": "A VIP courier just cancelled Friday pickup — what will you do right now?",
+              "intent": "future_goal",
+              "signal": "what will you do",
+              "replyChunks": [
+                "I'll call our backup carrier",
+                "right away and notify",
+                "affected sellers",
+                "before three o'clock."
+              ],
+              "distractorChunks": [
+                "I called yesterday",
+                "I calling now"
+              ]
+            },
+            {
+              "id": "w04d7-pr-05",
+              "question": "What role would you like to hold in five years?",
+              "intent": "future_goal",
+              "signal": "in five years",
+              "replyChunks": [
+                "In five years",
+                "I would like to direct",
+                "cross-border partnerships",
+                "for our marketplace."
+              ],
+              "distractorChunks": [
+                "After five years",
+                "a am working as"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "marketplace_boss",
+          "title": "KPI Review: Quarterly Vision Check-in",
+          "items": [
+            {
+              "id": "w04d7-mb-01",
+              "episode": "kpi_review",
+              "speaker": "Nadia Khoury, Director of Operations",
+              "line": "Thanks for sending your Q3 memo early. First, what are your main career goals for the next five years?",
+              "choices": [
+                {
+                  "text": "In five years I would like to lead a multi-country category team, so this year I am going to build strong analytics and leadership habits.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Spot-on future alignment, zero tense drift, and a concrete bridge from today to year five.",
+                  "best": true
+                },
+                {
+                  "text": "a am working at marketplace manager right now.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Q5 fossil alert: present tense used for a 5-year future prompt, plus 'a am' and 'at manager'."
+                },
+                {
+                  "text": "After five years I hope becoming boss.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Say 'In five years', use 'hope to become', and choose a professional role title."
+                }
+              ]
+            },
+            {
+              "id": "w04d7-mb-02",
+              "episode": "kpi_review",
+              "speaker": "Nadia Khoury, Director of Operations",
+              "line": "That's a strong target. Do you think daily English training is worth blocking calendar time for nowadays?",
+              "choices": [
+                {
+                  "text": "yes becouse in this taime it was mor importatnt.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Q6 fossil cluster: past tense 'was' with nowadays, missing comma, and multiple spelling errors."
+                },
+                {
+                  "text": "Yes, because nowadays our overseas vendors and analytics platforms run in English; therefore, thirty focused minutes a day saves hours of confusion later.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clear Present Simple with nowadays, crisp linker (therefore), and strong business ROI.",
+                  "best": true
+                },
+                {
+                  "text": "Yes, English is good.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Too thin — expand with because + a concrete business reason."
+                }
+              ]
+            },
+            {
+              "id": "w04d7-mb-03",
+              "episode": "kpi_review",
+              "speaker": "Nadia Khoury, Director of Operations",
+              "line": "Good reasoning. Our finance lead just asked for Q2 courier numbers before four today — can anyone pull that export?",
+              "choices": [
+                {
+                  "text": "I'll pull the Q2 courier export right after our meeting and email it to finance before three.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Instant volunteer offer using I'll + base verb with an exact deadline.",
+                  "best": true
+                },
+                {
+                  "text": "I pull it yesterday.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Wrong tense for a future volunteer offer."
+                },
+                {
+                  "text": "I am busy with my own plan, ask an analyst.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Uncooperative tone during an executive review."
+                }
+              ]
+            },
+            {
+              "id": "w04d7-mb-04",
+              "episode": "kpi_review",
+              "speaker": "Nadia Khoury, Director of Operations",
+              "line": "Appreciate that! Which Q3 goal are you going to launch first on Monday morning?",
+              "choices": [
+                {
+                  "text": "Nothing decided yet, we'll see.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Undermines the preparation in your memo."
+                },
+                {
+                  "text": "I plan starting the courier audit on Monday, although I am tired.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Plan takes to + verb (plan to start), and avoid mentioning being tired in a kickoff commitment."
+                },
+                {
+                  "text": "On Monday morning I am going to kick off the audit of our five busiest couriers, and I'll send you the first scorecard by Friday.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Crisp mix of decided plan (am going to) and promise (I'll send).",
+                  "best": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence follow-up email to your director after a KPI review confirming 1 Q2 result, 2 Q3 actions (going to / plan to) and 1 promise (will).",
+          "minSentences": 5,
+          "checklist": [
+            "Open politely and reference the meeting",
+            "Use Past Simple for one Q2 result",
+            "Use be going to or plan to for Q3 actions",
+            "Close with a clear promise using will ('ll)"
+          ],
+          "model": "Hi Nadia, thank you for the constructive mid-year review today. As we discussed, our Q2 lighting guide cut listing approvals from six days to forty-eight hours. On Monday morning I am going to start the audit of our five busiest regional couriers. In addition, I plan to enroll in the Tuesday evening SQL course to build automated weekly dashboards. I will send you the finance courier export before three today and share our first Q3 scorecard on Friday."
+        },
+        "speaking": {
+          "prompt": "Speak for 90 seconds presenting your Q3 roadmap and 5-year vision to an executive director, including why English matters nowadays.",
+          "intent": "future_goal",
+          "seconds": 90,
+          "prep": {
+            "point": "Over the next quarter I am going to strengthen our courier metrics while building toward a five-year leadership role.",
+            "reason": "Nowadays cross-border retail requires both accurate data and fluent English communication.",
+            "example": "For example, I plan to audit five couriers in Q3 and take an analytics class; in five years I hope to direct regional partnerships.",
+            "pointAgain": "So aligning this quarter's actions with my five-year vision creates immediate value for our team."
+          },
+          "ideaSpark": [
+            "Q3 action",
+            "Why English now",
+            "5-year horizon"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-future-prompt-drift",
+          "p1-nowadays-present",
+          "p1-going-to-plan",
+          "p1-will-decision",
+          "p1-because-spelling"
+        ],
+        "note": "Review every missed Week 4 Checkpoint question before tomorrow's full Phase 1 Consolidation sweep."
+      },
+      "checkpoint": {
+        "title": "Week 4 Checkpoint",
+        "passScore": 75,
+        "questions": [
+          {
+            "id": "w04d7-cp-1",
+            "prompt": "Q: What are your career goals for the next five years? Choose the best reply.",
+            "options": [
+              "I am working as a marketplace manager.",
+              "In five years I would like to lead a regional category team.",
+              "After five years I worked in sales."
+            ],
+            "answerIndex": 1,
+            "explanation": "Match the future prompt with 'in five years' and a future form (would like to / plan to / will).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d7-cp-2",
+            "prompt": "Q: Is English important nowadays? Choose the zero-fossil answer.",
+            "options": [
+              "yes becouse in this taime it was mor importatnt.",
+              "Yes, because nowadays it is essential for global work.",
+              "Yes, because nowadays it was essential for global work."
+            ],
+            "answerIndex": 1,
+            "explanation": "Capital Yes + comma, because (au), and nowadays + Present Simple (is).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d7-cp-3",
+            "prompt": "We already booked the instructor. Next Tuesday our team ___ a data workshop.",
+            "options": [
+              "is going to attend",
+              "attended next week",
+              "is attend"
+            ],
+            "answerIndex": 0,
+            "explanation": "Already-decided future plans use be going to + base verb.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d7-cp-4",
+            "prompt": "Oh, the client didn't receive the attachment? Hold on, I ___ it right now.",
+            "options": [
+              "am going to resent",
+              "will resend",
+              "resent"
+            ],
+            "answerIndex": 1,
+            "explanation": "Quick decisions and on-the-spot promises use will.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d7-cp-5",
+            "prompt": "This quarter Omar plans ___ late-shipment escalations by twenty percent.",
+            "options": [
+              "cutting",
+              "to cut",
+              "cut"
+            ],
+            "answerIndex": 1,
+            "explanation": "Plan and hope take to + base verb.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d7-cp-6",
+            "prompt": "Which sentence has zero spelling errors?",
+            "options": [
+              "It is mor importatnt to cheange plans on taime becouse markets move.",
+              "It is more important to change plans on time because markets move.",
+              "It is more importent to change plans on time becouse markets move."
+            ],
+            "answerIndex": 1,
+            "explanation": "More, important, change, time and because are all spelled cleanly.",
+            "skill": "spelling"
+          },
+          {
+            "id": "w04d7-cp-7",
+            "prompt": "Which vowel glide do you hear in 'time' and 'five'?",
+            "options": [
+              "/aɪ/",
+              "/eɪ/",
+              "/ɔː/"
+            ],
+            "answerIndex": 0,
+            "explanation": "Silent final -e makes i glide /aɪ/: time /taɪm/, five /faɪv/.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w04d7-cp-8",
+            "prompt": "Which word follows the middle-syllable stress pattern · ● ·?",
+            "options": [
+              "strategy",
+              "important",
+              "manager"
+            ],
+            "answerIndex": 1,
+            "explanation": "im-POR-tant stresses the middle beat; STRAT-e-gy and MAN-a-ger stress the first beat.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w04d7-cp-9",
+            "prompt": "Our crew speaks four languages at dinner; ___, everyone speaks English on deck.",
+            "options": [
+              "therefore",
+              "however",
+              "in addition"
+            ],
+            "answerIndex": 1,
+            "explanation": "However joins two contrasting facts.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d7-cp-10",
+            "prompt": "How do you fix the pronoun error in 'a am responsible for thirty sellers'?",
+            "options": [
+              "I am responsible for thirty sellers.",
+              "A am responsible for thirty sellers.",
+              "i am responsible for thirty sellers."
+            ],
+            "answerIndex": 0,
+            "explanation": "Always write capital I am, never a am or lowercase i.",
+            "skill": "grammar"
+          }
+        ]
+      }
+    },
+    {
+      "day": 29,
+      "week": 4,
+      "dayOfWeek": 8,
+      "phase": 1,
+      "kind": "consolidation",
+      "title": "Phase 1 Consolidation & Full FSRS Sweep",
+      "summary": "Sweep all 15 Appendix A baseline fossils across Weeks 1–4 before tomorrow's Day 30 A2+ Mastery Milestone Exam.",
+      "objectives": [
+        "Clear every Phase 1 spelling, tense, article and preposition fossil in one rapid sweep",
+        "Sort Green (-ing) and Blue (to + V) verb magnets effortlessly",
+        "Ace all four Phase 1 sound contrasts (/æ–e/, /w–v/, -ed, silent -e diphthongs)"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p1-work-as-a-role",
+        "p1-capital-i",
+        "p1-like-ing",
+        "p1-want-to",
+        "p1-past-irregular",
+        "p1-in-year-month",
+        "p1-future-prompt-drift",
+        "p1-because-spelling"
+      ],
+      "warmup": {
+        "title": "Full Phase 1 Fossil Sweep",
+        "items": [
+          {
+            "id": "w04d8-wu-1",
+            "broken": "i live in lisbon and work at project menager.",
+            "fixed": "I live in Lisbon and work as a project manager.",
+            "focus": "W1 sweep: I · Lisbon · as a · manager",
+            "lensId": "p1-work-as-a-role"
+          },
+          {
+            "id": "w04d8-wu-2",
+            "broken": "In mu free time I whatch a TV and like read books.",
+            "fixed": "In my free time I watch TV and like reading books.",
+            "focus": "W1–W2 sweep: my · watch · TV Ø · like reading",
+            "lensId": "p1-like-ing"
+          },
+          {
+            "id": "w04d8-wu-3",
+            "broken": "Before two years we visited to Kanada and arrived to Toronto on May.",
+            "fixed": "Two years ago we visited Canada and arrived in Toronto in May.",
+            "focus": "W3 sweep: ago · visit Ø · Canada · arrive in · in May",
+            "lensId": "p1-canada-c"
+          },
+          {
+            "id": "w04d8-wu-4",
+            "broken": "yes becouse in this taime I whant cheange my skills for mor growth.",
+            "fixed": "Yes, because nowadays I want to change my skills for more growth.",
+            "focus": "W4 sweep: Yes, · because · nowadays · want to change · more",
+            "lensId": "p1-because-spelling"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Consolidation: 15-Fossil Gauntlet",
+          "items": [
+            {
+              "id": "w04d8-fh-01",
+              "sentence": "Every Tuesday morning our team leads go to the work by train.",
+              "fossil": "to the work",
+              "fix": "to work",
+              "options": [
+                "to work",
+                "to a work",
+                "at work"
+              ],
+              "explanation": "Say go to work with zero article.",
+              "lensId": "p1-zero-article-work"
+            },
+            {
+              "id": "w04d8-fh-02",
+              "sentence": "Our mentor shared several practical advices about seasonal pricing.",
+              "fossil": "several practical advices",
+              "fix": "some practical advice",
+              "options": [
+                "some practical advice",
+                "many practical advices",
+                "a practical advices"
+              ],
+              "explanation": "Advice is uncountable: no plural -s.",
+              "lensId": "p1-advice-uncountable"
+            },
+            {
+              "id": "w04d8-fh-03",
+              "sentence": "While the courier unloaded crates, the warehouse alarm was ringing.",
+              "fossil": "was ringing",
+              "fix": "rang",
+              "options": [
+                "rang",
+                "ringed",
+                "rings"
+              ],
+              "explanation": "Short sudden interruption uses irregular Past Simple: rang.",
+              "lensId": "p1-when-interrupt"
+            },
+            {
+              "id": "w04d8-fh-04",
+              "sentence": "We didn't saw any damaged parcels after upgrading our paper sleeves.",
+              "fossil": "didn't saw",
+              "fix": "didn't see",
+              "options": [
+                "didn't see",
+                "don't saw",
+                "not saw"
+              ],
+              "explanation": "Use didn't + base verb: didn't see.",
+              "lensId": "p1-didnt-base"
+            },
+            {
+              "id": "w04d8-fh-05",
+              "sentence": "In five years I plan leading our international buyer network.",
+              "fossil": "plan leading",
+              "fix": "plan to lead",
+              "options": [
+                "plan to lead",
+                "plan lead",
+                "planning lead"
+              ],
+              "explanation": "Plan takes to + base verb: plan to lead.",
+              "lensId": "p1-plan-to-career"
+            }
+          ]
+        },
+        {
+          "gameId": "verb_magnet",
+          "title": "Consolidation: All-Phase Magnet Mix",
+          "items": [
+            {
+              "id": "w04d8-vm-01",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "After busy quarters I enjoy ___ (walk) beside quiet alpine rivers.",
+              "answer": "walking",
+              "bonus": [
+                "I",
+                "enjoy",
+                "walking",
+                "beside",
+                "quiet",
+                "rivers"
+              ]
+            },
+            {
+              "id": "w04d8-vm-02",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "Experienced hosts choose ___ (welcome) travelers in small groups.",
+              "answer": "to welcome",
+              "bonus": [
+                "Hosts",
+                "choose",
+                "to",
+                "welcome",
+                "small",
+                "groups"
+              ]
+            },
+            {
+              "id": "w04d8-vm-03",
+              "verb": "avoid",
+              "magnet": "ing",
+              "sentence": "Clear speakers avoid ___ (memorize) one rigid interview script.",
+              "answer": "memorizing",
+              "bonus": [
+                "Clear",
+                "speakers",
+                "avoid",
+                "memorizing",
+                "one",
+                "script"
+              ]
+            },
+            {
+              "id": "w04d8-vm-04",
+              "verb": "hope",
+              "magnet": "to",
+              "sentence": "By next autumn Clara hopes ___ (train) two mechanical watch apprentices.",
+              "answer": "to train",
+              "bonus": [
+                "Clara",
+                "hopes",
+                "to",
+                "train",
+                "two",
+                "apprentices"
+              ]
+            },
+            {
+              "id": "w04d8-vm-05",
+              "verb": "finish",
+              "magnet": "ing",
+              "sentence": "Once we finish ___ (audit) the couriers, delivery ratings will rise.",
+              "answer": "auditing",
+              "bonus": [
+                "Once",
+                "we",
+                "finish",
+                "auditing",
+                "couriers",
+                "ratings",
+                "rise"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Consolidation: Four-Contrast Sound Finale",
+          "items": [
+            {
+              "id": "w04d8-mp-01",
+              "contrast": "ae_e",
+              "target": "brand",
+              "foil": "bread",
+              "targetIpa": "/brænd/",
+              "foilIpa": "/bred/",
+              "sentence": "Each local brand uploads bright studio photos on Monday."
+            },
+            {
+              "id": "w04d8-mp-02",
+              "contrast": "w_v",
+              "target": "west",
+              "foil": "vest",
+              "targetIpa": "/west/",
+              "foilIpa": "/vest/",
+              "sentence": "Heavy autumn rain moved across the west coast by noon."
+            },
+            {
+              "id": "w04d8-mp-03",
+              "contrast": "ed_endings",
+              "target": "raced",
+              "foil": "raised",
+              "targetIpa": "/reɪst/",
+              "foilIpa": "/reɪzd/",
+              "sentence": "The courier raced back to the depot before the gate locked."
+            },
+            {
+              "id": "w04d8-mp-04",
+              "contrast": "diphthongs",
+              "target": "cape",
+              "foil": "cap",
+              "targetIpa": "/keɪp/",
+              "foilIpa": "/kæp/",
+              "sentence": "Strong salt winds blew over the rocky cape at sunrise."
+            },
+            {
+              "id": "w04d8-mp-05",
+              "contrast": "w_v",
+              "target": "verse",
+              "foil": "worse",
+              "targetIpa": "/vɜːrs/",
+              "foilIpa": "/wɜːrs/",
+              "sentence": "She read one quiet verse aloud at the Sunday book club."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 6-sentence Phase 1 dress-rehearsal profile combining: your present role, free-time hobby (-ing), a past trip (irregular + in/on/at), and your 5-year vision (future).",
+          "minSentences": 6,
+          "checklist": [
+            "Work as a + role and clean capitals",
+            "One Green (-ing) and one Blue (to + V) verb magnet",
+            "One Past Simple + in/on/at sentence",
+            "One Future sentence with 'in five years' and zero drift",
+            "Clean spelling on all 15 Appendix A fossils"
+          ],
+          "model": "My name is Marco, and I work as a project manager for a home-goods company in Lisbon. Right now I am updating seller onboarding guides to cut listing delays. In my free time I enjoy reading non-fiction books and walking in nature on weekends. Two years ago I visited Lisbon in July, arrived at the old tram depot before a storm, and had an unforgettable afternoon. Nowadays clear English is more important than ever because global vendors expect fast, accurate updates. In five years I hope to lead cross-border partnerships across three European markets."
+        },
+        "speaking": {
+          "prompt": "Give a confident 90-second integrated self-introduction covering who you are today, what you enjoy, one past trip highlight, and your 5-year goal.",
+          "intent": "self_intro",
+          "seconds": 90,
+          "prep": {
+            "point": "I work as a marketplace manager in Lisbon, and I am building toward regional leadership.",
+            "reason": "I love helping independent brands grow while exploring new places and ideas in my free time.",
+            "example": "For example, last year I visited craft studios abroad, and next quarter I am going to complete an analytics course.",
+            "pointAgain": "So in five years I plan to lead cross-border retail teams with fluent English."
+          },
+          "ideaSpark": [
+            "Role & hobby",
+            "Past highlight",
+            "5-year goal"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-work-as-a-role",
+          "p1-like-ing",
+          "p1-want-to",
+          "p1-past-irregular",
+          "p1-future-prompt-drift",
+          "p1-because-spelling"
+        ],
+        "note": "Clear every due card in your Personal Review Deck tonight so you walk into Day 30's A2+ Mastery Exam sharp and relaxed."
+      }
+    },
+    {
+      "day": 30,
+      "week": 4,
+      "dayOfWeek": 9,
+      "phase": 1,
+      "kind": "milestone_exam",
+      "title": "Day 30 Milestone Exam: A2+ Core Mastery",
+      "summary": "Complete your Phase 1 CEFR A2+ Milestone Exam across reading, grammar, spelling, writing and speaking to unlock Phase 2 (B1 Expansion).",
+      "objectives": [
+        "Pass the A2+ Reading, Grammar and Orthography exam sections (75%+)",
+        "Write an integrated 80+ word career and travel profile with zero Appendix A fossils",
+        "Speak for 90 seconds on your 5-Year Vision and Why English Matters Nowadays"
+      ],
+      "estimatedMinutes": 55,
+      "contrastiveLensIds": [
+        "p1-work-as-a-role",
+        "p1-present-simple-routine",
+        "p1-like-ing",
+        "p1-want-to",
+        "p1-advice-uncountable",
+        "p1-past-irregular",
+        "p1-in-year-month",
+        "p1-future-prompt-drift"
+      ],
+      "warmup": {
+        "title": "Exam Readiness Warm-up",
+        "items": [
+          {
+            "id": "w04d9-wu-1",
+            "broken": "i work at category menager and i whatch a TV rarely.",
+            "fixed": "I work as a category manager, and I watch TV rarely.",
+            "focus": "as a · manager · watch · TV Ø",
+            "lensId": "p1-work-as-a-role"
+          },
+          {
+            "id": "w04d9-wu-2",
+            "broken": "She would chosse live near the nature for fresh air.",
+            "fixed": "She would choose to live near nature for fresh air.",
+            "focus": "choose to + V · nature Ø",
+            "lensId": "p1-would-choose"
+          },
+          {
+            "id": "w04d9-wu-3",
+            "broken": "In 2024 we arrived to Montreal on Monday at airport.",
+            "fixed": "In 2024 we arrived in Montreal on Monday at the airport.",
+            "focus": "arrive in + city · at the airport",
+            "lensId": "p1-arrive-in-at"
+          },
+          {
+            "id": "w04d9-wu-4",
+            "broken": "yes becouse nowadays clear strategy is mor importatnt.",
+            "fixed": "Yes, because nowadays clear strategy is more important.",
+            "focus": "Yes, · because · more · important",
+            "lensId": "p1-important-spelling"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "prompt_radar",
+          "title": "Milestone Radar: Six-Clock Gauntlet",
+          "items": [
+            {
+              "id": "w04d9-pr-01",
+              "question": "What do you do for a living right now?",
+              "intent": "self_intro",
+              "signal": "What do you do",
+              "replyChunks": [
+                "I work as a",
+                "marketplace manager",
+                "for an online retailer",
+                "based in Lisbon."
+              ],
+              "distractorChunks": [
+                "work at marketplace menager",
+                "I worked in five years"
+              ]
+            },
+            {
+              "id": "w04d9-pr-02",
+              "question": "What do you like doing on quiet Sunday mornings?",
+              "intent": "present_routine",
+              "signal": "Sunday mornings",
+              "replyChunks": [
+                "On Sunday mornings",
+                "I enjoy reading essays",
+                "and walking through",
+                "peaceful nature trails."
+              ],
+              "distractorChunks": [
+                "enjoy to read",
+                "the nature trails"
+              ]
+            },
+            {
+              "id": "w04d9-pr-03",
+              "question": "Tell me about a memorable journey you took last winter.",
+              "intent": "past_story",
+              "signal": "last winter",
+              "replyChunks": [
+                "Last winter I flew",
+                "to Sri Lanka",
+                "and visited three",
+                "hillside tea gardens."
+              ],
+              "distractorChunks": [
+                "visited to three",
+                "I fly last winter"
+              ]
+            },
+            {
+              "id": "w04d9-pr-04",
+              "question": "What project is your team testing this week?",
+              "intent": "present_now",
+              "signal": "this week",
+              "replyChunks": [
+                "This week",
+                "we are testing",
+                "recycled glass jars",
+                "with twelve local buyers."
+              ],
+              "distractorChunks": [
+                "we tested two years ago",
+                "we test right now"
+              ]
+            },
+            {
+              "id": "w04d9-pr-05",
+              "question": "Why is English important for international founders nowadays?",
+              "intent": "opinion",
+              "signal": "nowadays",
+              "replyChunks": [
+                "Yes, because nowadays",
+                "founders negotiate directly",
+                "with growers and ports",
+                "across every continent."
+              ],
+              "distractorChunks": [
+                "nowadays founders negotiated",
+                "becouse in this taime"
+              ]
+            },
+            {
+              "id": "w04d9-pr-06",
+              "question": "What do you plan to accomplish in five years?",
+              "intent": "future_goal",
+              "signal": "in five years",
+              "replyChunks": [
+                "In five years",
+                "I plan to train",
+                "ten young apprentices",
+                "and export across Europe."
+              ],
+              "distractorChunks": [
+                "After five years",
+                "plan training"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Milestone Writing: Write an 8-sentence profile (80+ words) for an international mentorship program covering your current role, weekend interests, one past travel lesson, and your 5-year career goals.",
+          "minSentences": 8,
+          "checklist": [
+            "Current role (as a + role) + Present Simple / Continuous",
+            "Free-time hobbies using Green (-ing) magnets",
+            "Past travel lesson using irregular verbs and exact in/on/at",
+            "Future goals using be going to / plan to / would like to + 'in five years'",
+            "Zero Appendix A spelling or capitalization fossils"
+          ],
+          "model": "My name is Sofia, and I work as a marketplace manager for an e-commerce home-goods store in Lisbon. Every weekday I check our sales dashboard at nine and help independent sellers improve product photos and delivery times. This month I am leading a new packaging checklist for fragile ceramics. In my free time I love reading business biographies and hiking in nature on weekends. Two years ago I visited Porto in April, and while I was touring a family tile studio, I learned how clear care instructions cut return rates dramatically. Nowadays plain English is far more important because our regional suppliers and logistics partners share daily reports internationally. Next quarter I am going to take an evening data course so I can analyze category trends faster. In five years I hope to direct cross-border partnerships and mentor new marketplace managers across the region."
+        },
+        "speaking": {
+          "prompt": "Milestone Speaking: Speak for 90 seconds on your 5-Year Career Vision and Why English Matters Nowadays. Show confident rhythm, crisp /w–v/ and /æ–e/ sounds, and zero tense drift.",
+          "intent": "future_goal",
+          "seconds": 90,
+          "prep": {
+            "point": "In five years I would like to lead a regional marketplace team, and fluent English is central to that goal.",
+            "reason": "Nowadays e-commerce relies on cross-border suppliers and fast digital teamwork; therefore, clear communication builds trust immediately.",
+            "example": "For example, this quarter I am going to audit courier speed and present weekly scorecards in English, building on lessons I learned from visiting international workshops last year.",
+            "pointAgain": "So combining strong English with daily operational discipline will take me smoothly into B1 and beyond."
+          },
+          "ideaSpark": [
+            "5-year vision",
+            "Why English now",
+            "Next concrete step"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-work-as-a-role",
+          "p1-like-ing",
+          "p1-want-to",
+          "p1-past-irregular",
+          "p1-in-year-month",
+          "p1-future-prompt-drift"
+        ],
+        "note": "Celebrate reaching Day 30! Export your progress backup, review any exam item you missed, and step into Phase 2 (B1 Expansion)."
+      },
+      "exam": {
+        "title": "Phase 1 Milestone Exam: A2+ Core Mastery",
+        "cefrTarget": "A2+",
+        "passScore": 75,
+        "reading": {
+          "title": "The Glasshouse Roasters of Valparaíso",
+          "text": "High on a steep hillside overlooking the Pacific harbor of Valparaíso, Chile, Beatriz Muñoz unlocks a century-old iron conservatory filled with eucalyptus light. Until 2022, she worked as an architectural conservator restoring coastal balconies. Nowadays she runs Mirador Botanicals, a specialty loose-leaf tea and herb importer that supplies forty cafés across Santiago and Lima.\n\nBeatriz did not plan to build an import business overnight. While she was sketching rusted glass frames inside the abandoned greenhouse three years ago, the owner mentioned he wanted to sell the building to a parking developer. Beatriz chose to lease the space instead, repaired the broken panes with two carpenters, and invited local neighbors to weekend tasting clubs. People immediately loved smelling roasted rooibos, wild mountain chamomile and toasted barley under the sunlit dome.\n\nLast winter, in February 2024, Beatriz flew to Sri Lanka for twelve days to visit smallholder growers directly. She arrived in Colombo on a Tuesday evening and took a mountain train up into misty highland gardens the next morning. While farmers were sorting silver-tip leaves on bamboo trays, heavy monsoon rain drummed on the tin roof, and Beatriz negotiated fair seasonal contracts over hot ginger tea. Direct sourcing gave her accurate information about harvest dates and practical advice on moisture-proof tins.\n\nThis quarter Mirador Botanicals is launching a bilingual wholesale catalog for buyers in Canada and northern Europe. Next year Beatriz is going to expand the greenhouse into a teaching kitchen, and in five years she hopes to train ten local apprentices in sustainable botanical trade. “Good buildings and good businesses follow the same principle,” she says. “Fix the foundation carefully, and the glass will shine for decades.”",
+          "questions": [
+            {
+              "id": "w04d9-ex-r1",
+              "prompt": "What was Beatriz Muñoz's career before 2022?",
+              "options": [
+                "She managed a parking garage in Santiago.",
+                "She worked as an architectural conservator restoring coastal balconies.",
+                "She grew loose-leaf tea in Sri Lanka."
+              ],
+              "answerIndex": 1,
+              "explanation": "Paragraph one says until 2022 she worked as an architectural conservator restoring coastal balconies.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w04d9-ex-r2",
+              "prompt": "What prompted Beatriz to lease the abandoned iron greenhouse?",
+              "options": [
+                "She learned the owner planned to sell it to a parking developer while she was sketching its frames.",
+                "The city government donated the greenhouse to local cafés.",
+                "Two carpenters asked her to store lumber inside."
+              ],
+              "answerIndex": 0,
+              "explanation": "While she was sketching rusted frames, the owner mentioned selling to a parking developer, so she chose to lease and restore it.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w04d9-ex-r3",
+              "prompt": "What practical benefits did Beatriz gain from visiting growers in Sri Lanka directly?",
+              "options": [
+                "Free train passes across Colombo.",
+                "Accurate information about harvest dates and practical advice on moisture-proof tins.",
+                "Permission to open a café inside the train station."
+              ],
+              "answerIndex": 1,
+              "explanation": "Paragraph three states direct sourcing gave her accurate information on harvest dates and practical advice on moisture-proof tins.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w04d9-ex-r4",
+              "prompt": "What does Beatriz hope to achieve in five years?",
+              "options": [
+                "Return to restoring coastal balconies full-time.",
+                "Train ten local apprentices in sustainable botanical trade.",
+                "Sell Mirador Botanicals to an overseas supermarket chain."
+              ],
+              "answerIndex": 1,
+              "explanation": "Paragraph four states in five years she hopes to train ten local apprentices in sustainable botanical trade.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w04d9-ex-r5",
+              "prompt": "What does Beatriz mean by 'Fix the foundation carefully, and the glass will shine for decades'?",
+              "options": [
+                "Glass roofs only need soap and water once a year.",
+                "Building solid core systems first makes a business or building last a long time.",
+                "Tea tins should always be made from thick glass."
+              ],
+              "answerIndex": 1,
+              "explanation": "She draws a metaphor between strong structural foundations and careful business fundamentals.",
+              "skill": "inference"
+            },
+            {
+              "id": "w04d9-ex-r6",
+              "prompt": "Which sentence from the story pairs a long background action with a sudden or concurrent past event?",
+              "options": [
+                "Nowadays she runs Mirador Botanicals.",
+                "While she was sketching rusted glass frames, the owner mentioned he wanted to sell.",
+                "Next year Beatriz is going to expand the greenhouse."
+              ],
+              "answerIndex": 1,
+              "explanation": "'While she was sketching' (Past Continuous) sets the background for 'the owner mentioned' (Past Simple).",
+              "skill": "grammar"
+            }
+          ]
+        },
+        "grammar": [
+          {
+            "id": "w04d9-ex-g1",
+            "prompt": "Choose the correct job introduction.",
+            "options": [
+              "I work at marketplace manager for a retail company.",
+              "I work as a marketplace manager for a retail company.",
+              "I work like marketplace manager for a retail company."
+            ],
+            "answerIndex": 1,
+            "explanation": "Use work as a + job title, and for + company.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d9-ex-g2",
+            "prompt": "Every morning she ___ the returns log, and this week she ___ two new editors.",
+            "options": [
+              "is checking / trains",
+              "checks / is training",
+              "check / training"
+            ],
+            "answerIndex": 1,
+            "explanation": "Every morning → Present Simple (checks); this week → Present Continuous (is training).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d9-ex-g3",
+            "prompt": "___ the warehouse team ready for the morning courier?",
+            "options": [
+              "Does",
+              "Is",
+              "Do"
+            ],
+            "answerIndex": 1,
+            "explanation": "Ready is an adjective, so form the question with be (Is).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d9-ex-g4",
+            "prompt": "In my free time I enjoy ___ non-fiction, and I rarely watch ___ TV.",
+            "options": [
+              "to read / a",
+              "reading / Ø",
+              "read / the"
+            ],
+            "answerIndex": 1,
+            "explanation": "Enjoy takes verb-ing (reading); watch TV takes zero article (Ø).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d9-ex-g5",
+            "prompt": "If I could relocate, I would choose ___ near quiet mountains and I want ___ my photography.",
+            "options": [
+              "live / improve",
+              "living / improving",
+              "to live / to improve"
+            ],
+            "answerIndex": 2,
+            "explanation": "Choose and want are Blue Magnets: both take to + base verb.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d9-ex-g6",
+            "prompt": "Direct sourcing gave Beatriz accurate ___ and practical ___ about storage.",
+            "options": [
+              "informations / advices",
+              "information / advice",
+              "an information / two advices"
+            ],
+            "answerIndex": 1,
+            "explanation": "Information and advice are uncountable nouns with no plural -s.",
+            "skill": "vocabulary"
+          },
+          {
+            "id": "w04d9-ex-g7",
+            "prompt": "Last February she ___ to Sri Lanka, but she ___ a big factory.",
+            "options": [
+              "flyed / didn't visited",
+              "flew / didn't visit",
+              "flown / don't visit"
+            ],
+            "answerIndex": 1,
+            "explanation": "Fly → flew (irregular), and didn't + base verb (didn't visit).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d9-ex-g8",
+            "prompt": "While the farmers ___ leaves on trays, heavy rain suddenly ___ the tin roof.",
+            "options": [
+              "sorted / was hitting",
+              "were sorting / hit",
+              "was sorting / hit"
+            ],
+            "answerIndex": 1,
+            "explanation": "Plural background action = were sorting; sudden Past Simple action = hit.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d9-ex-g9",
+            "prompt": "Choose the sentence where ALL prepositions are exact.",
+            "options": [
+              "We arrived in Colombo on Tuesday at 7:00 p.m. in 2024.",
+              "We arrived to Colombo in Tuesday on 7:00 p.m. on 2024.",
+              "We arrived at Colombo at Tuesday in 7:00 p.m. at 2024."
+            ],
+            "answerIndex": 0,
+            "explanation": "Arrive in + city, on + day, at + clock time, in + year.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d9-ex-g10",
+            "prompt": "Q: What are your goals for the next five years? Choose the zero-drift reply.",
+            "options": [
+              "I am working as a coordinator in my current office.",
+              "In five years I hope to direct international partnerships.",
+              "After five years I worked with ten apprentices."
+            ],
+            "answerIndex": 1,
+            "explanation": "Future prompt → 'In five years' + future verb (hope to / will / am going to).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d9-ex-g11",
+            "prompt": "Q: Is English important nowadays? Choose the clean reply.",
+            "options": [
+              "yes becouse nowadays it was very useful.",
+              "Yes, because nowadays global suppliers share live updates in English.",
+              "Yes, in this taime it was more important."
+            ],
+            "answerIndex": 1,
+            "explanation": "Capital Yes + comma, because (au), and nowadays + Present Simple.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w04d9-ex-g12",
+            "prompt": "Our phone line just dropped during the supplier call! — Don't worry, I ___ them back immediately.",
+            "options": [
+              "will call",
+              "called tomorrow",
+              "am going to called"
+            ],
+            "answerIndex": 0,
+            "explanation": "An instant decision or quick offer made on the spot takes will + base verb.",
+            "skill": "grammar"
+          }
+        ],
+        "spelling": [
+          {
+            "id": "w04d9-ex-s1",
+            "word": "manager",
+            "context": "She works as a category ___ for a specialty home-goods store.",
+            "ipa": "/ˈmænɪdʒər/"
+          },
+          {
+            "id": "w04d9-ex-s2",
+            "word": "marketplace",
+            "context": "Independent ceramic makers sell across our regional ___.",
+            "ipa": "/ˈmɑːrkɪtˌpleɪs/"
+          },
+          {
+            "id": "w04d9-ex-s3",
+            "word": "because",
+            "context": "Yes, ___ international partners expect clear written updates.",
+            "ipa": "/bɪˈkɔːz/"
+          },
+          {
+            "id": "w04d9-ex-s4",
+            "word": "watch",
+            "context": "After dinner I rarely ___ TV; I prefer reading essays.",
+            "ipa": "/wɑːtʃ/"
+          },
+          {
+            "id": "w04d9-ex-s5",
+            "word": "want",
+            "context": "This year I ___ to improve my analytical reporting skills.",
+            "ipa": "/wɑːnt/"
+          },
+          {
+            "id": "w04d9-ex-s6",
+            "word": "time",
+            "context": "Careful planning saves ___ during seasonal flash sales.",
+            "ipa": "/taɪm/"
+          },
+          {
+            "id": "w04d9-ex-s7",
+            "word": "change",
+            "context": "We plan to ___ our fragile packaging boxes before July.",
+            "ipa": "/tʃeɪndʒ/"
+          },
+          {
+            "id": "w04d9-ex-s8",
+            "word": "Canada",
+            "context": "Mirador Botanicals exports herbal blends to cafés in ___.",
+            "ipa": "/ˈkænədə/"
+          }
+        ],
+        "writing": {
+          "prompt": "Write at least 80 words introducing your present work and free-time habits, describing one memorable trip from the past (with a while/when detail), explaining why English matters nowadays, and sharing your 5-year career vision.",
+          "minWords": 80,
+          "rubric": [
+            "Accurate Present Simple & Continuous for current role and routines (including work as a)",
+            "Accurate Green (-ing) and Blue (to + V) verb magnets and uncountable nouns",
+            "Accurate Past Simple irregulars, while/when contrast, and in/on/at prepositions",
+            "Zero tense drift on nowadays (Present) and in five years (Future)",
+            "Zero Appendix A spelling or capitalization fossils (I, Lisbon, manager, marketplace, because, watch, want, time, change, more, important, Canada)"
+          ]
+        },
+        "speaking": {
+          "prompt": "Phase 1 Exit Talk (90 seconds): Present your 5-Year Career Vision and explain why clear English matters nowadays, connecting at least one real lesson from your work or past travels.",
+          "intent": "future_goal",
+          "seconds": 90
+        }
+      }
+    }
+  ]
+}

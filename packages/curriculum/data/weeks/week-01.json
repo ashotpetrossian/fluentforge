@@ -1,0 +1,2586 @@
+{
+  "week": 1,
+  "phase": 1,
+  "theme": "Everyday Stories & Real Conversations",
+  "grammarFocus": "Present Simple vs Present Continuous; be vs do; work as a / at / for; zero article (watch TV, go to work); capitalization",
+  "pronunciationFocus": "/æ/ vs /e/ (plan vs pen); clear everyday spelling (travel, camera, watch, schedule); natural word stress",
+  "outputDeliverable": "Speak: Introduce yourself naturally in 60 seconds. Write: A warm 5-sentence personal introduction",
+  "featuredGame": "fossil_hunter",
+  "days": [
+    {
+      "day": 1,
+      "week": 1,
+      "dayOfWeek": 1,
+      "phase": 1,
+      "kind": "core",
+      "title": "Morning Rituals Around the World",
+      "summary": "Talk about your city, what you do, and everyday habits in natural, confident English.",
+      "objectives": [
+        "Introduce what you do with “I work as a …”",
+        "Capitalize “I” and city names naturally",
+        "Hear the difference between /æ/ (plan) and /e/ (pen)"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-work-as-a-role",
+        "p1-capital-i",
+        "p1-manager-spelling",
+        "p1-yerevan-spelling",
+        "p1-my-spelling",
+        "p1-like-ing",
+        "p1-ae-vs-e"
+      ],
+      "warmup": {
+        "title": "Quick Sentence Warm-up",
+        "items": [
+          {
+            "id": "w01d1-wu-1",
+            "broken": "My name is Sofia. I live in lisbon.",
+            "fixed": "My name is Sofia. I live in Lisbon.",
+            "focus": "Capitalize city names: lisbon → Lisbon",
+            "lensId": "p1-proper-nouns"
+          },
+          {
+            "id": "w01d1-wu-2",
+            "broken": "My cousin is a menager at a small cinema.",
+            "fixed": "My cousin is a manager at a small cinema.",
+            "focus": "menager → manager (/ˈmænɪdʒər/)",
+            "lensId": "p1-manager-spelling"
+          },
+          {
+            "id": "w01d1-wu-3",
+            "broken": "In mu free time i like read novels.",
+            "fixed": "In my free time I like reading novels.",
+            "focus": "mu → my · i → I · like reading",
+            "lensId": "p1-like-ing"
+          },
+          {
+            "id": "w01d1-wu-4",
+            "broken": "i work at graphic designer in Berlin.",
+            "fixed": "I work as a graphic designer in Berlin.",
+            "focus": "Capital I · work as a + job",
+            "lensId": "p1-work-as-a-role"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Coffee, Trams, and Quiet Mornings in Lisbon",
+        "genre": "magazine",
+        "text": "Daniel Costa is thirty-one, and he works as an architect in Lisbon. His studio is small: two interior designers, one lighting specialist and a young model maker. Together they restore old cafés, corner bakeries and neighborhood bookshops across the city.\n\nDaniel’s morning has a calm rhythm. He wakes up at seven, makes fresh coffee on his tiny balcony and takes the yellow tram to work. At nine o’clock he opens his sketchbook and checks the plans for the day. Then he walks down to the street café to meet local builders before the studio chat at ten.\n\n“People think architecture is only straight lines and glass towers,” he says with a smile. “Really, it is about how a room feels. Last spring a bookshop owner called me because readers never stayed long. I walked inside and noticed the problem in ten seconds: the lights were too cold. Small details change everything.”\n\nThis month is different, though. His studio is restoring a hundred-year-old cinema near the river, so Daniel is working longer hours. This week he is testing warm wooden benches with a carpenter, and he is choosing old movie posters for the lobby.\n\nWhat does he do in his free time? “I like reading mystery novels, and I go hiking along the coast on Sundays,” he says. “I don’t watch TV much. After a day of screens and drawings, I want ocean air, not pixels.”\n\nHis advice for creative work is short: “Walk slowly, notice the light, and listen to the people who live there.”",
+        "collocations": [
+          "works as an architect",
+          "takes the yellow tram",
+          "calm rhythm",
+          "free time",
+          "ocean air"
+        ],
+        "pattern": {
+          "label": "Present Simple for daily routines",
+          "examples": [
+            "He wakes up at seven",
+            "he opens his sketchbook",
+            "he walks down to the street café",
+            "I go hiking along the coast"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w01d1-rq-1",
+            "prompt": "What kind of places does Daniel’s studio restore?",
+            "options": [
+              "Large glass office towers",
+              "Old cafés, bakeries, and neighborhood bookshops",
+              "Suburban shopping malls"
+            ],
+            "answerIndex": 1,
+            "explanation": "The first paragraph explains that his studio restores old cafés, corner bakeries, and bookshops.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w01d1-rq-2",
+            "prompt": "Why did readers leave the bookshop quickly?",
+            "options": [
+              "The lights inside were too cold.",
+              "The books were too expensive.",
+              "The shop was far from the tram."
+            ],
+            "answerIndex": 0,
+            "explanation": "Daniel noticed in ten seconds that the lighting felt cold and uninviting.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w01d1-rq-3",
+            "prompt": "Why is Daniel working longer hours this month?",
+            "options": [
+              "He is teaching an evening class.",
+              "His studio is restoring a hundred-year-old cinema near the river.",
+              "Two colleagues are traveling abroad."
+            ],
+            "answerIndex": 1,
+            "explanation": "Restoring the old cinema is a temporary project happening this month.",
+            "skill": "inference"
+          },
+          {
+            "id": "w01d1-rq-4",
+            "prompt": "Which sentence describes something temporary happening this week (not a habit)?",
+            "options": [
+              "He wakes up at seven.",
+              "He is testing warm wooden benches with a carpenter.",
+              "He goes hiking along the coast on Sundays."
+            ],
+            "answerIndex": 1,
+            "explanation": "“is testing” (Present Continuous) describes a temporary project in progress this week.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Clear Vowel Contrast: /æ/ (plan) vs /e/ (pen)",
+        "explanation": "Open your mouth wider for /æ/ (plan, travel, camera, man). Keep your jaw relaxed and narrower for /e/ (pen, friend, send, men).",
+        "tool": "mouth_mirror",
+        "contrast": "ae_e",
+        "words": [
+          {
+            "word": "plan",
+            "ipa": "/plæn/",
+            "syllables": [
+              "plan"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "travel",
+            "ipa": "/ˈtrævəl/",
+            "syllables": [
+              "trav",
+              "el"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "camera",
+            "ipa": "/ˈkæmərə/",
+            "syllables": [
+              "cam",
+              "er",
+              "a"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "pen",
+            "ipa": "/pen/",
+            "syllables": [
+              "pen"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "friend",
+            "ipa": "/frend/",
+            "syllables": [
+              "friend"
+            ],
+            "stress": "●"
+          }
+        ],
+        "items": [
+          {
+            "id": "w01d1-lab-1",
+            "prompt": "Which word has the wider, open /æ/ sound?",
+            "options": [
+              "pen",
+              "plan"
+            ],
+            "answer": "plan",
+            "explanation": "“plan” opens your jaw wide for /æ/; “pen” uses the shorter, relaxed /e/."
+          },
+          {
+            "id": "w01d1-lab-2",
+            "prompt": "Choose the right spelling: My sister is a ___ at an art museum.",
+            "options": [
+              "menager",
+              "manager",
+              "maneger"
+            ],
+            "answer": "manager",
+            "explanation": "“manager” starts with the open /æ/ sound, spelled with “a”: man-a-ger."
+          },
+          {
+            "id": "w01d1-lab-3",
+            "prompt": "Which word shares the same /æ/ vowel as “travel”?",
+            "options": [
+              "camera",
+              "friend",
+              "weekend"
+            ],
+            "answer": "camera",
+            "explanation": "Both “travel” and “camera” begin with the open /æ/ vowel."
+          },
+          {
+            "id": "w01d1-lab-4",
+            "prompt": "Choose the right word: Please ___ me the photos from our trip.",
+            "options": [
+              "send",
+              "sand"
+            ],
+            "answer": "send",
+            "explanation": "“send” has the relaxed /e/ sound; “sand” has the wide /æ/ sound."
+          },
+          {
+            "id": "w01d1-lab-5",
+            "prompt": "Which word sounds like “men” (relaxed /e/)?",
+            "options": [
+              "friend",
+              "plan",
+              "map"
+            ],
+            "answer": "friend",
+            "explanation": "Even though it is spelled “ie”, “friend” is pronounced /frend/ with /e/."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Spot the Mistake",
+          "items": [
+            {
+              "id": "w01d1-fh-01",
+              "sentence": "My friends met in Febuary near the train station.",
+              "fossil": "Febuary",
+              "fix": "February",
+              "options": [
+                "February",
+                "Febuary",
+                "Febrary"
+              ],
+              "explanation": "Spell February with two r's: Feb-ru-ary.",
+              "lensId": "p1-yerevan-spelling"
+            },
+            {
+              "id": "w01d1-fh-02",
+              "sentence": "My brother is a menager at a neighborhood theater.",
+              "fossil": "menager",
+              "fix": "manager",
+              "options": [
+                "manager",
+                "maneger",
+                "menedger"
+              ],
+              "explanation": "“manager” starts with “man” (/æ/), spelled with an “a”.",
+              "lensId": "p1-manager-spelling"
+            },
+            {
+              "id": "w01d1-fh-03",
+              "sentence": "In mu free time I bake fresh bread for friends.",
+              "fossil": "mu",
+              "fix": "my",
+              "options": [
+                "my",
+                "me",
+                "mine"
+              ],
+              "explanation": "Use “my” before a noun: my free time.",
+              "lensId": "p1-my-spelling"
+            },
+            {
+              "id": "w01d1-fh-04",
+              "sentence": "On weekends i like reading mystery novels.",
+              "fossil": "i like",
+              "fix": "I like",
+              "options": [
+                "I like",
+                "i Like",
+                "I Like"
+              ],
+              "explanation": "The pronoun “I” is always capitalized in English.",
+              "lensId": "p1-capital-i"
+            },
+            {
+              "id": "w01d1-fh-05",
+              "sentence": "Lucas works at software engineer in Berlin.",
+              "fossil": "at software engineer",
+              "fix": "as a software engineer",
+              "options": [
+                "as a software engineer",
+                "at a software engineer",
+                "as software engineer"
+              ],
+              "explanation": "Use “work as a + job”: he works as a software engineer.",
+              "lensId": "p1-work-as-a-role"
+            }
+          ]
+        },
+        {
+          "gameId": "verb_magnet",
+          "title": "Verb Match (-ing or to)",
+          "items": [
+            {
+              "id": "w01d1-vm-01",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "Daniel enjoys ___ (walk) by the river in spring.",
+              "answer": "walking",
+              "bonus": [
+                "Daniel",
+                "enjoys",
+                "walking",
+                "by",
+                "the",
+                "river",
+                "in",
+                "spring"
+              ]
+            },
+            {
+              "id": "w01d1-vm-02",
+              "verb": "like",
+              "magnet": "ing",
+              "sentence": "I like ___ (read) mystery novels on long train rides.",
+              "answer": "reading",
+              "bonus": [
+                "I",
+                "like",
+                "reading",
+                "mystery",
+                "novels",
+                "on",
+                "long",
+                "trains"
+              ]
+            },
+            {
+              "id": "w01d1-vm-03",
+              "verb": "want",
+              "magnet": "to",
+              "sentence": "I want ___ (learn) street photography this summer.",
+              "answer": "to learn"
+            },
+            {
+              "id": "w01d1-vm-04",
+              "verb": "love",
+              "magnet": "ing",
+              "sentence": "My friends love ___ (cook) Italian pasta on Fridays.",
+              "answer": "cooking"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Introduce yourself to a new friend in 4 short sentences: your name and city, what you do, one daily habit, and something you enjoy in your free time.",
+          "minSentences": 4,
+          "checklist": [
+            "Capitalize “I” and your city name",
+            "Use “work as a …” (or “study …”)",
+            "Use “like / enjoy + -ing” for hobbies"
+          ],
+          "model": "My name is Alex, and I live in Berlin. I work as a software engineer at a small design studio. Every morning I make black coffee and walk through the park before work. In my free time I enjoy watching films and hiking with friends."
+        },
+        "speaking": {
+          "prompt": "Imagine meeting someone new at a coffee shop while traveling. Introduce yourself in 45 seconds.",
+          "intent": "self_intro",
+          "seconds": 45,
+          "prep": {
+            "point": "Hi, I’m [Your Name] from [Your City].",
+            "reason": "I work as a [role] / I’m learning English because I love traveling and meeting new people.",
+            "example": "On weekends, I usually drink good coffee, read, or spend time outdoors.",
+            "pointAgain": "Nice to meet you — what brings you here?"
+          },
+          "ideaSpark": [
+            "Name & city",
+            "What you do",
+            "Favorite hobby"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-work-as-a-role",
+          "p1-manager-spelling",
+          "p1-capital-i"
+        ],
+        "note": "Remember two quick wins from today: always capitalize “I”, and say “work as a + job”."
+      }
+    },
+    {
+      "day": 2,
+      "week": 1,
+      "dayOfWeek": 2,
+      "phase": 1,
+      "kind": "core",
+      "title": "Usual Routine vs. This Week",
+      "summary": "Use Present Simple for everyday habits and Present Continuous for special projects happening right now.",
+      "objectives": [
+        "Choose Present Simple for habits and schedules",
+        "Choose Present Continuous for now and this week",
+        "Keep know, need and want in the simple form"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-present-simple-routine",
+        "p1-present-continuous-now",
+        "p1-third-person-s",
+        "p1-be-vs-do",
+        "p1-stative-verbs",
+        "p1-watch-no-h"
+      ],
+      "warmup": {
+        "title": "Quick Sentence Warm-up",
+        "items": [
+          {
+            "id": "w01d2-wu-1",
+            "broken": "Every morning I am making fresh coffee.",
+            "fixed": "Every morning I make fresh coffee.",
+            "focus": "every morning → Present Simple",
+            "lensId": "p1-present-simple-routine"
+          },
+          {
+            "id": "w01d2-wu-2",
+            "broken": "Right now she edit the festival film.",
+            "fixed": "Right now she is editing the festival film.",
+            "focus": "right now → is + -ing",
+            "lensId": "p1-present-continuous-now"
+          },
+          {
+            "id": "w01d2-wu-3",
+            "broken": "iN MY FREE TIME i whatch a TV.",
+            "fixed": "In my free time I watch TV.",
+            "focus": "Capital I · watch (no h) · watch TV (no “a”)",
+            "lensId": "p1-watch-no-h"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Four Time Zones, One Documentary Studio",
+        "genre": "email",
+        "text": "Subject: Welcome to the studio — how our week flows\n\nHi Hana,\n\nWelcome aboard! Our producer asked me to share how our small documentary studio works before you join us on Monday.\n\nWe are a remote crew of six. I live in Lisbon, two editors live in Toronto, and the rest of the team is in Warsaw and Tokyo. Because of the time zones, we follow a calm weekly rhythm. Every morning, each person posts three short lines in our chat: what they finished, what they plan to do, and whether anything is stuck. We do not have daily video calls. We meet on camera only on Tuesdays and Thursdays.\n\nMost weeks feel steady. On Mondays we review story ideas. On Wednesdays our sound designer shares rough audio clips, and on Fridays we watch each other’s short cuts together. Nobody sends work messages after seven in the evening, local time. We protect quiet evenings.\n\nThis month is a little more exciting, though. We are finishing a short film about night trains for an autumn cinema festival, so everyone is doing extra creative work. Right now I am writing the final script, and Agnieszka is editing the mountain scenes. Kenji is recording street sounds in Kyoto this week, so he replies more slowly than usual.\n\nOne last tip: our shared calendar keeps everything clear. If you are taking an afternoon off or traveling, just put it on the calendar so everyone knows.\n\nWrite to me anytime if you have questions. I usually reply within an hour.\n\nWarmly,\nDaniel",
+        "collocations": [
+          "every morning",
+          "weekly rhythm",
+          "sound designer",
+          "quiet evenings",
+          "shared calendar"
+        ],
+        "pattern": {
+          "label": "Present Simple (usual routine) vs Present Continuous (this week)",
+          "examples": [
+            "we follow a calm weekly rhythm",
+            "we watch each other’s short cuts",
+            "I am writing the final script",
+            "Kenji is recording street sounds in Kyoto"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w01d2-rq-1",
+            "prompt": "How often does the studio meet on camera?",
+            "options": [
+              "Every day",
+              "Twice a week",
+              "Once a month"
+            ],
+            "answerIndex": 1,
+            "explanation": "They meet on camera only on Tuesdays and Thursdays.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w01d2-rq-2",
+            "prompt": "Why is this month more exciting than usual?",
+            "options": [
+              "They are finishing a short film about night trains for a festival.",
+              "They are moving to a new office in Tokyo.",
+              "They are hiring six new photographers."
+            ],
+            "answerIndex": 0,
+            "explanation": "Finishing the festival film is a temporary project happening this month.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w01d2-rq-3",
+            "prompt": "Why is Kenji replying more slowly this week?",
+            "options": [
+              "He is on vacation.",
+              "His laptop is broken.",
+              "He is out recording street sounds in Kyoto."
+            ],
+            "answerIndex": 2,
+            "explanation": "The note mentions Kenji is recording street sounds in Kyoto this week.",
+            "skill": "inference"
+          },
+          {
+            "id": "w01d2-rq-4",
+            "prompt": "“I usually reply within an hour” describes…",
+            "options": [
+              "something happening right now",
+              "a regular habit",
+              "a dream for next year"
+            ],
+            "answerIndex": 1,
+            "explanation": "“usually” + Present Simple expresses a regular habit.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Present Simple vs Present Continuous",
+        "explanation": "Present Simple shows the system: habits, schedules and facts (every day, usually, on Mondays). Present Continuous shows the movie: actions in progress now or around this week (now, right now, this week, at the moment). State verbs like know, need and want stay simple.",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "usually",
+            "position": -0.7,
+            "example": "I usually walk to the café before nine."
+          },
+          {
+            "label": "every Monday",
+            "position": -0.4,
+            "example": "Every Monday we share new film ideas."
+          },
+          {
+            "label": "right now",
+            "position": 0,
+            "example": "Right now I am writing the final script."
+          },
+          {
+            "label": "this week",
+            "position": 0.3,
+            "example": "This week Kenji is recording street sounds in Kyoto."
+          }
+        ],
+        "items": [
+          {
+            "id": "w01d2-lab-1",
+            "prompt": "Every Friday we ___ short films together.",
+            "options": [
+              "watch",
+              "are watching"
+            ],
+            "answer": "watch",
+            "explanation": "“Every Friday” is a repeated habit → Present Simple."
+          },
+          {
+            "id": "w01d2-lab-2",
+            "prompt": "Look! The yellow tram ___ right outside the window.",
+            "options": [
+              "stops",
+              "is stopping"
+            ],
+            "answer": "is stopping",
+            "explanation": "“Look!” points to something happening right now → Present Continuous."
+          },
+          {
+            "id": "w01d2-lab-3",
+            "prompt": "Hana ___ three languages fluently.",
+            "options": [
+              "speaks",
+              "is speaking"
+            ],
+            "answer": "speaks",
+            "explanation": "A general fact about someone uses Present Simple."
+          },
+          {
+            "id": "w01d2-lab-4",
+            "prompt": "This week I ___ from a quiet café in Lisbon.",
+            "options": [
+              "work",
+              "am working"
+            ],
+            "answer": "am working",
+            "explanation": "“This week” is temporary → Present Continuous."
+          },
+          {
+            "id": "w01d2-lab-5",
+            "prompt": "I ___ the name of that Italian director.",
+            "options": [
+              "know",
+              "am knowing"
+            ],
+            "answer": "know",
+            "explanation": "“know” is a state verb, so we keep it simple (not -ing)."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Spot the Mistake",
+          "items": [
+            {
+              "id": "w01d2-fh-01",
+              "sentence": "Every morning she is drinking black coffee on the balcony.",
+              "fossil": "is drinking",
+              "fix": "drinks",
+              "options": [
+                "drinks",
+                "drink",
+                "is drink"
+              ],
+              "explanation": "“Every morning” is a habit → Present Simple (“drinks”).",
+              "lensId": "p1-present-simple-routine"
+            },
+            {
+              "id": "w01d2-fh-02",
+              "sentence": "Right now the director edits the opening scene.",
+              "fossil": "edits",
+              "fix": "is editing",
+              "options": [
+                "is editing",
+                "edit",
+                "editing"
+              ],
+              "explanation": "“Right now” means an action in progress → “is editing”.",
+              "lensId": "p1-present-continuous-now"
+            },
+            {
+              "id": "w01d2-fh-03",
+              "sentence": "The morning train arrive at eight fifteen every day.",
+              "fossil": "arrive",
+              "fix": "arrives",
+              "options": [
+                "arrives",
+                "arriving",
+                "is arrive"
+              ],
+              "explanation": "With he/she/it, Present Simple adds -s: the train arrives.",
+              "lensId": "p1-third-person-s"
+            },
+            {
+              "id": "w01d2-fh-04",
+              "sentence": "Do you are free for coffee after six?",
+              "fossil": "Do you are",
+              "fix": "Are you",
+              "options": [
+                "Are you",
+                "Do you",
+                "Is you"
+              ],
+              "explanation": "“free” is an adjective, so start the question with “Are you…?”.",
+              "lensId": "p1-be-vs-do"
+            },
+            {
+              "id": "w01d2-fh-05",
+              "sentence": "I am needing a good umbrella before the rain starts.",
+              "fossil": "am needing",
+              "fix": "need",
+              "options": [
+                "need",
+                "needing",
+                "am need"
+              ],
+              "explanation": "“need” is a state verb — use “I need”, not “I am needing”.",
+              "lensId": "p1-stative-verbs"
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Listen & Spell",
+          "items": [
+            {
+              "id": "w01d2-sx-01",
+              "word": "manager",
+              "ipa": "/ˈmænɪdʒər/",
+              "syllables": [
+                "man",
+                "a",
+                "ger"
+              ],
+              "trickyLetters": "a",
+              "commonError": "menager",
+              "context": "The theater ___ welcomed everyone before the movie."
+            },
+            {
+              "id": "w01d2-sx-02",
+              "word": "watch",
+              "ipa": "/wɑːtʃ/",
+              "syllables": [
+                "watch"
+              ],
+              "trickyLetters": "wa",
+              "commonError": "whatch",
+              "context": "We ___ documentaries together on Sunday nights."
+            },
+            {
+              "id": "w01d2-sx-03",
+              "word": "February",
+              "ipa": "/ˈfɛbruɛri/",
+              "syllables": [
+                "Feb",
+                "ru",
+                "ar",
+                "y"
+              ],
+              "trickyLetters": "br",
+              "commonError": "Febuary",
+              "context": "The city film festival opens every ___ near the river."
+            },
+            {
+              "id": "w01d2-sx-04",
+              "word": "schedule",
+              "ipa": "/ˈskedʒuːl/",
+              "syllables": [
+                "sche",
+                "dule"
+              ],
+              "trickyLetters": "sch",
+              "commonError": "skedule",
+              "context": "Let’s check the train ___ before we leave the hotel."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 sentences about your life right now: two about your usual week (Present Simple) and two about something special you are doing this week (Present Continuous).",
+          "minSentences": 4,
+          "checklist": [
+            "Use “every / usually” + Present Simple",
+            "Use “this week / right now” + am/is/are + -ing",
+            "Add -s for he/she/it"
+          ],
+          "model": "Every morning I brew coffee and check the weather. On Saturdays my friends and I usually go for a long walk. This week I am reading a great biography about cinema. Right now I am practicing my English for an upcoming trip."
+        },
+        "speaking": {
+          "prompt": "Talk for 45 seconds about one regular habit you love and one new thing you are doing this week.",
+          "intent": "present_routine",
+          "seconds": 45,
+          "prep": {
+            "point": "My weeks usually follow a calm routine.",
+            "reason": "Having simple daily habits helps me stay relaxed.",
+            "example": "Usually I go for a walk after work, but this week I am planning a weekend trip.",
+            "pointAgain": "So my routine stays steady even when something exciting comes up."
+          },
+          "ideaSpark": [
+            "Morning habit",
+            "This week’s plan",
+            "Weekend idea"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-present-simple-routine",
+          "p1-present-continuous-now",
+          "p1-stative-verbs"
+        ],
+        "note": "Sort five of your own sentences into two boxes: the system (always) and the movie (now)."
+      }
+    },
+    {
+      "day": 3,
+      "week": 1,
+      "dayOfWeek": 3,
+      "phase": 1,
+      "kind": "core",
+      "title": "Cities After Midnight",
+      "summary": "Ask natural questions with be vs. do, and use smooth everyday phrases like go to work, at home, and have dinner.",
+      "objectives": [
+        "Choose be or do at the start of a question",
+        "Say go to work, at home and have dinner with no article",
+        "Describe a typical workday in 60 seconds"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p1-be-vs-do",
+        "p1-zero-article-work",
+        "p1-zero-article-tv",
+        "p1-have-lunch",
+        "p1-doesnt-base",
+        "p1-work-for-company"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w01d3-wu-1",
+            "broken": "Do you are tired after the night shift?",
+            "fixed": "Are you tired after the night shift?",
+            "focus": "adjective → be: Are you…?",
+            "lensId": "p1-be-vs-do"
+          },
+          {
+            "id": "w01d3-wu-2",
+            "broken": "I go to the work by company bus.",
+            "fixed": "I go to work by company bus.",
+            "focus": "go to work: no article",
+            "lensId": "p1-zero-article-work"
+          },
+          {
+            "id": "w01d3-wu-3",
+            "broken": "She don't work on Sundays.",
+            "fixed": "She doesn't work on Sundays.",
+            "focus": "she → doesn't + base verb",
+            "lensId": "p1-doesnt-base"
+          }
+        ]
+      },
+      "reading": {
+        "title": "The Bakery That Wakes Up at 2 A.M.",
+        "genre": "interview",
+        "text": "Claire Moreau, 34, is the head baker at a small family bakery in Lyon. While the rest of the city sleeps, her ovens glow warm and bright. We asked her what life feels like on the early-morning shift.\n\nIs waking up at two in the morning hard?\nAt first, yes. Now it feels peaceful to me. I go to work at two in the morning, when almost everyone else is at home asleep. I ride my bicycle through empty streets. The city is completely quiet, so I listen to jazz or enjoy the cool night air.\n\nWhat do you do when you unlock the door?\nI check the dough that rested overnight and turn on the stone ovens. Then I make espresso for my small crew. We have four bakers, and each person has a station. Do they all arrive at the same time? No, two of us start with the crusty country loaves, and the pastry bakers join us at four.\n\nAre you busy the whole morning?\nNot every minute. The busiest stretch is between four and seven, when trays come out of the ovens one after another. Around seven we sit down together and have breakfast at the wooden table in back. Fresh bread with salted butter is still my favorite part of the day.\n\nDoes the work ever feel repetitive?\nNever really. Flour changes with the weather! On rainy days the dough behaves differently than on dry days, so every morning is a small craft puzzle.\n\nWhat happens in the afternoon?\nAt eleven I hang up my apron, ride home, and take a long nap. In the evening I have dinner with friends or walk by the river. Honestly, I rarely watch TV during the week — I would rather read a few pages and fall asleep early!",
+        "collocations": [
+          "go to work",
+          "at home",
+          "empty streets",
+          "have breakfast",
+          "have dinner",
+          "watch TV"
+        ],
+        "pattern": {
+          "label": "Questions with be and do",
+          "examples": [
+            "Is waking up at two in the morning hard?",
+            "Do they all arrive at the same time?",
+            "Are you busy the whole morning?",
+            "Does the work ever feel repetitive?"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w01d3-rq-1",
+            "prompt": "How does Claire travel to the bakery at 2 a.m.?",
+            "options": [
+              "She takes the night bus.",
+              "She rides her bicycle.",
+              "She drives a delivery van."
+            ],
+            "answerIndex": 1,
+            "explanation": "She rides her bicycle through the quiet, empty streets of Lyon.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w01d3-rq-2",
+            "prompt": "When is the bakery busiest?",
+            "options": [
+              "Between four and seven",
+              "Around eleven",
+              "At midnight"
+            ],
+            "answerIndex": 0,
+            "explanation": "The busiest stretch is between four and seven when trays come out of the ovens.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w01d3-rq-3",
+            "prompt": "What is Claire’s favorite part of the morning?",
+            "options": [
+              "Unlocking the door",
+              "Sharing fresh bread and butter with her crew",
+              "Watching TV after work"
+            ],
+            "answerIndex": 1,
+            "explanation": "She says sitting down for fresh bread with salted butter together is her favorite part.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w01d3-rq-4",
+            "prompt": "Why does baking never feel repetitive to her?",
+            "options": [
+              "Because flour behaves differently depending on the weather.",
+              "Because she changes bakeries every month.",
+              "Because the ovens break every week."
+            ],
+            "answerIndex": 0,
+            "explanation": "Rainy and dry days change how the dough rises, creating a fresh craft puzzle daily.",
+            "skill": "inference"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Be or Do? Plus Zero-Article Spots",
+        "explanation": "Start a question with am, is or are when the main idea is an adjective, a noun or a place: Are you busy? Use do or does with action verbs: Do you work late? Some daily phrases take no article: go to work, at home, have dinner, watch TV, go home.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w01d3-lab-1",
+            "prompt": "___ you tired after a late flight?",
+            "options": [
+              "Are",
+              "Do"
+            ],
+            "answer": "Are",
+            "explanation": "“tired” is an adjective, so we start with “Are”."
+          },
+          {
+            "id": "w01d3-lab-2",
+            "prompt": "___ she bake on Sundays?",
+            "options": [
+              "Does",
+              "Is"
+            ],
+            "answer": "Does",
+            "explanation": "“bake” is an action verb, so we use “Does”."
+          },
+          {
+            "id": "w01d3-lab-3",
+            "prompt": "I ride my bike to ___ work every morning.",
+            "options": [
+              "(no word)",
+              "the",
+              "a"
+            ],
+            "answer": "(no word)",
+            "explanation": "“go to work” does not take “a” or “the”."
+          },
+          {
+            "id": "w01d3-lab-4",
+            "prompt": "We usually have ___ dinner around eight.",
+            "options": [
+              "(no word)",
+              "a",
+              "the"
+            ],
+            "answer": "(no word)",
+            "explanation": "Meals take no article: have breakfast, have lunch, have dinner."
+          },
+          {
+            "id": "w01d3-lab-5",
+            "prompt": "___ the cafés open early in Lyon?",
+            "options": [
+              "Do",
+              "Are"
+            ],
+            "answer": "Do",
+            "explanation": "“open” here is an action verb → “Do the cafés open early?”."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Shift Report Inspector",
+          "items": [
+            {
+              "id": "w01d3-fh-01",
+              "sentence": "On Mondays I go to the work by metro.",
+              "fossil": "to the work",
+              "fix": "to work",
+              "options": [
+                "to work",
+                "to a work",
+                "at the work"
+              ],
+              "explanation": "Go to work takes no article.",
+              "lensId": "p1-zero-article-work"
+            },
+            {
+              "id": "w01d3-fh-02",
+              "sentence": "In the evening I watch a TV with my roommate.",
+              "fossil": "watch a TV",
+              "fix": "watch TV",
+              "options": [
+                "watch TV",
+                "watch the TVs",
+                "watching a TV"
+              ],
+              "explanation": "Watch TV takes no article, like listen to music.",
+              "lensId": "p1-zero-article-tv"
+            },
+            {
+              "id": "w01d3-fh-03",
+              "sentence": "Does she busy on Friday afternoons?",
+              "fossil": "Does she busy",
+              "fix": "Is she busy",
+              "options": [
+                "Is she busy",
+                "Do she busy",
+                "Does she be busy"
+              ],
+              "explanation": "Busy is an adjective, so the question starts with be.",
+              "lensId": "p1-be-vs-do"
+            },
+            {
+              "id": "w01d3-fh-04",
+              "sentence": "We have a lunch together in the canteen at one.",
+              "fossil": "have a lunch",
+              "fix": "have lunch",
+              "options": [
+                "have lunch",
+                "having lunch",
+                "have the lunch"
+              ],
+              "explanation": "Meals take no article: have lunch.",
+              "lensId": "p1-have-lunch"
+            },
+            {
+              "id": "w01d3-fh-05",
+              "sentence": "My brother don't work on public holidays.",
+              "fossil": "don't work",
+              "fix": "doesn't work",
+              "options": [
+                "doesn't work",
+                "don't works",
+                "doesn't works"
+              ],
+              "explanation": "With he, she or it, use doesn't + base verb.",
+              "lensId": "p1-doesnt-base"
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Connector Tiles: Roles and Routines",
+          "items": [
+            {
+              "id": "w01d3-pb-01",
+              "sentence": "Wanjiru works ___ a shift supervisor near Nairobi.",
+              "answer": "as",
+              "options": [
+                "as",
+                "like",
+                "at",
+                "for"
+              ],
+              "explanation": "As + a + role names her job."
+            },
+            {
+              "id": "w01d3-pb-02",
+              "sentence": "Night pickers usually start their shift ___ 8 p.m.",
+              "answer": "at",
+              "options": [
+                "at",
+                "in",
+                "on"
+              ],
+              "explanation": "Use at with clock times."
+            },
+            {
+              "id": "w01d3-pb-03",
+              "sentence": "She works ___ a logistics company that serves three marketplaces.",
+              "answer": "for",
+              "options": [
+                "for",
+                "as",
+                "in"
+              ],
+              "explanation": "Work for + company is the most natural choice."
+            },
+            {
+              "id": "w01d3-pb-04",
+              "sentence": "After the shift, she goes ___ home by bus.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "to",
+                "at"
+              ],
+              "explanation": "Go home takes no preposition and no article."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write 4 friendly questions you could ask someone you just met about their daily life. Use “Are/Is” in two and “Do/Does” in two.",
+          "minSentences": 4,
+          "checklist": [
+            "Be with adjectives and places",
+            "Do / does with action verbs",
+            "Question mark at the end"
+          ],
+          "model": "Are you a morning person or a night owl? Is your neighborhood quiet? Do you drink coffee before work? Does your family have dinner together?"
+        },
+        "speaking": {
+          "prompt": "Describe your typical day from morning to evening in 60 seconds.",
+          "intent": "present_routine",
+          "seconds": 60,
+          "prep": {
+            "point": "My workday has three clear parts.",
+            "reason": "This rhythm helps me stay calm and organized.",
+            "example": "For example, I check orders in the morning, I meet guests at noon and I write reports in the evening.",
+            "pointAgain": "So morning, midday and evening each have their own job."
+          },
+          "ideaSpark": [
+            "Morning",
+            "Office",
+            "Evening"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-be-vs-do",
+          "p1-zero-article-work",
+          "p1-have-lunch"
+        ],
+        "note": "Say five routine sentences aloud: go to work, at work, have lunch, go home, watch TV."
+      }
+    },
+    {
+      "day": 4,
+      "week": 1,
+      "dayOfWeek": 4,
+      "phase": 1,
+      "kind": "core",
+      "title": "Simple Habits That Work",
+      "summary": "Place always, usually, and never naturally, add -s for he/she/it, and hear natural word stress.",
+      "objectives": [
+        "Put frequency adverbs before the main verb",
+        "Add -s to verbs after he, she and it",
+        "Stress MAN-a-ger, COM-pa-ny and CUS-to-mer correctly"
+      ],
+      "estimatedMinutes": 37,
+      "contrastiveLensIds": [
+        "p1-frequency-adverb",
+        "p1-third-person-s",
+        "p1-stress-first-syllable",
+        "p1-capslock-burst",
+        "p1-responsible-for",
+        "p1-ae-vs-e"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w01d4-wu-1",
+            "broken": "I check always the stock levels.",
+            "fixed": "I always check the stock levels.",
+            "focus": "always + main verb",
+            "lensId": "p1-frequency-adverb"
+          },
+          {
+            "id": "w01d4-wu-2",
+            "broken": "Kemal work as a software tester.",
+            "fixed": "Kemal works as a software tester.",
+            "focus": "he → works",
+            "lensId": "p1-third-person-s"
+          },
+          {
+            "id": "w01d4-wu-3",
+            "broken": "iN MY APARTMENT WE share the cooking.",
+            "fixed": "In my apartment we share the cooking.",
+            "focus": "no Caps Lock burst",
+            "lensId": "p1-capslock-burst"
+          }
+        ]
+      },
+      "reading": {
+        "title": "How Three Flatmates Run One Small Apartment",
+        "genre": "blog",
+        "text": "I share a two-bedroom apartment in Valencia's Ruzafa district with two people I didn't know a year ago. Joana is a nurse from Porto, and Kemal is a software tester from Izmir. I work as a customer support lead for a travel website, mostly from home. Three jobs, three schedules, one tiny kitchen. Here is how we survive.\n\nThe fridge board. A whiteboard on the fridge holds our whole system. Joana writes her shifts there every Sunday, because hospital schedules change often. Kemal always adds the week's grocery list, and I usually draw the cleaning plan. Nobody needs a meeting; we just read the board while the coffee machine works.\n\nQuiet hours. I often take calls with customers until six, so the living room is a quiet zone during the day. Kemal never plays music before seven, and in return I never vacuum when Joana sleeps after a night shift.\n\nCooking. Each of us cooks once a week for everyone. Kemal makes a vegetable soup that is famous in our building. Joana rarely cooks, but she bakes amazing lemon cakes on her free Saturdays. I am the pasta person, sadly.\n\nMoney. We use a simple spreadsheet for bills. It sounds boring, but it means we hardly ever argue about money.\n\nIs it perfect? No. Sometimes the dishes wait in the sink for a day, and sometimes someone eats the last yogurt. But the system works because it is visible. When everyone can see the plan, nobody has to be the boss.",
+        "collocations": [
+          "share a two-bedroom apartment",
+          "grocery list",
+          "quiet zone",
+          "night shift",
+          "hardly ever"
+        ],
+        "pattern": {
+          "label": "Frequency adverbs before the main verb",
+          "examples": [
+            "Kemal always adds",
+            "I usually draw",
+            "I often take calls",
+            "Kemal never plays music",
+            "Joana rarely cooks"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w01d4-rq-1",
+            "prompt": "What is the writer's job?",
+            "options": [
+              "She is a nurse.",
+              "She works as a customer support lead.",
+              "She is a software tester."
+            ],
+            "answerIndex": 1,
+            "explanation": "The writer works as a customer support lead for a travel website.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w01d4-rq-2",
+            "prompt": "Why does Joana write her shifts on the board every Sunday?",
+            "options": [
+              "She likes drawing.",
+              "Kemal asks her to.",
+              "Her hospital schedules change often."
+            ],
+            "answerIndex": 2,
+            "explanation": "Hospital rotas change often, so she updates them weekly.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w01d4-rq-3",
+            "prompt": "What is the main idea of the post?",
+            "options": [
+              "A visible system helps the flatmates live together.",
+              "Flatmates should never cook together.",
+              "Valencia is an expensive city."
+            ],
+            "answerIndex": 0,
+            "explanation": "The final paragraph says the system works because it is visible.",
+            "skill": "inference"
+          },
+          {
+            "id": "w01d4-rq-4",
+            "prompt": "“We hardly ever argue about money” means…",
+            "options": [
+              "We often argue.",
+              "We almost never argue.",
+              "We argue every week."
+            ],
+            "answerIndex": 1,
+            "explanation": "Hardly ever means almost never.",
+            "skill": "vocabulary"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Natural Word Stress in Everyday Words",
+        "explanation": "In many common 2- and 3-syllable English words, the first syllable is slightly clearer and stronger: CAM-er-a, HOL-i-day, SCHED-ule, CIN-e-ma.",
+        "tool": "metronome",
+        "contrast": "stress",
+        "words": [
+          {
+            "word": "camera",
+            "ipa": "/ˈkæmərə/",
+            "syllables": [
+              "cam",
+              "er",
+              "a"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "holiday",
+            "ipa": "/ˈhɑːlɪdeɪ/",
+            "syllables": [
+              "hol",
+              "i",
+              "day"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "cinema",
+            "ipa": "/ˈsɪnəmə/",
+            "syllables": [
+              "cin",
+              "e",
+              "ma"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "schedule",
+            "ipa": "/ˈskedʒuːl/",
+            "syllables": [
+              "sched",
+              "ule"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "evening",
+            "ipa": "/ˈiːvnɪŋ/",
+            "syllables": [
+              "eve",
+              "ning"
+            ],
+            "stress": "● ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w01d4-lab-1",
+            "prompt": "Where is the stress in company?",
+            "options": [
+              "COM-pa-ny",
+              "com-PA-ny",
+              "com-pa-NY"
+            ],
+            "answer": "COM-pa-ny",
+            "explanation": "Company follows ● · ·."
+          },
+          {
+            "id": "w01d4-lab-2",
+            "prompt": "Which word has the pattern · ● · ?",
+            "options": [
+              "important",
+              "manager",
+              "neighborhood"
+            ],
+            "answer": "important",
+            "explanation": "im-POR-tant stresses the middle syllable."
+          },
+          {
+            "id": "w01d4-lab-3",
+            "prompt": "Which word has the pattern ● · · ?",
+            "options": [
+              "customer",
+              "employee",
+              "important"
+            ],
+            "answer": "customer",
+            "explanation": "CUS-to-mer stresses the first beat."
+          },
+          {
+            "id": "w01d4-lab-4",
+            "prompt": "The middle syllable of MAN-a-ger is weak. Which sound does it use?",
+            "options": [
+              "/ɪ/",
+              "/eɪ/",
+              "/æ/"
+            ],
+            "answer": "/ɪ/",
+            "explanation": "Weak syllables use short, relaxed vowels: /ˈmænɪdʒər/."
+          },
+          {
+            "id": "w01d4-lab-5",
+            "prompt": "Choose the dot pattern for schedule.",
+            "options": [
+              "● ·",
+              "· ●",
+              "● · ·"
+            ],
+            "answer": "● ·",
+            "explanation": "SCHED-ule has two syllables, stress on the first."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Household Systems Audit",
+          "items": [
+            {
+              "id": "w01d4-fh-01",
+              "sentence": "I check always the stock levels before lunch.",
+              "fossil": "check always",
+              "fix": "always check",
+              "options": [
+                "always check",
+                "check always",
+                "always checks"
+              ],
+              "explanation": "Always goes before the main verb.",
+              "lensId": "p1-frequency-adverb"
+            },
+            {
+              "id": "w01d4-fh-02",
+              "sentence": "Kemal usually is late on Mondays.",
+              "fossil": "usually is",
+              "fix": "is usually",
+              "options": [
+                "is usually",
+                "usually is",
+                "usually be"
+              ],
+              "explanation": "With be, the adverb comes after: is usually.",
+              "lensId": "p1-frequency-adverb"
+            },
+            {
+              "id": "w01d4-fh-03",
+              "sentence": "Joana work night shifts at the hospital twice a month.",
+              "fossil": "Joana work",
+              "fix": "Joana works",
+              "options": [
+                "Joana works",
+                "Joana working",
+                "Joana is work"
+              ],
+              "explanation": "One person (she) → works.",
+              "lensId": "p1-third-person-s"
+            },
+            {
+              "id": "w01d4-fh-04",
+              "sentence": "iN MY APARTMENT everyone cooks once a week.",
+              "fossil": "iN MY APARTMENT",
+              "fix": "In my apartment",
+              "options": [
+                "In my apartment",
+                "IN MY APARTMENT",
+                "in My Apartment"
+              ],
+              "explanation": "One capital letter at the start, then normal letters.",
+              "lensId": "p1-capslock-burst"
+            },
+            {
+              "id": "w01d4-fh-05",
+              "sentence": "She is responsible about the cleaning plan this month.",
+              "fossil": "responsible about",
+              "fix": "responsible for",
+              "options": [
+                "responsible for",
+                "responsible of",
+                "responsible to"
+              ],
+              "explanation": "Say responsible for + noun.",
+              "lensId": "p1-responsible-for"
+            }
+          ]
+        },
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Jaw Drop Duel",
+          "items": [
+            {
+              "id": "w01d4-mp-01",
+              "contrast": "ae_e",
+              "target": "man",
+              "foil": "men",
+              "targetIpa": "/mæn/",
+              "foilIpa": "/men/",
+              "sentence": "The man at the front desk is our new manager."
+            },
+            {
+              "id": "w01d4-mp-02",
+              "contrast": "ae_e",
+              "target": "bad",
+              "foil": "bed",
+              "targetIpa": "/bæd/",
+              "foilIpa": "/bed/",
+              "sentence": "One bad photo can hurt a listing's sales."
+            },
+            {
+              "id": "w01d4-mp-03",
+              "contrast": "ae_e",
+              "target": "send",
+              "foil": "sand",
+              "targetIpa": "/send/",
+              "foilIpa": "/sænd/",
+              "sentence": "Please send the invoice before Friday."
+            },
+            {
+              "id": "w01d4-mp-04",
+              "contrast": "ae_e",
+              "target": "pan",
+              "foil": "pen",
+              "targetIpa": "/pæn/",
+              "foilIpa": "/pen/",
+              "sentence": "Kemal needs a bigger pan for the vegetable soup."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Describe the system in your home or office in 4 sentences. Use always, usually, often and never once each.",
+          "minSentences": 4,
+          "checklist": [
+            "Adverb before the main verb",
+            "Adverb after be",
+            "-s with he, she, it"
+          ],
+          "model": "In our office the operations lead always posts the daily plan at nine. We usually have a short stand-up after that. I often update the guest tracker before lunch. Nobody ever schedules meetings on Friday afternoon, and our manager never answers emails at night."
+        },
+        "speaking": {
+          "prompt": "Explain one routine that keeps your home or team organized, and say who does what.",
+          "intent": "present_routine",
+          "seconds": 45,
+          "prep": {
+            "point": "We have one simple routine that saves us a lot of time.",
+            "reason": "Everybody can see the plan, so nobody needs to ask.",
+            "example": "For example, my flatmate always writes the shopping list, and I usually plan the cleaning.",
+            "pointAgain": "So one shared routine keeps the whole home calm."
+          },
+          "ideaSpark": [
+            "Who does what",
+            "How often",
+            "Why it works"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-frequency-adverb",
+          "p1-third-person-s",
+          "p1-stress-first-syllable"
+        ],
+        "note": "Tap the dot pattern of manager, company and customer, then say one routine sentence with each word."
+      }
+    },
+    {
+      "day": 5,
+      "week": 1,
+      "dayOfWeek": 5,
+      "phase": 1,
+      "kind": "core",
+      "title": "Introduce Yourself Naturally",
+      "summary": "Introduce yourself smoothly at dinners, trips, or meetups using “as a”, “for/at”, and clean capitalization.",
+      "objectives": [
+        "Use as a + role and for / at + company",
+        "Capitalize I, names, cities, companies and days",
+        "Answer “What do you do?” in the right tense"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p1-work-as-a-role",
+        "p1-work-for-company",
+        "p1-a-before-job",
+        "p1-proper-nouns",
+        "p1-capital-i",
+        "p1-responsible-for"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w01d5-wu-1",
+            "broken": "i work for sunbeam studio in prague.",
+            "fixed": "I work for Sunbeam Studio in Prague.",
+            "focus": "capitals: I, company, city",
+            "lensId": "p1-proper-nouns"
+          },
+          {
+            "id": "w01d5-wu-2",
+            "broken": "She is analyst at a bank.",
+            "fixed": "She is an analyst at a bank.",
+            "focus": "an before a vowel sound",
+            "lensId": "p1-a-before-job"
+          },
+          {
+            "id": "w01d5-wu-3",
+            "broken": "I work in Northwind as partner manager.",
+            "fixed": "I work for Northwind as a partner manager.",
+            "focus": "for + company · as a + role",
+            "lensId": "p1-work-for-company"
+          },
+          {
+            "id": "w01d5-wu-4",
+            "broken": "I am responsible about 120 guests.",
+            "fixed": "I am responsible for 120 guests.",
+            "focus": "responsible for",
+            "lensId": "p1-responsible-for"
+          }
+        ]
+      },
+      "reading": {
+        "title": "How to Introduce Yourself Without Sounding Like a Robot",
+        "genre": "blog",
+        "text": "Most people freeze for a second when a stranger asks, “So, what do you do?” We either reply with one shy word or recite a long, stiff biography. Good news: a warm, natural introduction takes only five short sentences.\n\nStart with your name and the city you call home. Next, share your main work or study using the simple pattern “I work as a …” or “I am studying …”. If you mention a company, school, or studio, connect it with “for” or “at” — for example, “I work as a designer for a small architecture studio in Prague.”\n\nSentence three is where people actually lean in. Skip abstract job titles and paint one real picture: “I help restore old theaters,” or “I build apps that help travelers find night trains.” One concrete image is worth ten buzzwords.\n\nThen add one line about what is keeping you busy right now using Present Continuous: “This month I am learning Italian,” or “Right now I am training for a half marathon.” That single sentence gives the other person an easy follow-up question.\n\nFinish with something human outside of work. Mention a book you are reading, a sport you love, or your favorite Sunday ritual. People rarely remember a job title after a dinner party, but they always remember the engineer who bakes cinnamon rolls or the teacher who photographs bridges at sunrise.",
+        "collocations": [
+          "call home",
+          "work as a",
+          "lean in",
+          "follow-up question",
+          "Sunday ritual"
+        ],
+        "pattern": {
+          "label": "Natural introduction patterns",
+          "examples": [
+            "I work as a designer for a small architecture studio",
+            "This month I am learning Italian",
+            "Right now I am training for a half marathon",
+            "they always remember the engineer"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w01d5-rq-1",
+            "prompt": "What preposition pattern should you use before a job role?",
+            "options": [
+              "work at + job",
+              "work as a + job",
+              "work in + job"
+            ],
+            "answerIndex": 1,
+            "explanation": "Use “work as a …” before a role, and “for / at” before a company or studio.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w01d5-rq-2",
+            "prompt": "Why does the guide recommend sharing one current project (Present Continuous)?",
+            "options": [
+              "It makes you sound busier.",
+              "It gives the other person an easy follow-up question.",
+              "It replaces your name."
+            ],
+            "answerIndex": 1,
+            "explanation": "Sharing what you are doing this month invites a natural follow-up conversation.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w01d5-rq-3",
+            "prompt": "What do people usually remember most after meeting someone new?",
+            "options": [
+              "A long list of job titles",
+              "A vivid personal detail or hobby",
+              "How fast they spoke"
+            ],
+            "answerIndex": 1,
+            "explanation": "The closing paragraph highlights that human details stick far longer than job titles.",
+            "skill": "inference"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: as a, for, at and Capital Letters",
+        "explanation": "Use as a or as an before your role: I work as an analyst. Use for or at before the company: I work for Northwind, I work at Northwind's Nairobi office. Capitalize I, people, cities, countries, companies, languages and days.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w01d5-lab-1",
+            "prompt": "Daniel works ___ a partner success manager.",
+            "options": [
+              "as",
+              "at",
+              "for"
+            ],
+            "answer": "as",
+            "explanation": "As + a + role."
+          },
+          {
+            "id": "w01d5-lab-2",
+            "prompt": "Priya works ___ a recruitment agency in Toronto.",
+            "options": [
+              "for",
+              "as",
+              "in"
+            ],
+            "answer": "for",
+            "explanation": "Work for + company."
+          },
+          {
+            "id": "w01d5-lab-3",
+            "prompt": "Choose the sentence with correct capitals.",
+            "options": [
+              "I meet clients on Monday in Seoul.",
+              "i meet clients on monday in seoul.",
+              "I meet Clients on monday in Seoul."
+            ],
+            "answer": "I meet clients on Monday in Seoul.",
+            "explanation": "Capitalize I, days and cities, but not ordinary nouns like clients."
+          },
+          {
+            "id": "w01d5-lab-4",
+            "prompt": "She is ___ analyst at a bank in Lisbon.",
+            "options": [
+              "an",
+              "a",
+              "Ø"
+            ],
+            "answer": "an",
+            "explanation": "Analyst begins with a vowel sound, so we use an."
+          },
+          {
+            "id": "w01d5-lab-5",
+            "prompt": "Lucas is ___ engineer at a solar startup.",
+            "options": [
+              "an",
+              "a",
+              "the"
+            ],
+            "answer": "an",
+            "explanation": "Engineer begins with a vowel sound."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Bio Proofreader",
+          "items": [
+            {
+              "id": "w01d5-fh-01",
+              "sentence": "I work in Northwind as a partner success manager.",
+              "fossil": "in Northwind",
+              "fix": "for Northwind",
+              "options": [
+                "for Northwind",
+                "at Northwind's",
+                "in the Northwind"
+              ],
+              "explanation": "Work for + company name.",
+              "lensId": "p1-work-for-company"
+            },
+            {
+              "id": "w01d5-fh-02",
+              "sentence": "My sister is architect in Valencia.",
+              "fossil": "is architect",
+              "fix": "is an architect",
+              "options": [
+                "is an architect",
+                "is a architect",
+                "is the architect"
+              ],
+              "explanation": "Architect starts with a vowel sound, so use an.",
+              "lensId": "p1-a-before-job"
+            },
+            {
+              "id": "w01d5-fh-03",
+              "sentence": "I meet our partners every monday.",
+              "fossil": "monday",
+              "fix": "Monday",
+              "options": [
+                "Monday",
+                "monday's",
+                "MONDAY"
+              ],
+              "explanation": "Days of the week start with a capital letter.",
+              "lensId": "p1-proper-nouns"
+            },
+            {
+              "id": "w01d5-fh-04",
+              "sentence": "Right now i am building a training program for friends.",
+              "fossil": "i am",
+              "fix": "I am",
+              "options": [
+                "I am",
+                "i Am",
+                "I is"
+              ],
+              "explanation": "The pronoun I is always capital.",
+              "lensId": "p1-capital-i"
+            },
+            {
+              "id": "w01d5-fh-05",
+              "sentence": "He works at product owner for a fintech startup in Seoul.",
+              "fossil": "at product owner",
+              "fix": "as a product owner",
+              "options": [
+                "as a product owner",
+                "at a product owner",
+                "as product owner"
+              ],
+              "explanation": "Use as a + role.",
+              "lensId": "p1-work-as-a-role"
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "First Questions Radar",
+          "items": [
+            {
+              "id": "w01d5-pr-01",
+              "question": "What do you do?",
+              "intent": "self_intro",
+              "signal": "What do you do",
+              "replyChunks": [
+                "I work",
+                "as a cinema manager",
+                "for an online store",
+                "in Lisbon."
+              ],
+              "distractorChunks": [
+                "I am working at manager",
+                "I worked"
+              ]
+            },
+            {
+              "id": "w01d5-pr-02",
+              "question": "What are you working on this week?",
+              "intent": "present_now",
+              "signal": "this week",
+              "replyChunks": [
+                "This week",
+                "I am preparing",
+                "a guest training",
+                "for our autumn sale."
+              ],
+              "distractorChunks": [
+                "I prepare every week",
+                "I prepared"
+              ]
+            },
+            {
+              "id": "w01d5-pr-03",
+              "question": "How do you usually start your workday?",
+              "intent": "present_routine",
+              "signal": "usually",
+              "replyChunks": [
+                "I usually",
+                "open the weather",
+                "and check",
+                "yesterday's orders."
+              ],
+              "distractorChunks": [
+                "I am opening now",
+                "I opened yesterday"
+              ]
+            },
+            {
+              "id": "w01d5-pr-04",
+              "question": "Where do you live?",
+              "intent": "self_intro",
+              "signal": "Where do you live",
+              "replyChunks": [
+                "I live",
+                "in Lisbon,",
+                "the capital",
+                "of Portugal."
+              ],
+              "distractorChunks": [
+                "I am living at lisbon",
+                "I lived"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a warm 5-sentence introduction: your name and city, what you do, one concrete thing you enjoy making or doing, something you are learning this month, and a favorite weekend hobby.",
+          "minSentences": 5,
+          "checklist": [
+            "Use “as a” for your role",
+            "Include one Present Continuous line (“This month I am …”)",
+            "End with a personal detail"
+          ],
+          "model": "Hi, I’m Alex, and I live in Berlin. I work as a software engineer at a small product team. I love turning messy ideas into fast, simple apps. This month I am practicing my spoken English for an autumn trip to Lisbon. On weekends I enjoy cycling and discovering quiet coffee shops."
+        },
+        "speaking": {
+          "prompt": "Introduce yourself in 60 seconds as if you just arrived at a friendly dinner or travel meetup.",
+          "intent": "self_intro",
+          "seconds": 60,
+          "prep": {
+            "point": "I'm a cinema manager who helps guests grow.",
+            "reason": "I enjoy this work because small changes make a big difference.",
+            "example": "For example, this month I am helping a ceramics shop rewrite its product pages.",
+            "pointAgain": "So my job is to turn good products into good listings."
+          },
+          "ideaSpark": [
+            "Role",
+            "Main responsibility",
+            "Current project"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-work-as-a-role",
+          "p1-work-for-company",
+          "p1-proper-nouns"
+        ],
+        "note": "Read your bio aloud and circle every capital letter. Is each one a sentence start, I, or a name?"
+      }
+    },
+    {
+      "day": 6,
+      "week": 1,
+      "dayOfWeek": 6,
+      "phase": 1,
+      "kind": "arena",
+      "title": "Practice Arena: Everyday Polish",
+      "summary": "Play three quick skill rounds to lock in Week 1 patterns, then polish a short personal bio.",
+      "objectives": [
+        "Fix spelling, capitals and article fossils in under five seconds each",
+        "Spell tricky work words from sound",
+        "Hear /æ/ vs /e/ in real sentences"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p1-capital-i",
+        "p1-manager-spelling",
+        "p1-watch-no-h",
+        "p1-work-as-a-role",
+        "p1-present-continuous-now",
+        "p1-zero-article-tv",
+        "p1-ae-vs-e"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w01d6-wu-1",
+            "broken": "iN MY JOB i am menager at online store.",
+            "fixed": "In my job I am a manager at an online store.",
+            "focus": "Caps Lock · I · manager · a / an",
+            "lensId": "p1-capslock-burst"
+          },
+          {
+            "id": "w01d6-wu-2",
+            "broken": "i whatch a TV in evening.",
+            "fixed": "I watch TV in the evening.",
+            "focus": "I · w̶h̶atch · no article with TV",
+            "lensId": "p1-zero-article-tv"
+          },
+          {
+            "id": "w01d6-wu-3",
+            "broken": "Today the team works on a new policy.",
+            "fixed": "Today the team is working on a new policy.",
+            "focus": "today (in progress) → is working",
+            "lensId": "p1-present-continuous-now"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Arena Round: Profile Fossils",
+          "items": [
+            {
+              "id": "w01d6-fh-01",
+              "sentence": "My name is Clara, and i am a coach at a sports club.",
+              "fossil": "i am",
+              "fix": "I am",
+              "options": [
+                "I am",
+                "i Am",
+                "Me am"
+              ],
+              "explanation": "The pronoun I is always capital.",
+              "lensId": "p1-capital-i"
+            },
+            {
+              "id": "w01d6-fh-02",
+              "sentence": "She lives in prague and commutes by bike.",
+              "fossil": "prague",
+              "fix": "Prague",
+              "options": [
+                "Prague",
+                "prague city",
+                "Prag"
+              ],
+              "explanation": "City names start with a capital letter.",
+              "lensId": "p1-proper-nouns"
+            },
+            {
+              "id": "w01d6-fh-03",
+              "sentence": "Our menager approves new listings on Tuesdays.",
+              "fossil": "menager",
+              "fix": "manager",
+              "options": [
+                "manager",
+                "menedger",
+                "maneger"
+              ],
+              "explanation": "Manager: man·a·ger, open /æ/.",
+              "lensId": "p1-manager-spelling"
+            },
+            {
+              "id": "w01d6-fh-04",
+              "sentence": "On Sundays I whatch documentaries about architecture.",
+              "fossil": "whatch",
+              "fix": "watch",
+              "options": [
+                "watch",
+                "wach",
+                "whach"
+              ],
+              "explanation": "No h after w in watch.",
+              "lensId": "p1-watch-no-h"
+            },
+            {
+              "id": "w01d6-fh-05",
+              "sentence": "He works at senior buyer in a fashion company.",
+              "fossil": "at senior buyer",
+              "fix": "as a senior buyer",
+              "options": [
+                "as a senior buyer",
+                "at a senior buyer",
+                "as senior buyer"
+              ],
+              "explanation": "Use as a + role.",
+              "lensId": "p1-work-as-a-role"
+            },
+            {
+              "id": "w01d6-fh-06",
+              "sentence": "Today the team works on a new returns policy, so the chat is quiet.",
+              "fossil": "the team works",
+              "fix": "the team is working",
+              "options": [
+                "the team is working",
+                "the team work",
+                "the team is work"
+              ],
+              "explanation": "Today + an action in progress → is working.",
+              "lensId": "p1-present-continuous-now"
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Arena Round: Office Word X-Ray",
+          "items": [
+            {
+              "id": "w01d6-sx-01",
+              "word": "company",
+              "ipa": "/ˈkʌmpəni/",
+              "syllables": [
+                "com",
+                "pa",
+                "ny"
+              ],
+              "trickyLetters": "o (sounds /ʌ/)",
+              "commonError": "kompany",
+              "context": "Our ___ sells handmade rugs online."
+            },
+            {
+              "id": "w01d6-sx-02",
+              "word": "colleague",
+              "ipa": "/ˈkɑːliːɡ/",
+              "syllables": [
+                "col",
+                "league"
+              ],
+              "trickyLetters": "-eague",
+              "commonError": "collegue",
+              "context": "My ___ from Warsaw joins the call at ten."
+            },
+            {
+              "id": "w01d6-sx-03",
+              "word": "business",
+              "ipa": "/ˈbɪznəs/",
+              "syllables": [
+                "busi",
+                "ness"
+              ],
+              "trickyLetters": "u (sounds /ɪ/), si",
+              "commonError": "bisness",
+              "context": "She started her own ___ selling ceramics."
+            },
+            {
+              "id": "w01d6-sx-04",
+              "word": "Wednesday",
+              "ipa": "/ˈwenzdeɪ/",
+              "syllables": [
+                "Wednes",
+                "day"
+              ],
+              "trickyLetters": "silent d, -nes-",
+              "commonError": "Wensday",
+              "context": "The partner review is every ___ at noon."
+            },
+            {
+              "id": "w01d6-sx-05",
+              "word": "answer",
+              "ipa": "/ˈænsər/",
+              "syllables": [
+                "an",
+                "swer"
+              ],
+              "trickyLetters": "silent w",
+              "commonError": "anser",
+              "context": "I usually ___ guest emails before lunch."
+            },
+            {
+              "id": "w01d6-sx-06",
+              "word": "usually",
+              "ipa": "/ˈjuːʒuəli/",
+              "syllables": [
+                "u",
+                "su",
+                "al",
+                "ly"
+              ],
+              "trickyLetters": "s (sounds /ʒ/), -lly",
+              "commonError": "usualy",
+              "context": "We ___ close tickets on Friday afternoon."
+            }
+          ]
+        },
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Arena Round: /æ/ or /e/?",
+          "items": [
+            {
+              "id": "w01d6-mp-01",
+              "contrast": "ae_e",
+              "target": "bag",
+              "foil": "beg",
+              "targetIpa": "/bæɡ/",
+              "foilIpa": "/beɡ/",
+              "sentence": "Please put the samples in the blue bag."
+            },
+            {
+              "id": "w01d6-mp-02",
+              "contrast": "ae_e",
+              "target": "had",
+              "foil": "head",
+              "targetIpa": "/hæd/",
+              "foilIpa": "/hed/",
+              "sentence": "We had a short call with the courier."
+            },
+            {
+              "id": "w01d6-mp-03",
+              "contrast": "ae_e",
+              "target": "track",
+              "foil": "trek",
+              "targetIpa": "/træk/",
+              "foilIpa": "/trek/",
+              "sentence": "You can track your parcel in the app."
+            },
+            {
+              "id": "w01d6-mp-04",
+              "contrast": "ae_e",
+              "target": "men",
+              "foil": "man",
+              "targetIpa": "/men/",
+              "foilIpa": "/mæn/",
+              "sentence": "Two men unload the truck every morning."
+            },
+            {
+              "id": "w01d6-mp-05",
+              "contrast": "ae_e",
+              "target": "land",
+              "foil": "lend",
+              "targetIpa": "/lænd/",
+              "foilIpa": "/lend/",
+              "sentence": "Our flights land in Madrid after midnight."
+            },
+            {
+              "id": "w01d6-mp-06",
+              "contrast": "ae_e",
+              "target": "pet",
+              "foil": "pat",
+              "targetIpa": "/pet/",
+              "foilIpa": "/pæt/",
+              "sentence": "This shop sells eco-friendly pet beds."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Rewrite this messy note into 4 clean sentences: “iN MY FREE TIME i whatch a TV in evening. i am menager at small cinema in berlin. today i plan a movie night.”",
+          "minSentences": 5,
+          "checklist": [
+            "No Caps Lock bursts",
+            "Capital I and Berlin",
+            "a / an before job and place",
+            "watch TV with no article",
+            "Present Continuous for today"
+          ],
+          "model": "In my free time I watch TV in the evening. I am a manager at a small cinema in Berlin. Every week I choose classic films for our guests. Today I am planning a special weekend movie night."
+        },
+        "speaking": {
+          "prompt": "Describe your ideal relaxed day from morning to evening in 60 seconds using “in the morning”, “at noon”, and “in the evening”.",
+          "intent": "present_routine",
+          "seconds": 60,
+          "prep": {
+            "point": "My workday follows a clear plan.",
+            "reason": "A fixed rhythm helps me focus on the important tasks.",
+            "example": "For example, in the morning I check orders, at noon I meet guests and in the evening I plan tomorrow.",
+            "pointAgain": "So every part of my day has a purpose."
+          },
+          "ideaSpark": [
+            "Morning",
+            "Noon",
+            "Evening"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-capital-i",
+          "p1-manager-spelling",
+          "p1-watch-no-h",
+          "p1-work-as-a-role"
+        ],
+        "note": "Replay any arena round where your streak broke, and add those fossils to your Review Deck."
+      },
+      "miniProject": {
+        "title": "5-Line Personal Intro Makeover",
+        "brief": "Take a rushed, messy bio and turn it into five natural, friendly lines you would proudly share with a new friend or teammate.",
+        "steps": [
+          "Spot any missing capitals, spelling slips, or extra articles.",
+          "Rewrite the role line cleanly using “work as a …” (or “study …”).",
+          "Add one Present Continuous line about something you are doing this month.",
+          "Add one personal hobby using “like / enjoy + -ing”.",
+          "Read your five lines aloud once at a calm, natural pace."
+        ]
+      }
+    },
+    {
+      "day": 7,
+      "week": 1,
+      "dayOfWeek": 7,
+      "phase": 1,
+      "kind": "boss",
+      "title": "Week 1 Checkpoint: Real Conversations",
+      "summary": "Test your Week 1 skills in a friendly café chat and a quick 10-question recap.",
+      "objectives": [
+        "Introduce yourself without Q1 fossils",
+        "Describe your routine and this week's project in the right tense",
+        "Score 70% or more on the checkpoint"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p1-capital-i",
+        "p1-work-as-a-role",
+        "p1-present-simple-routine",
+        "p1-present-continuous-now",
+        "p1-be-vs-do",
+        "p1-at-clock-time",
+        "p1-a-before-job"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w01d7-wu-1",
+            "broken": "Hello, i am Daniel and i am menager.",
+            "fixed": "Hello, I am Daniel, and I am a manager.",
+            "focus": "capital I · a manager",
+            "lensId": "p1-capital-i"
+          },
+          {
+            "id": "w01d7-wu-2",
+            "broken": "I start work in 9 o'clock.",
+            "fixed": "I start work at 9 o'clock.",
+            "focus": "at + clock time",
+            "lensId": "p1-at-clock-time"
+          },
+          {
+            "id": "w01d7-wu-3",
+            "broken": "Every Friday she is sending a report.",
+            "fixed": "Every Friday she sends a report.",
+            "focus": "routine → Present Simple",
+            "lensId": "p1-present-simple-routine"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Boss Gate: Final Inspection",
+          "items": [
+            {
+              "id": "w01d7-fh-01",
+              "sentence": "Hello, I am Daniel, and i work in a big design studio.",
+              "fossil": "i work",
+              "fix": "I work",
+              "options": [
+                "I work",
+                "i works",
+                "I working"
+              ],
+              "explanation": "The pronoun I is always capital.",
+              "lensId": "p1-capital-i"
+            },
+            {
+              "id": "w01d7-fh-02",
+              "sentence": "Every Friday she is sending a short report to the director.",
+              "fossil": "is sending",
+              "fix": "sends",
+              "options": [
+                "sends",
+                "send",
+                "is send"
+              ],
+              "explanation": "Every Friday → routine → sends.",
+              "lensId": "p1-present-simple-routine"
+            },
+            {
+              "id": "w01d7-fh-03",
+              "sentence": "My husband is engineer at a solar energy startup.",
+              "fossil": "is engineer",
+              "fix": "is an engineer",
+              "options": [
+                "is an engineer",
+                "is a engineer",
+                "is the engineer"
+              ],
+              "explanation": "Use an before a job that starts with a vowel sound.",
+              "lensId": "p1-a-before-job"
+            },
+            {
+              "id": "w01d7-fh-04",
+              "sentence": "I start my shift in 7:30 on weekdays.",
+              "fossil": "in 7:30",
+              "fix": "at 7:30",
+              "options": [
+                "at 7:30",
+                "on 7:30",
+                "by the 7:30"
+              ],
+              "explanation": "Use at with clock times.",
+              "lensId": "p1-at-clock-time"
+            },
+            {
+              "id": "w01d7-fh-05",
+              "sentence": "Does your team ready for the Monday review?",
+              "fossil": "Does your team ready",
+              "fix": "Is your team ready",
+              "options": [
+                "Is your team ready",
+                "Do your team ready",
+                "Does your team be ready"
+              ],
+              "explanation": "Ready is an adjective, so the question uses be.",
+              "lensId": "p1-be-vs-do"
+            }
+          ]
+        },
+        {
+          "gameId": "marketplace_boss",
+          "title": "Café Conversation: Meeting a New Friend",
+          "items": [
+            {
+              "id": "w01d7-mb-01",
+              "episode": "cafe_meetup",
+              "speaker": "Elena, travel photographer",
+              "line": "Hi! Mind if I share this table? I’m Elena — I just moved here last month. What do you do?",
+              "choices": [
+                {
+                  "text": "Not at all, please sit down! I’m Alex. I work as a software designer at a small studio downtown.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Warm, natural, and uses “work as a + job” cleanly.",
+                  "best": true
+                },
+                {
+                  "text": "Sit. I am menager.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "A bit abrupt — add a friendly welcome and a complete sentence."
+                },
+                {
+                  "text": "Sure! I work at software designer downtown.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Friendly tone! Just swap “at” for “as a”: “I work as a software designer.”"
+                }
+              ]
+            },
+            {
+              "id": "w01d7-mb-02",
+              "episode": "cafe_meetup",
+              "speaker": "Elena, travel photographer",
+              "line": "That sounds great! What does a typical day look like for you?",
+              "choices": [
+                {
+                  "text": "I usually start with coffee around eight, walk to the studio, and focus on design work until five.",
+                  "clarity": 2,
+                  "politeness": 1,
+                  "feedback": "Clean Present Simple for everyday habits with clear flow.",
+                  "best": true
+                },
+                {
+                  "text": "Every day I am starting with coffee around eight.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "“Every day” is a routine, so use Present Simple: “I start”."
+                },
+                {
+                  "text": "Just normal.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Share two or three quick details to keep the conversation alive!"
+                }
+              ]
+            },
+            {
+              "id": "w01d7-mb-03",
+              "episode": "cafe_meetup",
+              "speaker": "Elena, travel photographer",
+              "line": "Are you working on anything fun this month?",
+              "choices": [
+                {
+                  "text": "This month I plan a trip to Lisbon and learn photography.",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Since it is happening around now, Present Continuous sounds smoother: “I’m planning… and learning…”."
+                },
+                {
+                  "text": "Yes! This month I’m planning a trip to Lisbon, and I’m taking an evening photography class.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Spot-on Present Continuous for current, temporary projects!",
+                  "best": true
+                },
+                {
+                  "text": "Busy, busy, busy.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Give one concrete detail so your listener has something to respond to."
+                }
+              ]
+            },
+            {
+              "id": "w01d7-mb-04",
+              "episode": "cafe_meetup",
+              "speaker": "Elena, travel photographer",
+              "line": "Nice! What do you like doing on weekends?",
+              "choices": [
+                {
+                  "text": "Nothing much.",
+                  "clarity": 0,
+                  "politeness": -1,
+                  "feedback": "Try sharing one hobby you enjoy so the chat continues naturally."
+                },
+                {
+                  "text": "In my free time i like read books and watch a TV.",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Two quick polishes: “like reading” and “watch TV” (no “a”)."
+                },
+                {
+                  "text": "In my free time I love reading mystery novels and hiking in the hills with friends.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Natural “love + -ing” pattern and a warm, memorable detail!",
+                  "best": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a lively 6-sentence introduction about yourself and your typical day.",
+          "minSentences": 8,
+          "checklist": [
+            "as a + role, for + company",
+            "Capital I, names and places",
+            "Present Simple routine with time words",
+            "One Present Continuous sentence about now"
+          ],
+          "model": "Hi, I’m Alex, and I live in Berlin. I work as a software designer for a small studio. Every morning I make coffee and ride my bike to work. This month I am learning street photography and practicing my English. In my free time I enjoy reading novels and visiting quiet cafés. On Sundays I usually hike with friends."
+        },
+        "speaking": {
+          "prompt": "Final Week 1 check: introduce yourself and describe a typical day in 60 seconds.",
+          "intent": "present_routine",
+          "seconds": 60,
+          "prep": {
+            "point": "My workday is busy but well organized.",
+            "reason": "I follow the same rhythm every day, so I rarely forget anything.",
+            "example": "For example, I check the weather at nine, meet guests at noon and write my report at five.",
+            "pointAgain": "So a clear routine helps me do a demanding job well."
+          },
+          "ideaSpark": [
+            "Morning",
+            "Office",
+            "Evening"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p1-capital-i",
+          "p1-work-as-a-role",
+          "p1-present-simple-routine",
+          "p1-present-continuous-now"
+        ],
+        "note": "Review every checkpoint question you missed and add its fossil to the Review Deck before Week 2."
+      },
+      "checkpoint": {
+        "title": "Week 1 Checkpoint",
+        "passScore": 70,
+        "questions": [
+          {
+            "id": "w01d7-cp-1",
+            "prompt": "Choose the correct sentence.",
+            "options": [
+              "I work as a cinema manager.",
+              "I work at cinema manager.",
+              "I work like a cinema manager."
+            ],
+            "answerIndex": 0,
+            "explanation": "As a + role.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w01d7-cp-2",
+            "prompt": "Which spelling is correct?",
+            "options": [
+              "menager",
+              "manager",
+              "manadger"
+            ],
+            "answerIndex": 1,
+            "explanation": "Man·a·ger starts with the open /æ/ sound, spelled a.",
+            "skill": "spelling"
+          },
+          {
+            "id": "w01d7-cp-3",
+            "prompt": "In my free time ___ TV with my family.",
+            "options": [
+              "i watch a",
+              "I watch",
+              "I whatch"
+            ],
+            "answerIndex": 1,
+            "explanation": "Capital I, no h in watch, no article with TV.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w01d7-cp-4",
+            "prompt": "Right now the team ___ the new festival website.",
+            "options": [
+              "tests",
+              "is testing",
+              "test"
+            ],
+            "answerIndex": 1,
+            "explanation": "Right now → Present Continuous.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w01d7-cp-5",
+            "prompt": "She ___ the weather every morning at nine.",
+            "options": [
+              "checks",
+              "is checking",
+              "check"
+            ],
+            "answerIndex": 0,
+            "explanation": "Every morning → Present Simple, with -s for she.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w01d7-cp-6",
+            "prompt": "___ you available for a call at four?",
+            "options": [
+              "Do",
+              "Are",
+              "Does"
+            ],
+            "answerIndex": 1,
+            "explanation": "Available is an adjective, so the question uses be.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w01d7-cp-7",
+            "prompt": "Which word has the open /æ/ sound?",
+            "options": [
+              "send",
+              "plan",
+              "men"
+            ],
+            "answerIndex": 1,
+            "explanation": "Plan uses /æ/; send and men use /e/.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w01d7-cp-8",
+            "prompt": "Where is the stress in manager?",
+            "options": [
+              "MAN-a-ger",
+              "man-A-ger",
+              "man-a-GER"
+            ],
+            "answerIndex": 0,
+            "explanation": "Manager follows ● · · (MAN-a-ger).",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w01d7-cp-9",
+            "prompt": "Which month is spelled correctly?",
+            "options": [
+              "Febuary",
+              "February",
+              "Febrary"
+            ],
+            "answerIndex": 1,
+            "explanation": "February has two r's: Feb-ru-ary.",
+            "skill": "spelling"
+          },
+          {
+            "id": "w01d7-cp-10",
+            "prompt": "A colleague asks, “What do you do?” Which answer fits best?",
+            "options": [
+              "I'm a designer for a small travel studio.",
+              "I am doing a lunch now.",
+              "Yes, I do."
+            ],
+            "answerIndex": 0,
+            "explanation": "What do you do? asks about your job, so name your role.",
+            "skill": "pragmatics"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,3845 @@
+{
+  "week": 8,
+  "phase": 2,
+  "theme": "What If? Choices, Dreams & Milestone 2",
+  "grammarFocus": "Zero, First & Second Conditionals (If I lived in Canada, I would...); I wish; perspective pronouns (our vs your company)",
+  "pronunciationFocus": "Contracted modals (I'd choose, wouldn't, couldn't); chunking; Day 60 Exam",
+  "outputDeliverable": "Speak: 2-min \"If I Could Live Abroad / Redesign Education\". Write: Strategic What-If memo",
+  "featuredGame": "marketplace_boss",
+  "days": [
+    {
+      "day": 52,
+      "week": 8,
+      "dayOfWeek": 1,
+      "phase": 2,
+      "kind": "core",
+      "title": "Imagined Worlds: Second Conditional (Fixes Q9)",
+      "summary": "Build clean hypotheticals with If + Past Simple, would + base verb, choose to live, nature (no article), and because of + noun.",
+      "objectives": [
+        "Use Second Conditional (If + past, would + base verb) without putting would after if",
+        "Fix Q9 completely: I would choose to live in Canada because of its nature",
+        "Separate because + clause from because of + noun and drop 'the' before general nature"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-second-conditional",
+        "p2-would-choose-to-live",
+        "p2-no-would-after-if",
+        "p2-nature-no-article",
+        "p2-because-of-noun",
+        "p2-capital-i-contractions"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w08d1-wu-1",
+            "broken": "a chosse live in Kanada, becouse the nature is very good for me.",
+            "fixed": "I would choose to live in Canada because nature there is wonderful for me.",
+            "focus": "Q9 full repair: I would choose to live · Canada · because · nature",
+            "lensId": "p2-would-choose-to-live"
+          },
+          {
+            "id": "w08d1-wu-2",
+            "broken": "If I would live near Vancouver, I would hike every Saturday.",
+            "fixed": "If I lived near Vancouver, I would hike every Saturday.",
+            "focus": "never put would inside the if clause",
+            "lensId": "p2-no-would-after-if"
+          },
+          {
+            "id": "w08d1-wu-3",
+            "broken": "We picked Victoria because the mild coastal winters.",
+            "fixed": "We picked Victoria because of the mild coastal winters.",
+            "focus": "because of + noun phrase",
+            "lensId": "p2-because-of-noun"
+          },
+          {
+            "id": "w08d1-wu-4",
+            "broken": "i'd rent a timber cabin if my job allowed remote work.",
+            "fixed": "I'd rent a timber cabin if my job allowed remote work.",
+            "focus": "capital I in I'd · Second Conditional",
+            "lensId": "p2-capital-i-contractions"
+          }
+        ]
+      },
+      "reading": {
+        "title": "If You Could Choose One Coast for a Decade",
+        "genre": "magazine",
+        "text": "Ask ten urban professionals where they would relocate for a ten-year chapter, and surprisingly few name megacities anymore. In our spring reader survey across Europe and North America, mid-sized coastal and mountain cities topped the list—with British Columbia leading by a wide margin.\n\nUrban planner Mateo Alvarez understands the appeal immediately. \"If I lived in Canada, I would choose to live somewhere between Vancouver and Squamish,\" he says from his Madrid studio. \"Not because of skyscrapers, but because of the geography. You can finish a client review at five and reach cedar trails or salt water twenty minutes later.\"\n\nHypothetical choices reveal what busy adults miss most right now: unhurried air and proximity to nature. Respondents repeatedly explained that if they worked remotely for a Canadian firm, they would trade crowded commutes for ferry crossings, trail running, and community rowing clubs. Many also noted they would join weekend forestry workshops or learn basic coastal kayaking.\n\nOf course, daydreaming meets practical reality once housing costs enter the conversation. If rents near the Pacific harbor were lower, even more mid-career families would make the leap. Several architects we interviewed admitted they would look at smaller harbor towns like Victoria or Halifax instead, because of lower living expenses and calmer streets.\n\nThinking clearly about imagined futures is more than escapism, Mateo argues. When you ask yourself what you would change if distance disappeared, you quickly notice small habits you can reshape right where you already live.",
+        "collocations": [
+          "reader survey",
+          "wide margin",
+          "cedar trails",
+          "proximity to nature",
+          "make the leap",
+          "living expenses"
+        ],
+        "pattern": {
+          "label": "Second Conditional (If + Past Simple, would + base verb)",
+          "examples": [
+            "If I lived in Canada, I would choose to live somewhere between Vancouver and Squamish",
+            "if they worked remotely for a Canadian firm, they would trade crowded commutes",
+            "If rents near the Pacific harbor were lower, even more mid-career families would make the leap",
+            "what you would change if distance disappeared"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w08d1-rq-1",
+            "prompt": "Why would Mateo choose the corridor between Vancouver and Squamish?",
+            "options": [
+              "Because of its tall downtown skyscrapers",
+              "Because of its geography—access to cedar trails and salt water right after work",
+              "Because housing near the harbor is the cheapest in North America"
+            ],
+            "answerIndex": 1,
+            "explanation": "Mateo says he would choose it because of the geography, reaching cedar trails or salt water twenty minutes after finishing work.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d1-rq-2",
+            "prompt": "What practical barrier stops more mid-career families from moving to the Pacific harbor?",
+            "options": [
+              "Lack of ferry crossings",
+              "High housing costs and rents",
+              "Too many community rowing clubs"
+            ],
+            "answerIndex": 1,
+            "explanation": "The article notes that if rents near the Pacific harbor were lower, even more families would make the leap.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d1-rq-3",
+            "prompt": "Why does Mateo think imagining hypothetical relocation is useful even if you never move?",
+            "options": [
+              "It reveals what you miss right now so you can improve daily habits where you already live.",
+              "It guarantees an automatic remote-work contract in Canada.",
+              "It lowers living expenses in Madrid."
+            ],
+            "answerIndex": 0,
+            "explanation": "He explains that asking what you would change helps you spot small habits to reshape where you already live.",
+            "skill": "inference"
+          },
+          {
+            "id": "w08d1-rq-4",
+            "prompt": "Which sentence follows Second Conditional rules cleanly?",
+            "options": [
+              "If I would live in Canada, I would hike on Sundays.",
+              "If I lived in Canada, I would hike on Sundays.",
+              "If I lived in Canada, I will hike on Sundays."
+            ],
+            "answerIndex": 1,
+            "explanation": "Never put would inside the if-clause; pair If + Past Simple with would + base verb.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Timeline: Imagined Present & Second Conditional (Q9)",
+        "explanation": "For an imagined present or unlikely future, use Second Conditional: If + Past Simple, subject + would ('d) + base verb. Never put would after if! Pair choose + to + verb (I would choose to live in Canada), drop the article before general nature, and use because + subject + verb versus because of + noun.",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "imagined condition (If + past)",
+            "position": -0.5,
+            "example": "If I lived in Canada,"
+          },
+          {
+            "label": "imagined result (would + V)",
+            "position": 0.25,
+            "example": "I would choose to live near cedar trails."
+          },
+          {
+            "label": "because + clause",
+            "position": 0.65,
+            "example": "because nature is close to the city."
+          },
+          {
+            "label": "because of + noun",
+            "position": 0.9,
+            "example": "because of the clean coastal air."
+          }
+        ],
+        "items": [
+          {
+            "id": "w08d1-lab-1",
+            "prompt": "If our team ___ a bigger research budget, we would test video guides.",
+            "options": [
+              "had",
+              "would have",
+              "has"
+            ],
+            "answer": "had",
+            "explanation": "The if-clause uses Past Simple (had), never would."
+          },
+          {
+            "id": "w08d1-lab-2",
+            "prompt": "If I could relocate abroad, I would choose ___ in Victoria.",
+            "options": [
+              "to live",
+              "live",
+              "living"
+            ],
+            "answer": "to live",
+            "explanation": "Choose pulls to + base verb: choose to live."
+          },
+          {
+            "id": "w08d1-lab-3",
+            "prompt": "Many readers picked British Columbia ___ its coastal forests.",
+            "options": [
+              "because of",
+              "because",
+              "due"
+            ],
+            "answer": "because of",
+            "explanation": "'Its coastal forests' is a noun phrase → because of."
+          },
+          {
+            "id": "w08d1-lab-4",
+            "prompt": "Choose the clean sentence about nature in general.",
+            "options": [
+              "I love nature and quiet mountain lakes.",
+              "I love the nature and quiet mountain lakes."
+            ],
+            "answer": "I love nature and quiet mountain lakes.",
+            "explanation": "Nature in general takes zero article."
+          },
+          {
+            "id": "w08d1-lab-5",
+            "prompt": "If rents near the bay ___ lower, more designers would move there.",
+            "options": [
+              "were",
+              "would be",
+              "will be"
+            ],
+            "answer": "were",
+            "explanation": "Imagined present condition takes Past Simple (were)."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Q9 & Hypothetical Repair Belt",
+          "items": [
+            {
+              "id": "w08d1-fh-01",
+              "sentence": "If I could move abroad, I would chosse live in Canada.",
+              "fossil": "chosse live",
+              "fix": "choose to live",
+              "options": [
+                "choose to live",
+                "choose living",
+                "chose to live"
+              ],
+              "explanation": "Spell choose with double o, and follow choose with to + verb.",
+              "lensId": "p2-would-choose-to-live"
+            },
+            {
+              "id": "w08d1-fh-02",
+              "sentence": "If I would have four free weeks, I would hike through Banff.",
+              "fossil": "If I would have",
+              "fix": "If I had",
+              "options": [
+                "If I had",
+                "If I have",
+                "If I will have"
+              ],
+              "explanation": "Never put would in the if-clause; use Past Simple (had).",
+              "lensId": "p2-no-would-after-if"
+            },
+            {
+              "id": "w08d1-fh-03",
+              "sentence": "I would pick British Columbia because the nature is calm and green.",
+              "fossil": "the nature",
+              "fix": "nature",
+              "options": [
+                "nature",
+                "a nature",
+                "natures"
+              ],
+              "explanation": "Nature in general takes no article.",
+              "lensId": "p2-nature-no-article"
+            },
+            {
+              "id": "w08d1-fh-04",
+              "sentence": "Many families chose Halifax because the calmer harbor streets.",
+              "fossil": "because the calmer",
+              "fix": "because of the calmer",
+              "options": [
+                "because of the calmer",
+                "because for the calmer",
+                "because to the calmer"
+              ],
+              "explanation": "Before a noun phrase (no verb), use because of.",
+              "lensId": "p2-because-of-noun"
+            },
+            {
+              "id": "w08d1-fh-05",
+              "sentence": "If I live in Squamish, I would join a coastal rowing club.",
+              "fossil": "If I live",
+              "fix": "If I lived",
+              "options": [
+                "If I lived",
+                "If I would live",
+                "If I living"
+              ],
+              "explanation": "Match would in the result with Past Simple (lived) in the if-clause.",
+              "lensId": "p2-second-conditional"
+            }
+          ]
+        },
+        {
+          "gameId": "verb_magnet",
+          "title": "Hypothetical Verb Magnets",
+          "items": [
+            {
+              "id": "w08d1-vm-01",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "If I moved to Canada, I would choose ___ (settle) near the coast.",
+              "answer": "to settle",
+              "bonus": [
+                "I",
+                "would",
+                "choose",
+                "to",
+                "settle",
+                "near",
+                "the",
+                "coast"
+              ]
+            },
+            {
+              "id": "w08d1-vm-02",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "I would really enjoy ___ (kayak) across calm inlet water after work.",
+              "answer": "kayaking",
+              "bonus": [
+                "I",
+                "would",
+                "enjoy",
+                "kayaking",
+                "across",
+                "calm",
+                "inlet",
+                "water"
+              ]
+            },
+            {
+              "id": "w08d1-vm-03",
+              "verb": "want",
+              "magnet": "to",
+              "sentence": "If I had a sabbatical, I would want ___ (study) urban forestry.",
+              "answer": "to study"
+            },
+            {
+              "id": "w08d1-vm-04",
+              "verb": "like",
+              "magnet": "ing",
+              "sentence": "Mateo likes ___ (compare) transit maps from different coastal towns.",
+              "answer": "comparing"
+            },
+            {
+              "id": "w08d1-vm-05",
+              "verb": "decide",
+              "magnet": "to",
+              "sentence": "If rents dropped, many remote workers would decide ___ (relocate) west.",
+              "answer": "to relocate"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Answer Q9 at full B1 depth (5 sentences): If you could choose any country or city to live in for five years, where would you live and why? Use two Second Conditionals, choose to live, nature (no 'the'), and because of + noun.",
+          "minSentences": 5,
+          "checklist": [
+            "I would choose to live in... (double o, to + verb)",
+            "Two Second Conditional sentences (If + past, would + base verb)",
+            "Zero 'would' inside any if-clause",
+            "because of + noun and general nature with zero article"
+          ],
+          "model": "If I could choose any country to live in for five years, I would choose to live in Canada. Specifically, I'd pick Victoria on Vancouver Island because of its mild coastal climate and clean air. I love nature, and if I lived near those cedar forests, I would hike every Sunday morning. If my workplace supported remote hours, I'd also join a neighborhood sailing club after five o'clock. Living somewhere calmer would give me fresh energy for creative problem-solving."
+        },
+        "speaking": {
+          "prompt": "Answer Q9 aloud for 75 seconds: 'If you could live in any country for five years, which one would you choose and why?' Follow PREP and keep 'I'd' natural and light.",
+          "intent": "hypothetical",
+          "seconds": 75,
+          "prep": {
+            "point": "If I could live abroad for five years, I'd choose to live in Canada.",
+            "reason": "I love nature and calm cities, and British Columbia combines both because of its coast and mountains.",
+            "example": "If I lived near Victoria, I'd finish work at five, walk along the harbor, and hike cedar trails on weekends.",
+            "pointAgain": "So Canada would offer the healthiest balance between career focus and outdoor life."
+          },
+          "ideaSpark": [
+            "Choose to live",
+            "Because of...",
+            "Coastal lifestyle"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-second-conditional",
+          "p2-would-choose-to-live",
+          "p2-no-would-after-if",
+          "p2-nature-no-article",
+          "p2-because-of-noun"
+        ],
+        "note": "Check your Q9 answer against the old diagnostic baseline: capital I, Canada (C), choose to live, because, and zero 'the' before general nature!"
+      }
+    },
+    {
+      "day": 53,
+      "week": 8,
+      "dayOfWeek": 2,
+      "phase": 2,
+      "kind": "core",
+      "title": "I Wish & Redesigning Education (Fixes Q10)",
+      "summary": "Repair Q10 with want to change + PREP expansion, express present wishes with I wish + past, give advice with If I were you, and nail wouldn't/couldn't.",
+      "objectives": [
+        "Use I wish + past form (could, had, knew, were) for wishes about right now",
+        "Give crisp advice with If I were you, I'd... and expand Q10 with want to change + PREP",
+        "Place the apostrophe accurately in wouldn't, couldn't, and shouldn't"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-i-wish-past",
+        "p2-if-i-were-you",
+        "p2-want-to-change",
+        "p2-apostrophe-nt",
+        "p2-contracted-would"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w08d2-wu-1",
+            "broken": "i whant change my education, nothing.",
+            "fixed": "I want to change how I continue my education, because practical evening workshops would sharpen my analytics skills.",
+            "focus": "Q10 repair: capital I · want to change · PREP expansion",
+            "lensId": "p2-want-to-change"
+          },
+          {
+            "id": "w08d2-wu-2",
+            "broken": "I wish I can take a weekend negotiation seminar.",
+            "fixed": "I wish I could take a weekend negotiation seminar.",
+            "focus": "I wish + past form (could)",
+            "lensId": "p2-i-wish-past"
+          },
+          {
+            "id": "w08d2-wu-3",
+            "broken": "If I am you, I would'nt quit the evening class yet.",
+            "fixed": "If I were you, I wouldn't quit the evening class yet.",
+            "focus": "If I were you · apostrophe replaces o (wouldn't)",
+            "lensId": "p2-if-i-were-you"
+          }
+        ]
+      },
+      "reading": {
+        "title": "What I Wish Evening Courses Taught Adults",
+        "genre": "blog",
+        "text": "In Helsinki, adult education centers fill up every September like neighborhood theaters. Working nurses, accountants, and store managers arrive straight from the metro hoping to pick up new skills before winter sets in. Yet after teaching workplace workshops for eight years, Sanna Korhonen noticed a quiet frustration: too many adult courses still copy high-school lecture halls.\n\n\"I wish more programs treated adult time with respect,\" Sanna writes on her education blog. \"People tell me, 'I want to change my career skills, not memorize textbook chapters at eight in the evening.' If I were designing every adult syllabus from scratch, I wouldn't start with ninety minutes of slides.\"\n\nInstead, Sanna imagines modular six-week sprints built around real workplace problems. If evening schools taught live spreadsheet modeling, clear negotiation, and concise writing through actual projects, busy professionals wouldn't drop out in week three. She wishes she had longer studio rooms where small teams could test ideas aloud instead of sitting silently in rows.\n\nOf course, redesigning education isn't only about classrooms—it is also about realistic habits. \"When learners ask me for advice, I tell them: if I were you, I'd pick one tiny skill per quarter rather than chasing five certificates at once,\" she notes. \"We couldn't master a language or data tool overnight even if we studied ten hours on Sunday. Small weekly practice changes far more than perfectionism.\"\n\nSanna's essay struck a chord across Finland, drawing four hundred comments from readers sharing what they wish they could learn next.",
+        "collocations": [
+          "lecture halls",
+          "from scratch",
+          "modular six-week sprints",
+          "drop out",
+          "struck a chord",
+          "weekly practice"
+        ],
+        "pattern": {
+          "label": "I wish + past form, If I were you, and contracted negatives",
+          "examples": [
+            "I wish more programs treated adult time with respect",
+            "I want to change my career skills",
+            "If I were designing every adult syllabus from scratch, I wouldn't start with ninety minutes of slides",
+            "She wishes she had longer studio rooms",
+            "if I were you, I'd pick one tiny skill per quarter",
+            "We couldn't master a language or data tool overnight"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w08d2-rq-1",
+            "prompt": "What frustrates Sanna about many traditional adult evening courses?",
+            "options": [
+              "They close before winter begins.",
+              "They still imitate high-school lecture halls with long slide presentations.",
+              "They focus too much on live spreadsheet projects."
+            ],
+            "answerIndex": 1,
+            "explanation": "Sanna observes that too many adult courses still copy high-school lecture halls and start with ninety minutes of slides.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d2-rq-2",
+            "prompt": "How would Sanna prevent busy adults from dropping out in week three?",
+            "options": [
+              "By replacing long lectures with modular six-week sprints built around real workplace tasks",
+              "By requiring ten hours of study every Sunday",
+              "By offering five certificates at once"
+            ],
+            "answerIndex": 0,
+            "explanation": "She suggests modular six-week sprints focused on real workplace skills like modeling, negotiation, and concise writing.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d2-rq-3",
+            "prompt": "What practical advice does Sanna give learners who feel overwhelmed?",
+            "options": [
+              "Quit work until you finish your degree.",
+              "Pick one small skill per quarter instead of chasing five certificates simultaneously.",
+              "Read textbook chapters silently before bed."
+            ],
+            "answerIndex": 1,
+            "explanation": "She advises: 'If I were you, I'd pick one tiny skill per quarter rather than chasing five certificates at once.'",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d2-rq-4",
+            "prompt": "Which sentence expresses a present wish with accurate grammar?",
+            "options": [
+              "I wish I can speak more smoothly in board meetings.",
+              "I wish I could speak more smoothly in board meetings.",
+              "I wish I will have more studio rooms."
+            ],
+            "answerIndex": 1,
+            "explanation": "Present wishes take I wish + past form (could, had, knew, were).",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: I Wish, If I Were You & Apostrophe-n't",
+        "explanation": "To wish something were different right now, step one tense back: I wish + past form (I wish I had more time; I wish I could speak faster; I wish courses were shorter). Give friendly advice with If I were you, I'd + base verb. In negative contractions, the apostrophe always replaces the missing letter o: wouldn't, couldn't, shouldn't—never would'nt!",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w08d2-lab-1",
+            "prompt": "I wish our evening workshop ___ more practice time and fewer slides.",
+            "options": [
+              "had",
+              "has",
+              "will have"
+            ],
+            "answer": "had",
+            "explanation": "Present wish → I wish + Past Simple (had)."
+          },
+          {
+            "id": "w08d2-lab-2",
+            "prompt": "If I ___ you, I'd enroll in the six-week analytics sprint.",
+            "options": [
+              "were",
+              "am",
+              "would be"
+            ],
+            "answer": "were",
+            "explanation": "Fixed advice pattern: If I were you, I'd...."
+          },
+          {
+            "id": "w08d2-lab-3",
+            "prompt": "I want ___ how I practice English after work.",
+            "options": [
+              "to change",
+              "change",
+              "changing"
+            ],
+            "answer": "to change",
+            "explanation": "Want always pulls to + base verb: want to change."
+          },
+          {
+            "id": "w08d2-lab-4",
+            "prompt": "Choose the correctly spelled negative contraction.",
+            "options": [
+              "wouldn't",
+              "would'nt",
+              "woudn't"
+            ],
+            "answer": "wouldn't",
+            "explanation": "The apostrophe replaces the missing o in not: would + n't = wouldn't."
+          },
+          {
+            "id": "w08d2-lab-5",
+            "prompt": "Sanna wishes she ___ speak Finnish, Swedish, and Estonian effortlessly.",
+            "options": [
+              "could",
+              "can",
+              "will"
+            ],
+            "answer": "could",
+            "explanation": "Wish about present ability → could."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Wishes & Advice Bridge",
+          "items": [
+            {
+              "id": "w08d2-pb-01",
+              "sentence": "If I ___ you, I'd focus on one practical skill per quarter.",
+              "answer": "were",
+              "options": [
+                "were",
+                "am",
+                "be",
+                "would be"
+              ],
+              "explanation": "Advice uses If I were you, I'd...."
+            },
+            {
+              "id": "w08d2-pb-02",
+              "sentence": "I wish I ___ attend Tuesday's live spreadsheet seminar.",
+              "answer": "could",
+              "options": [
+                "could",
+                "can",
+                "will",
+                "should to"
+              ],
+              "explanation": "Present wish about ability uses could."
+            },
+            {
+              "id": "w08d2-pb-03",
+              "sentence": "Many working adults want ___ change how evening courses are taught.",
+              "answer": "to",
+              "options": [
+                "to",
+                "Ø",
+                "for",
+                "of"
+              ],
+              "explanation": "Want + to + base verb."
+            },
+            {
+              "id": "w08d2-pb-04",
+              "sentence": "Learners often drop out because ___ long, passive slide decks.",
+              "answer": "of",
+              "options": [
+                "of",
+                "Ø",
+                "for",
+                "from"
+              ],
+              "explanation": "Because of + noun phrase."
+            },
+            {
+              "id": "w08d2-pb-05",
+              "sentence": "Adult ___ education works best when projects solve real problems.",
+              "answer": "Ø",
+              "options": [
+                "Ø",
+                "the",
+                "a",
+                "an"
+              ],
+              "explanation": "Education in general takes zero article (Ø)."
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Contractions & Q9/Q10 X-Ray",
+          "items": [
+            {
+              "id": "w08d2-sx-01",
+              "word": "wouldn't",
+              "ipa": "/ˈwʊdənt/",
+              "syllables": [
+                "would",
+                "n't"
+              ],
+              "trickyLetters": "silent l + n't (apostrophe for o)",
+              "commonError": "would'nt",
+              "context": "If I designed the syllabus, I ___ start with ninety minutes of slides."
+            },
+            {
+              "id": "w08d2-sx-02",
+              "word": "couldn't",
+              "ipa": "/ˈkʊdənt/",
+              "syllables": [
+                "could",
+                "n't"
+              ],
+              "trickyLetters": "silent l + n't",
+              "commonError": "could'nt",
+              "context": "We ___ master data modeling overnight even with ten Sunday hours."
+            },
+            {
+              "id": "w08d2-sx-03",
+              "word": "shouldn't",
+              "ipa": "/ˈʃʊdənt/",
+              "syllables": [
+                "should",
+                "n't"
+              ],
+              "trickyLetters": "silent l + n't",
+              "commonError": "should'nt",
+              "context": "Busy managers ___ chase five unrelated certificates at the same time."
+            },
+            {
+              "id": "w08d2-sx-04",
+              "word": "education",
+              "ipa": "/ˌedʒəˈkeɪʃən/",
+              "syllables": [
+                "ed",
+                "u",
+                "ca",
+                "tion"
+              ],
+              "trickyLetters": "d sounds /dʒ/ + -tion",
+              "commonError": "edukation",
+              "context": "Continuing ___ helps experienced specialists transition into leadership."
+            },
+            {
+              "id": "w08d2-sx-05",
+              "word": "Canada",
+              "ipa": "/ˈkænədə/",
+              "syllables": [
+                "Can",
+                "a",
+                "da"
+              ],
+              "trickyLetters": "capital C (before a)",
+              "commonError": "Kanada",
+              "context": "If I lived in ___, I'd explore coastal towns on long weekends."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Repair and expand Q10 ('Something you would like to change in your life or education') into a 5-sentence reflection using want to change, I wish + past, If I were..., and wouldn't or couldn't.",
+          "minSentences": 5,
+          "checklist": [
+            "Uses want to change (no whant, includes to)",
+            "Uses I wish + past form (could, had, were)",
+            "Uses Second Conditional or If I were...",
+            "Spells wouldn't / couldn't and education accurately"
+          ],
+          "model": "If I could change one area of my life right now, I want to change how I approach continuing education. I wish I had more practical evening workshops focused on data storytelling and negotiation instead of passive lectures. If universities offered modular six-week sprints for working managers, busy professionals wouldn't burn out halfway through the term. I also wish I could spend thirty minutes every morning reading case studies before opening my inbox. If I were advising a colleague with the same goal, I'd suggest choosing one focused skill per quarter."
+        },
+        "speaking": {
+          "prompt": "Speak for 75 seconds on Q10: 'If you could redesign adult education—or change one thing about how you learn—what would you change?' Never stop at one line: use full PREP!",
+          "intent": "hypothetical",
+          "seconds": 75,
+          "prep": {
+            "point": "I want to change how adult evening courses teach workplace skills.",
+            "reason": "After an eight-hour workday, passive slide lectures make people tired and unmotivated.",
+            "example": "I wish courses used short six-week sprints—if I were running a program, I wouldn't lecture for two hours; I'd let teams solve live cases together.",
+            "pointAgain": "So hands-on evening workshops would help adults learn faster and stay energized."
+          },
+          "ideaSpark": [
+            "Want to change",
+            "I wish...",
+            "If I were..."
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-i-wish-past",
+          "p2-if-i-were-you",
+          "p2-want-to-change",
+          "p2-apostrophe-nt"
+        ],
+        "note": "Type wouldn't, couldn't, and shouldn't three times fast—apostrophe always sits between n and t!"
+      }
+    },
+    {
+      "day": 54,
+      "week": 8,
+      "dayOfWeek": 3,
+      "phase": 2,
+      "kind": "core",
+      "title": "Zero & First Conditionals + Unless",
+      "summary": "Separate automated rules (Zero Conditional), real future plans (First Conditional), and unless (= if not) in live marketplace launches.",
+      "objectives": [
+        "Use Zero Conditional (If + present, present) for permanent system rules",
+        "Use First Conditional (If + present, will + verb) for realistic future outcomes without will after if",
+        "Use unless cleanly without adding a second negative (unless you confirm)"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p2-zero-conditional",
+        "p2-first-conditional",
+        "p2-unless-no-double-not",
+        "p2-marketplace-k-spelling"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w08d3-wu-1",
+            "broken": "If inventory will drop to zero, the storefront page will hide automatically.",
+            "fixed": "If inventory drops to zero, the storefront page hides automatically.",
+            "focus": "permanent rule → Zero Conditional (present + present)",
+            "lensId": "p2-zero-conditional"
+          },
+          {
+            "id": "w08d3-wu-2",
+            "broken": "If the truck will arrive late tomorrow, we will credit express shipping.",
+            "fixed": "If the truck arrives late tomorrow, we will credit express shipping.",
+            "focus": "no will after if → If + present, will + V",
+            "lensId": "p2-first-conditional"
+          },
+          {
+            "id": "w08d3-wu-3",
+            "broken": "Unless the merchant doesn't upload photos by noon, we will postpone the banner.",
+            "fixed": "Unless the merchant uploads photos by noon, we will postpone the banner.",
+            "focus": "unless = if not (no extra not)",
+            "lensId": "p2-unless-no-double-not"
+          }
+        ]
+      },
+      "reading": {
+        "title": "How Automated Guardrails Protect Both Buyers and Sellers",
+        "genre": "report",
+        "text": "Operations Briefing — Munich Marketplace Trust & Launch Desk\nPrepared by: Lukas Weber, Fulfillment Systems Lead\n\nWhenever a flagship brand launches a seasonal drop on our marketplace, traffic spikes tenfold within minutes. Without clear automated guardrails, one stock miscount can flood customer support with angry cancellations. Understanding the difference between permanent rules and campaign-specific plans keeps launch days calm.\n\nFirst, our platform runs three automatic safety rules every hour of the year. If a listing's inventory reaches zero, the buy button switches to 'Notify Me' instantly. If a warehouse scanner flags a weight mismatch, the conveyor diverts that carton to manual inspection. And if a seller misses three consecutive dispatch windows without an alert, the system pauses expedited badges until a specialist reviews the queue.\n\nSecond, our launch desk sets conditional plans for tomorrow's Munich cookware debut. If orders pass two thousand units before lunchtime, we will activate our backup packing shift in Nuremberg. If the evening courier encounters highway delays, our messaging engine will notify affected buyers automatically with a revised window. Unless the cookware studio approves its final warranty text by four o'clock today, we will move the homepage spotlight to Friday morning.\n\nFinally, we also run hypothetical drills before peak quarter: if our main payment processor went offline for twenty minutes, our checkout would switch smoothly to the secondary gateway. Clear rules handle today, real plans guard tomorrow, and what-if tests prepare us for surprises.",
+        "collocations": [
+          "seasonal drop",
+          "automated guardrails",
+          "weight mismatch",
+          "backup packing shift",
+          "homepage spotlight",
+          "secondary gateway"
+        ],
+        "pattern": {
+          "label": "Zero, First & Second Conditionals + Unless",
+          "examples": [
+            "If a listing's inventory reaches zero, the buy button switches to 'Notify Me' instantly",
+            "If orders pass two thousand units before lunchtime, we will activate our backup packing shift",
+            "Unless the cookware studio approves its final warranty text by four o'clock today, we will move the homepage spotlight",
+            "if our main payment processor went offline for twenty minutes, our checkout would switch smoothly"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w08d3-rq-1",
+            "prompt": "What happens automatically whenever a listing's inventory reaches zero?",
+            "options": [
+              "The Munich desk manually emails every shopper.",
+              "The buy button switches to 'Notify Me' instantly.",
+              "The seller loses their storefront permanently."
+            ],
+            "answerIndex": 1,
+            "explanation": "It is a permanent Zero Conditional rule: if inventory reaches zero, the buy button switches to 'Notify Me' instantly.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d3-rq-2",
+            "prompt": "What triggers the backup packing shift in Nuremberg tomorrow?",
+            "options": [
+              "Highway courier delays",
+              "Orders passing two thousand units before lunchtime",
+              "A payment gateway outage"
+            ],
+            "answerIndex": 1,
+            "explanation": "First Conditional plan: if orders pass two thousand units before lunchtime, they will activate the backup shift.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d3-rq-3",
+            "prompt": "What happens if the cookware studio fails to approve its warranty text by four o'clock today?",
+            "options": [
+              "The spotlight moves to Friday morning.",
+              "The launch is canceled for the whole year.",
+              "The Nuremberg shift prints the warranty instead."
+            ],
+            "answerIndex": 0,
+            "explanation": "'Unless the cookware studio approves...' means 'If they do NOT approve, we will move the homepage spotlight to Friday morning.'",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d3-rq-4",
+            "prompt": "Why does the last paragraph switch to 'if our main payment processor went offline..., our checkout would switch'?",
+            "options": [
+              "It describes an unlikely hypothetical stress test (Second Conditional).",
+              "The payment processor broke yesterday morning.",
+              "It is a routine daily rule that happens every morning."
+            ],
+            "answerIndex": 0,
+            "explanation": "Second Conditional (If + Past Simple, would + base verb) frames hypothetical stress-test scenarios.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Timeline: Zero vs. First vs. Second Conditionals",
+        "explanation": "Match the conditional to reality: (0) Permanent rule/fact → If + present, present (If stock hits zero, it hides). (1) Realistic future plan → If + present, will + base verb (If orders pass 2,000, we will add a shift). (2) Imagined/unlikely drill → If + past, would + base verb. Never put will or would after if, and never put not after unless!",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "Zero (always true)",
+            "position": -0.7,
+            "example": "If stock hits zero, the button switches to Notify Me."
+          },
+          {
+            "label": "First (real future)",
+            "position": 0,
+            "example": "If orders pass 2,000, we will open shift two."
+          },
+          {
+            "label": "Unless (= if not)",
+            "position": 0.4,
+            "example": "Unless they sign by four, we will launch Friday."
+          },
+          {
+            "label": "Second (what-if drill)",
+            "position": 0.85,
+            "example": "If checkout failed, traffic would move to backup."
+          }
+        ],
+        "items": [
+          {
+            "id": "w08d3-lab-1",
+            "prompt": "System rule (always true): If a barcode fails to scan, the belt ___ the box aside.",
+            "options": [
+              "pushes",
+              "will pushed",
+              "would push"
+            ],
+            "answer": "pushes",
+            "explanation": "Zero Conditional uses Present Simple in both clauses."
+          },
+          {
+            "id": "w08d3-lab-2",
+            "prompt": "Real plan tomorrow: If the courier ___ early, we will load pallet B first.",
+            "options": [
+              "arrives",
+              "will arrive",
+              "arrived"
+            ],
+            "answer": "arrives",
+            "explanation": "First Conditional uses Present Simple after if (never will)."
+          },
+          {
+            "id": "w08d3-lab-3",
+            "prompt": "Unless the studio ___ the price sheet today, we cannot go live tomorrow.",
+            "options": [
+              "confirms",
+              "doesn't confirm",
+              "won't confirm"
+            ],
+            "answer": "confirms",
+            "explanation": "Unless already means if not, so keep the verb positive (confirms)."
+          },
+          {
+            "id": "w08d3-lab-4",
+            "prompt": "Hypothetical drill: If we ___ a second Munich hub, delivery would take four hours.",
+            "options": [
+              "built",
+              "will build",
+              "would build"
+            ],
+            "answer": "built",
+            "explanation": "Second Conditional pairs If + Past Simple (built) with would."
+          },
+          {
+            "id": "w08d3-lab-5",
+            "prompt": "If tomorrow's launch ___ well, we will feature the studio in winter too.",
+            "options": [
+              "goes",
+              "will go",
+              "would go"
+            ],
+            "answer": "goes",
+            "explanation": "First Conditional: If + Present Simple (goes), will + verb."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Episode: VIP Seller Launch — Munich Cookware Debut",
+          "items": [
+            {
+              "id": "w08d3-mb-01",
+              "episode": "vip_seller_launch",
+              "speaker": "Katrin, Bavarian Cast-Iron founder",
+              "line": "We're nervous about tomorrow's launch! What happens automatically if our Dutch ovens sell out during the morning rush?",
+              "choices": [
+                {
+                  "text": "Don't worry—if stock reaches zero, our system switches the button to 'Notify Me' automatically, so nobody can oversell.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Crisp Zero Conditional explaining a permanent automated guardrail!",
+                  "best": true
+                },
+                {
+                  "text": "If stock will reach zero, the page will hiding.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Zero Conditional uses Present Simple in both clauses (reaches... switches)."
+                },
+                {
+                  "text": "You have to watch the screen all morning or it breaks.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Inaccurate and adds panic right before a VIP launch."
+                }
+              ]
+            },
+            {
+              "id": "w08d3-mb-02",
+              "episode": "vip_seller_launch",
+              "speaker": "Katrin, Bavarian Cast-Iron founder",
+              "line": "That's reassuring. And what if orders jump above two thousand units before lunchtime tomorrow?",
+              "choices": [
+                {
+                  "text": "If orders pass two thousand units before noon, we'll activate our backup packing shift in Nuremberg right away.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clean First Conditional (If + present, we'll + verb) for a real backup plan.",
+                  "best": true
+                },
+                {
+                  "text": "If orders will pass two thousand, we activate backup.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Never put will inside the if-clause: If orders pass..., we will activate...."
+                },
+                {
+                  "text": "If orders passed two thousand, nobody could help.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Wrong tense for a realistic tomorrow plan, and unhelpful!"
+                }
+              ]
+            },
+            {
+              "id": "w08d3-mb-03",
+              "episode": "vip_seller_launch",
+              "speaker": "Katrin, Bavarian Cast-Iron founder",
+              "line": "Our lawyer is still checking the warranty paragraph. Do we lose tomorrow's homepage banner if she finishes at five instead of four?",
+              "choices": [
+                {
+                  "text": "Unless we receive the signed text by four o'clock, we'll move the spotlight to Friday morning so your legal terms stay protected.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Spot-on unless (positive verb: receive) + diplomatic reason!",
+                  "best": true
+                },
+                {
+                  "text": "Unless you don't send it by four, we cancel everything.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Double negative fossil (unless + don't) plus harsh tone."
+                },
+                {
+                  "text": "Just skip the warranty text; nobody reads it anyway.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Reckless advice that creates legal risk."
+                }
+              ]
+            },
+            {
+              "id": "w08d3-mb-04",
+              "episode": "vip_seller_launch",
+              "speaker": "Katrin, Bavarian Cast-Iron founder",
+              "line": "Got it—I'll call her now so you have it by three. One dream question: if we had a bigger winter budget next year, what would you test first?",
+              "choices": [
+                {
+                  "text": "If we had a bigger budget next winter, I'd shoot short chef demo videos—shoppers love seeing heat retention in action.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Smooth Second Conditional (If we had..., I'd shoot...) with strong business sense!",
+                  "best": true
+                },
+                {
+                  "text": "If we would have bigger budget, I will test posters.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "No would in the if-clause, and pair past (had) with would (not will)."
+                },
+                {
+                  "text": "Don't think about next year; focus only on today.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Dismissive of a strategic partner's question."
+                }
+              ]
+            },
+            {
+              "id": "w08d3-mb-05",
+              "episode": "vip_seller_launch",
+              "speaker": "Katrin, Bavarian Cast-Iron founder",
+              "line": "Chef demo videos sound brilliant! Would you recommend offering a bundle discount on day one, or keeping full price?",
+              "choices": [
+                {
+                  "text": "If I were you, I'd keep full price on day one and test a lid-plus-skillet bundle next week once early reviews come in.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Textbook advice with If I were you, I'd... plus clear strategic timing!",
+                  "best": true
+                },
+                {
+                  "text": "If I am you, I cut prices fifty percent right now.",
+                  "clarity": 0,
+                  "politeness": -1,
+                  "feedback": "Use If I were you, I'd... (and heavy day-one discounting erodes brand value)."
+                },
+                {
+                  "text": "Whatever you want is fine by me.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Fails to offer useful guidance to a VIP seller."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Conditional Time-Frame Radar",
+          "items": [
+            {
+              "id": "w08d3-pr-01",
+              "question": "What happens automatically if a carton weighs less than the product spec?",
+              "intent": "process",
+              "signal": "happens automatically",
+              "replyChunks": [
+                "If a carton",
+                "fails the weight check,",
+                "the belt diverts it",
+                "for inspection."
+              ],
+              "distractorChunks": [
+                "will fail the check",
+                "would divert it."
+              ]
+            },
+            {
+              "id": "w08d3-pr-02",
+              "question": "What will our team do tomorrow if morning orders exceed two thousand?",
+              "intent": "future_goal",
+              "signal": "will our team do tomorrow",
+              "replyChunks": [
+                "If orders pass",
+                "two thousand,",
+                "we will open",
+                "the backup shift."
+              ],
+              "distractorChunks": [
+                "If orders will pass",
+                "we would opened."
+              ]
+            },
+            {
+              "id": "w08d3-pr-03",
+              "question": "What happens unless the studio confirms its warranty page by four today?",
+              "intent": "future_goal",
+              "signal": "unless the studio",
+              "replyChunks": [
+                "Unless they confirm",
+                "by four o'clock,",
+                "we will move",
+                "the launch to Friday."
+              ],
+              "distractorChunks": [
+                "Unless they don't confirm",
+                "we moved it."
+              ]
+            },
+            {
+              "id": "w08d3-pr-04",
+              "question": "What would happen if our main payment gateway went offline during a sale?",
+              "intent": "hypothetical",
+              "signal": "would happen if",
+              "replyChunks": [
+                "If the gateway",
+                "went offline,",
+                "checkout would switch",
+                "to the backup."
+              ],
+              "distractorChunks": [
+                "would went offline",
+                "will switch."
+              ]
+            },
+            {
+              "id": "w08d3-pr-05",
+              "question": "What would you advise a new cookware seller before their first drop?",
+              "intent": "hypothetical",
+              "signal": "would you advise",
+              "replyChunks": [
+                "If I were you,",
+                "I'd test packaging",
+                "and keep full price",
+                "on day one."
+              ],
+              "distractorChunks": [
+                "If I am you,",
+                "I will testing."
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence launch-readiness memo to a VIP brand covering one permanent automated rule (Zero Conditional), two realistic launch-day plans (First Conditional + unless), and one what-if contingency (Second Conditional).",
+          "minSentences": 5,
+          "checklist": [
+            "Zero Conditional (If + present, present)",
+            "First Conditional (If + present, will + verb)",
+            "unless + positive verb (zero double negative)",
+            "Second Conditional (If + past, would + verb)"
+          ],
+          "model": "Hi Katrin, here is our readiness summary for tomorrow's marketplace debut. First, our automated inventory rule protects your studio: if stock hits zero, the listing switches to 'Notify Me' immediately. For tomorrow's volume, if morning orders pass two thousand units, we will open our backup packing shift in Nuremberg. Please note that unless we receive the signed warranty page by four today, we will move your homepage banner to Friday morning. Finally, if our main payment gateway experienced any slowdown, traffic would route to our secondary processor within seconds."
+        },
+        "speaking": {
+          "prompt": "Brief a partner brand for 60 seconds before launch day: explain one permanent system rule, one tomorrow plan with 'if', one deadline with 'unless', and one what-if safeguard.",
+          "intent": "hypothetical",
+          "seconds": 60,
+          "prep": {
+            "point": "Our launch guardrails keep both your brand and our buyers protected.",
+            "reason": "Clear rules prevent overselling, while backup plans absorb traffic spikes.",
+            "example": "If stock hits zero, the page pauses automatically; if orders pass two thousand tomorrow, we'll add a second shift—and unless warranty sign-off arrives by four, we'll shift the banner to Friday.",
+            "pointAgain": "And even if a payment gateway failed, checkout would switch over smoothly."
+          },
+          "ideaSpark": [
+            "Zero rule",
+            "First plan + Unless",
+            "What-if drill"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-zero-conditional",
+          "p2-first-conditional",
+          "p2-unless-no-double-not",
+          "p2-marketplace-k-spelling"
+        ],
+        "note": "Remember the golden conditional filter: NO 'will' and NO 'would' inside the if-clause, and NO 'not' inside an unless-clause!"
+      }
+    },
+    {
+      "day": 55,
+      "week": 8,
+      "dayOfWeek": 4,
+      "phase": 2,
+      "kind": "core",
+      "title": "Perspective Pronouns & Contracted Modals",
+      "summary": "Switch cleanly between 'your company' (interviewee) and 'our team / we' (insider), and speak fluid contracted modals (I'd, wouldn't, couldn't).",
+      "objectives": [
+        "Use 'your company' when speaking to an interviewer and 'our team / we' about your own workplace",
+        "Articulate natural contracted modals (I'd choose, wouldn't, couldn't) without robotic pauses",
+        "Eliminate Q8/Q10 spelling and pronoun fossils (oure → your, worc → work, wannt → want)"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p2-your-company-interview",
+        "p2-our-team-insider",
+        "p2-contracted-would",
+        "p2-apostrophe-nt",
+        "p2-thought-group-chunking"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w08d4-wu-1",
+            "broken": "becouse i wannt to worc at oure company.",
+            "fixed": "Because I want to work at your company.",
+            "focus": "because · I · want · work · your company (to interviewer)",
+            "lensId": "p2-your-company-interview"
+          },
+          {
+            "id": "w08d4-wu-2",
+            "broken": "In my current company they respond to every seller ticket in one day.",
+            "fixed": "At our current company, we respond to every seller ticket in one day.",
+            "focus": "insider voice → our company, we",
+            "lensId": "p2-our-team-insider"
+          },
+          {
+            "id": "w08d4-wu-3",
+            "broken": "I would'nt leave our team mid-launch if I could'nt train a backup first.",
+            "fixed": "I wouldn't leave our team mid-launch if I couldn't train a backup first.",
+            "focus": "wouldn't · couldn't (apostrophe before t)",
+            "lensId": "p2-apostrophe-nt"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Inside the Hiring Room: What Makes Candidates Sound Ready",
+        "genre": "interview",
+        "text": "Maeve Gallagher leads talent acquisition for a Dublin retail-technology group that hires category leads and product managers across Europe. After conducting more than four hundred final-round interviews, she says strong B1 speakers stand out through two subtle habits: pronoun perspective and relaxed rhythm.\n\nWhat pronoun mistake do interviewers notice right away?\nTwo opposite slips happen constantly. When we ask, 'Why do you want to work here?', candidates sometimes say, 'Because I want to work at our company.' Before you sign a contract, it is your company—'I'd love to work at your company because your merchant tools solve real headaches.' On the flip side, when candidates describe their current employer, they often sound distant by saying, 'In my company, they ship orders in two days.' Speaking as an insider—'At our company, we ship orders within two days'—shows ownership immediately.\n\nHow should candidates handle hypothetical 'What would you do if...' questions?\nDon't freeze, and don't deliver every word like a robot. Natural speakers contract smoothly: 'If I joined your team, I'd spend week one listening to sellers. I wouldn't rewrite your onboarding checklist before seeing real support tickets, because I couldn't spot hidden bottlenecks from slides alone.'\n\nWhat else separates calm answers from nervous ones?\nChunking. Instead of rushing thirty words in one breath, pause briefly between thought groups: 'If I noticed a drop in repeat buyers, | I'd audit return reasons first, | interview five merchants | and bring a two-page action plan to our Monday review.' Clear pauses make your judgment sound executive.",
+        "collocations": [
+          "talent acquisition",
+          "final-round interviews",
+          "pronoun perspective",
+          "shows ownership",
+          "hidden bottlenecks",
+          "action plan"
+        ],
+        "pattern": {
+          "label": "Perspective pronouns (your company vs. our team) & contracted modals",
+          "examples": [
+            "I'd love to work at your company because your merchant tools solve real headaches",
+            "At our company, we ship orders within two days",
+            "If I joined your team, I'd spend week one listening to sellers",
+            "I wouldn't rewrite your onboarding checklist before seeing real support tickets",
+            "I couldn't spot hidden bottlenecks from slides alone"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w08d4-rq-1",
+            "prompt": "Why should a job candidate say 'your company' rather than 'our company' when answering 'Why here?'",
+            "options": [
+              "Because they have not joined the employer yet, so the interviewer's organization is 'your company'.",
+              "Because 'our' is never allowed in business English.",
+              "Because Dublin recruiters dislike team pronouns."
+            ],
+            "answerIndex": 0,
+            "explanation": "Maeve explains that before signing a contract, you address the employer as 'your company'; for your own current team, use 'we' and 'our'.",
+            "skill": "pragmatics"
+          },
+          {
+            "id": "w08d4-rq-2",
+            "prompt": "What does saying 'At our company, we ship orders within two days' signal to an interviewer?",
+            "options": [
+              "That the candidate forgot their employer's name",
+              "A sense of personal ownership and insider engagement",
+              "That the candidate wants to leave the logistics field"
+            ],
+            "answerIndex": 1,
+            "explanation": "Speaking with 'we' and 'our' instead of distant 'they' shows ownership immediately.",
+            "skill": "inference"
+          },
+          {
+            "id": "w08d4-rq-3",
+            "prompt": "What would Maeve's ideal candidate do during week one on a new team?",
+            "options": [
+              "Rewrite the onboarding checklist immediately from slides",
+              "Listen to sellers and inspect real support tickets before changing checklists",
+              "Avoid speaking until Monday's review"
+            ],
+            "answerIndex": 1,
+            "explanation": "Her model reply says: 'I'd spend week one listening to sellers. I wouldn't rewrite your onboarding checklist before seeing real support tickets.'",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d4-rq-4",
+            "prompt": "How does Maeve recommend delivering a long hypothetical answer without sounding rushed?",
+            "options": [
+              "Speak all thirty words in a single fast breath.",
+              "Pause briefly between short thought-group chunks.",
+              "Avoid using contractions like I'd or wouldn't."
+            ],
+            "answerIndex": 1,
+            "explanation": "Pausing briefly between short thought groups makes a speaker sound calm and executive.",
+            "skill": "pronunciation"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Metronome: Contracted Modals (I'd, Wouldn't, Couldn't)",
+        "explanation": "Pronouncing every word heavily ('I WOULD NOT CHOOSE...') sounds stiff and slows your fluency. Blend I would into quick I'd /aɪd/, we would into we'd /wiːd/, and soften wouldn't (/ˈwʊdənt/) and couldn't (/ˈkʊdənt/) with silent l and a light final -n't. Put the strong metronome beat on the action verb right after: I'd CHOOSE, wouldn't CHANGE, couldn't MISS.",
+        "tool": "metronome",
+        "contrast": "weak_forms",
+        "words": [
+          {
+            "word": "wouldn't",
+            "ipa": "/ˈwʊdənt/",
+            "syllables": [
+              "would",
+              "n't"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "couldn't",
+            "ipa": "/ˈkʊdənt/",
+            "syllables": [
+              "could",
+              "n't"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "shouldn't",
+            "ipa": "/ˈʃʊdənt/",
+            "syllables": [
+              "should",
+              "n't"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "ownership",
+            "ipa": "/ˈoʊnərʃɪp/",
+            "syllables": [
+              "own",
+              "er",
+              "ship"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "acquisition",
+            "ipa": "/ˌækwɪˈzɪʃən/",
+            "syllables": [
+              "ac",
+              "qui",
+              "si",
+              "tion"
+            ],
+            "stress": "· · ● ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w08d4-lab-1",
+            "prompt": "In 'I'd choose to live near the sea', where does the strongest beat land?",
+            "options": [
+              "I'd",
+              "choose",
+              "to"
+            ],
+            "answer": "choose",
+            "explanation": "Glide lightly through I'd (/aɪd/) and stress the main verb: I'd CHOOSE."
+          },
+          {
+            "id": "w08d4-lab-2",
+            "prompt": "Which letter is completely silent in wouldn't, couldn't, and shouldn't?",
+            "options": [
+              "l",
+              "d",
+              "n"
+            ],
+            "answer": "l",
+            "explanation": "The letter l is always silent in would, could, and should."
+          },
+          {
+            "id": "w08d4-lab-3",
+            "prompt": "In a job interview, which phrase sounds accurate and natural?",
+            "options": [
+              "I'd love to work at your company.",
+              "I want to work at our company (before being hired)."
+            ],
+            "answer": "I'd love to work at your company.",
+            "explanation": "Address a prospective employer as your company."
+          },
+          {
+            "id": "w08d4-lab-4",
+            "prompt": "When describing your own current workplace, which wording shows ownership?",
+            "options": [
+              "At our company, we resolve seller tickets in one day.",
+              "In my company, they resolve seller tickets in one day."
+            ],
+            "answer": "At our company, we resolve seller tickets in one day.",
+            "explanation": "Insider pronouns (we, our) show ownership."
+          },
+          {
+            "id": "w08d4-lab-5",
+            "prompt": "Where does primary stress sit in 'ownership'?",
+            "options": [
+              "OWN-er-ship (● · ·)",
+              "own-ER-ship (· ● ·)",
+              "own-er-SHIP (· · ●)"
+            ],
+            "answer": "OWN-er-ship (● · ·)",
+            "explanation": "Stress the first syllable: OWN-er-ship."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "verb_magnet",
+          "title": "Interview & Strategy Verb Magnets",
+          "items": [
+            {
+              "id": "w08d4-vm-01",
+              "verb": "want",
+              "magnet": "to",
+              "sentence": "I want ___ (work) at your company because your seller analytics stand out.",
+              "answer": "to work",
+              "bonus": [
+                "I",
+                "want",
+                "to",
+                "work",
+                "at",
+                "your",
+                "company"
+              ]
+            },
+            {
+              "id": "w08d4-vm-02",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "At our company, we enjoy ___ (coach) independent makers through their first launch.",
+              "answer": "coaching",
+              "bonus": [
+                "At",
+                "our",
+                "company,",
+                "we",
+                "enjoy",
+                "coaching",
+                "independent",
+                "makers"
+              ]
+            },
+            {
+              "id": "w08d4-vm-03",
+              "verb": "plan",
+              "magnet": "to",
+              "sentence": "If I joined your Dublin team, I'd plan ___ (shadow) support calls in week one.",
+              "answer": "to shadow"
+            },
+            {
+              "id": "w08d4-vm-04",
+              "verb": "mind",
+              "magnet": "ing",
+              "sentence": "Would you mind ___ (share) how your onboarding team handles peak season?",
+              "answer": "sharing"
+            },
+            {
+              "id": "w08d4-vm-05",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "I wouldn't choose ___ (change) a checklist before hearing real seller feedback.",
+              "answer": "to change"
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Perspective & Contraction Inspector",
+          "items": [
+            {
+              "id": "w08d4-fh-01",
+              "sentence": "I'd love to join oure company because your merchant tools lead the region.",
+              "fossil": "oure company",
+              "fix": "your company",
+              "options": [
+                "your company",
+                "our company",
+                "their company"
+              ],
+              "explanation": "Before joining an employer, address them as your company.",
+              "lensId": "p2-your-company-interview"
+            },
+            {
+              "id": "w08d4-fh-02",
+              "sentence": "In my company they review every new product photo within twenty-four hours.",
+              "fossil": "In my company they",
+              "fix": "At our company, we",
+              "options": [
+                "At our company, we",
+                "At your company, they",
+                "On my company, we"
+              ],
+              "explanation": "Use insider pronouns (our company, we) when describing your own team.",
+              "lensId": "p2-our-team-insider"
+            },
+            {
+              "id": "w08d4-fh-03",
+              "sentence": "I would'nt redesign the checkout page without checking mobile data first.",
+              "fossil": "would'nt",
+              "fix": "wouldn't",
+              "options": [
+                "wouldn't",
+                "woudn't",
+                "wouldnt"
+              ],
+              "explanation": "Put the apostrophe where the o was dropped: wouldn't.",
+              "lensId": "p2-apostrophe-nt"
+            },
+            {
+              "id": "w08d4-fh-04",
+              "sentence": "In my next role I want change how our regional sellers track returns.",
+              "fossil": "want change",
+              "fix": "want to change",
+              "options": [
+                "want to change",
+                "want changing",
+                "whant to change"
+              ],
+              "explanation": "Want pulls to + base verb: want to change.",
+              "lensId": "p2-want-to-change"
+            },
+            {
+              "id": "w08d4-fh-05",
+              "sentence": "If I would join your team next month, I'd interview ten flagship vendors.",
+              "fossil": "If I would join",
+              "fix": "If I joined",
+              "options": [
+                "If I joined",
+                "If I will join",
+                "If I joining"
+              ],
+              "explanation": "Second Conditional uses Past Simple (joined) inside the if-clause.",
+              "lensId": "p2-second-conditional"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence interview follow-up note answering: 'Why do you want to work at our company, and what would you focus on in your first 30 days?' Use your company, our current team / we, I'd, and wouldn't or couldn't.",
+          "minSentences": 5,
+          "checklist": [
+            "Uses your company accurately for the prospective employer",
+            "Uses our team / we when citing current workplace experience",
+            "Uses Second Conditional with I'd and wouldn't/couldn't",
+            "Zero spelling fossils (because, want, work, wouldn't)"
+          ],
+          "model": "Dear Maeve, thank you for our conversation today about the marketplace lead role at your company. I want to work at your company because your self-service merchant tools solve real bottlenecks that I see every week. At our current company, we onboarded eighty independent brands this year and lowered return tickets by a third. If I joined your team next month, I'd spend my first two weeks listening to sellers and reviewing live support transcripts. I wouldn't propose sweeping process changes before understanding your regional nuances firsthand."
+        },
+        "speaking": {
+          "prompt": "Answer two linked interview questions in 75 seconds: (1) Why do you want to work at our company? (2) What would you do in your first month? Use your company, our team/we, I'd, and wouldn't cleanly.",
+          "intent": "interview",
+          "seconds": 75,
+          "prep": {
+            "point": "I'd love to work at your company because your seller tools focus on practical quality.",
+            "reason": "At our current company, we cut listing rejections in half by simplifying onboarding, and I see the same philosophy here.",
+            "example": "If I joined your team, I'd listen to ten sellers in week one—I wouldn't rewrite your playbook before seeing real tickets.",
+            "pointAgain": "So bringing our team's operational rigor to your company feels like a natural next step."
+          },
+          "ideaSpark": [
+            "Your company",
+            "Our team / We",
+            "I'd / Wouldn't"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-your-company-interview",
+          "p2-our-team-insider",
+          "p2-contracted-would",
+          "p2-apostrophe-nt"
+        ],
+        "note": "Drill this contrast aloud: 'At OUR company, WE cut errors; I'd love to bring that focus to YOUR company.'"
+      }
+    },
+    {
+      "day": 56,
+      "week": 8,
+      "dayOfWeek": 5,
+      "phase": 2,
+      "kind": "core",
+      "title": "Thought-Group Chunking & Strategic What-Ifs",
+      "summary": "Deliver polished two-minute talks using thought-group pausing, while integrating all Phase 2 conditional and recycled fossil repairs.",
+      "objectives": [
+        "Break long hypothetical sentences into clear, natural spoken thought groups",
+        "Weave Second Conditionals, I wish, unless, and because of into a Strategic What-If memo",
+        "Keep Phase 1/2 fossils (watch TV, like + -ing, capital I) completely clean under B1 load"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-thought-group-chunking",
+        "p2-watch-tv-zero-article",
+        "p2-like-ing-perfect",
+        "p2-because-of-noun",
+        "p2-i-wish-past",
+        "p2-second-conditional"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w08d5-wu-1",
+            "broken": "If I had calmer evenings, I would watch a TV less and sketch more.",
+            "fixed": "If I had calmer evenings, I would watch TV less and sketch more.",
+            "focus": "watch TV → zero article",
+            "lensId": "p2-watch-tv-zero-article"
+          },
+          {
+            "id": "w08d5-wu-2",
+            "broken": "Beatriz has always liked weave natural wool dyes in autumn.",
+            "fixed": "Beatriz has always liked weaving natural wool dyes in autumn.",
+            "focus": "liked + -ing (weaving)",
+            "lensId": "p2-like-ing-perfect"
+          },
+          {
+            "id": "w08d5-wu-3",
+            "broken": "i'd accept the residency because the mountain light in Oaxaca.",
+            "fixed": "I'd accept the residency because of the mountain light in Oaxaca.",
+            "focus": "capital I'd · because of + noun",
+            "lensId": "p2-because-of-noun"
+          }
+        ]
+      },
+      "reading": {
+        "title": "A Two-Month Offer on the Table",
+        "genre": "story",
+        "text": "The envelope sat beside Beatriz Cruz's drafting lamp all afternoon—an invitation from a textile cooperative in Oaxaca offering a two-month autumn residency. For a freelance botanical illustrator in Mexico City, it looked like a rare gift. Yet every opportunity carries a quiet trade-off.\n\nIf she accepted the residency, she'd spend eight weeks sketching naturally dyed wool alongside master weavers in the valley. She has always liked studying traditional pigment recipes, and she knew her portfolio would grow richer because of the mountain light and unhurried mornings. \"If I lived down there for two months, I'd watch TV far less and finally finish my field notebook,\" she told her friend Diego over espresso.\n\nStill, practical constraints hovered over the table. Unless she delivered three commercial packaging commissions before September, she wouldn't have enough cash reserve to cover her Mexico City studio rent. \"I wish I had a second pair of hands this summer,\" she laughed, tapping her pencil against the calendar. \"I couldn't walk away from loyal clients without handing off clean files.\"\n\nDiego listened patiently before offering advice. \"If I were you, I'd ask the cooperative if you could split the stay into two four-week blocks,\" he suggested. \"If they agree, you keep your commercial clients happy and still claim the valley mornings.\"\n\nBeatriz smiled. Sometimes a difficult what-if question isn't a binary yes or no—it is an invitation to invent a smarter third option. Before turning off her lamp, she drafted a calm, diplomatic reply proposing the split schedule.",
+        "collocations": [
+          "drafting lamp",
+          "quiet trade-off",
+          "master weavers",
+          "field notebook",
+          "cash reserve",
+          "third option"
+        ],
+        "pattern": {
+          "label": "Integrated conditionals, I wish & diplomatic problem-solving",
+          "examples": [
+            "If she accepted the residency, she'd spend eight weeks sketching naturally dyed wool",
+            "She has always liked studying traditional pigment recipes",
+            "If I lived down there for two months, I'd watch TV far less",
+            "Unless she delivered three commercial packaging commissions before September, she wouldn't have enough cash reserve",
+            "I wish I had a second pair of hands this summer",
+            "If I were you, I'd ask the cooperative if you could split the stay"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w08d5-rq-1",
+            "prompt": "Why did Beatriz hesitate before accepting the Oaxaca residency?",
+            "options": [
+              "She disliked studying natural wool dyes.",
+              "She needed to finish three commercial commissions to cover her city studio rent.",
+              "The cooperative refused to allow botanical illustrators."
+            ],
+            "answerIndex": 1,
+            "explanation": "Unless she delivered three commercial commissions before September, she wouldn't have enough cash reserve for her studio rent.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d5-rq-2",
+            "prompt": "What creative third option did Diego suggest?",
+            "options": [
+              "Canceling her Mexico City studio lease permanently",
+              "Asking the cooperative to split the residency into two four-week blocks",
+              "Hiring a second illustrator to take her place in Oaxaca"
+            ],
+            "answerIndex": 1,
+            "explanation": "Diego advised: 'If I were you, I'd ask the cooperative if you could split the stay into two four-week blocks.'",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d5-rq-3",
+            "prompt": "What habit did Beatriz imagine changing during the valley residency?",
+            "options": [
+              "Watching TV far less and finishing her field notebook",
+              "Switching from botanical art to coffee roasting",
+              "Stopping all freelance illustration work"
+            ],
+            "answerIndex": 0,
+            "explanation": "She told Diego she would watch TV far less and finally finish her field notebook.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w08d5-rq-4",
+            "prompt": "Which sentence combines conditionals and recycled Phase 2 rules with zero fossils?",
+            "options": [
+              "If I lived there, I'd watch a TV less because the valley light.",
+              "If I lived there, I'd watch TV less because of the valley light.",
+              "If I would live there, I watch TV less because of the valley light."
+            ],
+            "answerIndex": 1,
+            "explanation": "Second Conditional (If I lived..., I'd...) + watch TV (no a) + because of + noun.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Metronome: Thought-Group Chunking for 2-Minute Talks",
+        "explanation": "When speaking for two minutes on a complex What-If prompt, rushing non-stop drains breath and hides your best grammar. Divide each sentence into 3–6 word thought groups separated by a crisp half-second pause (|): 'If I could redesign education, | I'd shrink long lectures, | add six-week live projects | and train real workplace writing.' Each chunk gets one clear stressed focus word.",
+        "tool": "metronome",
+        "contrast": "thought_groups",
+        "words": [
+          {
+            "word": "sabbatical",
+            "ipa": "/səˈbætɪkəl/",
+            "syllables": [
+              "sab",
+              "bat",
+              "i",
+              "cal"
+            ],
+            "stress": "· ● · ·"
+          },
+          {
+            "word": "residency",
+            "ipa": "/ˈrezɪdənsi/",
+            "syllables": [
+              "res",
+              "i",
+              "den",
+              "cy"
+            ],
+            "stress": "● · · ·"
+          },
+          {
+            "word": "hypothetical",
+            "ipa": "/ˌhaɪpəˈθetɪkəl/",
+            "syllables": [
+              "hy",
+              "po",
+              "thet",
+              "i",
+              "cal"
+            ],
+            "stress": "· · ● · ·"
+          },
+          {
+            "word": "alternative",
+            "ipa": "/ɔːlˈtɜːrnətɪv/",
+            "syllables": [
+              "al",
+              "ter",
+              "na",
+              "tive"
+            ],
+            "stress": "· ● · ·"
+          },
+          {
+            "word": "opportunity",
+            "ipa": "/ˌɑːpərˈtuːnəti/",
+            "syllables": [
+              "op",
+              "por",
+              "tu",
+              "ni",
+              "ty"
+            ],
+            "stress": "· · ● · ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w08d5-lab-1",
+            "prompt": "Where should the cleanest thought-group pause fall in 'If I lived abroad I'd work remotely and hike on Sundays'?",
+            "options": [
+              "If I lived abroad, | I'd work remotely | and hike on Sundays.",
+              "If I | lived abroad I'd | work remotely and | hike on Sundays."
+            ],
+            "answer": "If I lived abroad, | I'd work remotely | and hike on Sundays.",
+            "explanation": "Pause at clause and idea boundaries—never split 'If I' from its verb."
+          },
+          {
+            "id": "w08d5-lab-2",
+            "prompt": "Where does primary stress land in 'opportunity'?",
+            "options": [
+              "op-por-TU-ni-ty (· · ● · ·)",
+              "OP-por-tu-ni-ty (● · · · ·)",
+              "op-POR-tu-ni-ty (· ● · · ·)"
+            ],
+            "answer": "op-por-TU-ni-ty (· · ● · ·)",
+            "explanation": "Stress the third syllable: op-por-TU-ni-ty."
+          },
+          {
+            "id": "w08d5-lab-3",
+            "prompt": "Where does primary stress land in 'alternative'?",
+            "options": [
+              "AL-ter-na-tive (● · · ·)",
+              "al-TER-na-tive (· ● · ·)",
+              "al-ter-NA-tive (· · ● ·)"
+            ],
+            "answer": "al-TER-na-tive (· ● · ·)",
+            "explanation": "Stress the second syllable: al-TER-na-tive."
+          },
+          {
+            "id": "w08d5-lab-4",
+            "prompt": "Why does pausing briefly between thought groups help during a 2-minute spoken task?",
+            "options": [
+              "It gives you breath and time to pick exact verbs while sounding calm and clear.",
+              "It makes your talk finish in ten seconds.",
+              "It lets you skip contractions like I'd."
+            ],
+            "answer": "It gives you breath and time to pick exact verbs while sounding calm and clear.",
+            "explanation": "Brief chunk pauses prevent breathlessness and elevate clarity."
+          },
+          {
+            "id": "w08d5-lab-5",
+            "prompt": "Which sentence contains zero fossils?",
+            "options": [
+              "If I had free evenings, I'd watch TV less and enjoy reading essays.",
+              "If I had free evenings, I'd watch a TV less and enjoy read essays."
+            ],
+            "answer": "If I had free evenings, I'd watch TV less and enjoy reading essays.",
+            "explanation": "Zero article in watch TV, and enjoy + -ing (reading)."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "logic_linker_towers",
+          "title": "What-If Trade-Off Towers",
+          "items": [
+            {
+              "id": "w08d5-ll-01",
+              "claim": "The Oaxaca residency offered rare morning light and master weavers.",
+              "second": "Beatriz still needed rent money for her Mexico City studio.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "therefore",
+                "as a result"
+              ],
+              "combined": "The Oaxaca residency offered rare morning light and master weavers; however, Beatriz still needed rent money for her Mexico City studio."
+            },
+            {
+              "id": "w08d5-ll-02",
+              "claim": "Splitting the stay sounded unusual at first.",
+              "second": "It let her keep every commercial client while joining the co-op.",
+              "relation": "concession",
+              "answer": "although",
+              "options": [
+                "although",
+                "therefore",
+                "so"
+              ],
+              "combined": "Although splitting the stay sounded unusual at first, it let her keep every commercial client while joining the co-op."
+            },
+            {
+              "id": "w08d5-ll-03",
+              "claim": "She finished two packaging briefs early in August.",
+              "second": "She built enough cash reserve to travel without debt.",
+              "relation": "result",
+              "answer": "therefore",
+              "options": [
+                "therefore",
+                "although",
+                "however"
+              ],
+              "combined": "She finished two packaging briefs early in August; therefore, she built enough cash reserve to travel without debt."
+            },
+            {
+              "id": "w08d5-ll-04",
+              "claim": "Short thought-group pauses slow your delivery by just a fraction.",
+              "second": "Listeners follow complex hypothetical proposals much more easily.",
+              "relation": "result",
+              "answer": "as a result",
+              "options": [
+                "as a result",
+                "however",
+                "although"
+              ],
+              "combined": "Short thought-group pauses slow your delivery by just a fraction; as a result, listeners follow complex hypothetical proposals much more easily."
+            },
+            {
+              "id": "w08d5-ll-05",
+              "claim": "Working adults want practical evening classes.",
+              "second": "Many institutions still deliver long theoretical slide lectures.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "therefore",
+                "as a result"
+              ],
+              "combined": "Working adults want practical evening classes; however, many institutions still deliver long theoretical slide lectures."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Zero-Fossil Fluency Belt",
+          "items": [
+            {
+              "id": "w08d5-fh-01",
+              "sentence": "If we worked a four-day week, I would watch a TV far less.",
+              "fossil": "watch a TV",
+              "fix": "watch TV",
+              "options": [
+                "watch TV",
+                "watch the TV",
+                "whatch TV"
+              ],
+              "explanation": "Say watch TV with zero article.",
+              "lensId": "p2-watch-tv-zero-article"
+            },
+            {
+              "id": "w08d5-fh-02",
+              "sentence": "Beatriz has always liked draw alpine wildflowers in charcoal.",
+              "fossil": "liked draw",
+              "fix": "liked drawing",
+              "options": [
+                "liked drawing",
+                "liked to drawing",
+                "like draw"
+              ],
+              "explanation": "After like, enjoy, and love, use -ing.",
+              "lensId": "p2-like-ing-perfect"
+            },
+            {
+              "id": "w08d5-fh-03",
+              "sentence": "Unless our team doesn't confirm the split dates, the studio will keep October open.",
+              "fossil": "Unless our team doesn't confirm",
+              "fix": "Unless our team confirms",
+              "options": [
+                "Unless our team confirms",
+                "Unless our team not confirms",
+                "If our team confirms"
+              ],
+              "explanation": "Unless means if not—never add a second negative.",
+              "lensId": "p2-unless-no-double-not"
+            },
+            {
+              "id": "w08d5-fh-04",
+              "sentence": "i'd love to take a four-week sabbatical near the mountains.",
+              "fossil": "i'd",
+              "fix": "I'd",
+              "options": [
+                "I'd",
+                "i'D",
+                "Id"
+              ],
+              "explanation": "Capitalize I inside every contraction (I'd, I've, I'm).",
+              "lensId": "p2-capital-i-contractions"
+            },
+            {
+              "id": "w08d5-fh-05",
+              "sentence": "I wish I know how to negotiate flexible studio terms calmly.",
+              "fossil": "I wish I know",
+              "fix": "I wish I knew",
+              "options": [
+                "I wish I knew",
+                "I wish I will know",
+                "I wish I known"
+              ],
+              "explanation": "Present wishes take Past Simple: I wish I knew.",
+              "lensId": "p2-i-wish-past"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 6-sentence Strategic What-If Memo proposing one bold workplace experiment (e.g., a 4-day summer sprint, a seller video studio, or a learning stipend). Use First Conditional, Second Conditional, I wish, unless, and because of.",
+          "minSentences": 6,
+          "checklist": [
+            "At least one Second Conditional (If + past, would + V)",
+            "One First Conditional or unless clause",
+            "One I wish + past or If I were...",
+            "because of + noun",
+            "Zero recycled fossils (capital I, watch TV, marketplace, wouldn't)"
+          ],
+          "model": "Subject: Strategic What-If Proposal — In-House Merchant Photo Clinic\n\nTeam, I wish our small home-goods sellers had faster access to natural-light product photography. If our marketplace offered a monthly half-day photo studio for new merchants, conversion across ceramic and linen listings would climb noticeably. Based on Q3 data, shoppers abandon dark listings because of low visual trust—not price. If we pilot a six-week trial in October, we will measure repeat-purchase lift across twenty participating shops. Unless average order value rises by at least ten percent, we won't expand the studio budget in Q1. If I were approving one low-risk Q4 experiment today, I'd back this clinic first."
+        },
+        "speaking": {
+          "prompt": "Deliver a 2-minute chunked talk combining Q9 & Q10: 'If I Could Live Abroad for a Year or Redesign Adult Education.' Pause cleanly between thought groups and use contracted modals (I'd, wouldn't, couldn't).",
+          "intent": "hypothetical",
+          "seconds": 120,
+          "prep": {
+            "point": "If I could redesign how working adults keep learning, | I'd combine short travel residencies with hands-on workplace sprints.",
+            "reason": "I wish adult courses respected evening energy | instead of repeating two-hour lecture halls.",
+            "example": "For example, if I lived in Canada for six months, | I'd choose to settle near Victoria because of its calm nature, | study data storytelling in six-week teams | and watch TV far less.",
+            "pointAgain": "So blending focused projects with inspiring surroundings | would change how fast adults grow."
+          },
+          "ideaSpark": [
+            "Live abroad",
+            "I wish education",
+            "Chunk & pause"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-thought-group-chunking",
+          "p2-second-conditional",
+          "p2-i-wish-past",
+          "p2-watch-tv-zero-article"
+        ],
+        "note": "Mark slash pauses (|) on your 2-minute script and rehearse breathing cleanly at each boundary."
+      }
+    },
+    {
+      "day": 57,
+      "week": 8,
+      "dayOfWeek": 6,
+      "phase": 2,
+      "kind": "arena",
+      "title": "Week 8 Game Arena: VIP Launch & What-If Strategy",
+      "summary": "Lead a six-scene VIP Seller Launch episode, ace hypothetical & interview radar prompts, and stack strategic argument linkers.",
+      "objectives": [
+        "Complete all six scenes of the VIP Seller Launch episode using Zero, First, and Second Conditionals",
+        "Nail Q8, Q9, and Q10 prompts on Prompt Radar without pronoun or verb-pattern drift",
+        "Produce a polished Strategic What-If Memo and rehearse your 2-minute talk"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p2-zero-conditional",
+        "p2-first-conditional",
+        "p2-second-conditional",
+        "p2-unless-no-double-not",
+        "p2-if-i-were-you",
+        "p2-your-company-interview",
+        "p2-our-team-insider",
+        "p2-would-choose-to-live"
+      ],
+      "warmup": {
+        "title": "Arena Warm-up",
+        "items": [
+          {
+            "id": "w08d6-wu-1",
+            "broken": "If I would live in Kanada, I will hike every weekend.",
+            "fixed": "If I lived in Canada, I would hike every weekend.",
+            "focus": "Second Conditional · Canada (C)",
+            "lensId": "p2-second-conditional"
+          },
+          {
+            "id": "w08d6-wu-2",
+            "broken": "Unless the porcelain studio doesn't pack foam trays, breakage will rise.",
+            "fixed": "Unless the porcelain studio packs foam trays, breakage will rise.",
+            "focus": "unless + positive verb",
+            "lensId": "p2-unless-no-double-not"
+          },
+          {
+            "id": "w08d6-wu-3",
+            "broken": "In my team they answer seller chats in two hours.",
+            "fixed": "On our team, we answer seller chats in two hours.",
+            "focus": "insider voice → our team, we",
+            "lensId": "p2-our-team-insider"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Arena Episode: VIP Seller Launch — Aarhus Porcelain Collection",
+          "items": [
+            {
+              "id": "w08d6-mb-01",
+              "episode": "vip_seller_launch",
+              "speaker": "Freja, Aarhus Porcelain director",
+              "line": "Thanks for hosting our launch kickoff! First, how does your team normally handle fragile glaze pieces at the central hub?",
+              "choices": [
+                {
+                  "text": "Welcome aboard, Freja! At our company, we inspect every fragile pallet by hand—if a box shows any corner dent, our scanner routes it straight to repacking.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Strong insider framing (At our company, we...) + crisp Zero Conditional rule!",
+                  "best": true
+                },
+                {
+                  "text": "In my company they usually throw fragile boxes on belt unless it breaks.",
+                  "clarity": -2,
+                  "politeness": -2,
+                  "feedback": "Distant 'they' pronoun + alarming operations message!"
+                },
+                {
+                  "text": "If a box will show a dent, the scanner will repacking it.",
+                  "clarity": 0,
+                  "politeness": 1,
+                  "feedback": "Permanent rule takes Zero Conditional (shows... routes), no will."
+                }
+              ]
+            },
+            {
+              "id": "w08d6-mb-02",
+              "episode": "vip_seller_launch",
+              "speaker": "Freja, Aarhus Porcelain director",
+              "line": "That gives me real confidence. We're shipping six hundred tea sets next week—what happens if Friday's ferry crossing faces gale delays?",
+              "choices": [
+                {
+                  "text": "If the ferry faces a weather delay, we'll notify pre-order buyers immediately and shift your homepage countdown by twenty-four hours.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clean First Conditional (If + present, we'll + verb) with calm contingency.",
+                  "best": true
+                },
+                {
+                  "text": "If the ferry will delay, we cancel your launch.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "No will after if, and cancelling outright panics a VIP brand."
+                },
+                {
+                  "text": "If the ferry faced delays, we will tell buyers later.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Mismatched conditional tenses (past + will)."
+                }
+              ]
+            },
+            {
+              "id": "w08d6-mb-03",
+              "episode": "vip_seller_launch",
+              "speaker": "Freja, Aarhus Porcelain director",
+              "line": "What is our hard cutoff for sending high-resolution lifestyle photos for the launch newsletter?",
+              "choices": [
+                {
+                  "text": "Unless our design desk receives the final photos by Wednesday at three, we'll use your studio catalog shots for launch morning and swap in lifestyle galleries on Monday.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Exact unless (positive verb) + constructive fallback!",
+                  "best": true
+                },
+                {
+                  "text": "Unless you don't send photos by Wednesday, you lose the newsletter.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Double negative fossil (unless + don't) + rigid tone."
+                },
+                {
+                  "text": "Send them whenever you want, no deadlines here.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "No clear cutoff risks missing the newsletter build."
+                }
+              ]
+            },
+            {
+              "id": "w08d6-mb-04",
+              "episode": "vip_seller_launch",
+              "speaker": "Freja, Aarhus Porcelain director",
+              "line": "We'll hit Wednesday at noon easily. Between a ten-percent welcome code and free gift wrapping, which would you pick for launch weekend?",
+              "choices": [
+                {
+                  "text": "If I were you, I'd choose free gift wrapping—it protects your brand price while lifting basket value because of autumn gifting.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Sharp advice using If I were you, I'd... + because of + noun!",
+                  "best": true
+                },
+                {
+                  "text": "If I am you, I choose discount because autumn gifting.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Two repairs needed: If I were you, I'd... and because of + noun."
+                },
+                {
+                  "text": "I wouldn't know; pick whichever one is cheaper.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Unprepared answer for a VIP merchandising call."
+                }
+              ]
+            },
+            {
+              "id": "w08d6-mb-05",
+              "episode": "vip_seller_launch",
+              "speaker": "Freja, Aarhus Porcelain director",
+              "line": "Free gift wrapping fits our studio perfectly. Looking further ahead—if we expanded into Canadian shipping next spring, what would change operationally?",
+              "choices": [
+                {
+                  "text": "If you expanded into Canada next spring, we'd add double-walled winter cartons and pre-cleared customs invoices so parcels wouldn't stall at the border.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clean Second Conditional + contracted modals (we'd, wouldn't)!",
+                  "best": true
+                },
+                {
+                  "text": "If you would expand to Kanada, we will buy new cartons.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Fix Kanada → Canada, drop would after if, and match past with would."
+                },
+                {
+                  "text": "We couldn't ever ship porcelain across an ocean.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Shuts down future growth instead of explaining the operational requirements."
+                }
+              ]
+            },
+            {
+              "id": "w08d6-mb-06",
+              "episode": "vip_seller_launch",
+              "speaker": "Freja, Aarhus Porcelain director",
+              "line": "You've thought of everything! Could you send a one-page launch checklist right after this call?",
+              "choices": [
+                {
+                  "text": "I'll send our launch checklist by two o'clock today, and if you spot anything you want to change, just reply and we'll adjust it immediately.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Warm insider close + First Conditional + clean want to change!",
+                  "best": true
+                },
+                {
+                  "text": "Yes, if you want change something tell me maybe tomorrow.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Want to change (needs to) and vague follow-up timing."
+                },
+                {
+                  "text": "I wish I have time today, maybe next week.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Unreliable delivery plus grammar slip (I wish I had)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Q8, Q9 & Q10 Mastery Radar",
+          "items": [
+            {
+              "id": "w08d6-pr-01",
+              "question": "If you could live in any country for five years, which one would you choose?",
+              "intent": "hypothetical",
+              "signal": "would you choose",
+              "replyChunks": [
+                "If I could move,",
+                "I'd choose to live",
+                "in Canada because",
+                "of its nature."
+              ],
+              "distractorChunks": [
+                "I chosse live",
+                "in Kanada because the nature."
+              ]
+            },
+            {
+              "id": "w08d6-pr-02",
+              "question": "What is one thing you would like to change about your education or routine?",
+              "intent": "hypothetical",
+              "signal": "would like to change",
+              "replyChunks": [
+                "I want to change",
+                "my study habits",
+                "so I take",
+                "practical workshops."
+              ],
+              "distractorChunks": [
+                "i whant change",
+                "education, nothing."
+              ]
+            },
+            {
+              "id": "w08d6-pr-03",
+              "question": "Why do you want to work at our company?",
+              "intent": "interview",
+              "signal": "work at our company",
+              "replyChunks": [
+                "I want to work",
+                "at your company",
+                "because your tools",
+                "help small sellers."
+              ],
+              "distractorChunks": [
+                "worc at oure company",
+                "becouse i wannt."
+              ]
+            },
+            {
+              "id": "w08d6-pr-04",
+              "question": "What do you wish your current schedule had more time for?",
+              "intent": "hypothetical",
+              "signal": "do you wish",
+              "replyChunks": [
+                "I wish I had",
+                "more quiet mornings",
+                "to read industry",
+                "case studies."
+              ],
+              "distractorChunks": [
+                "I wish I have",
+                "will had time."
+              ]
+            },
+            {
+              "id": "w08d6-pr-05",
+              "question": "How does your current team prevent overselling during peak launches?",
+              "intent": "process",
+              "signal": "current team prevent",
+              "replyChunks": [
+                "At our company,",
+                "if stock hits zero,",
+                "the system hides",
+                "the buy button."
+              ],
+              "distractorChunks": [
+                "In my company they",
+                "will hits zero."
+              ]
+            },
+            {
+              "id": "w08d6-pr-06",
+              "question": "What would you advise a colleague who feels overwhelmed by five courses?",
+              "intent": "hypothetical",
+              "signal": "would you advise",
+              "replyChunks": [
+                "If I were you,",
+                "I'd focus on",
+                "one practical skill",
+                "each quarter."
+              ],
+              "distractorChunks": [
+                "If I am you,",
+                "I wouldn't to study."
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Strategic Memo Linkers",
+          "items": [
+            {
+              "id": "w08d6-ll-01",
+              "claim": "Gift wrapping costs slightly more per parcel than a plain box.",
+              "second": "It protects brand prestige while raising average basket size.",
+              "relation": "concession",
+              "answer": "although",
+              "options": [
+                "although",
+                "therefore",
+                "so"
+              ],
+              "combined": "Although gift wrapping costs slightly more per parcel than a plain box, it protects brand prestige while raising average basket size."
+            },
+            {
+              "id": "w08d6-ll-02",
+              "claim": "Atlantic ferries occasionally face autumn gale warnings.",
+              "second": "We built a twenty-four-hour countdown shift into the launch plan.",
+              "relation": "result",
+              "answer": "therefore",
+              "options": [
+                "therefore",
+                "although",
+                "however"
+              ],
+              "combined": "Atlantic ferries occasionally face autumn gale warnings; therefore, we built a twenty-four-hour countdown shift into the launch plan."
+            },
+            {
+              "id": "w08d6-ll-03",
+              "claim": "Candidates often know their operational numbers inside out.",
+              "second": "Pronoun slips like 'our company' to an interviewer can blur their message.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "therefore",
+                "as a result"
+              ],
+              "combined": "Candidates often know their operational numbers inside out; however, pronoun slips like 'our company' to an interviewer can blur their message."
+            },
+            {
+              "id": "w08d6-ll-04",
+              "claim": "We switched fragile pallets to double-walled cartons and pre-cleared forms.",
+              "second": "Cross-border shipments moved through customs smoothly.",
+              "relation": "result",
+              "answer": "as a result",
+              "options": [
+                "as a result",
+                "although",
+                "however"
+              ],
+              "combined": "We switched fragile pallets to double-walled cartons and pre-cleared forms; as a result, cross-border shipments moved through customs smoothly."
+            },
+            {
+              "id": "w08d6-ll-05",
+              "claim": "Ten-hour Sunday cramming sessions look impressive on a calendar.",
+              "second": "Thirty focused minutes each weekday builds far steadier fluency.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "therefore",
+                "as a result"
+              ],
+              "combined": "Ten-hour Sunday cramming sessions look impressive on a calendar; however, thirty focused minutes each weekday builds far steadier fluency."
+            },
+            {
+              "id": "w08d6-ll-06",
+              "claim": "Every automated guardrail is tested before peak quarter begins.",
+              "second": "Support agents handle launch days calmly without emergency tickets.",
+              "relation": "result",
+              "answer": "therefore",
+              "options": [
+                "therefore",
+                "although",
+                "however"
+              ],
+              "combined": "Every automated guardrail is tested before peak quarter begins; therefore, support agents handle launch days calmly without emergency tickets."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write your polished 6-sentence Strategic What-If Memo proposing how your team (or a marketplace brand) would handle an international expansion or major operational upgrade. Include Zero, First, and Second Conditionals plus unless and our team / we.",
+          "minSentences": 6,
+          "checklist": [
+            "Insider voice (At our company, we / our team)",
+            "Zero Conditional system rule",
+            "First Conditional + unless (no double negative)",
+            "Second Conditional with contracted modals (we'd / wouldn't)"
+          ],
+          "model": "Subject: What-If Expansion Memo — Spring Cross-Border Pilot\n\nAt our company, we have built reliable domestic fulfillment, and several ceramic studios are ready for North American shipping. Today, if a fragile carton shows any weight discrepancy at our hub, the scanner diverts it automatically for manual checks. If we open a Canadian pilot next spring, we will partner with two pre-cleared customs brokers first. Unless test parcels maintain a ninety-eight percent intact rate during April, we will pause expansion until packaging improves. If we had a dedicated Montreal returns depot as well, delivery costs would fall by twenty percent and customers wouldn't hesitate to order tableware. If I were choosing our first international corridor, I'd start with twenty flagship makers and scale carefully."
+        },
+        "speaking": {
+          "prompt": "Rehearse your full 2-minute spoken showcase: choose either 'If I Could Live Abroad for Five Years' (Q9) OR 'If I Could Redesign Adult Education' (Q10), using chunked pauses, Second Conditionals, I wish, and zero fossils.",
+          "intent": "hypothetical",
+          "seconds": 120,
+          "prep": {
+            "point": "If I could live abroad for five years, | I'd choose to live in Canada | and reshape how I study.",
+            "reason": "I love nature and calm coastal cities, | and I wish adult learning felt more practical than long lectures.",
+            "example": "If I lived near Vancouver, | I'd join an evening data-analytics sprint, | hike mountain trails on Sundays | and watch TV far less.",
+            "pointAgain": "So choosing the right environment | would sharpen both my career focus and my daily well-being."
+          },
+          "ideaSpark": [
+            "Abroad or study",
+            "I wish...",
+            "Chunked close"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-second-conditional",
+          "p2-first-conditional",
+          "p2-unless-no-double-not",
+          "p2-your-company-interview",
+          "p2-our-team-insider"
+        ],
+        "note": "Check your Arena Boss score—tomorrow's Boss episode blends Week 7 KPIs with Week 8 strategic What-Ifs!"
+      },
+      "miniProject": {
+        "title": "Strategic What-If Memo & 2-Minute Showcase",
+        "brief": "Combine your new conditional mastery and executive chunking to produce both a crisp written What-If memo and a confident 2-minute spoken talk fixing Q9 and Q10 for good.",
+        "steps": [
+          "Draft a 6-sentence Strategic What-If Memo using Zero, First, and Second Conditionals plus unless.",
+          "Inspect every pronoun (our team / we vs your company) and every contraction (I'd, wouldn't, couldn't).",
+          "Outline your 2-minute talk on living abroad (Q9) or redesigning education (Q10) with slash marks (|) for thought-group pauses.",
+          "Record the full 2 minutes without stopping, keeping contractions light and stress clear."
+        ]
+      }
+    },
+    {
+      "day": 58,
+      "week": 8,
+      "dayOfWeek": 7,
+      "phase": 2,
+      "kind": "boss",
+      "title": "Week 8 Checkpoint: Hypotheticals & KPI Review Boss",
+      "summary": "Lead a six-scene executive KPI Review Boss episode blending data comparisons with strategic What-Ifs, and pass the Week 8 checkpoint.",
+      "objectives": [
+        "Command all six scenes of the KPI Review executive roleplay",
+        "Pass the 10-question Week 8 checkpoint at 75% or higher",
+        "Confirm zero Q8, Q9, or Q10 fossils before Phase 2 Consolidation"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p2-second-conditional",
+        "p2-first-conditional",
+        "p2-zero-conditional",
+        "p2-i-wish-past",
+        "p2-if-i-were-you",
+        "p2-unless-no-double-not",
+        "p2-your-company-interview",
+        "p2-our-team-insider"
+      ],
+      "warmup": {
+        "title": "Checkpoint Warm-up",
+        "items": [
+          {
+            "id": "w08d7-wu-1",
+            "broken": "If we would double the photo budget, conversion will rise fast.",
+            "fixed": "If we doubled the photo budget, conversion would rise fast.",
+            "focus": "Second Conditional: If + past, would + verb",
+            "lensId": "p2-second-conditional"
+          },
+          {
+            "id": "w08d7-wu-2",
+            "broken": "I wish our regional carriers can guarantee Saturday scanning.",
+            "fixed": "I wish our regional carriers could guarantee Saturday scanning.",
+            "focus": "I wish + past form (could)",
+            "lensId": "p2-i-wish-past"
+          },
+          {
+            "id": "w08d7-wu-3",
+            "broken": "I'd love to lead category growth at oure company.",
+            "fixed": "I'd love to lead category growth at your company.",
+            "focus": "to interviewer → your company",
+            "lensId": "p2-your-company-interview"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Boss Episode: Quarterly KPI & What-If Review",
+          "items": [
+            {
+              "id": "w08d7-mb-01",
+              "episode": "kpi_review",
+              "speaker": "Director Ingrid Lind",
+              "line": "Good morning! Before we look at Q4 forecasts, give me the headline from Q3—how did our kitchen category compare with fitness?",
+              "choices": [
+                {
+                  "text": "Good morning, Ingrid. At our company, Kitchen Gear was the fastest-growing department—revenue rose by 18 percent with far fewer return tickets than fitness.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Insider voice + clean superlative + rise by + fewer + countable plural!",
+                  "best": true
+                },
+                {
+                  "text": "Kitchen was more higher that fitness and had less returns.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Three W7 fossils: double comparative, that vs than, and less vs fewer."
+                },
+                {
+                  "text": "Both numbers are in the spreadsheet somewhere.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Executive reviews expect a clear spoken headline first."
+                }
+              ]
+            },
+            {
+              "id": "w08d7-mb-02",
+              "episode": "kpi_review",
+              "speaker": "Director Ingrid Lind",
+              "line": "Strong numbers. What happens right now if a flagship fitness seller runs out of kettlebells during a flash promo?",
+              "choices": [
+                {
+                  "text": "If stock hits zero, our listing engine switches to 'Notify Me' automatically, so our team avoids oversold cancellations.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Accurate Zero Conditional + insider 'our team' framing.",
+                  "best": true
+                },
+                {
+                  "text": "If stock will hit zero, they hide the page maybe.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Zero Conditional uses Present Simple (hits... switches), and say we, not they."
+                },
+                {
+                  "text": "Nobody checks fitness stock until Monday.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Alarms leadership instead of explaining the guardrail."
+                }
+              ]
+            },
+            {
+              "id": "w08d7-mb-03",
+              "episode": "kpi_review",
+              "speaker": "Director Ingrid Lind",
+              "line": "Good. Now look at November: if Q4 mobile traffic jumps by thirty percent next month, will our support queue cope?",
+              "choices": [
+                {
+                  "text": "If traffic jumps by thirty percent, we'll activate four pre-trained weekend agents—unless response times stay under two hours automatically.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "First Conditional + clean positive verb after unless!",
+                  "best": true
+                },
+                {
+                  "text": "If traffic will jump, we hire people unless queue doesn't grow.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Drop will after if, and never use a negative after unless."
+                },
+                {
+                  "text": "I'm afraid support will collapse completely.",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "States a problem with zero contingency plan."
+                }
+              ]
+            },
+            {
+              "id": "w08d7-mb-04",
+              "episode": "kpi_review",
+              "speaker": "Director Ingrid Lind",
+              "line": "Smart safeguard. Let's think bigger: if the board gave you an extra fifty thousand euros next year, where would you invest it first?",
+              "choices": [
+                {
+                  "text": "If we had fifty thousand euros, I'd build a shared merchant photo studio—better galleries convert far higher than discount coupons because of buyer trust.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Executive Second Conditional + contracted I'd + because of + noun!",
+                  "best": true
+                },
+                {
+                  "text": "If we would have fifty thousands, I will buy banners because buyer trust.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Four fixes: If we had (no would), fifty thousand (no -s), I'd (not will), because of."
+                },
+                {
+                  "text": "I wish we had extra money, nothing else.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Fails to answer the strategic prompt at length."
+                }
+              ]
+            },
+            {
+              "id": "w08d7-mb-05",
+              "episode": "kpi_review",
+              "speaker": "Director Ingrid Lind",
+              "line": "I'm afraid finance can't approve a permanent studio before Q2. What's the one bottleneck you wish we could fix right now without new capital?",
+              "choices": [
+                {
+                  "text": "I completely understand. I wish our heavy-goods listings had clear dimension diagrams—adding one template wouldn't cost anything and would cut sizing returns quickly.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Gracious pivot + I wish + past (had) + clean wouldn't!",
+                  "best": true
+                },
+                {
+                  "text": "I wish listings have diagrams, it would'nt cost money.",
+                  "clarity": 0,
+                  "politeness": 0,
+                  "feedback": "Use I wish + past (had) and correct apostrophe spelling (wouldn't)."
+                },
+                {
+                  "text": "Without money we couldn't improve anything at all.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Defeatist pushback instead of resourceful leadership."
+                }
+              ]
+            },
+            {
+              "id": "w08d7-mb-06",
+              "episode": "kpi_review",
+              "speaker": "Director Ingrid Lind",
+              "line": "Zero-cost dimension diagrams are brilliant! Would you recommend rolling them out across all five categories this week or testing fitness first?",
+              "choices": [
+                {
+                  "text": "If I were you, I'd test them on our top thirty fitness sellers first—if return rates drop within two weeks, we'll roll the template out platform-wide.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Masterful combo of If I were you, I'd... + First Conditional pilot plan!",
+                  "best": true
+                },
+                {
+                  "text": "If I am you, force every seller to change tonight.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "If I were you, I'd... + abrupt command tone."
+                },
+                {
+                  "text": "Either way works, I don't mind.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Avoid shrugging when a director asks for your recommendation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Boss Gate: Hypotheticals & Perspective Check",
+          "items": [
+            {
+              "id": "w08d7-fh-01",
+              "sentence": "If our platform would lower fees overnight, small margins would disappear.",
+              "fossil": "would lower",
+              "fix": "lowered",
+              "options": [
+                "lowered",
+                "will lower",
+                "lowering"
+              ],
+              "explanation": "Use Past Simple (lowered) in the if-clause, never would.",
+              "lensId": "p2-no-would-after-if"
+            },
+            {
+              "id": "w08d7-fh-02",
+              "sentence": "If I am you, I'd pilot the sizing diagrams on thirty sellers first.",
+              "fossil": "If I am you",
+              "fix": "If I were you",
+              "options": [
+                "If I were you",
+                "If I would be you",
+                "If I was to be you"
+              ],
+              "explanation": "Fixed hypothetical advice frame: If I were you, I'd....",
+              "lensId": "p2-if-i-were-you"
+            },
+            {
+              "id": "w08d7-fh-03",
+              "sentence": "We could'nt approve the banner before checking the legal warranty.",
+              "fossil": "could'nt",
+              "fix": "couldn't",
+              "options": [
+                "couldn't",
+                "coudn't",
+                "couldnt"
+              ],
+              "explanation": "The apostrophe replaces the missing o in not: couldn't.",
+              "lensId": "p2-apostrophe-nt"
+            },
+            {
+              "id": "w08d7-fh-04",
+              "sentence": "I would choose live near coastal forests because I enjoy trail running.",
+              "fossil": "choose live",
+              "fix": "choose to live",
+              "options": [
+                "choose to live",
+                "choose living",
+                "chose live"
+              ],
+              "explanation": "Choose requires to + base verb: choose to live.",
+              "lensId": "p2-would-choose-to-live"
+            },
+            {
+              "id": "w08d7-fh-05",
+              "sentence": "If tomorrow's courier will arrive before ten, we'll unload the porcelain first.",
+              "fossil": "will arrive",
+              "fix": "arrives",
+              "options": [
+                "arrives",
+                "arrived",
+                "would arrive"
+              ],
+              "explanation": "First Conditional uses Present Simple (arrives) in the if-clause.",
+              "lensId": "p2-first-conditional"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence executive follow-up to Director Ingrid summarizing your Q4 dimension-diagram pilot using Zero/First/Second Conditionals, I wish, and our team / we.",
+          "minSentences": 5,
+          "checklist": [
+            "Uses At our company / our team / we",
+            "Uses First Conditional (If + present, will + verb)",
+            "Uses Second Conditional or I wish + past",
+            "Spells wouldn't / couldn't and marketplace accurately"
+          ],
+          "model": "Hi Ingrid, thanks for backing our zero-cost dimension-diagram pilot during today's review. At our company, we know that whenever a heavy product arrives larger than expected, return freight hurts net margin immediately. If we test clear visual diagrams across our top thirty fitness sellers this week, we will measure return reduction within fourteen days. Unless breakage or sizing returns fall by at least fifteen percent, we won't require extra effort from other categories. If we also secured studio space in Q2, our lifestyle galleries would lift repeat purchases even further—I wish we could launch both today!"
+        },
+        "speaking": {
+          "prompt": "Deliver a 90-second strategic pitch to a director answering: 'If we gave your team one quarter to solve a bottleneck, what would you change and why?'",
+          "intent": "hypothetical",
+          "seconds": 90,
+          "prep": {
+            "point": "If we had one focused quarter, | I'd redesign how heavy-goods listings display sizing and packaging.",
+            "reason": "Right now, unclear dimensions cause avoidable returns | because of buyer guesswork on mobile screens.",
+            "example": "I wish every heavy listing had a visual scale graphic; | if we piloted a simple template with thirty sellers, | we'd cut sizing returns quickly without extra capital.",
+            "pointAgain": "So one practical template | would protect both customer trust and our Q4 margin."
+          },
+          "ideaSpark": [
+            "If we had...",
+            "I wish...",
+            "Pilot plan"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-second-conditional",
+          "p2-first-conditional",
+          "p2-i-wish-past",
+          "p2-unless-no-double-not",
+          "p2-your-company-interview"
+        ],
+        "note": "Review any missed Week 8 checkpoint items tonight before tomorrow's full Phase 2 Consolidation Sweep."
+      },
+      "checkpoint": {
+        "title": "Week 8 Checkpoint",
+        "passScore": 75,
+        "questions": [
+          {
+            "id": "w08d7-cp-1",
+            "prompt": "Which sentence cleanly fixes Q9 ('a chosse live in Kanada, becouse the nature is very good for me')?",
+            "options": [
+              "If I could move abroad, I would choose to live in Canada because I love nature.",
+              "If I would live in Kanada, I chosse live because the nature.",
+              "I choose live in Canada because of nature is wonderful."
+            ],
+            "answerIndex": 0,
+            "explanation": "Second Conditional + choose to live + Canada + general nature with no article.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d7-cp-2",
+            "prompt": "Choose the grammatically accurate Second Conditional.",
+            "options": [
+              "If I would have a studio, I would shoot chef videos.",
+              "If I had a studio, I would shoot chef videos.",
+              "If I had a studio, I will shoot chef videos."
+            ],
+            "answerIndex": 1,
+            "explanation": "Never put would after if; pair If + Past Simple (had) with would + base verb.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d7-cp-3",
+            "prompt": "Permanent automated rule (Zero Conditional): If stock ___ zero, the button ___ to 'Notify Me'.",
+            "options": [
+              "hits / switches",
+              "will hit / will switch",
+              "hit / would switch"
+            ],
+            "answerIndex": 0,
+            "explanation": "Zero Conditional uses Present Simple in both clauses.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d7-cp-4",
+            "prompt": "Realistic tomorrow plan (First Conditional): If orders ___ two thousand, we ___ a backup shift.",
+            "options": [
+              "will pass / open",
+              "pass / will open",
+              "passed / will open"
+            ],
+            "answerIndex": 1,
+            "explanation": "First Conditional: If + Present Simple (pass), will + base verb (will open).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d7-cp-5",
+            "prompt": "Choose the accurate sentence using 'unless'.",
+            "options": [
+              "Unless the studio doesn't approve the warranty, we'll move the banner.",
+              "Unless the studio approves the warranty, we'll move the banner.",
+              "Unless the studio won't approve the warranty, we move the banner."
+            ],
+            "answerIndex": 1,
+            "explanation": "Unless already means if not, so keep the following verb positive.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d7-cp-6",
+            "prompt": "Complete the present wish: I wish I ___ more time for evening workshops.",
+            "options": [
+              "had",
+              "have",
+              "will have"
+            ],
+            "answerIndex": 0,
+            "explanation": "Present wishes use I wish + Past Simple (had, could, knew, were).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d7-cp-7",
+            "prompt": "Which sentence uses 'because' and 'because of' properly?",
+            "options": [
+              "We picked Victoria because the mild climate.",
+              "We picked Victoria because of the mild climate.",
+              "We picked Victoria because of it has a mild climate."
+            ],
+            "answerIndex": 1,
+            "explanation": "Because of + noun phrase (the mild climate); because + subject + verb.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d7-cp-8",
+            "prompt": "Select the correctly spelled trio of negative modal contractions.",
+            "options": [
+              "wouldn't, couldn't, shouldn't",
+              "would'nt, could'nt, should'nt",
+              "woudn't, coudn't, shoudn't"
+            ],
+            "answerIndex": 0,
+            "explanation": "Keep silent l and place the apostrophe where the o was dropped: -n't.",
+            "skill": "spelling"
+          },
+          {
+            "id": "w08d7-cp-9",
+            "prompt": "During a job interview, which perspective pronoun choice shows professionalism?",
+            "options": [
+              "I'd love to work at our company; at my old job, they fixed returns.",
+              "I'd love to work at your company; at our current company, we cut returns by a third.",
+              "I want to work at their company because of you."
+            ],
+            "answerIndex": 1,
+            "explanation": "Use your company to the interviewer, and our/we for your own current team.",
+            "skill": "pragmatics"
+          },
+          {
+            "id": "w08d7-cp-10",
+            "prompt": "How does thought-group chunking improve a 2-minute hypothetical talk?",
+            "options": [
+              "Brief pauses at clause borders keep contractions smooth and ideas easy to follow.",
+              "Speaking non-stop without pauses sounds more fluent.",
+              "Separating every single word with equal heavy stress makes English clearer."
+            ],
+            "answerIndex": 0,
+            "explanation": "Pausing naturally at thought-group boundaries prevents breathlessness and boosts clarity.",
+            "skill": "pronunciation"
+          }
+        ]
+      }
+    },
+    {
+      "day": 59,
+      "week": 8,
+      "dayOfWeek": 8,
+      "phase": 2,
+      "kind": "consolidation",
+      "title": "Phase 2 Consolidation & Full FSRS Sweep",
+      "summary": "Unify all four weeks of Phase 2—Present Perfect, Polite Diplomacy, KPI Comparisons, and Conditionals—before tomorrow's B1 Mid-Term.",
+      "objectives": [
+        "Sweep all three Phase 2 sound contrasts (/ɪ/ vs /iː/, /dʒ/ vs /tʃ/, /θ/ vs /ð/)",
+        "Clear mixed Week 5–8 grammar, spelling, and politeness fossils in one pass",
+        "Switch smoothly across experience, polite_request, comparison, hypothetical, and interview intents"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p2-for-vs-since",
+        "p2-finished-time-past",
+        "p2-could-you-request",
+        "p2-indirect-question-order",
+        "p2-dont-have-to-mustnt",
+        "p2-fewer-less",
+        "p2-second-conditional",
+        "p2-your-company-interview"
+      ],
+      "warmup": {
+        "title": "Phase 2 Full Sweep Warm-up",
+        "items": [
+          {
+            "id": "w08d8-wu-1",
+            "broken": "I work on this marketplace since three years and recieved great reviews.",
+            "fixed": "I have worked on this marketplace for three years and received great reviews.",
+            "focus": "W5: Present Perfect + for · received (ei)",
+            "lensId": "p2-for-vs-since"
+          },
+          {
+            "id": "w08d8-wu-2",
+            "broken": "Could you tell me where is the manager? You mustn't bring a paper label; QR works.",
+            "fixed": "Could you tell me where the manager is? You don't have to bring a paper label; QR works.",
+            "focus": "W6: indirect word order · don't have to",
+            "lensId": "p2-indirect-question-order"
+          },
+          {
+            "id": "w08d8-wu-3",
+            "broken": "Sales rose on 12 percents with less damaged boxes that last quarter.",
+            "fixed": "Sales rose by 12 percent with fewer damaged boxes than last quarter.",
+            "focus": "W7: rose by · percent · fewer · than",
+            "lensId": "p2-fewer-less"
+          },
+          {
+            "id": "w08d8-wu-4",
+            "broken": "If I would move to Kanada, I'd want change my study routine too.",
+            "fixed": "If I moved to Canada, I'd want to change my study routine too.",
+            "focus": "W8: Second Conditional · Canada · want to change",
+            "lensId": "p2-second-conditional"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "Phase 2 Sound Sweep (/ɪ-iː/, /dʒ-tʃ/, /θ-ð/)",
+          "items": [
+            {
+              "id": "w08d8-mp-01",
+              "contrast": "ih_iy",
+              "target": "feel",
+              "foil": "fill",
+              "targetIpa": "/fiːl/",
+              "foilIpa": "/fɪl/",
+              "sentence": "Calm questions help frustrated sellers feel genuinely heard."
+            },
+            {
+              "id": "w08d8-mp-02",
+              "contrast": "ih_iy",
+              "target": "sleep",
+              "foil": "slip",
+              "targetIpa": "/sliːp/",
+              "foilIpa": "/slɪp/",
+              "sentence": "Overnight rail travelers sleep seven hours before arriving in Milan."
+            },
+            {
+              "id": "w08d8-mp-03",
+              "contrast": "dj_ch",
+              "target": "chin",
+              "foil": "gin",
+              "targetIpa": "/tʃɪn/",
+              "foilIpa": "/dʒɪn/",
+              "sentence": "Keep your chin relaxed while practicing rising polite contours."
+            },
+            {
+              "id": "w08d8-mp-04",
+              "contrast": "dj_ch",
+              "target": "rich",
+              "foil": "ridge",
+              "targetIpa": "/rɪtʃ/",
+              "foilIpa": "/rɪdʒ/",
+              "sentence": "Natural plant dyes produce rich indigo and terracotta hues."
+            },
+            {
+              "id": "w08d8-mp-05",
+              "contrast": "th",
+              "target": "then",
+              "foil": "den",
+              "targetIpa": "/ðen/",
+              "foilIpa": "/den/",
+              "sentence": "Acknowledge the issue first, then clarify the tracking scan."
+            },
+            {
+              "id": "w08d8-mp-06",
+              "contrast": "th",
+              "target": "three",
+              "foil": "tree",
+              "targetIpa": "/θriː/",
+              "foilIpa": "/triː/",
+              "sentence": "Our regional team achieved three straight quarters of margin growth."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Phase 2 Review Deck Sweep",
+          "items": [
+            {
+              "id": "w08d8-fh-01",
+              "sentence": "We have signed two new ceramic exporters last October.",
+              "fossil": "have signed",
+              "fix": "signed",
+              "options": [
+                "signed",
+                "have been signing",
+                "signs"
+              ],
+              "explanation": "Last October is a finished past time → Past Simple (signed).",
+              "lensId": "p2-finished-time-past"
+            },
+            {
+              "id": "w08d8-fh-02",
+              "sentence": "Excuse me, would you mind to check whether the soup is vegan?",
+              "fossil": "to check",
+              "fix": "checking",
+              "options": [
+                "checking",
+                "check",
+                "checked"
+              ],
+              "explanation": "Would you mind takes verb-ing.",
+              "lensId": "p2-would-you-mind-ing"
+            },
+            {
+              "id": "w08d8-fh-03",
+              "sentence": "Can you tell me when did the express van depart the depot?",
+              "fossil": "when did the express van depart",
+              "fix": "when the express van departed",
+              "options": [
+                "when the express van departed",
+                "when did the express van departed",
+                "when the express van did depart"
+              ],
+              "explanation": "Drop did inside indirect questions and put the verb in Past Simple.",
+              "lensId": "p2-indirect-no-did"
+            },
+            {
+              "id": "w08d8-fh-04",
+              "sentence": "Mobile checkout is very more reliable than our legacy desktop cart.",
+              "fossil": "very more reliable",
+              "fix": "much more reliable",
+              "options": [
+                "much more reliable",
+                "more reliabler",
+                "very reliabler"
+              ],
+              "explanation": "Use much or far (not very) before comparatives.",
+              "lensId": "p2-much-more-modifier"
+            },
+            {
+              "id": "w08d8-fh-05",
+              "sentence": "We achieved twenty percent growth across five thousands parcels in Q3.",
+              "fossil": "five thousands",
+              "fix": "five thousand",
+              "options": [
+                "five thousand",
+                "five thousand of",
+                "fifth thousands"
+              ],
+              "explanation": "No plural -s on thousand after an exact number.",
+              "lensId": "p2-thousand-no-s"
+            },
+            {
+              "id": "w08d8-fh-06",
+              "sentence": "Unless the vendor doesn't confirm by four, we'll shift the banner.",
+              "fossil": "Unless the vendor doesn't confirm",
+              "fix": "Unless the vendor confirms",
+              "options": [
+                "Unless the vendor confirms",
+                "Unless the vendor not confirms",
+                "If the vendor confirms"
+              ],
+              "explanation": "Unless already means if not; never add a second negative.",
+              "lensId": "p2-unless-no-double-not"
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Phase 2 Full Intent Switchboard",
+          "items": [
+            {
+              "id": "w08d8-pr-01",
+              "question": "How long have you managed independent sellers on the marketplace?",
+              "intent": "experience",
+              "signal": "How long have you",
+              "replyChunks": [
+                "I've managed",
+                "our home-goods sellers",
+                "for two years,",
+                "since spring 2024."
+              ],
+              "distractorChunks": [
+                "I manage them",
+                "since two years."
+              ]
+            },
+            {
+              "id": "w08d8-pr-02",
+              "question": "The server brought grilled salmon instead of your mushroom pasta. Respond politely.",
+              "intent": "polite_request",
+              "signal": "Respond politely",
+              "replyChunks": [
+                "Excuse me,",
+                "I ordered the mushroom",
+                "pasta—could you",
+                "change it, please?"
+              ],
+              "distractorChunks": [
+                "excuse me cheange",
+                "give me pasta now."
+              ]
+            },
+            {
+              "id": "w08d8-pr-03",
+              "question": "How did Kitchen Gear compare with Home Fitness in Q3?",
+              "intent": "comparison",
+              "signal": "compare with",
+              "replyChunks": [
+                "Kitchen Gear grew",
+                "much faster with",
+                "fewer returns",
+                "and higher margin."
+              ],
+              "distractorChunks": [
+                "very faster",
+                "less returns."
+              ]
+            },
+            {
+              "id": "w08d8-pr-04",
+              "question": "If you could redesign adult evening courses, what would you change?",
+              "intent": "hypothetical",
+              "signal": "what would you change",
+              "replyChunks": [
+                "I'd replace",
+                "long slide lectures",
+                "with six-week",
+                "live case sprints."
+              ],
+              "distractorChunks": [
+                "I will replaced",
+                "want change lectures."
+              ]
+            },
+            {
+              "id": "w08d8-pr-05",
+              "question": "Why are you excited to join our marketplace team in Dublin?",
+              "intent": "interview",
+              "signal": "join our marketplace",
+              "replyChunks": [
+                "I'd love to work",
+                "at your company",
+                "because your tools",
+                "empower small makers."
+              ],
+              "distractorChunks": [
+                "worc at oure company",
+                "becouse tools."
+              ]
+            },
+            {
+              "id": "w08d8-pr-06",
+              "question": "Ask the front desk politely whether the airport shuttle leaves before six.",
+              "intent": "polite_request",
+              "signal": "front desk politely",
+              "replyChunks": [
+                "Could you tell me",
+                "whether the airport",
+                "shuttle leaves",
+                "before six?"
+              ],
+              "distractorChunks": [
+                "does the shuttle",
+                "leaves before six?"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 6-sentence Phase 2 self-briefing combining all four weeks: one achievement since Day 31 (Present Perfect), one polite request/policy rule, one comparative metric, and one Second Conditional goal for Phase 3.",
+          "minSentences": 6,
+          "checklist": [
+            "Present Perfect with since or for",
+            "Indirect question, Could you, or don't have to",
+            "Comparative with much/far + than or fewer/less",
+            "Second Conditional (If + past, would + V) or I wish"
+          ],
+          "model": "Since starting Phase 2 four weeks ago, I've built much steadier control across workplace and everyday English. I have practiced Present Perfect milestones, diplomatic seller replies, KPI comparisons, and Second Conditional scenarios without translating. Today, my writing has fewer spelling fossils and far less hesitation around tricky words like received, change, growth, and wouldn't. When I handle a tense restaurant mix-up or vendor escalation, I don't have to guess—I know how to soften limits with 'I'm afraid...' and ask clear indirect questions. If I kept practicing twenty minutes every weekday during Phase 3, I'd handle live job interviews and spontaneous talks calmly. Tomorrow's B1 Mid-Term is my chance to prove how far these habits have already come."
+        },
+        "speaking": {
+          "prompt": "Warm up for tomorrow's B1 Mid-Term with a 90-second all-skills reflection: highlight one achievement since last month, compare your Day 31 and Day 59 confidence, and share one What-If dream for the next year.",
+          "intent": "experience",
+          "seconds": 90,
+          "prep": {
+            "point": "Since Day 31, my spoken English has grown noticeably calmer and clearer.",
+            "reason": "Practicing short thought groups and polite phrasing removed a lot of freezing.",
+            "example": "I make fewer tense errors than last month, and if I faced a tough vendor call or interview tomorrow, I'd know exactly how to open politely and explain my point.",
+            "pointAgain": "So I feel ready and confident heading into tomorrow's B1 Mid-Term."
+          },
+          "ideaSpark": [
+            "Since Day 31",
+            "Fewer errors than",
+            "If I faced..."
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-for-vs-since",
+          "p2-could-you-request",
+          "p2-indirect-question-order",
+          "p2-fewer-less",
+          "p2-second-conditional",
+          "p2-your-company-interview"
+        ],
+        "note": "Clear every overdue Review Deck card tonight and get a good night's sleep—tomorrow is your Day 60 B1 Mid-Term Exam!"
+      }
+    },
+    {
+      "day": 60,
+      "week": 8,
+      "dayOfWeek": 9,
+      "phase": 2,
+      "kind": "milestone_exam",
+      "title": "Milestone 2: Day 60 B1 Mid-Term Exam",
+      "summary": "Demonstrate full B1 expansion across reading, grammar, spelling, writing, speaking, and executive roleplay.",
+      "objectives": [
+        "Score 70% or higher across reading comprehension, grammar, and orthography",
+        "Write a 110+ word Strategic What-If & B1 Reflection memo with zero Appendix A fossils",
+        "Deliver a 2-minute chunked B1 speaking showcase on living abroad or redesigning education"
+      ],
+      "estimatedMinutes": 60,
+      "contrastiveLensIds": [
+        "p2-since-present-perfect",
+        "p2-finished-time-past",
+        "p2-could-you-request",
+        "p2-indirect-question-order",
+        "p2-fewer-less",
+        "p2-second-conditional",
+        "p2-i-wish-past",
+        "p2-your-company-interview"
+      ],
+      "warmup": {
+        "title": "Pre-Exam Focus Warm-up",
+        "items": [
+          {
+            "id": "w08d9-wu-1",
+            "broken": "Since March we achieved two thousands sales and recieved high ratings.",
+            "fixed": "Since March we have achieved two thousand sales and received high ratings.",
+            "focus": "since → Present Perfect · two thousand · received",
+            "lensId": "p2-since-present-perfect"
+          },
+          {
+            "id": "w08d9-wu-2",
+            "broken": "Excuse me, could you tell me when does the cooperative gallery open?",
+            "fixed": "Excuse me, could you tell me when the cooperative gallery opens?",
+            "focus": "indirect question → statement order (no does)",
+            "lensId": "p2-indirect-question-order"
+          },
+          {
+            "id": "w08d9-wu-3",
+            "broken": "If we would expand to Batumi, we had fewer empty winter weeks.",
+            "fixed": "If we expanded to Batumi, we would have fewer empty winter weeks.",
+            "focus": "Second Conditional: If + past, would + base verb",
+            "lensId": "p2-second-conditional"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "marketplace_boss",
+          "title": "Mid-Term Practical: Regional Cooperative KPI Review",
+          "items": [
+            {
+              "id": "w08d9-mb-01",
+              "episode": "kpi_review",
+              "speaker": "Nino Beridze, cooperative chair",
+              "line": "Welcome to our six-month review! First, how long have we run our shared online storefront, and what has improved most since April?",
+              "choices": [
+                {
+                  "text": "We've run our shared storefront for six months, since April, and our artisans have achieved 34 percent revenue growth with far fewer shipping claims.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Clean Present Perfect + for/since + achieved + percent + fewer!",
+                  "best": true
+                },
+                {
+                  "text": "We run it since six months and achived 34 percents with less claims.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Multiple W5/W7 fossils: have run, for six months, achieved, percent, fewer."
+                },
+                {
+                  "text": "It started in April and looks fine.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Too vague for a mid-term executive review."
+                }
+              ]
+            },
+            {
+              "id": "w08d9-mb-02",
+              "episode": "kpi_review",
+              "speaker": "Nino Beridze, cooperative chair",
+              "line": "One weaver in Telavi complained that customs forms take too long. Could you clarify what artisans actually need to fill out under our new system?",
+              "choices": [
+                {
+                  "text": "Good news—they don't have to fill out paper customs forms anymore because our portal prints them automatically. They just mustn't seal the pouch before weight inspection.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Crystal-clear contrast of don't have to (not required) and mustn't (forbidden)!",
+                  "best": true
+                },
+                {
+                  "text": "They mustn't fill out forms; they should to ask courier.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Don't have to = optional; should + base verb (no to)."
+                },
+                {
+                  "text": "Tell them to stop complaining on paperwork.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Undiplomatic tone plus wrong preposition (complain about)."
+                }
+              ]
+            },
+            {
+              "id": "w08d9-mb-03",
+              "episode": "kpi_review",
+              "speaker": "Nino Beridze, cooperative chair",
+              "line": "A buyer in Zurich asked for an instant discount on a hand-knotted rug that isn't on sale. How should we answer politely?",
+              "choices": [
+                {
+                  "text": "I'd write: 'Thank you for your interest! I'm afraid we can't discount hand-knotted editions, but we can offer complimentary insured express delivery.'",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Gracious refusal softened with I'm afraid... plus a classy alternative!",
+                  "best": true
+                },
+                {
+                  "text": "Say discount is impossible; pay full price or leave.",
+                  "clarity": 0,
+                  "politeness": -2,
+                  "feedback": "Harsh phrasing loses a serious collector."
+                },
+                {
+                  "text": "Give them forty percent off immediately so they don't complain.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Undermines artisan craft value unnecessarily."
+                }
+              ]
+            },
+            {
+              "id": "w08d9-mb-04",
+              "episode": "kpi_review",
+              "speaker": "Nino Beridze, cooperative chair",
+              "line": "If a regional grant gave us twenty thousand euros next spring, what would you prioritize first?",
+              "choices": [
+                {
+                  "text": "If we received a twenty-thousand-euro grant, I'd invest in a shared coastal showroom in Batumi and short video stories—we'd reach far more collectors.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Polished Second Conditional + contracted I'd/we'd + clear strategic impact!",
+                  "best": true
+                },
+                {
+                  "text": "If we would receive twenty thousands, I will build showroom.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Drop would after if, keep thousand singular, and use I'd (not will)."
+                },
+                {
+                  "text": "I don't know; maybe save it in a drawer.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Misses the opportunity to present a strategic vision."
+                }
+              ]
+            },
+            {
+              "id": "w08d9-mb-05",
+              "episode": "kpi_review",
+              "speaker": "Nino Beridze, cooperative chair",
+              "line": "Last check before we wrap: do we lose our November winter showcase if the woodcarvers send their stock list after Friday?",
+              "choices": [
+                {
+                  "text": "Unless we receive their list by Friday at noon, we'll place their pieces in December's holiday edit instead—I'll call Giorgi today so we don't miss the window.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Flawless unless (positive verb) + proactive ownership!",
+                  "best": true
+                },
+                {
+                  "text": "Unless they don't send it by Friday, we cancel them.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Double negative fossil (unless + don't) + abrupt threat."
+                },
+                {
+                  "text": "Could you tell me why did Giorgi wait so long?",
+                  "clarity": -1,
+                  "politeness": -1,
+                  "feedback": "Indirect question fossil (drop did) and shifts blame instead of solving."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Mid-Term Writing (min 110 words / 6+ sentences): Write a Strategic What-If Memo to a leadership team or cooperative board summarizing one achievement since spring, comparing two channels or categories with clear metrics, and proposing one conditional What-If initiative for the coming year.",
+          "minSentences": 6,
+          "checklist": [
+            "At least 110 words with crisp paragraph organization",
+            "Present Perfect + Past Simple evidence",
+            "Accurate comparatives/quantifiers (much more, than, fewer, less, percent)",
+            "First and Second Conditionals (zero would/will inside if-clauses)",
+            "Zero Appendix A fossils (capital I, marketplace, received, change, choose, wouldn't)"
+          ],
+          "model": "Subject: B1 Mid-Term Strategic Memo — Expanding Artisan Exports\n\nSince April, our regional artisans cooperative has built an encouraging track record online. Over the past six months, we have onboarded forty-two workshops across Kakheti and Imereti and achieved 34 percent revenue growth. Last July, our team replaced handwritten customs sheets with an automated portal, which immediately saved artisans hours each week. Comparing our two main lines, hand-loomed table linens have grown much faster than heavy stoneware because compact parcels create fewer breakage claims and cost far less to ship abroad. Although ceramic mugs still bring plenty of showroom visitors in Tbilisi, digital conversion for textiles is significantly higher. Looking ahead, if we piloted a coastal summer gallery in Batumi next year, we would introduce our weavers to international travelers who rarely find us through search alone. Unless freight costs rise sharply before March, we will keep complimentary insured delivery on orders above two hundred euros. If I were choosing our top priority for Q1, I'd invest in crisp daylight photography for every workshop before expanding into two new export markets."
+        },
+        "speaking": {
+          "prompt": "Mid-Term B1 Speaking Showcase (2 minutes): Choose ONE prompt—(A) 'If you could live in another country for five years, where would you choose and why?' OR (B) 'If you could redesign adult education, what would you change?' Speak in clear thought groups with PREP structure, contractions (I'd, wouldn't), and zero freezing.",
+          "intent": "hypothetical",
+          "seconds": 120,
+          "prep": {
+            "point": "If I could live abroad for five years, | I'd choose to live in Canada | because of its balance between modern work and open nature.",
+            "reason": "I've always enjoyed hiking and quiet neighborhoods, | and I wish everyday city life offered easier access to forests and water.",
+            "example": "For example, if I settled near Victoria, | I'd work remotely in the mornings, | join a practical evening analytics workshop | and spend Sundays on coastal trails instead of watching TV. | Compared with giant capitals, a mid-sized harbor city has fewer exhausting commutes and far less daily noise.",
+            "pointAgain": "So spending five years on the Pacific coast | would refresh both my career energy and my personal habits."
+          },
+          "ideaSpark": [
+            "I'd choose / change",
+            "Compare & prove",
+            "Thought-group close"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-since-present-perfect",
+          "p2-could-you-request",
+          "p2-fewer-less",
+          "p2-second-conditional",
+          "p2-your-company-interview"
+        ],
+        "note": "Congratulations on reaching Day 60! Log any exam question you missed into your Review Deck before launching Phase 3 (B1+ Fluency)."
+      },
+      "exam": {
+        "title": "Day 60 B1 Mid-Term Milestone Exam",
+        "cefrTarget": "B1",
+        "passScore": 70,
+        "reading": {
+          "title": "Six Months Inside a Regional Artisans Cooperative",
+          "text": "When forty-two weavers, enamel jewelers, and woodcarvers pooled their savings in Tbilisi this spring, few expected their shared export guild to break even before winter. Six months later, Silkroad Craft Collective has already shipped two thousand parcels to buyers across fourteen European cities, and chairwoman Nino Beridze says the secret was never flashy advertising—it was steady operational discipline.\n\nSince April, member revenue has grown by thirty-four percent compared with what individual makers earned on their own last year. Last June, operations coordinator Giorgi replaced handwritten postal declarations with an automated bilingual portal. Because of that single upgrade, workshops don't have to queue at municipal post offices every afternoon, though packers mustn't seal export cartons before the cooperative's weight check.\n\nComparing product lines revealed clear patterns. Hand-loomed table linens and cloisonné pendants proved much more profitable than heavy glazed amphoras, simply because compact parcels generate fewer damage claims and require far less protective crate timber. Although stoneware still attracts plenty of tourists inside the cooperative's courtyard gallery, online repeat purchases for woven textiles are twice as strong.\n\nDiplomacy also shaped buyer trust. Whenever an overseas gallery asks for a steep discount, staff soften refusals politely—explaining they cannot cut artisan wages while offering complimentary insured delivery instead.\n\nLooking toward next summer, Nino thinks carefully about smart expansion. \"I wish we had a sunlit pop-up space along the Batumi promenade,\" she says. \"If we opened a seasonal showroom by the Black Sea, travelers would meet the makers directly, and our workshops wouldn't rely solely on autumn trade fairs. Unless winter shipping rates jump unexpectedly, we will launch our first coastal pilot in May.\"",
+          "questions": [
+            {
+              "id": "w08d9-ex-r1",
+              "prompt": "According to Nino Beridze, what drove the cooperative's rapid success in its first six months?",
+              "options": [
+                "An expensive European television campaign",
+                "Steady operational discipline rather than flashy advertising",
+                "Cutting artisan wages to match discount chains"
+              ],
+              "answerIndex": 1,
+              "explanation": "The opening paragraph states that the secret was never flashy advertising—it was steady operational discipline.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w08d9-ex-r2",
+              "prompt": "What changed after Giorgi introduced the automated bilingual portal in June?",
+              "options": [
+                "Workshops no longer have to wait in afternoon post-office queues for handwritten forms.",
+                "Packers stopped weighing export cartons altogether.",
+                "Stoneware amphoras became lighter than linen cloths."
+              ],
+              "answerIndex": 0,
+              "explanation": "Because of the portal, workshops don't have to queue at municipal post offices, though they still mustn't seal cartons before weight checks.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w08d9-ex-r3",
+              "prompt": "Why were hand-loomed linens and pendants more profitable than heavy amphoras?",
+              "options": [
+                "Tourists in Tbilisi refuse to buy ceramic amphoras.",
+                "Compact parcels led to fewer damage claims and required far less crate timber.",
+                "Linens cost twice as much to insure at customs."
+              ],
+              "answerIndex": 1,
+              "explanation": "Compact items generated fewer damage claims and used far less protective timber, boosting profitability.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w08d9-ex-r4",
+              "prompt": "How do staff handle overseas galleries that request steep price cuts?",
+              "options": [
+                "They agree immediately to secure a quick sale.",
+                "They politely explain they cannot reduce artisan wages and offer complimentary insured delivery instead.",
+                "They stop answering international emails."
+              ],
+              "answerIndex": 1,
+              "explanation": "They soften the refusal politely while offering complimentary insured delivery as an alternative.",
+              "skill": "pragmatics"
+            },
+            {
+              "id": "w08d9-ex-r5",
+              "prompt": "Under what condition will the cooperative launch its Batumi coastal pilot in May?",
+              "options": [
+                "Only if autumn trade fairs are canceled",
+                "As long as winter shipping rates do not jump unexpectedly",
+                "Only if glazed amphoras double in price"
+              ],
+              "answerIndex": 1,
+              "explanation": "'Unless winter shipping rates jump unexpectedly, we will launch...' means they will launch if rates remain stable.",
+              "skill": "inference"
+            },
+            {
+              "id": "w08d9-ex-r6",
+              "prompt": "Why does the passage use 'has grown' in paragraph two but 'replaced' in the next sentence?",
+              "options": [
+                "Since April links past to now (Present Perfect), while Last June is a finished past time (Past Simple).",
+                "Replaced cannot be used in Present Perfect.",
+                "Both sentences describe hypothetical wishes."
+              ],
+              "answerIndex": 0,
+              "explanation": "Since April requires Present Perfect (has grown), whereas finished Last June switches to Past Simple (replaced).",
+              "skill": "grammar"
+            }
+          ]
+        },
+        "grammar": [
+          {
+            "id": "w08d9-ex-g1",
+            "prompt": "We ___ with this ceramics studio for three years, since March 2023.",
+            "options": [
+              "have partnered",
+              "partner",
+              "partnered"
+            ],
+            "answerIndex": 0,
+            "explanation": "A situation continuing from a past start point until now uses Present Perfect.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d9-ex-g2",
+            "prompt": "Last Thursday, our compliance team ___ the revised packaging guide.",
+            "options": [
+              "has published",
+              "published",
+              "have published"
+            ],
+            "answerIndex": 1,
+            "explanation": "Last Thursday is a finished past time → Past Simple.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d9-ex-g3",
+            "prompt": "Choose the sentence with accurate word order for already and yet.",
+            "options": [
+              "The courier has already arrived, but we haven't signed the receipt yet.",
+              "The courier has arrived already, yet we haven't yet signed.",
+              "Already the courier arrived has, and not signed yet."
+            ],
+            "answerIndex": 0,
+            "explanation": "Already sits between has and V3; yet sits at the end.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d9-ex-g4",
+            "prompt": "Would you mind ___ whether the vegetarian risotto contains dairy?",
+            "options": [
+              "checking",
+              "to check",
+              "check"
+            ],
+            "answerIndex": 0,
+            "explanation": "Would you mind always takes verb + -ing.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d9-ex-g5",
+            "prompt": "Choose the grammatically correct indirect question.",
+            "options": [
+              "Could you tell me when did the express ferry depart?",
+              "Could you tell me when the express ferry departed?",
+              "Could you tell me where is the express ferry?"
+            ],
+            "answerIndex": 1,
+            "explanation": "Drop did inside indirect questions and keep statement order (subject + verb).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d9-ex-g6",
+            "prompt": "The portal generates return codes automatically, so buyers ___ own a home printer.",
+            "options": [
+              "mustn't",
+              "don't have to",
+              "shouldn't to"
+            ],
+            "answerIndex": 1,
+            "explanation": "Not necessary (optional) → don't have to.",
+            "skill": "vocabulary"
+          },
+          {
+            "id": "w08d9-ex-g7",
+            "prompt": "Compact kitchen gear delivered ___ damage claims and ___ waste than heavy gym sets.",
+            "options": [
+              "less / fewer",
+              "fewer / less",
+              "little / fewer"
+            ],
+            "answerIndex": 1,
+            "explanation": "Fewer + plural countable (claims); less + uncountable (waste).",
+            "skill": "vocabulary"
+          },
+          {
+            "id": "w08d9-ex-g8",
+            "prompt": "Mobile conversion is ___ stronger ___ desktop conversion this month.",
+            "options": [
+              "very / that",
+              "much / than",
+              "more / than"
+            ],
+            "answerIndex": 1,
+            "explanation": "Modify comparatives with much/far/a bit (not very or more + -er) and follow with than.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d9-ex-g9",
+            "prompt": "Quarterly revenue rose ___ 18 percent across four ___ completed orders.",
+            "options": [
+              "by / thousand",
+              "on / thousands",
+              "to / thousands"
+            ],
+            "answerIndex": 0,
+            "explanation": "Use by for amount of increase; singular thousand after an exact number.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d9-ex-g10",
+            "prompt": "If I ___ in Victoria, I ___ choose to live near the cedar trails.",
+            "options": [
+              "would live / would",
+              "lived / would",
+              "lived / will"
+            ],
+            "answerIndex": 1,
+            "explanation": "Second Conditional: If + Past Simple (lived), would + base verb.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d9-ex-g11",
+            "prompt": "I wish evening classes ___ shorter, and ___ the tutor confirms by noon, we'll shift rooms.",
+            "options": [
+              "were / unless",
+              "are / unless doesn't",
+              "will be / unless"
+            ],
+            "answerIndex": 0,
+            "explanation": "Present wish → I wish + past (were); unless + positive verb (confirms).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w08d9-ex-g12",
+            "prompt": "In a job interview, which reply uses perspective pronouns and verb patterns accurately?",
+            "options": [
+              "I want to work at your company because I've always enjoyed helping small sellers grow.",
+              "I want work at our company because I enjoyed to help sellers.",
+              "I'd love work at oure company because the nature."
+            ],
+            "answerIndex": 0,
+            "explanation": "Want to work + your company (to interviewer) + enjoy + -ing (helping).",
+            "skill": "pragmatics"
+          }
+        ],
+        "spelling": [
+          {
+            "id": "w08d9-ex-s1",
+            "word": "received",
+            "context": "Our cooperative has ___ over two thousand orders since April.",
+            "ipa": "/rɪˈsiːvd/"
+          },
+          {
+            "id": "w08d9-ex-s2",
+            "word": "achieved",
+            "context": "Member workshops ___ thirty-four percent revenue growth in six months.",
+            "ipa": "/əˈtʃiːvd/"
+          },
+          {
+            "id": "w08d9-ex-s3",
+            "word": "change",
+            "context": "Excuse me, could you ___ this salmon dish for the mushroom risotto, please?",
+            "ipa": "/tʃeɪndʒ/"
+          },
+          {
+            "id": "w08d9-ex-s4",
+            "word": "choose",
+            "context": "If I relocated abroad, I would ___ to live near coastal trails.",
+            "ipa": "/tʃuːz/"
+          },
+          {
+            "id": "w08d9-ex-s5",
+            "word": "growth",
+            "context": "Steady monthly ___ in woven textiles doubled repeat purchases.",
+            "ipa": "/ɡroʊθ/"
+          },
+          {
+            "id": "w08d9-ex-s6",
+            "word": "busier",
+            "context": "Saturday afternoons at the courtyard gallery are far ___ than Tuesdays.",
+            "ipa": "/ˈbɪziər/"
+          },
+          {
+            "id": "w08d9-ex-s7",
+            "word": "wouldn't",
+            "context": "If we opened a Batumi showroom, makers ___ depend solely on autumn fairs.",
+            "ipa": "/ˈwʊdənt/"
+          },
+          {
+            "id": "w08d9-ex-s8",
+            "word": "marketplace",
+            "context": "I have worked as a category lead for an independent home-goods ___.",
+            "ipa": "/ˈmɑːrkɪtpleɪs/"
+          }
+        ],
+        "writing": {
+          "prompt": "Write a 110+ word Strategic What-If Memo to a director or board summarizing one achievement from the past six months (Present Perfect + dated Past Simple), comparing two options or categories with clear KPI language, and pitching one conditional What-If proposal (First/Second Conditional + unless or I wish).",
+          "minWords": 110,
+          "rubric": [
+            "Accurate tense control across Present Perfect (for/since) and dated Past Simple proof",
+            "Clean comparisons and quantifiers (much/far + comparative + than, fewer vs less, singular percent/thousand)",
+            "Correct Zero/First/Second Conditionals and unless/I wish without would/will inside if-clauses",
+            "Zero Appendix A orthography fossils (capital I, marketplace, manager, received, change, choose, wouldn't)"
+          ]
+        },
+        "speaking": {
+          "prompt": "Deliver a 2-minute B1 Mid-Term talk on EITHER 'If I Could Live Abroad for Five Years' (Q9) OR 'If I Could Redesign Adult Education' (Q10). Structure your talk with PREP, pause cleanly between thought groups, contract modals naturally (I'd, wouldn't), and support your choice with one comparison.",
+          "intent": "hypothetical",
+          "seconds": 120
+        }
+      }
+    }
+  ]
+}

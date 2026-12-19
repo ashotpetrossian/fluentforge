@@ -1,0 +1,3634 @@
+{
+  "week": 12,
+  "phase": 3,
+  "theme": "Spontaneous Fluency & Final Showcase",
+  "grammarFocus": "Integrated tense/verb mastery; Third Conditional awareness; workplace phrasal verbs (set up, figure out, follow up, look into)",
+  "pronunciationFocus": "TED-style shadowing, filler/disfluency reduction, self-correction; Day 90 B1+ Exit Showcase Exam",
+  "outputDeliverable": "Speak: 2-min spontaneous talk + 4-min Live Standup + Day 1 vs. Day 90 Report. Write: Day 1 vs. Day 90 Showcase & B1+ Exit Exam",
+  "featuredGame": "fossil_hunter",
+  "days": [
+    {
+      "day": 82,
+      "week": 12,
+      "dayOfWeek": 1,
+      "phase": 3,
+      "kind": "core",
+      "title": "Workplace Phrasal Verbs & Separable Pronouns",
+      "summary": "Sound natural and decisive in daily standups with set up, figure out, follow up, and look into—and place pronouns like it/them right in the middle.",
+      "objectives": [
+        "Use set up, figure out, follow up with/on, and look into accurately",
+        "Place object pronouns between verb and particle (figure it out, set it up)",
+        "Distinguish inseparable look into from separable set up and figure out"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p3-phrasal-set-up",
+        "p3-phrasal-figure-out",
+        "p3-phrasal-follow-up",
+        "p3-phrasal-look-into",
+        "p3-phrasal-pronoun-position"
+      ],
+      "warmup": {
+        "title": "Phrasal Verb Warm-up",
+        "items": [
+          {
+            "id": "w12d1-wu-1",
+            "broken": "We installed up a dedicated night repair bay near Utrecht Central.",
+            "fixed": "We set up a dedicated night repair bay near Utrecht Central.",
+            "focus": "set up = establish or arrange",
+            "lensId": "p3-phrasal-set-up"
+          },
+          {
+            "id": "w12d1-wu-2",
+            "broken": "Give me twenty minutes and I will figure out it.",
+            "fixed": "Give me twenty minutes and I will figure it out.",
+            "focus": "pronoun goes in the middle: figure it out",
+            "lensId": "p3-phrasal-pronoun-position"
+          },
+          {
+            "id": "w12d1-wu-3",
+            "broken": "I will follow the supplier tomorrow about the brake cables.",
+            "fixed": "I will follow up with the supplier tomorrow about the brake cables.",
+            "focus": "follow up with a person / follow up on a topic",
+            "lensId": "p3-phrasal-follow-up"
+          },
+          {
+            "id": "w12d1-wu-4",
+            "broken": "Our lead mechanic will look the hub noise before dawn.",
+            "fixed": "Our lead mechanic will look into the hub noise before dawn.",
+            "focus": "look into = investigate",
+            "lensId": "p3-phrasal-look-into"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Setting Up a Night-Shift Bicycle Clinic in Utrecht",
+        "genre": "magazine",
+        "text": "At eight o'clock on a wet Tuesday night, most repair shops near Utrecht Central Station pull down their metal shutters. That is exactly when Sanne De Vries and Omar Haddad unlock their narrow workshop beneath a brick railway arch. Two years ago, they set up SpokeShift, a midnight bicycle clinic designed specifically for hospital staff, restaurant cooks, and early commuters whose brakes or lights fail after regular hours.\n\nRunning an after-hours garage brought immediate operational puzzles. During their first month, the founders had to figure out how to stock unusual Dutch cargo-bike spokes without renting a huge storage loft. Omar studied three months of repair tickets and figured it out within two weeks: eighty percent of emergency breakdowns involved just fourteen core parts—inner tubes, dynamo wires, chain links, and hydraulic pads.\n\nTheir customer communication is just as crisp. Whenever a rider drops off a commuter bike with a mysterious rattle, Sanne promises to look into the drivetrain and text an estimate within forty minutes. Once the repair is complete, she sets up a numbered locker code so riders can collect their bikes on the way to dawn shifts. Every Thursday afternoon, Omar follows up on completed warranty jobs and follows up with repeat riders who left feedback.\n\nToday, SpokeShift services ninety bicycles a week and sells refurbished dynamo lamps online across the Netherlands. Commuters appreciate speed, of course, yet what keeps them loyal is plain accountability: when something goes wrong, Sanne and Omar look into it promptly, figure it out honestly, and never forget to follow up.",
+        "collocations": [
+          "metal shutters",
+          "operational puzzles",
+          "emergency breakdowns",
+          "mysterious rattle",
+          "plain accountability"
+        ],
+        "pattern": {
+          "label": "Workplace Phrasal Verbs & Separable Pronoun Order",
+          "examples": [
+            "they set up SpokeShift",
+            "had to figure out how to stock",
+            "figured it out within two weeks",
+            "promises to look into the drivetrain",
+            "follows up on completed warranty jobs",
+            "follows up with repeat riders"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w12d1-rq-1",
+            "prompt": "Who was the SpokeShift midnight clinic originally designed to serve?",
+            "options": [
+              "Weekend racing cyclists visiting Amsterdam.",
+              "Hospital staff, restaurant cooks, and early commuters needing repairs after regular shop hours.",
+              "Wholesale bicycle frame importers."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one states SpokeShift serves hospital staff, cooks, and early commuters whose bikes fail after regular hours.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w12d1-rq-2",
+            "prompt": "How did Omar solve the problem of stocking parts in a narrow space?",
+            "options": [
+              "He rented a second loft across town.",
+              "He audited repair tickets and discovered 80% of emergencies needed just fourteen core parts.",
+              "He stopped repairing cargo bikes completely."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph two explains Omar studied three months of tickets and figured out that fourteen core parts covered 80% of emergencies.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w12d1-rq-3",
+            "prompt": "Which sentence places the pronoun 'it' correctly?",
+            "options": [
+              "Omar figured out it within two weeks.",
+              "Omar figured it out within two weeks.",
+              "Sanne looked it into promptly."
+            ],
+            "answerIndex": 1,
+            "explanation": "Separable phrasal verbs like figure out put pronouns in the middle (figured it out); inseparable look into keeps the pronoun after into (look into it).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d1-rq-4",
+            "prompt": "What is the difference between 'follow up with' and 'follow up on' in paragraph three?",
+            "options": [
+              "Follow up with + a person; follow up on + a task or topic.",
+              "Follow up with + a topic; follow up on + a person.",
+              "Both phrases mean canceling a warranty."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph three models both clearly: 'follows up on completed warranty jobs' (topic) and 'follows up with repeat riders' (people).",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Phrasal Verb Engine: Particles & Middle Pronouns",
+        "explanation": "Four workplace verbs cover half of daily standups: set up (arrange/launch), figure out (solve), look into (investigate), and follow up with [person] / on [topic]. With separable verbs (set up, figure out), short pronouns (it, them) MUST sit in the middle: set it up, figure them out. With look into, keep the pronoun after into: look into it.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w12d1-lab-1",
+            "prompt": "The calendar link is missing—could you ___ before noon?",
+            "options": [
+              "set it up",
+              "set up it",
+              "install up it",
+              "setting up it"
+            ],
+            "answer": "set it up",
+            "explanation": "Separable verb + pronoun 'it' goes right in the middle: set it up."
+          },
+          {
+            "id": "w12d1-lab-2",
+            "prompt": "Our developer is ___ why duplicate promo codes failed at checkout.",
+            "options": [
+              "looking into",
+              "looking at into",
+              "figuring into",
+              "setting into"
+            ],
+            "answer": "looking into",
+            "explanation": "Look into means investigate an issue."
+          },
+          {
+            "id": "w12d1-lab-3",
+            "prompt": "I will follow up ___ the freight carrier tomorrow morning ___ our missing invoice.",
+            "options": [
+              "with / on",
+              "on / with",
+              "at / about",
+              "to / for"
+            ],
+            "answer": "with / on",
+            "explanation": "Follow up with a person/company; follow up on a topic/item."
+          },
+          {
+            "id": "w12d1-lab-4",
+            "prompt": "The customs tariff looks confusing, yet our analyst will ___ before Friday.",
+            "options": [
+              "figure it out",
+              "figure out it",
+              "figure it",
+              "figured out it"
+            ],
+            "answer": "figure it out",
+            "explanation": "Keep the particle 'out' and place pronoun 'it' in the middle."
+          },
+          {
+            "id": "w12d1-lab-5",
+            "prompt": "Choose the ONLY accurate pronoun placement for 'look into'.",
+            "options": [
+              "Thanks for flagging the bug—I will look into it right away.",
+              "Thanks for flagging the bug—I will look it into right away.",
+              "Thanks for flagging the bug—I will look it right away."
+            ],
+            "answer": "Thanks for flagging the bug—I will look into it right away.",
+            "explanation": "Look into is inseparable, so 'it' always stays after into."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Standup Phrasal Verb Inspector",
+          "items": [
+            {
+              "id": "w12d1-fh-01",
+              "sentence": "Do not worry about the broken sync script—engineering will figure out it tonight.",
+              "fossil": "figure out it",
+              "fix": "figure it out",
+              "options": [
+                "figure it out",
+                "figure it",
+                "out figure it"
+              ],
+              "explanation": "Pronouns like it/them go between figure and out.",
+              "lensId": "p3-phrasal-pronoun-position"
+            },
+            {
+              "id": "w12d1-fh-02",
+              "sentence": "Last quarter we installed up a weekend returns desk in Ghent.",
+              "fossil": "installed up",
+              "fix": "set up",
+              "options": [
+                "set up",
+                "made up",
+                "built up to"
+              ],
+              "explanation": "Use set up for establishing or launching a service or desk.",
+              "lensId": "p3-phrasal-set-up"
+            },
+            {
+              "id": "w12d1-fh-03",
+              "sentence": "We still need to figure the root cause of the invoice mismatch.",
+              "fossil": "figure the root",
+              "fix": "figure out the root",
+              "options": [
+                "figure out the root",
+                "figure in the root",
+                "figure up the root"
+              ],
+              "explanation": "Figure out means solve or understand; keep the particle out.",
+              "lensId": "p3-phrasal-figure-out"
+            },
+            {
+              "id": "w12d1-fh-04",
+              "sentence": "I will follow the Toronto buyer tomorrow afternoon about her customs slip.",
+              "fossil": "follow the Toronto",
+              "fix": "follow up with the Toronto",
+              "options": [
+                "follow up with the Toronto",
+                "follow on the Toronto",
+                "follow out the Toronto"
+              ],
+              "explanation": "Use follow up with + person when checking back in.",
+              "lensId": "p3-phrasal-follow-up"
+            },
+            {
+              "id": "w12d1-fh-05",
+              "sentence": "Our support lead promised to look the delayed refund and call back.",
+              "fossil": "look the delayed",
+              "fix": "look into the delayed",
+              "options": [
+                "look into the delayed",
+                "look up the delayed",
+                "look on the delayed"
+              ],
+              "explanation": "Look into means investigate a problem.",
+              "lensId": "p3-phrasal-look-into"
+            },
+            {
+              "id": "w12d1-fh-06",
+              "sentence": "The briefing room is booked, so please set up it with two microphones.",
+              "fossil": "set up it",
+              "fix": "set it up",
+              "options": [
+                "set it up",
+                "set up them",
+                "it set up"
+              ],
+              "explanation": "Put 'it' directly between set and up.",
+              "lensId": "p3-phrasal-pronoun-position"
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Phrasal Particle Bridge",
+          "items": [
+            {
+              "id": "w12d1-pb-01",
+              "sentence": "Can you set ___ a quick fifteen-minute huddle with our Utrecht supplier?",
+              "answer": "up",
+              "options": [
+                "up",
+                "out",
+                "into",
+                "on"
+              ],
+              "explanation": "Set up means arrange a meeting or system."
+            },
+            {
+              "id": "w12d1-pb-02",
+              "sentence": "Our analyst looked ___ the checkout spike and found a cached coupon.",
+              "answer": "into",
+              "options": [
+                "into",
+                "up",
+                "out",
+                "with"
+              ],
+              "explanation": "Look into means investigate."
+            },
+            {
+              "id": "w12d1-pb-03",
+              "sentence": "Please follow up ___ the outstanding packaging quote before Thursday.",
+              "answer": "on",
+              "options": [
+                "on",
+                "into",
+                "out",
+                "at"
+              ],
+              "explanation": "Follow up on + topic/document."
+            },
+            {
+              "id": "w12d1-pb-04",
+              "sentence": "Once we figure ___ the battery cold-weather range, we will expand routes.",
+              "answer": "out",
+              "options": [
+                "out",
+                "up",
+                "into",
+                "on"
+              ],
+              "explanation": "Figure out means determine or solve."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence morning standup update describing one operational issue your team is investigating, using set up, figure out, look into, follow up with/on, and at least one middle pronoun (figure it out / set it up).",
+          "minSentences": 5,
+          "checklist": [
+            "set up used accurately",
+            "figure out + middle pronoun (figure it out / figure them out)",
+            "look into for investigation",
+            "follow up with [person] or follow up on [topic]"
+          ],
+          "model": "Good morning team—here is my Tuesday operations update. Yesterday we noticed duplicate tracking alerts on twelve regional orders, so I am looking into the carrier webhook right now. Engineering expects to figure it out before our midday cutoff. Meanwhile, I set up a short review call with our Ghent fulfillment lead for three o'clock. After that huddle, I will follow up with affected sellers and follow up on our revised SLA dashboard."
+        },
+        "speaking": {
+          "prompt": "Deliver a crisp 60-second morning standup update using set up, look into, figure it out, and follow up naturally without pausing to search for verbs.",
+          "intent": "present_now",
+          "seconds": 60,
+          "prep": {
+            "point": "We spotted a tracking sync glitch this morning and already have a clean repair plan.",
+            "reason": "Fast triage keeps sellers informed before customer inquiries pile up.",
+            "example": "Engineering is looking into the API delay now and expects to figure it out by noon; I also set up a check-in call and will follow up with top sellers at two.",
+            "pointAgain": "So all affected routes should be back to normal this afternoon."
+          },
+          "ideaSpark": [
+            "Look Into",
+            "Figure It Out",
+            "Follow Up"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-phrasal-set-up",
+          "p3-phrasal-figure-out",
+          "p3-phrasal-follow-up",
+          "p3-phrasal-look-into",
+          "p3-phrasal-pronoun-position"
+        ],
+        "note": "Check pronoun placement aloud: 'set it up', 'figure it out', 'look into it'."
+      }
+    },
+    {
+      "day": 83,
+      "week": 12,
+      "dayOfWeek": 2,
+      "phase": 3,
+      "kind": "core",
+      "title": "Third Conditional Awareness & Calm Retrospectives",
+      "summary": "Analyze past lessons professionally without blame using If + had + V3, would have + V3, contrasting imagined pasts cleanly with Second Conditional.",
+      "objectives": [
+        "Build Third Conditional sentences with If + had + V3 and would have + V3",
+        "Avoid mixing Past Simple ('If I knew') with imagined past regrets",
+        "Turn retrospective lessons into constructive future actions"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-third-conditional",
+        "p3-would-have-v3",
+        "p3-past-perfect-form",
+        "p3-therefore-result"
+      ],
+      "warmup": {
+        "title": "Third Conditional Warm-up",
+        "items": [
+          {
+            "id": "w12d2-wu-1",
+            "broken": "If I knew about the blizzard warning, I would book the indoor theater.",
+            "fixed": "If I had known about the blizzard warning, I would have booked the indoor theater.",
+            "focus": "imagined past: If + had V3, would have + V3",
+            "lensId": "p3-third-conditional"
+          },
+          {
+            "id": "w12d2-wu-2",
+            "broken": "If we had checked the audio cables, we would avoid the delay.",
+            "fixed": "If we had checked the audio cables, we would have avoided the delay.",
+            "focus": "result clause needs would have + V3",
+            "lensId": "p3-would-have-v3"
+          },
+          {
+            "id": "w12d2-wu-3",
+            "broken": "She would have went to the screening if the pass had stayed open.",
+            "fixed": "She would have gone to the screening if the pass had stayed open.",
+            "focus": "would have + irregular V3 (gone)",
+            "lensId": "p3-past-perfect-form"
+          },
+          {
+            "id": "w12d2-wu-4",
+            "broken": "If we tested the voucher code earlier, we would have saved the launch.",
+            "fixed": "If we had tested the voucher code earlier, we would have saved the launch.",
+            "focus": "if-clause needs had + V3",
+            "lensId": "p3-third-conditional"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Lessons From a Cancelled Mountain Film Festival",
+        "genre": "review",
+        "text": "Every October, outdoor cinematographers gather in Innsbruck for the Tyrol Ridge Film Weekend, an open-air mountain showcase projected against a sunlit limestone quarry. Last autumn, however, an unseasonable Alpine snowstorm dumped forty centimeters of wet sleet onto the valley floor six hours before opening night. Event producer Lukas Gruber and logistics director Miriam Weber had no choice: they canceled Friday's quarry screening for safety.\n\nA week later, instead of pointing fingers, Lukas published an unusually honest retrospective review for ticket holders and sponsors. \"If we had reserved the municipal auditorium as a standby venue back in July,\" he wrote, \"we would have moved all three premieres indoors without losing an evening.\" He also examined their mountain weather protocol. If the crew had consulted high-altitude wind models five days earlier, they would have rescheduled the outdoor rigging before heavy cranes got stuck on icy switchbacks.\n\nNot every outcome was negative, though. Because Miriam had already built an automated SMS alert list that summer, ninety-two percent of attendees learned about the shift before boarding regional trains. If the organizers had relied solely on email announcements, hundreds of visitors would have stood freezing beside locked quarry gates.\n\nWhat made the post-mortem stand out was how rapidly reflection turned into policy. Ticket holders received full digital access plus priority passes for spring, and ninety-four percent chose to keep their badges rather than request refunds. As Miriam observed, Third Conditional hindsight is wasted if it ends in regret—its real value is turning 'what we would have done' into next year's ironclad backup plan.",
+        "collocations": [
+          "limestone quarry",
+          "pointing fingers",
+          "standby venue",
+          "regional trains",
+          "ironclad backup plan"
+        ],
+        "pattern": {
+          "label": "Third Conditional (If + had + V3, would have + V3)",
+          "examples": [
+            "If we had reserved the municipal auditorium",
+            "we would have moved all three premieres indoors",
+            "If the crew had consulted high-altitude wind models five days earlier",
+            "they would have rescheduled the outdoor rigging",
+            "hundreds of visitors would have stood freezing"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w12d2-rq-1",
+            "prompt": "Why did Lukas and Miriam cancel Friday night's outdoor screening in Innsbruck?",
+            "options": [
+              "The limestone projector lamp broke during rehearsal.",
+              "An unseasonable snowstorm dumped forty centimeters of wet sleet six hours before opening.",
+              "Ticket holders requested refunds in July."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one states an unseasonable Alpine snowstorm dropped forty centimeters of wet sleet six hours before opening night.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w12d2-rq-2",
+            "prompt": "What prevented hundreds of attendees from arriving at locked quarry gates in the freezing storm?",
+            "options": [
+              "Miriam's automated SMS alert list notified 92% of attendees before they boarded trains.",
+              "The municipal auditorium opened automatically.",
+              "Regional trains were canceled across Austria."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph three explains Miriam's automated SMS alert list reached 92% of attendees before they boarded regional trains.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w12d2-rq-3",
+            "prompt": "Why does the author praise Lukas's retrospective tone?",
+            "options": [
+              "Because he blamed the crane drivers cleanly.",
+              "Because he analyzed past lessons honestly without pointing fingers and turned hindsight into concrete backup policy.",
+              "Because he promised never to host outdoor screenings again."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraphs two and four emphasize honest blame-free reflection that turned hindsight into an ironclad backup plan.",
+            "skill": "inference"
+          },
+          {
+            "id": "w12d2-rq-4",
+            "prompt": "Which grammar pattern expresses an unreal past condition and its unreal past result?",
+            "options": [
+              "If + Present Simple, will + V",
+              "If + Past Simple, would + V",
+              "If + had + V3, would have + V3"
+            ],
+            "answerIndex": 2,
+            "explanation": "Third Conditional pairs If + had + V3 with would have + V3 to reflect on unchangeable past events.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Third Conditional Blueprint: Imagined Past Analysis",
+        "explanation": "Use Second Conditional (If I lived..., I would...) for unreal present/future wishes. Use Third Conditional (If I had known..., I would have...) for past events that already finished differently. Both halves need past participles: had + V3 in the if-clause, would have + V3 in the result clause (never put 'would have' inside the if-clause!).",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "Unreal Past Condition",
+            "position": -0.8,
+            "example": "If we had booked a backup venue in July,"
+          },
+          {
+            "label": "Unreal Past Result",
+            "position": -0.2,
+            "example": "we would have moved the screening indoors."
+          },
+          {
+            "label": "Future Policy Fix",
+            "position": 0.7,
+            "example": "Next autumn we will reserve an indoor hall upfront."
+          }
+        ],
+        "items": [
+          {
+            "id": "w12d2-lab-1",
+            "prompt": "If our team ___ the checkout coupon on mobile first, we would have caught the discount error.",
+            "options": [
+              "had tested",
+              "tested",
+              "would have tested",
+              "have tested"
+            ],
+            "answer": "had tested",
+            "explanation": "The if-clause of a Third Conditional uses had + V3 (never 'would have')."
+          },
+          {
+            "id": "w12d2-lab-2",
+            "prompt": "If the vendor had emailed us on Monday, we ___ an express rail slot.",
+            "options": [
+              "would have booked",
+              "would book",
+              "had booked",
+              "booked"
+            ],
+            "answer": "would have booked",
+            "explanation": "Unreal past result takes would have + V3."
+          },
+          {
+            "id": "w12d2-lab-3",
+            "prompt": "She ___ the Oslo offer if the schedule had included two remote days.",
+            "options": [
+              "would have accepted",
+              "would accept",
+              "had accepted",
+              "accepted would"
+            ],
+            "answer": "would have accepted",
+            "explanation": "Result clause before if-clause still uses would have + V3."
+          },
+          {
+            "id": "w12d2-lab-4",
+            "prompt": "Choose the ONLY accurate Third Conditional sentence.",
+            "options": [
+              "If they had checked customs forms earlier, the shipment would have cleared on Tuesday.",
+              "If they would have checked customs forms earlier, the shipment cleared on Tuesday.",
+              "If they checked customs forms earlier, the shipment would have cleared on Tuesday."
+            ],
+            "answer": "If they had checked customs forms earlier, the shipment would have cleared on Tuesday.",
+            "explanation": "Pair If + had + V3 cleanly with would have + V3."
+          },
+          {
+            "id": "w12d2-lab-5",
+            "prompt": "If he had ___ his backup slides on a USB drive, the talk would have started on time.",
+            "options": [
+              "brought",
+              "bringed",
+              "bring",
+              "bringing"
+            ],
+            "answer": "brought",
+            "explanation": "Irregular past participle of bring is brought."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Third Conditional Post-Mortem Inspector",
+          "items": [
+            {
+              "id": "w12d2-fh-01",
+              "sentence": "If we checked the label font before midnight, we would have saved two hours.",
+              "fossil": "If we checked",
+              "fix": "If we had checked",
+              "options": [
+                "If we had checked",
+                "If we would check",
+                "If we have checked"
+              ],
+              "explanation": "Third Conditional if-clause needs had + V3.",
+              "lensId": "p3-third-conditional"
+            },
+            {
+              "id": "w12d2-fh-02",
+              "sentence": "If the courier had called ahead, we would avoid the missed delivery fine.",
+              "fossil": "would avoid",
+              "fix": "would have avoided",
+              "options": [
+                "would have avoided",
+                "had avoided",
+                "will have avoided"
+              ],
+              "explanation": "Unreal past outcome takes would have + V3.",
+              "lensId": "p3-would-have-v3"
+            },
+            {
+              "id": "w12d2-fh-03",
+              "sentence": "If I would have known about the tram strike, I would have cycled to the depot.",
+              "fossil": "would have known",
+              "fix": "had known",
+              "options": [
+                "had known",
+                "knew",
+                "have known"
+              ],
+              "explanation": "Never put 'would have' inside the if-clause; use had + V3.",
+              "lensId": "p3-third-conditional"
+            },
+            {
+              "id": "w12d2-fh-04",
+              "sentence": "If our seller had written clearer measurements, fewer jackets would returned.",
+              "fossil": "would returned",
+              "fix": "would have been returned",
+              "options": [
+                "would have been returned",
+                "would return",
+                "had returned"
+              ],
+              "explanation": "Past passive unreal result needs would have been + V3.",
+              "lensId": "p3-would-have-v3"
+            },
+            {
+              "id": "w12d2-fh-05",
+              "sentence": "The festival would have went ahead smoothly if they had reserved an indoor hall.",
+              "fossil": "would have went",
+              "fix": "would have gone",
+              "options": [
+                "would have gone",
+                "would gone",
+                "had gone"
+              ],
+              "explanation": "Use past participle gone after would have.",
+              "lensId": "p3-past-perfect-form"
+            },
+            {
+              "id": "w12d2-fh-06",
+              "sentence": "If we had added an SMS alert list last year, guests would not stand in the sleet.",
+              "fossil": "would not stand",
+              "fix": "would not have stood",
+              "options": [
+                "would not have stood",
+                "did not stand",
+                "had not stood"
+              ],
+              "explanation": "Negative Third Conditional result: would not have + V3 (stood).",
+              "lensId": "p3-would-have-v3"
+            }
+          ]
+        },
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Retrospective Cause & Fix Tower",
+          "items": [
+            {
+              "id": "w12d2-ll-01",
+              "claim": "Friday's outdoor quarry screening had to be canceled in the sleet",
+              "second": "ninety-four percent of pass holders kept their tickets for spring",
+              "relation": "concession",
+              "answer": "Although",
+              "options": [
+                "Although",
+                "Despite",
+                "Therefore",
+                "Because of"
+              ],
+              "combined": "Although Friday's outdoor quarry screening had to be canceled in the sleet, ninety-four percent of pass holders kept their tickets for spring."
+            },
+            {
+              "id": "w12d2-ll-02",
+              "claim": "Miriam's automated SMS system reached visitors before train boarding.",
+              "second": "almost nobody arrived at the locked quarry gates",
+              "relation": "result",
+              "answer": "As a result",
+              "options": [
+                "As a result",
+                "As a result of",
+                "However",
+                "Despite"
+              ],
+              "combined": "Miriam's automated SMS system reached visitors before train boarding. As a result, almost nobody arrived at the locked quarry gates."
+            },
+            {
+              "id": "w12d2-ll-03",
+              "claim": "booking a standby municipal hall costs a modest reservation fee",
+              "second": "losing an entire opening night costs five times more",
+              "relation": "contrast",
+              "answer": "However",
+              "options": [
+                "However",
+                "Therefore",
+                "Because of",
+                "As a result"
+              ],
+              "combined": "Booking a standby municipal hall costs a modest reservation fee. However, losing an entire opening night costs five times more."
+            },
+            {
+              "id": "w12d2-ll-04",
+              "claim": "The post-mortem revealed clear weather-check gaps.",
+              "second": "future festivals will lock in indoor backup venues six months early",
+              "relation": "result",
+              "answer": "Therefore",
+              "options": [
+                "Therefore",
+                "Although",
+                "Despite",
+                "However"
+              ],
+              "combined": "The post-mortem revealed clear weather-check gaps. Therefore, future festivals will lock in indoor backup venues six months early."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence constructive post-mortem note analyzing a small past mistake (at work, in travel, or on a project), using two Third Conditional sentences and one concrete future safeguard.",
+          "minSentences": 5,
+          "checklist": [
+            "Two clean Third Conditional sentences (If + had + V3, would have + V3)",
+            "Zero 'would have' inside the if-clause",
+            "Constructive future policy sentence using Therefore or Going forward"
+          ],
+          "model": "Last November, our weekend promotion suffered a two-hour delay because a coupon rule clashed with free-shipping tiers. If we had run a five-minute mobile test checkout on Thursday afternoon, we would have caught the bug before midnight. Likewise, if we had set up an instant SMS alert for on-call engineers, the fix would have gone live in twenty minutes instead of two hours. Fortunately, clear apology notes kept ninety-six percent of shoppers engaged. Therefore, every future campaign must pass a live test order twenty-four hours prior to launch."
+        },
+        "speaking": {
+          "prompt": "In 75 seconds, share one real lesson learned from a past travel or workplace hiccup using at least two Third Conditional sentences and closing with how you do things differently today.",
+          "intent": "experience",
+          "seconds": 75,
+          "prep": {
+            "point": "Missing a tight train transfer in Zurich taught me a permanent habit about buffer time.",
+            "reason": "Looking back, one small check would have prevented the whole scramble.",
+            "example": "If I had downloaded the rail app offline, I would have spotted the platform change immediately and would have caught the express train.",
+            "pointAgain": "Therefore, nowadays I always build a twenty-minute buffer and save offline boarding maps."
+          },
+          "ideaSpark": [
+            "What Happened",
+            "If I Had...",
+            "Habit Today"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-third-conditional",
+          "p3-would-have-v3",
+          "p3-past-perfect-form"
+        ],
+        "note": "Check both halves of every Third Conditional: If + had + V3, then would have + V3."
+      }
+    },
+    {
+      "day": 84,
+      "week": 12,
+      "dayOfWeek": 3,
+      "phase": 3,
+      "kind": "core",
+      "title": "TED-Style Shadowing, Filler Reduction & Core Fossil Audit I",
+      "summary": "Replace 'um/uh/like' fillers with poised half-second pauses, execute one-word self-corrections cleanly, and audit Appendix A spelling & capitalization fossils #1–#10.",
+      "objectives": [
+        "Swap spoken fillers (um, uh, like) for confident half-second silent pauses",
+        "Self-correct a tense or word slip in one clean beat and keep flowing",
+        "Pass an audit of Appendix A spelling & capitalization fossils (#1–#10)"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-filler-reduction",
+        "p3-self-correction",
+        "p3-fossil-capital-i",
+        "p3-fossil-spelling-core",
+        "p3-fossil-w-spelling",
+        "p3-fossil-c-k-spelling"
+      ],
+      "warmup": {
+        "title": "Zero-Filler & Spelling Fossil Warm-up",
+        "items": [
+          {
+            "id": "w12d3-wu-1",
+            "broken": "Um, so, like, uh, our marketplace sales, um, grew eighteen percent.",
+            "fixed": "So... our marketplace sales grew by eighteen percent.",
+            "focus": "replace fillers with one brief silent pause",
+            "lensId": "p3-filler-reduction"
+          },
+          {
+            "id": "w12d3-wu-2",
+            "broken": "We launch, no, sorry, sorry, my English is bad, we launched in May.",
+            "fixed": "We launch—sorry, we launched in May.",
+            "focus": "one crisp self-correction, then keep moving",
+            "lensId": "p3-self-correction"
+          },
+          {
+            "id": "w12d3-wu-3",
+            "broken": "becouse my menager had no taime to cheange the marcetplace plan.",
+            "fixed": "Because my manager had no time to change the marketplace plan.",
+            "focus": "because · manager · time · change · marketplace",
+            "lensId": "p3-fossil-spelling-core"
+          },
+          {
+            "id": "w12d3-wu-4",
+            "broken": "a am sure i whant to whatch our Kanada worc update.",
+            "fixed": "I am sure I want to watch our Canada work update.",
+            "focus": "I am · I · want · watch · Canada · work",
+            "lensId": "p3-fossil-w-spelling"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Editing Your Own Voice: Notes From a Nairobi Podcast Studio",
+        "genre": "interview",
+        "text": "Q&A With Wanjiku Kamau, Executive Audio Producer (Nairobi), interviewed by David Ochieng.\n\nDavid: Wanjiku, your studio records keynote previews and founders' stories for audiences across East Africa and Europe. When sharp professionals step up to a condenser microphone for the first time, what surprises them most?\n\nWanjiku: Almost everyone thinks fluency means talking non-stop without a gap. Actually, the exact opposite is true. When speakers fear half a second of silence, their mouth automatically plugs the gap with 'um', 'uh', 'so, like', or nervous laughter. In editing software, those fillers jump out like static on a radio dial. The moment a speaker closes their lips for half a beat, breathes quietly, and delivers the next crisp noun, listeners perceive authority immediately.\n\nDavid: What happens if a speaker makes a grammar slip mid-sentence during a live talk? Should they stop and apologize?\n\nWanjiku: Never spiral into 'Oh, sorry, sorry, I forgot the tense!' That pulls the whole room's attention straight onto the error. Professional speakers use what I call the one-beat repair: say 'sorry' or 'rather' once, state the clean form, and glide straight forward—for example, 'Last year we launch—sorry, we launched three hubs.' Within two seconds, the audience forgets the slip completely.\n\nDavid: How do you train guests to build that calm rhythm before a live conference or standup?\n\nWanjiku: Five minutes of TED-style shadowing every morning. Play thirty seconds of a speaker whose pacing you admire, tap each stressed beat with your pen, and mirror their exact pauses. Within two weeks, silent pauses stop feeling awkward—they become the cleanest tool in your speaking toolkit.",
+        "collocations": [
+          "condenser microphone",
+          "nervous laughter",
+          "one-beat repair",
+          "live conference",
+          "speaking toolkit"
+        ],
+        "pattern": {
+          "label": "Poised Pauses & One-Beat Self-Correction",
+          "examples": [
+            "closes their lips for half a beat, breathes quietly, and delivers the next crisp noun",
+            "Never spiral into",
+            "Last year we launch—sorry, we launched three hubs",
+            "tap each stressed beat with your pen, and mirror their exact pauses"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w12d3-rq-1",
+            "prompt": "Why do smart professionals often overuse 'um', 'uh', and 'like' in front of a microphone?",
+            "options": [
+              "Because they do not know enough vocabulary.",
+              "Because they fear half a second of silence and automatically fill the gap.",
+              "Because podcast producers ask them to talk faster."
+            ],
+            "answerIndex": 1,
+            "explanation": "Wanjiku explains that fearing half a second of silence causes speakers to plug gaps with verbal fillers.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w12d3-rq-2",
+            "prompt": "What is Wanjiku's 'one-beat repair' technique?",
+            "options": [
+              "Stopping the talk and restarting from the beginning.",
+              "Saying 'sorry' or 'rather' once, repeating the clean form, and gliding straight ahead.",
+              "Ignoring all factual mistakes completely."
+            ],
+            "answerIndex": 1,
+            "explanation": "She recommends a quick one-beat repair—say 'sorry' or 'rather' once, state the clean form, and move on.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w12d3-rq-3",
+            "prompt": "How does five minutes of daily TED-style shadowing help a speaker?",
+            "options": [
+              "It helps you memorize entire speeches by heart.",
+              "It trains you to mirror stressed beats and comfortable silent pauses.",
+              "It eliminates the need for grammar review."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph four explains shadowing trains rhythmic stress and makes silent pauses feel natural rather than awkward.",
+            "skill": "inference"
+          },
+          {
+            "id": "w12d3-rq-4",
+            "prompt": "What does 'glide straight forward' suggest about self-correction?",
+            "options": [
+              "Keep smooth momentum instead of breaking your confidence.",
+              "Speak twice as fast after making an error.",
+              "Lower your voice so nobody hears the repair."
+            ],
+            "answerIndex": 0,
+            "explanation": "Gliding forward means keeping calm momentum so the audience stays focused on your message.",
+            "skill": "vocabulary"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "TED Shadowing Metronome: Pauses, Stress & Clean Repairs",
+        "explanation": "Fluent B1+ speakers do NOT talk faster—they pause cleaner. Tap the metronome on each strong beat (●), hold a silent half-beat at thought boundaries instead of saying 'um' or 'uh', and rehearse a smooth one-beat self-correction ('we launch—sorry, we launched') so slips never break your poise.",
+        "tool": "metronome",
+        "contrast": "thought_groups",
+        "words": [
+          {
+            "word": "authority",
+            "ipa": "/əˈθɔːrəti/",
+            "syllables": [
+              "au",
+              "thor",
+              "i",
+              "ty"
+            ],
+            "stress": "· ● · ·"
+          },
+          {
+            "word": "momentum",
+            "ipa": "/moʊˈmentəm/",
+            "syllables": [
+              "mo",
+              "men",
+              "tum"
+            ],
+            "stress": "· ● ·"
+          },
+          {
+            "word": "marketplace",
+            "ipa": "/ˈmɑːrkɪtpleɪs/",
+            "syllables": [
+              "mar",
+              "ket",
+              "place"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "manager",
+            "ipa": "/ˈmænɪdʒər/",
+            "syllables": [
+              "man",
+              "a",
+              "ger"
+            ],
+            "stress": "● · ·"
+          },
+          {
+            "word": "because",
+            "ipa": "/bɪˈkɔːz/",
+            "syllables": [
+              "be",
+              "cause"
+            ],
+            "stress": "· ●"
+          }
+        ],
+        "items": [
+          {
+            "id": "w12d3-lab-1",
+            "prompt": "You pause for half a second to choose the right metric during a live standup. What should you do?",
+            "options": [
+              "Close your lips silently for half a beat, then state the metric clearly.",
+              "Fill the gap with 'um, uh, like' so nobody thinks you stopped.",
+              "Apologize twice for thinking slowly."
+            ],
+            "answer": "Close your lips silently for half a beat, then state the metric clearly.",
+            "explanation": "Silent micro-pauses project calm authority; verbal fillers sound hesitant."
+          },
+          {
+            "id": "w12d3-lab-2",
+            "prompt": "Mid-sentence you say 'She has already left before the call started.' Which self-correction is cleanest?",
+            "options": [
+              "She has—sorry, she had already left before the call started.",
+              "She has, oh no, sorry, sorry, my grammar is terrible, she had left.",
+              "Stop talking for ten seconds and change the subject."
+            ],
+            "answer": "She has—sorry, she had already left before the call started.",
+            "explanation": "One-beat repair: brief 'sorry', exact clean form, smooth forward flow."
+          },
+          {
+            "id": "w12d3-lab-3",
+            "prompt": "Where does main stress land in 'authority' and 'momentum'?",
+            "options": [
+              "Second syllable: au-THOR-i-ty, mo-MEN-tum",
+              "First syllable: AU-thor-i-ty, MO-men-tum",
+              "Final syllable: au-thor-i-TY, mo-men-TUM"
+            ],
+            "answer": "Second syllable: au-THOR-i-ty, mo-MEN-tum",
+            "explanation": "Both words follow · ● · (·) stress timing."
+          },
+          {
+            "id": "w12d3-lab-4",
+            "prompt": "Which sentence repairs ALL five Appendix A spelling fossils cleanly?",
+            "options": [
+              "Because my manager had time, we changed the Canada marketplace work plan.",
+              "Becouse my menager had taime, we cheanged the Kanada marcetplace worc plan.",
+              "Because my menager had time, we changed the Canada marcetplace work plan."
+            ],
+            "answer": "Because my manager had time, we changed the Canada marketplace work plan.",
+            "explanation": "Every single baseline fossil is repaired: because, manager, time, changed, Canada, marketplace, work."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Appendix A Core Fossils #1–#10 Audit",
+          "items": [
+            {
+              "id": "w12d3-fh-01",
+              "sentence": "Our senior menager presented the Nairobi podcast rollout cleanly.",
+              "fossil": "menager",
+              "fix": "manager",
+              "options": [
+                "manager",
+                "maneger",
+                "menedger"
+              ],
+              "explanation": "Fossil #1: man·a·ger (/ˈmænɪdʒər/), open /æ/.",
+              "lensId": "p3-fossil-spelling-core"
+            },
+            {
+              "id": "w12d3-fh-02",
+              "sentence": "We launched a curated marcetplace for regional leather artisans.",
+              "fossil": "marcetplace",
+              "fix": "marketplace",
+              "options": [
+                "marketplace",
+                "markitplace",
+                "marcetplase"
+              ],
+              "explanation": "Fossil #2: k before e in marketplace.",
+              "lensId": "p3-fossil-c-k-spelling"
+            },
+            {
+              "id": "w12d3-fh-03",
+              "sentence": "Becouse we practiced silent pauses, we had enough taime for Q&A.",
+              "fossil": "Becouse",
+              "fix": "Because",
+              "options": [
+                "Because",
+                "Becuse",
+                "Becouse of"
+              ],
+              "explanation": "Fossil #3: be·cause with au (/bɪˈkɔːz/).",
+              "lensId": "p3-fossil-spelling-core"
+            },
+            {
+              "id": "w12d3-fh-04",
+              "sentence": "Every Monday I whant to whatch the regional conversion dashboard closely.",
+              "fossil": "whant to whatch",
+              "fix": "want to watch",
+              "options": [
+                "want to watch",
+                "want to whatch",
+                "whant to watch"
+              ],
+              "explanation": "Fossils #4 & #5: zero h after w in want and watch.",
+              "lensId": "p3-fossil-w-spelling"
+            },
+            {
+              "id": "w12d3-fh-05",
+              "sentence": "Our Kanada fulfillment team will cheange its evening pickup worc flow.",
+              "fossil": "Kanada fulfillment team will cheange its evening pickup worc",
+              "fix": "Canada fulfillment team will change its evening pickup work",
+              "options": [
+                "Canada fulfillment team will change its evening pickup work",
+                "Canada fulfillment team will cheange its evening pickup work",
+                "Kanada fulfillment team will change its evening pickup work"
+              ],
+              "explanation": "Fossils #7, #8 & #9: Canada (c before a), change (no extra e), work (-rk).",
+              "lensId": "p3-fossil-c-k-spelling"
+            },
+            {
+              "id": "w12d3-fh-06",
+              "sentence": "During fast standup notes, a am making sure i capitalize every pronoun.",
+              "fossil": "a am making sure i",
+              "fix": "I am making sure I",
+              "options": [
+                "I am making sure I",
+                "I am making sure i",
+                "a am making sure I"
+              ],
+              "explanation": "Fossil #10: always write I am and capital I.",
+              "lensId": "p3-fossil-capital-i"
+            }
+          ]
+        },
+        {
+          "gameId": "spell_xray",
+          "title": "Fossil Immunity X-Ray (#1–#9)",
+          "items": [
+            {
+              "id": "w12d3-sx-01",
+              "word": "marketplace",
+              "ipa": "/ˈmɑːrkɪtpleɪs/",
+              "syllables": [
+                "mar",
+                "ket",
+                "place"
+              ],
+              "trickyLetters": "k before e, silent e",
+              "commonError": "marcetplace",
+              "context": "Our B2B ___ doubled active ceramics sellers this year."
+            },
+            {
+              "id": "w12d3-sx-02",
+              "word": "because",
+              "ipa": "/bɪˈkɔːz/",
+              "syllables": [
+                "be",
+                "cause"
+              ],
+              "trickyLetters": "au (/ɔː/), s (/z/)",
+              "commonError": "becouse",
+              "context": "Pauses project poise ___ they give listeners room to absorb numbers."
+            },
+            {
+              "id": "w12d3-sx-03",
+              "word": "manager",
+              "ipa": "/ˈmænɪdʒər/",
+              "syllables": [
+                "man",
+                "a",
+                "ger"
+              ],
+              "trickyLetters": "man- (/æ/), g (/dʒ/)",
+              "commonError": "menager",
+              "context": "Each category ___ presents a two-minute highlight on Fridays."
+            },
+            {
+              "id": "w12d3-sx-04",
+              "word": "change",
+              "ipa": "/tʃeɪndʒ/",
+              "syllables": [
+                "change"
+              ],
+              "trickyLetters": "a (/eɪ/), silent e (no ea)",
+              "commonError": "cheange",
+              "context": "A single calm pause can ___ how an executive panel hears you."
+            },
+            {
+              "id": "w12d3-sx-05",
+              "word": "Canada",
+              "ipa": "/ˈkænədə/",
+              "syllables": [
+                "Can",
+                "a",
+                "da"
+              ],
+              "trickyLetters": "C before a, two schwas",
+              "commonError": "Kanada",
+              "context": "Our winter parcel pilot opens across western ___ next spring."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence short talk script titled 'How My Spoken English Habits Changed in 90 Days', deliberately including manager, marketplace, because, watch, want, time, change, work, and capital I with 100% clean spelling.",
+          "minSentences": 5,
+          "checklist": [
+            "Zero Appendix A spelling/capitalization fossils",
+            "Mentions silent pauses or one-beat self-correction",
+            "Natural B1+ rhythm and connectors"
+          ],
+          "model": "Over the past ninety days, I have seen a dramatic change in how I speak and write at work. Because I used to rush during calls, I filled every gap with nervous 'ums' whenever I needed time to think. Now I want to speak like a calm marketplace manager who trusts a quiet half-second pause before sharing key numbers. Whenever I watch TED talks or podcast interviews in the evening, I shadow the speaker's stress rhythm for five minutes. If I slip on a verb tense, I fix it in one clean beat and keep moving forward."
+        },
+        "speaking": {
+          "prompt": "Deliver a 2-minute spontaneous talk on any professional or personal topic you enjoy—zero 'um/uh/like' fillers allowed! Whenever you need thinking time, take a clean half-second silent pause.",
+          "intent": "opinion",
+          "seconds": 120,
+          "prep": {
+            "point": "Replacing verbal fillers with quiet half-second pauses is the fastest way to sound senior in English.",
+            "reason": "Silent beats let both you and your audience absorb complex ideas without static.",
+            "example": "When I shadowed podcast hosts for five minutes a morning, I noticed that even native executives pause before major metrics—and fix tiny slips in one clean beat.",
+            "pointAgain": "So calm pacing always beats non-stop speed."
+          },
+          "ideaSpark": [
+            "Silent Pause",
+            "One-Beat Fix",
+            "Steady Pace"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-filler-reduction",
+          "p3-self-correction",
+          "p3-fossil-capital-i",
+          "p3-fossil-spelling-core",
+          "p3-fossil-w-spelling",
+          "p3-fossil-c-k-spelling"
+        ],
+        "note": "Replay your 2-minute recording and tally every 'um' or 'uh'—aim for zero on your second take."
+      }
+    },
+    {
+      "day": 85,
+      "week": 12,
+      "dayOfWeek": 4,
+      "phase": 3,
+      "kind": "core",
+      "title": "Integrated Tense Mastery & Core Fossil Audit II",
+      "summary": "Weave Present Perfect (since), Present Simple (nowadays), Past Simple, Past Perfect, and Future goals seamlessly while sweeping Appendix A grammar fossils #11–#15.",
+      "objectives": [
+        "Use Present Perfect with since/for up to now and Present Simple with nowadays",
+        "Shift naturally across past, present, passive, and future timelines in one story",
+        "Confirm permanent immunity to Appendix A grammar fossils #11–#15"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-since-present-perfect",
+        "p3-nowadays-present",
+        "p3-fossil-work-as-a",
+        "p3-fossil-verb-patterns",
+        "p3-fossil-zero-article-tv"
+      ],
+      "warmup": {
+        "title": "Integrated Tense & Fossil #11–#15 Warm-up",
+        "items": [
+          {
+            "id": "w12d4-wu-1",
+            "broken": "Since 2019 I work at senior marketplace manager in Oaxaca.",
+            "fixed": "Since 2019 I have worked as a senior marketplace manager in Oaxaca.",
+            "focus": "since + have worked · work as a + role",
+            "lensId": "p3-since-present-perfect"
+          },
+          {
+            "id": "w12d4-wu-2",
+            "broken": "Nowadays English was much more essential for export studios.",
+            "fixed": "Nowadays English is much more essential for export studios.",
+            "focus": "nowadays → Present Simple (is)",
+            "lensId": "p3-nowadays-present"
+          },
+          {
+            "id": "w12d4-wu-3",
+            "broken": "In my evenings I like read trade journals and never watch a TV.",
+            "fixed": "In my evenings I like reading trade journals and never watch TV.",
+            "focus": "like + -ing · watch TV (zero article)",
+            "lensId": "p3-fossil-zero-article-tv"
+          },
+          {
+            "id": "w12d4-wu-4",
+            "broken": "Many potters choose live near the hills and want change old firing methods.",
+            "fixed": "Many potters choose to live near the hills and want to change old firing methods.",
+            "focus": "choose to V · want to V",
+            "lensId": "p3-fossil-verb-patterns"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Seven Years Building a Zero-Waste Ceramic Collective in Oaxaca",
+        "genre": "story",
+        "text": "When Lucía Morales first opened her sunlit courtyard workshop outside Oaxaca in 2019, she had only three wood-fired kilns and a notebook full of glaze formulas. Before launching the collective, she had worked as a graphic designer in Mexico City, yet she chose to live closer to the clay valleys where her grandmother had thrown water jugs for sixty years.\n\nSince 2019, the collective has grown from four neighbors into twenty-eight independent potters exporting stoneware bowls to Tokyo, Copenhagen, and Toronto. Along the way, Lucía and her operations partner Javier Ortiz refused to let rapid export growth create landfill waste. Every kiln ash batch is recycled into mineral slip glazes, and every shipping carton is packed with shredded sugarcane stalks instead of foam, earning praise from eco-minded gallery buyers.\n\nNowadays, international buyers expect transparent origin stories alongside museum-grade craft. Lucía loves sharing short studio reels showing each vessel being trimmed and stamped, while Javier handles wholesale inquiries and customs audits. Neither founder wastes evenings scrolling aimlessly or watching TV; after dinner, Lucía likes reading architectural essays, and Javier enjoys studying sustainable freight routes.\n\nLooking five years ahead, the duo plans to set up a regional apprenticeship fund so young artisans who want to change rural livelihoods can master both traditional clay craft and modern digital commerce. If they had stayed comfortable with local weekend stalls back in 2019, their glazes would never have reached twelve countries. Instead, steady curiosity—and a clear voice across languages—turned a quiet courtyard into an enduring global studio.",
+        "collocations": [
+          "glaze formulas",
+          "export growth",
+          "origin stories",
+          "wholesale inquiries",
+          "apprenticeship fund"
+        ],
+        "pattern": {
+          "label": "Integrated B1+ Timelines (Past Perfect -> Since + Present Perfect -> Nowadays -> Future)",
+          "examples": [
+            "she had worked as a graphic designer",
+            "Since 2019, the collective has grown",
+            "Nowadays, international buyers expect",
+            "plans to set up a regional apprenticeship fund",
+            "their glazes would never have reached twelve countries"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w12d4-rq-1",
+            "prompt": "Why did Lucía Morales leave her graphic design career in Mexico City?",
+            "options": [
+              "She wanted to live closer to the clay valleys where her grandmother had made water jugs.",
+              "She was hired by a Copenhagen shipping firm.",
+              "Wood-fired kilns were outlawed in Mexico City."
+            ],
+            "answerIndex": 0,
+            "explanation": "Paragraph one explains she chose to live closer to the clay valleys of her grandmother's heritage.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w12d4-rq-2",
+            "prompt": "How does the Oaxaca collective keep export growth zero-waste?",
+            "options": [
+              "By banning international orders outside Mexico.",
+              "By recycling kiln ash into glazes and packing cartons with shredded sugarcane stalks.",
+              "By asking customers to return empty cartons by air."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph two notes that kiln ash becomes mineral glazes and shredded sugarcane replaces plastic foam.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w12d4-rq-3",
+            "prompt": "Why does paragraph two write 'Since 2019, the collective has grown' instead of 'Since 2019, the collective grows'?",
+            "options": [
+              "Because 'since + starting year' connects past to present, requiring Present Perfect.",
+              "Because 'collective' is plural.",
+              "Because growth ended in 2020."
+            ],
+            "answerIndex": 0,
+            "explanation": "Since + starting point up to now always pairs with Present Perfect (has/have + V3).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d4-rq-4",
+            "prompt": "How many distinct verb tenses/structures work together in the Oaxaca portrait?",
+            "options": [
+              "Only Present Simple and Past Simple.",
+              "Past Perfect, Present Perfect (since), Present Simple (nowadays), Present Passive, Future plans, and Third Conditional.",
+              "Exclusively Future Simple."
+            ],
+            "answerIndex": 1,
+            "explanation": "True B1+ storytelling glides effortlessly across past background, ongoing progress, present habits, passive process, future goals, and past hypotheticals.",
+            "skill": "inference"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Master Timeline Scrubber: Six Timelines, Zero Fossils",
+        "explanation": "At B1+, every time marker locks its exact tense automatically: earlier past -> had + V3; finished past -> Past Simple; since 2019 -> have/has + V3; nowadays -> Present Simple; next five years -> plan to / will / would like to; unreal past -> If had V3, would have V3. Keep verb magnets and zero-article phrases spotless throughout!",
+        "tool": "timeline",
+        "timeline": [
+          {
+            "label": "Earlier Past",
+            "position": -1,
+            "example": "She had worked as a designer before 2019."
+          },
+          {
+            "label": "Since 2019 -> Now",
+            "position": -0.3,
+            "example": "The collective has grown to 28 potters."
+          },
+          {
+            "label": "Nowadays",
+            "position": 0.2,
+            "example": "Nowadays buyers expect transparent stories."
+          },
+          {
+            "label": "5-Year Vision",
+            "position": 0.9,
+            "example": "They plan to set up an apprenticeship fund."
+          }
+        ],
+        "items": [
+          {
+            "id": "w12d4-lab-1",
+            "prompt": "Since 2021, our logistics team ___ with sixty artisan ceramic studios.",
+            "options": [
+              "has partnered",
+              "partnered",
+              "partners",
+              "is partner"
+            ],
+            "answer": "has partnered",
+            "explanation": "Since 2021 up to now requires Present Perfect (has partnered)."
+          },
+          {
+            "id": "w12d4-lab-2",
+            "prompt": "Nowadays, transparent shipping dates ___ more important than flashy banners.",
+            "options": [
+              "are",
+              "were",
+              "have been yesterday",
+              "was"
+            ],
+            "answer": "are",
+            "explanation": "Nowadays refers to the current era → Present Simple (are)."
+          },
+          {
+            "id": "w12d4-lab-3",
+            "prompt": "Which sentence has ZERO Appendix A grammar fossils?",
+            "options": [
+              "I work as a category lead, I like reading market reports, and I rarely watch TV.",
+              "I work at category lead, I like read market reports, and I rarely watch a TV.",
+              "I work as a category lead, I choose live abroad, and I want change roles."
+            ],
+            "answer": "I work as a category lead, I like reading market reports, and I rarely watch TV.",
+            "explanation": "Spotless 'as a + role', 'like + -ing', and zero-article 'watch TV'."
+          },
+          {
+            "id": "w12d4-lab-4",
+            "prompt": "If I could relocate next year, I would choose ___ near the Atlantic coast.",
+            "options": [
+              "to live",
+              "live",
+              "living",
+              "for living"
+            ],
+            "answer": "to live",
+            "explanation": "Fossil #12 repair: choose + to + base verb (choose to live)."
+          },
+          {
+            "id": "w12d4-lab-5",
+            "prompt": "Next semester I want ___ my analytics skills without pausing my career.",
+            "options": [
+              "to expand",
+              "expand",
+              "expanding",
+              "for expand"
+            ],
+            "answer": "to expand",
+            "explanation": "Fossil #13 repair: want + to + base verb (want to expand)."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Appendix A Grammar Fossils #11–#15 Audit",
+          "items": [
+            {
+              "id": "w12d4-fh-01",
+              "sentence": "In my quiet evenings I like read architectural essays with mint tea.",
+              "fossil": "like read",
+              "fix": "like reading",
+              "options": [
+                "like reading",
+                "like to reading",
+                "likes read"
+              ],
+              "explanation": "Fossil #11: like/enjoy + verb-ing (like reading).",
+              "lensId": "p3-fossil-verb-patterns"
+            },
+            {
+              "id": "w12d4-fh-02",
+              "sentence": "If we expanded abroad, I would choose live in Valencia for the rail links.",
+              "fossil": "choose live",
+              "fix": "choose to live",
+              "options": [
+                "choose to live",
+                "choose living",
+                "choosing live"
+              ],
+              "explanation": "Fossil #12: choose + to + base verb.",
+              "lensId": "p3-fossil-verb-patterns"
+            },
+            {
+              "id": "w12d4-fh-03",
+              "sentence": "Young ceramicists who want change rural incomes join Lucía's workshop.",
+              "fossil": "want change",
+              "fix": "want to change",
+              "options": [
+                "want to change",
+                "want changing",
+                "want for change"
+              ],
+              "explanation": "Fossil #13: want + to + base verb.",
+              "lensId": "p3-fossil-verb-patterns"
+            },
+            {
+              "id": "w12d4-fh-04",
+              "sentence": "After dinner I rarely watch a TV; I go to the work refreshed at eight.",
+              "fossil": "watch a TV; I go to the work",
+              "fix": "watch TV; I go to work",
+              "options": [
+                "watch TV; I go to work",
+                "watch TV; I go to the work",
+                "watch a TV; I go to work"
+              ],
+              "explanation": "Fossil #14: zero article with watch TV and go to work.",
+              "lensId": "p3-fossil-zero-article-tv"
+            },
+            {
+              "id": "w12d4-fh-05",
+              "sentence": "Since 2022 she is working at senior marketplace manager for our homeware line.",
+              "fossil": "is working at senior marketplace manager",
+              "fix": "has worked as a senior marketplace manager",
+              "options": [
+                "has worked as a senior marketplace manager",
+                "works as a senior marketplace manager",
+                "has worked at senior marketplace manager"
+              ],
+              "explanation": "Fossil #15 + since: has worked as a + job title.",
+              "lensId": "p3-fossil-work-as-a"
+            },
+            {
+              "id": "w12d4-fh-06",
+              "sentence": "Nowadays fluent English was essential for cross-border vendor calls.",
+              "fossil": "was essential",
+              "fix": "is essential",
+              "options": [
+                "is essential",
+                "were essential",
+                "had been essential"
+              ],
+              "explanation": "Nowadays pairs with Present Simple (is).",
+              "lensId": "p3-nowadays-present"
+            }
+          ]
+        },
+        {
+          "gameId": "verb_magnet",
+          "title": "Integrated Gerunds & Infinitives Mastery",
+          "items": [
+            {
+              "id": "w12d4-vm-01",
+              "verb": "enjoy",
+              "magnet": "ing",
+              "sentence": "Javier enjoys ___ (study) zero-waste freight packaging.",
+              "answer": "studying"
+            },
+            {
+              "id": "w12d4-vm-02",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "Lucía chose ___ (relocate) closer to the Oaxaca clay valleys.",
+              "answer": "to relocate"
+            },
+            {
+              "id": "w12d4-vm-03",
+              "verb": "responsible for",
+              "magnet": "ing",
+              "sentence": "Our export lead is responsible for ___ (verify) customs codes.",
+              "answer": "verifying"
+            },
+            {
+              "id": "w12d4-vm-04",
+              "verb": "want",
+              "magnet": "to",
+              "sentence": "Next quarter we want ___ (mentor) twelve junior potters.",
+              "answer": "to mentor"
+            },
+            {
+              "id": "w12d4-vm-05",
+              "verb": "look forward to",
+              "magnet": "ing",
+              "sentence": "We look forward to ___ (ship) our autumn collection to Copenhagen.",
+              "answer": "shipping"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 6-sentence Day 1 vs Day 90 reflection tracing your professional and English arc across four timelines: before this course (Past Perfect/Past Simple), since Day 1 (Present Perfect), nowadays (Present Simple), and over the next five years (Future).",
+          "minSentences": 6,
+          "checklist": [
+            "since + Present Perfect",
+            "nowadays + Present Simple",
+            "Accurate work as a + role, like + -ing, want/choose + to V",
+            "Zero Appendix A spelling or article fossils"
+          ],
+          "model": "Before starting FluentForge ninety days ago, I had avoided open-ended speaking questions because I worried about freezing mid-sentence. Since Day 1, I have rebuilt my core tenses, sharpened my spelling, and practiced speaking for two full minutes without skipping. Today I work as a marketplace manager with far greater confidence during vendor escalations and KPI briefings. Nowadays, English is no longer an obstacle when I write persuasive recommendations or SOP guides. In my free time I like reading design essays rather than watching TV. Over the next five years, I want to lead regional operations across Europe and plan to mentor bilingual coordinators."
+        },
+        "speaking": {
+          "prompt": "Deliver a 2-minute spontaneous timeline talk: 'How my career and English communication have evolved since I started—and where I want to go in the next five years.'",
+          "intent": "experience",
+          "seconds": 120,
+          "prep": {
+            "point": "Since starting my career in marketplace operations, both my professional scope and my English fluency have transformed.",
+            "reason": "Consistent daily habits replaced guesswork with repeatable systems.",
+            "example": "Previously I had rushed through difficult calls; nowadays I pause cleanly, use clear linkers, and walk teams through structured metrics.",
+            "pointAgain": "Over the next five years, I plan to lead cross-border operations and continue sharpening my executive voice."
+          },
+          "ideaSpark": [
+            "Before & Since",
+            "Nowadays",
+            "5-Year Goal"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-since-present-perfect",
+          "p3-nowadays-present",
+          "p3-fossil-work-as-a",
+          "p3-fossil-verb-patterns",
+          "p3-fossil-zero-article-tv"
+        ],
+        "note": "Check that 'since + date' always triggers have/has + V3, and 'nowadays' always triggers Present Simple."
+      }
+    },
+    {
+      "day": 86,
+      "week": 12,
+      "dayOfWeek": 5,
+      "phase": 3,
+      "kind": "core",
+      "title": "Running a Crisp 4-Minute Live Standup & Acoustic Polish",
+      "summary": "Master spontaneous live standup structure across time zones while giving all core English sound contrasts (/w/-/v/, /æ/-/e/, /ɪ/-/iː/, [ɹ]) a final studio tune-up.",
+      "objectives": [
+        "Deliver a crisp 4-minute live standup: Metric -> Blocker -> Owner -> Next Step",
+        "Answer spontaneous follow-up questions across mixed tenses without fillers",
+        "Keep /w/-/v/, /æ/-/e/, /ɪ/-/iː/, and General American [ɹ] crisp at live speed"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p3-filler-reduction",
+        "p3-self-correction",
+        "p3-phrasal-look-into",
+        "p3-r-career",
+        "p3-thought-groups"
+      ],
+      "warmup": {
+        "title": "Live Standup Warm-up",
+        "items": [
+          {
+            "id": "w12d5-wu-1",
+            "broken": "Uh, um, so we have, like, a small shipping issue we will look it.",
+            "fixed": "We have one shipping bottleneck, and engineering is looking into it now.",
+            "focus": "zero fillers · look into it",
+            "lensId": "p3-filler-reduction"
+          },
+          {
+            "id": "w12d5-wu-2",
+            "broken": "Yesterday we ship—oh no, sorry, I always forget past tense—shipped forty boxes.",
+            "fixed": "Yesterday we ship—sorry, we shipped forty boxes.",
+            "focus": "crisp one-beat self-correction",
+            "lensId": "p3-self-correction"
+          },
+          {
+            "id": "w12d5-wu-3",
+            "broken": "Our Lima analyst will follow up the customs broker before three.",
+            "fixed": "Our Lima analyst will follow up with the customs broker before three.",
+            "focus": "follow up with + person",
+            "lensId": "p3-phrasal-follow-up"
+          },
+          {
+            "id": "w12d5-wu-4",
+            "broken": "The weather alert was happened while the vessel crossed Cape Horn.",
+            "fixed": "The weather alert happened while the vessel crossed Cape Horn.",
+            "focus": "happen stays active",
+            "lensId": "p3-no-passive-happen"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Running a Crisp Four-Minute Standup Across Four Continents",
+        "genre": "newsletter",
+        "text": "Global Ops Weekly — Playbook Edition, by Thabo Mokoena (Cape Town), Kasia Zielinska (Warsaw), and Mateo Vargas (Lima).\n\nWhen a maritime logistics team spans Cape Town, Warsaw, Lima, and Auckland, there is only one tiny twenty-minute window each Wednesday when everyone is awake together. Wasting half of that overlap on rambling updates exhausts every hub. Three years ago, our team set up a simple four-minute live standup discipline that still runs like clockwork today.\n\nEach regional lead opens with one clean headline metric—never three minutes of backstory. For example, Kasia starts directly: \"Baltic container clearance reached ninety-six percent this week, up four points.\" Notice the steady rhythm and quiet half-second pause before moving to risks. Next comes one named blocker: \"However, two cold-storage manifests stalled at Gdansk because of an expired phytosanitary stamp.\"\n\nThe third minute shifts from diagnosis to ownership using clear workplace phrasal verbs. Mateo jumps in from Lima: \"My coordinator is looking into the stamp renewal now, and we will figure it out before Friday's vessel cutoff. I will follow up with the port inspector at two and post the clearance receipt in our shared channel.\" Because every risk ends with one owner and one timestamp, nobody leaves the call wondering who acts next.\n\nThe final minute stays open for spontaneous cross-questions—where real fluency shines. Someone might ask a counterfactual ('What would have happened if we had routed via Antwerp?') or request a quick status recap. Even when a lead slips on a verb, a calm one-beat repair keeps the meeting brisk and confident. Great global teams do not demand robotic perfection; they prize clear thinking, honest timelines, and voices that stay composed under live time pressure.",
+        "collocations": [
+          "headline metric",
+          "shared channel",
+          "vessel cutoff",
+          "cross-questions",
+          "time pressure"
+        ],
+        "pattern": {
+          "label": "Live Standup Cadence (Metric -> Blocker -> Owner -> Spontaneous Q&A)",
+          "examples": [
+            "our team set up a simple four-minute live standup discipline",
+            "Baltic container clearance reached ninety-six percent this week",
+            "However, two cold-storage manifests stalled at Gdansk",
+            "My coordinator is looking into the stamp renewal now",
+            "we will figure it out before Friday's vessel cutoff"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w12d5-rq-1",
+            "prompt": "Why does the maritime analytics team enforce a strict four-minute standup cadence?",
+            "options": [
+              "Because video calls disconnect after five minutes in Cape Town.",
+              "Because across four continents there is only one twenty-minute overlap window each week.",
+              "Because written channels are banned on Wednesdays."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph one explains that across Cape Town, Warsaw, Lima, and Auckland, only one twenty-minute overlap window exists.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w12d5-rq-2",
+            "prompt": "What are the first three steps of each regional lead's update?",
+            "options": [
+              "Weather small talk, budget history, and weekend plans.",
+              "Headline metric, named blocker, and clear owner with a timestamp.",
+              "Slide deck reading, apology, and email follow-up."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraphs two and three lay out Headline Metric -> Named Blocker -> Owner & Timestamp.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w12d5-rq-3",
+            "prompt": "According to the newsletter, what do great global teams value most during live Q&A?",
+            "options": [
+              "Robotic grammatical perfection with zero slips.",
+              "Clear thinking, honest timelines, and composed delivery under time pressure.",
+              "Speaking faster than every other hub."
+            ],
+            "answerIndex": 1,
+            "explanation": "Paragraph four notes global teams do not demand robotic perfection; they prize clear thinking, honest timelines, and composed voices.",
+            "skill": "inference"
+          },
+          {
+            "id": "w12d5-rq-4",
+            "prompt": "What does 'runs like clockwork' mean in paragraph one?",
+            "options": [
+              "Operates smoothly, reliably, and right on schedule.",
+              "Uses mechanical wall clocks in every office.",
+              "Takes an entire hour to wind up."
+            ],
+            "answerIndex": 0,
+            "explanation": "Runs like clockwork is an idiom meaning completely smooth, predictable, and on schedule.",
+            "skill": "vocabulary"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Acoustic All-Star Mirror: /w/-/v/, /æ/-/e/, /ɪ/-/iː/ & [ɹ]",
+        "explanation": "Before your Day 90 Live Standup, tune all four high-impact sound mirrors at natural speed: rounded lips for /w/ (work, watch) vs teeth-on-lip /v/ (vendor, value); open jaw /æ/ (manager, plan) vs mid /e/ (send, trend); short lax /ɪ/ (ship, live) vs tense /iː/ (leave, least); and unrolled bunched [ɹ] (result, career).",
+        "tool": "mouth_mirror",
+        "contrast": "w_v",
+        "words": [
+          {
+            "word": "vendor",
+            "ipa": "/ˈvendər/",
+            "syllables": [
+              "ven",
+              "dor"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "warehouse",
+            "ipa": "/ˈwerhaʊs/",
+            "syllables": [
+              "ware",
+              "house"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "shipping",
+            "ipa": "/ˈʃɪpɪŋ/",
+            "syllables": [
+              "ship",
+              "ping"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "result",
+            "ipa": "/rɪˈzʌlt/",
+            "syllables": [
+              "re",
+              "sult"
+            ],
+            "stress": "· ●"
+          },
+          {
+            "word": "value",
+            "ipa": "/ˈvæljuː/",
+            "syllables": [
+              "val",
+              "ue"
+            ],
+            "stress": "● ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w12d5-lab-1",
+            "prompt": "Which lip shape produces a crisp /w/ in 'warehouse' and 'work'?",
+            "options": [
+              "Tightly rounded lips with no teeth touching the lower lip.",
+              "Top teeth resting gently on the lower lip.",
+              "Wide spread lips like a smile."
+            ],
+            "answer": "Tightly rounded lips with no teeth touching the lower lip.",
+            "explanation": "Round your lips forward for /w/; save teeth-on-lip strictly for /v/ (vendor, value)."
+          },
+          {
+            "id": "w12d5-lab-2",
+            "prompt": "Which pair contrasts short lax /ɪ/ against long tense /iː/?",
+            "options": [
+              "live / leave",
+              "west / vest",
+              "man / men",
+              "rate / late"
+            ],
+            "answer": "live / leave",
+            "explanation": "Live (/lɪv/) is short and relaxed; leave (/liːv/) is long and tense."
+          },
+          {
+            "id": "w12d5-lab-3",
+            "prompt": "In 'Our vendor value rose while warehouse work stayed calm', how many words begin with teeth-on-lip /v/?",
+            "options": [
+              "Two (vendor, value)",
+              "Four (vendor, value, warehouse, work)",
+              "One (value)"
+            ],
+            "answer": "Two (vendor, value)",
+            "explanation": "Vendor and value start with /v/; while, warehouse, and work start with rounded /w/."
+          },
+          {
+            "id": "w12d5-lab-4",
+            "prompt": "Which closing line fits the four-minute standup Ownership rule best?",
+            "options": [
+              "I am looking into the stamp delay now and will follow up with the port broker by two o'clock.",
+              "Someone from the hub will probably check the delay sometime next week.",
+              "Um, like, the port is always slow on Wednesdays."
+            ],
+            "answer": "I am looking into the stamp delay now and will follow up with the port broker by two o'clock.",
+            "explanation": "One named owner, crisp phrasal verbs, and an exact timestamp."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "prompt_radar",
+          "title": "Spontaneous Standup Cross-Intent Radar",
+          "items": [
+            {
+              "id": "w12d5-pr-01",
+              "question": "Quick update—what is our current on-time dispatch metric this week?",
+              "intent": "present_now",
+              "signal": "this week",
+              "replyChunks": [
+                "On-time dispatch reached ninety-six percent",
+                "across regional hubs.",
+                "However, two customs manifests",
+                "are currently pending review."
+              ],
+              "distractorChunks": [
+                "In five years I want to lead Europe",
+                "Yesterday I watched a documentary"
+              ]
+            },
+            {
+              "id": "w12d5-pr-02",
+              "question": "Who is looking into the payment webhook error right now?",
+              "intent": "present_now",
+              "signal": "right now",
+              "replyChunks": [
+                "Our Warsaw engineer is looking into it",
+                "and expects to figure it out",
+                "before the midday cutoff."
+              ],
+              "distractorChunks": [
+                "She looked it into last summer",
+                "If I lived in Warsaw, I would cycle"
+              ]
+            },
+            {
+              "id": "w12d5-pr-03",
+              "question": "In hindsight, what would have happened if we had missed the Gdansk cutoff?",
+              "intent": "hypothetical",
+              "signal": "what would have happened if",
+              "replyChunks": [
+                "If we had missed that cutoff,",
+                "forty cold-chain crates",
+                "would have waited until Monday."
+              ],
+              "distractorChunks": [
+                "We usually ship crates on Mondays",
+                "First, print the customs label"
+              ]
+            },
+            {
+              "id": "w12d5-pr-04",
+              "question": "Since launching the photo clinic in March, how have seller returns changed?",
+              "intent": "experience",
+              "signal": "Since launching",
+              "replyChunks": [
+                "Since March, apparel returns",
+                "have fallen by twenty-eight percent,",
+                "and repeat buyer ratings",
+                "have climbed sharply."
+              ],
+              "distractorChunks": [
+                "Since March returns fall every day",
+                "I applied on the clinic yesterday"
+              ]
+            },
+            {
+              "id": "w12d5-pr-05",
+              "question": "Do you recommend keeping the four-minute standup format next quarter?",
+              "intent": "opinion",
+              "signal": "Do you recommend",
+              "replyChunks": [
+                "In my view, yes.",
+                "Although twenty minutes feels tight,",
+                "naming one owner per blocker",
+                "eliminates hours of follow-up emails."
+              ],
+              "distractorChunks": [
+                "Although it feels tight, but I like it",
+                "Yesterday we ran a standup at nine"
+              ]
+            }
+          ]
+        },
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "All-Star Acoustic Tune-Up",
+          "items": [
+            {
+              "id": "w12d5-mp-01",
+              "contrast": "w_v",
+              "target": "west",
+              "foil": "vest",
+              "targetIpa": "/west/",
+              "foilIpa": "/vest/",
+              "sentence": "The west dock handles all cross-border rail crates."
+            },
+            {
+              "id": "w12d5-mp-02",
+              "contrast": "ae_e",
+              "target": "plan",
+              "foil": "pen",
+              "targetIpa": "/plæn/",
+              "foilIpa": "/pen/",
+              "sentence": "Share the revised backup plan before Friday's standup."
+            },
+            {
+              "id": "w12d5-mp-03",
+              "contrast": "ih_iy",
+              "target": "ship",
+              "foil": "sheep",
+              "targetIpa": "/ʃɪp/",
+              "foilIpa": "/ʃiːp/",
+              "sentence": "We ship ninety-six percent of orders within twenty-four hours."
+            },
+            {
+              "id": "w12d5-mp-04",
+              "contrast": "r",
+              "target": "reach",
+              "foil": "leach",
+              "targetIpa": "/riːtʃ/",
+              "foilIpa": "/liːtʃ/",
+              "sentence": "Clear standups help global hubs reach decisions fast."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a structured 6-sentence Live Standup Brief covering (1) Headline Metric, (2) Current Blocker with passive or linker, (3) Owner & Phrasal Verb Action, and (4) Spontaneous Q&A Reflection.",
+          "minSentences": 6,
+          "checklist": [
+            "Opens directly with one quantified metric",
+            "Uses However or Because of for the blocker",
+            "Uses look into / figure it out / follow up with + exact timestamp",
+            "Zero fillers and zero Appendix A fossils"
+          ],
+          "model": "Headline Metric: Weekly on-time fulfillment reached ninety-seven percent across our three regional hubs, up three points from last month. Blocker: However, twelve ceramic orders stalled at customs yesterday because of a missing tariff stamp. Action: Our Warsaw specialist is looking into the broker file right now and expects to figure it out before noon. Ownership: I have set up a quick two-o'clock sync with the carrier lead and will follow up with all twelve sellers immediately afterward. Reflection: If we had automated stamp checks last quarter, those boxes would have cleared overnight. Next Step: Going forward, tariff codes must be verified automatically before packing begins."
+        },
+        "speaking": {
+          "prompt": "Rehearse a 4-minute (240-second) Live Standup & Q&A Simulation: spend 90s presenting Metric -> Blocker -> Owner -> Next Step, then answer two spontaneous follow-up prompts aloud (one Third Conditional reflection + one opinion recommendation) with calm silent pauses.",
+          "intent": "present_now",
+          "seconds": 240,
+          "prep": {
+            "point": "This week our hubs reached ninety-seven percent on-time dispatch, with one customs bottleneck already under active repair.",
+            "reason": "Naming one blocker and one owner keeps a four-continent team moving smoothly.",
+            "example": "Our coordinator is looking into the missing tariff stamp now and will figure it out by noon; I also set up a carrier call and will follow up with sellers at two.",
+            "pointAgain": "Going forward, automated tariff validation will prevent this delay completely."
+          },
+          "ideaSpark": [
+            "Headline Metric",
+            "Owner & Action",
+            "Live Q&A"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-filler-reduction",
+          "p3-self-correction",
+          "p3-phrasal-look-into",
+          "p3-r-career",
+          "p3-thought-groups"
+        ],
+        "note": "Listen for crisp /w/ vs /v/ and clean pauses across your full four-minute standup practice."
+      }
+    },
+    {
+      "day": 87,
+      "week": 12,
+      "dayOfWeek": 6,
+      "phase": 3,
+      "kind": "arena",
+      "title": "Week 12 Arena: All 15 Appendix A Fossils & Live Standup Marathon",
+      "summary": "Sweep ALL 15 Appendix A baseline fossils at B1+ speed, stack complex logic towers, and command a 6-scene live standup and travel-desk boss arena.",
+      "objectives": [
+        "Eliminate all 15 baseline fossils cleanly inside high-level workplace sentences",
+        "Connect complex concessions, results, and phrasal actions rapidly",
+        "Complete the Day 1 vs Day 90 Progress Report mini-project"
+      ],
+      "estimatedMinutes": 50,
+      "contrastiveLensIds": [
+        "p3-fossil-capital-i",
+        "p3-fossil-spelling-core",
+        "p3-fossil-w-spelling",
+        "p3-fossil-c-k-spelling",
+        "p3-fossil-work-as-a",
+        "p3-fossil-verb-patterns",
+        "p3-fossil-zero-article-tv",
+        "p3-phrasal-pronoun-position"
+      ],
+      "warmup": {
+        "title": "15-Fossil Lightning Warm-up",
+        "items": [
+          {
+            "id": "w12d6-wu-1",
+            "broken": "a am working at marcetplace menager in Kanada.",
+            "fixed": "I am working as a marketplace manager in Canada.",
+            "focus": "I am · as a · marketplace · manager · Canada",
+            "lensId": "p3-fossil-work-as-a"
+          },
+          {
+            "id": "w12d6-wu-2",
+            "broken": "becouse i whant change my worc schedule, i need more taime.",
+            "fixed": "Because I want to change my work schedule, I need more time.",
+            "focus": "because · I · want to · change · work · time",
+            "lensId": "p3-fossil-spelling-core"
+          },
+          {
+            "id": "w12d6-wu-3",
+            "broken": "I like read journals, I would choose live by the sea, and I never whatch a TV.",
+            "fixed": "I like reading journals, I would choose to live by the sea, and I never watch TV.",
+            "focus": "like reading · choose to live · watch TV",
+            "lensId": "p3-fossil-verb-patterns"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Arena Round: All 15 Baseline Fossils (B1+ Speed Sweep)",
+          "items": [
+            {
+              "id": "w12d6-fh-01",
+              "sentence": "Before the standup, our category menager reviewed the autumn marcetplace forecast.",
+              "fossil": "menager reviewed the autumn marcetplace",
+              "fix": "manager reviewed the autumn marketplace",
+              "options": [
+                "manager reviewed the autumn marketplace",
+                "menager reviewed the autumn marketplace",
+                "manager reviewed the autumn marcetplace"
+              ],
+              "explanation": "Fossils #1 & #2: manager (man·a·ger) and marketplace (k before e).",
+              "lensId": "p3-fossil-spelling-core"
+            },
+            {
+              "id": "w12d6-fh-02",
+              "sentence": "Becouse we had limited taime, we moved straight into blocker triage.",
+              "fossil": "Becouse we had limited taime",
+              "fix": "Because we had limited time",
+              "options": [
+                "Because we had limited time",
+                "Becouse we had limited time",
+                "Because we had limited taime"
+              ],
+              "explanation": "Fossils #3 & #6: because (au) and time (silent -e).",
+              "lensId": "p3-fossil-spelling-core"
+            },
+            {
+              "id": "w12d6-fh-03",
+              "sentence": "Executives whant to whatch live dispatch metrics rather than static spreadsheets.",
+              "fossil": "whant to whatch",
+              "fix": "want to watch",
+              "options": [
+                "want to watch",
+                "want to whatch",
+                "whant to watch"
+              ],
+              "explanation": "Fossils #4 & #5: zero h after w in want and watch.",
+              "lensId": "p3-fossil-w-spelling"
+            },
+            {
+              "id": "w12d6-fh-04",
+              "sentence": "We plan to cheange our remote worc handbook across all Kanada hubs.",
+              "fossil": "cheange our remote worc handbook across all Kanada",
+              "fix": "change our remote work handbook across all Canada",
+              "options": [
+                "change our remote work handbook across all Canada",
+                "change our remote worc handbook across all Canada",
+                "cheange our remote work handbook across all Canada"
+              ],
+              "explanation": "Fossils #7, #8 & #9: change, work (-rk), Canada (C before a).",
+              "lensId": "p3-fossil-c-k-spelling"
+            },
+            {
+              "id": "w12d6-fh-05",
+              "sentence": "When a am leading a panel, i pause calmly before answering tough questions.",
+              "fossil": "a am leading a panel, i",
+              "fix": "I am leading a panel, I",
+              "options": [
+                "I am leading a panel, I",
+                "I am leading a panel, i",
+                "a am leading a panel, I"
+              ],
+              "explanation": "Fossil #10: always write I am and capital I.",
+              "lensId": "p3-fossil-capital-i"
+            },
+            {
+              "id": "w12d6-fh-06",
+              "sentence": "On long flights I like read biographies instead of watching a TV.",
+              "fossil": "like read biographies instead of watching a TV",
+              "fix": "like reading biographies instead of watching TV",
+              "options": [
+                "like reading biographies instead of watching TV",
+                "like reading biographies instead of watching a TV",
+                "like read biographies instead of watching TV"
+              ],
+              "explanation": "Fossils #11 & #14: like + -ing and zero article with watch TV.",
+              "lensId": "p3-fossil-zero-article-tv"
+            },
+            {
+              "id": "w12d6-fh-07",
+              "sentence": "If we relocated next year, I would choose live near Porto and want change to hybrid hours.",
+              "fossil": "choose live near Porto and want change",
+              "fix": "choose to live near Porto and want to change",
+              "options": [
+                "choose to live near Porto and want to change",
+                "choose living near Porto and want changing",
+                "choose to live near Porto and want change"
+              ],
+              "explanation": "Fossils #12 & #13: choose + to V and want + to V.",
+              "lensId": "p3-fossil-verb-patterns"
+            },
+            {
+              "id": "w12d6-fh-08",
+              "sentence": "For three years she has been working at marketplace manager in Lisbon.",
+              "fossil": "working at marketplace manager",
+              "fix": "working as a marketplace manager",
+              "options": [
+                "working as a marketplace manager",
+                "working at a marketplace manager",
+                "working as marketplace manager"
+              ],
+              "explanation": "Fossil #15: use work as a + job role.",
+              "lensId": "p3-fossil-work-as-a"
+            }
+          ]
+        },
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Arena Round: Spontaneous Executive Logic",
+          "items": [
+            {
+              "id": "w12d6-ll-01",
+              "claim": "our four-continent call only lasts twenty minutes",
+              "second": "every hub leaves with clear owners and firm timestamps",
+              "relation": "concession",
+              "answer": "Even though",
+              "options": [
+                "Even though",
+                "Despite",
+                "Therefore",
+                "Because of"
+              ],
+              "combined": "Even though our four-continent call only lasts twenty minutes, every hub leaves with clear owners and firm timestamps."
+            },
+            {
+              "id": "w12d6-ll-02",
+              "claim": "practicing five minutes of TED shadowing each morning",
+              "second": "her spoken fillers dropped nearly to zero",
+              "relation": "result",
+              "answer": "As a result of",
+              "options": [
+                "As a result of",
+                "As a result",
+                "However",
+                "Although"
+              ],
+              "combined": "As a result of practicing five minutes of TED shadowing each morning, her spoken fillers dropped nearly to zero."
+            },
+            {
+              "id": "w12d6-ll-03",
+              "claim": "We solved the customs sync glitch before noon.",
+              "second": "we still need automated stamp validation before winter volume hits",
+              "relation": "contrast",
+              "answer": "However",
+              "options": [
+                "However",
+                "Therefore",
+                "As a result",
+                "Because of"
+              ],
+              "combined": "We solved the customs sync glitch before noon. However, we still need automated stamp validation before winter volume hits."
+            },
+            {
+              "id": "w12d6-ll-04",
+              "claim": "facing an unexpected Alpine snowstorm on opening day",
+              "second": "the Innsbruck organizers retained ninety-four percent of ticket holders",
+              "relation": "concession",
+              "answer": "Despite",
+              "options": [
+                "Despite",
+                "Although",
+                "Even though",
+                "Therefore"
+              ],
+              "combined": "Despite facing an unexpected Alpine snowstorm on opening day, the Innsbruck organizers retained ninety-four percent of ticket holders."
+            },
+            {
+              "id": "w12d6-ll-05",
+              "claim": "The Oaxaca collective recycles kiln ash and uses sugarcane fiber packing.",
+              "second": "international eco-retailers feature them on front landing pages",
+              "relation": "result",
+              "answer": "Therefore",
+              "options": [
+                "Therefore",
+                "However",
+                "On the other hand",
+                "Despite"
+              ],
+              "combined": "The Oaxaca collective recycles kiln ash and uses sugarcane fiber packing. Therefore, international eco-retailers feature them on front landing pages."
+            },
+            {
+              "id": "w12d6-ll-06",
+              "claim": "Spontaneous standups build rapid alignment across time zones.",
+              "second": "deep policy memos still deserve quiet written review beforehand",
+              "relation": "contrast",
+              "answer": "On the other hand",
+              "options": [
+                "On the other hand",
+                "Therefore",
+                "As a result",
+                "Because of"
+              ],
+              "combined": "Spontaneous standups build rapid alignment across time zones. On the other hand, deep policy memos still deserve quiet written review beforehand."
+            }
+          ]
+        },
+        {
+          "gameId": "marketplace_boss",
+          "title": "Arena Round: Global Live Standup & Travel Crisis",
+          "items": [
+            {
+              "id": "w12d6-mb-01",
+              "episode": "kpi_review",
+              "speaker": "Thabo Mokoena, Global Ops Chair (Cape Town)",
+              "line": "You have the floor for your hub's live standup. Give us the headline metric and top blocker cleanly.",
+              "choices": [
+                {
+                  "text": "Regional on-time dispatch hit ninety-seven percent this week, up three points. However, twelve ceramic orders stalled at customs because of a missing stamp; our broker lead is looking into it now and will figure it out by noon.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Crisp Metric -> Blocker -> Owner using natural phrasal verbs and zero fillers.",
+                  "best": true
+                },
+                {
+                  "text": "Um, so, like, shipping was okay, uh, except twelve boxes got stuck and somebody will check.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Fillers, vague numbers, and zero named ownership."
+                },
+                {
+                  "text": "Dispatch is ninety-seven percent, however twelve orders stalled and we will figure out it.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Comma splice before however and wrong pronoun order ('figure it out')."
+                }
+              ]
+            },
+            {
+              "id": "w12d6-mb-02",
+              "episode": "kpi_review",
+              "speaker": "Kasia Zielinska, Europe Lead (Warsaw)",
+              "line": "In hindsight, could we have avoided that stamp hold completely?",
+              "choices": [
+                {
+                  "text": "Yes—if we had enabled automated tariff validation last quarter, those twelve manifests would have cleared overnight. Therefore, we have set up a pre-pack check starting Monday.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Spotless Third Conditional reflection turning immediately into a preventive action.",
+                  "best": true
+                },
+                {
+                  "text": "If we would have checked earlier, we avoided it, sorry my fault.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "No 'would have' in the if-clause, and shift focus toward the system fix."
+                },
+                {
+                  "text": "No, customs delays are always happened to everybody.",
+                  "clarity": -2,
+                  "politeness": -1,
+                  "feedback": "Impossible passive ('are happened') and dismisses operational learning."
+                }
+              ]
+            },
+            {
+              "id": "w12d6-mb-03",
+              "episode": "kpi_review",
+              "speaker": "Mateo Vargas, Americas Lead (Lima)",
+              "line": "Great—can you also confirm who is notifying the affected ceramic artisans?",
+              "choices": [
+                {
+                  "text": "I will follow the artisans after lunch.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "'Follow someone' means walk behind them; say 'follow up with'!"
+                },
+                {
+                  "text": "I am taking that personally: once the broker confirms release at noon, I will follow up with all twelve sellers by two o'clock and post the update in our shared channel.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Exact 'follow up with' + clear timestamp and communication channel.",
+                  "best": true
+                },
+                {
+                  "text": "Maybe support can look the emails later today.",
+                  "clarity": -2,
+                  "politeness": 0,
+                  "feedback": "Missing 'into' and passes accountability to an unnamed person."
+                }
+              ]
+            },
+            {
+              "id": "w12d6-mb-04",
+              "episode": "travel_desk",
+              "speaker": "Airport Gate Agent (Connecting Flight to Conference)",
+              "line": "I am sorry, your connecting flight to Zurich was delayed by fog, so you missed the last regional train. How would you like to proceed?",
+              "choices": [
+                {
+                  "text": "Thank you for letting me know quickly. Could you tell me whether there is an early morning rail transfer covered by the airline, and which hotel near the terminal has immediate availability?",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Calm, polite indirect question with exact statement word order.",
+                  "best": true
+                },
+                {
+                  "text": "This is terrible! Why did the fog happened to my flight?",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Angry tone and grammar slip ('did... happened')."
+                },
+                {
+                  "text": "Tell me where is the hotel and give ticket now.",
+                  "clarity": -1,
+                  "politeness": -2,
+                  "feedback": "Abrupt imperative and wrong indirect question word order."
+                }
+              ]
+            },
+            {
+              "id": "w12d6-mb-05",
+              "episode": "travel_desk",
+              "speaker": "Airport Gate Agent",
+              "line": "We can place you on the 06:15 express train and cover a room right across the concourse. Would you like me to notify your conference hotel?",
+              "choices": [
+                {
+                  "text": "That would be wonderful—could you email the voucher to my address so I can follow up with my conference host tonight? I really appreciate your help.",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Warm gratitude, clean modal request, and natural 'follow up with'.",
+                  "best": true
+                },
+                {
+                  "text": "Yes, send voucher because i have no taime.",
+                  "clarity": 0,
+                  "politeness": -1,
+                  "feedback": "Curt tone plus spelling/capitalization fossils."
+                },
+                {
+                  "text": "I would have preferred if the fog did not exist.",
+                  "clarity": 0,
+                  "politeness": -1,
+                  "feedback": "Unhelpful complaint instead of accepting a practical solution."
+                }
+              ]
+            },
+            {
+              "id": "w12d6-mb-06",
+              "episode": "travel_desk",
+              "speaker": "Conference Organizer (Quick Voice Note Reply)",
+              "line": "Just saw your flight delay alert! Will you still make our 9:30 panel tomorrow morning?",
+              "choices": [
+                {
+                  "text": "Yes, completely on track! The airline set up an 06:15 express rail transfer, so I arrive in Zurich at 8:10—plenty of buffer before 9:30. Looking forward to seeing everyone on stage!",
+                  "clarity": 2,
+                  "politeness": 2,
+                  "feedback": "Confident, concise, uses 'set up' and 'looking forward to + -ing'.",
+                  "best": true
+                },
+                {
+                  "text": "I arrive—no, sorry, sorry, I am tired—maybe 8 or 9, I hope.",
+                  "clarity": -1,
+                  "politeness": 0,
+                  "feedback": "Uncertain and apologetic instead of giving exact reassuring times."
+                },
+                {
+                  "text": "Look forward to see you if train is arrived.",
+                  "clarity": -1,
+                  "politeness": 1,
+                  "feedback": "Two fossils: 'looking forward to seeing' and active 'arrives'."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write your Day 1 vs Day 90 Progress Report (8 sentences minimum): compare three specific baseline habits you had on Day 1 against how you write, pronounce, and speak spontaneously today.",
+          "minSentences": 8,
+          "checklist": [
+            "Specific Day 1 vs Day 90 contrasts across spelling, grammar, and speaking",
+            "Uses Past Perfect, Present Perfect (since), Nowadays + Present, and Future goal",
+            "Includes at least two linkers (Although / However / As a result / Therefore)",
+            "100% zero Appendix A fossils"
+          ],
+          "model": "Looking back ninety days, the contrast between my Day 1 diagnostic and my English today is unmistakable. On Day 1, I had skipped open-ended speaking prompts because I feared freezing mid-sentence, and recurring spelling habits like 'menager' or 'becouse' crept into fast notes. Since then, I have trained my ear, mouth, and written self-editing habits every single week. Nowadays, I introduce my role cleanly as a marketplace manager, distinguish 'your company' from 'my team' in interviews, and build persuasive recommendations using although, despite, however, and therefore. Although dense consonant clusters and General American [ɹ] initially slowed me down, daily shadowing gave me steadier rhythm and far fewer verbal fillers. Whenever a slip does happen live, I fix it in one calm beat and move forward without losing momentum. As a result, I can now lead a four-minute cross-continent standup or deliver a quantified STAR interview answer spontaneously. Over the next year, I look forward to applying this B1+ fluency to regional leadership opportunities and mentoring bilingual teammates."
+        },
+        "speaking": {
+          "prompt": "Deliver a 2-minute spoken Day 1 vs Day 90 Progress Report highlighting your biggest pronunciation breakthrough, your proudest grammar repair, and your next real-world English milestone.",
+          "intent": "experience",
+          "seconds": 120,
+          "prep": {
+            "point": "Ninety days of focused daily practice turned hesitant English into a reliable workplace tool.",
+            "reason": "Targeting my exact fossil patterns instead of random grammar rules produced visible weekly gains.",
+            "example": "On Day 1 I skipped open prompts; nowadays I explain fulfillment SOPs in passive voice, structure STAR stories with Past Perfect, and pause cleanly instead of saying 'um'.",
+            "pointAgain": "As a result, I step into international calls and interviews with genuine calm."
+          },
+          "ideaSpark": [
+            "Day 1 Baseline",
+            "Key Repairs",
+            "Day 90 Voice"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-fossil-spelling-core",
+          "p3-fossil-w-spelling",
+          "p3-fossil-c-k-spelling",
+          "p3-fossil-work-as-a",
+          "p3-fossil-verb-patterns"
+        ],
+        "note": "Verify that ZERO of the 15 Appendix A baseline fossils appeared in your Day 1 vs Day 90 report."
+      },
+      "miniProject": {
+        "title": "Day 1 vs Day 90 Transformation Dossier",
+        "brief": "Assemble your signature before-and-after showcase contrasting your Day 1 baseline answers against your Day 90 B1+ written portfolio and 4-minute Live Standup performance.",
+        "steps": [
+          "Review the 15 baseline fossils from Appendix A and write one clean B1+ workplace sentence proving immunity to each.",
+          "Draft your 8-sentence Day 1 vs Day 90 Progress Report weaving Past Perfect, Present Perfect (since), Nowadays, and Future goals.",
+          "Outline your 4-minute Live Standup card: Headline Metric (30s) -> Blocker (30s) -> Owner & Phrasal Verbs (45s) -> Spontaneous Q&A (135s).",
+          "Record your 4-minute Live Standup in one continuous take with zero 'um/uh' fillers and clean one-beat repairs.",
+          "Replay your recording and check General American [ɹ], /ŋ/ without hard /g/, consonant clusters, and calm falling pitch."
+        ]
+      }
+    },
+    {
+      "day": 88,
+      "week": 12,
+      "dayOfWeek": 7,
+      "phase": 3,
+      "kind": "boss",
+      "title": "Week 12 Boss: Spontaneous Fluency & Fossil Immunity Checkpoint",
+      "summary": "Clear a rapid-fire integrated fossil sweep and cross-intent prompt radar, then pass the 10-question Week 12 checkpoint.",
+      "objectives": [
+        "Spot and repair phrasal verb, Third Conditional, and Appendix A fossils instantly",
+        "Respond across five distinct speaking intents without tense drift",
+        "Score 75% or higher on the Week 12 checkpoint"
+      ],
+      "estimatedMinutes": 42,
+      "contrastiveLensIds": [
+        "p3-phrasal-set-up",
+        "p3-phrasal-figure-out",
+        "p3-phrasal-follow-up",
+        "p3-phrasal-look-into",
+        "p3-phrasal-pronoun-position",
+        "p3-third-conditional",
+        "p3-since-present-perfect",
+        "p3-nowadays-present"
+      ],
+      "warmup": {
+        "title": "Boss Sweep Warm-up",
+        "items": [
+          {
+            "id": "w12d7-wu-1",
+            "broken": "We will figure out it before setting up the vendor call.",
+            "fixed": "We will figure it out before setting up the vendor call.",
+            "focus": "middle pronoun: figure it out",
+            "lensId": "p3-phrasal-pronoun-position"
+          },
+          {
+            "id": "w12d7-wu-2",
+            "broken": "If I knew about the customs fee, I would have emailed the buyer.",
+            "fixed": "If I had known about the customs fee, I would have emailed the buyer.",
+            "focus": "Third Conditional: If + had + V3",
+            "lensId": "p3-third-conditional"
+          },
+          {
+            "id": "w12d7-wu-3",
+            "broken": "Since last April our hub ships to twelve European capitals.",
+            "fixed": "Since last April our hub has shipped to twelve European capitals.",
+            "focus": "since + Present Perfect",
+            "lensId": "p3-since-present-perfect"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Boss Gate: Integrated Phase 3 Fossil Immunity",
+          "items": [
+            {
+              "id": "w12d7-fh-01",
+              "sentence": "The new tracking dashboard is ready—can you set up it for our night crew?",
+              "fossil": "set up it",
+              "fix": "set it up",
+              "options": [
+                "set it up",
+                "set up them",
+                "install it up"
+              ],
+              "explanation": "Place short pronouns between verb and particle: set it up.",
+              "lensId": "p3-phrasal-pronoun-position"
+            },
+            {
+              "id": "w12d7-fh-02",
+              "sentence": "If the studio had checked kiln temperatures twice, those bowls would not crack.",
+              "fossil": "would not crack",
+              "fix": "would not have cracked",
+              "options": [
+                "would not have cracked",
+                "did not crack",
+                "had not cracked"
+              ],
+              "explanation": "Third Conditional result clause needs would (not) have + V3.",
+              "lensId": "p3-would-have-v3"
+            },
+            {
+              "id": "w12d7-fh-03",
+              "sentence": "Our regional director promised to look the tariff discrepancy immediately.",
+              "fossil": "look the tariff",
+              "fix": "look into the tariff",
+              "options": [
+                "look into the tariff",
+                "look up the tariff",
+                "look on the tariff"
+              ],
+              "explanation": "Look into means investigate.",
+              "lensId": "p3-phrasal-look-into"
+            },
+            {
+              "id": "w12d7-fh-04",
+              "sentence": "Since 2020 our Oaxaca workshop exports zero-waste ceramics globally.",
+              "fossil": "exports",
+              "fix": "has exported",
+              "options": [
+                "has exported",
+                "exported",
+                "is exporting"
+              ],
+              "explanation": "Since + past starting point requires Present Perfect.",
+              "lensId": "p3-since-present-perfect"
+            },
+            {
+              "id": "w12d7-fh-05",
+              "sentence": "Nowadays bilingual operations managers were in high demand worldwide.",
+              "fossil": "were in high",
+              "fix": "are in high",
+              "options": [
+                "are in high",
+                "was in high",
+                "had been in high"
+              ],
+              "explanation": "Nowadays always pairs with Present Simple.",
+              "lensId": "p3-nowadays-present"
+            },
+            {
+              "id": "w12d7-fh-06",
+              "sentence": "I will follow our Rotterdam warehouse lead tomorrow on the scanner rollout.",
+              "fossil": "follow our Rotterdam",
+              "fix": "follow up with our Rotterdam",
+              "options": [
+                "follow up with our Rotterdam",
+                "follow on our Rotterdam",
+                "follow into our Rotterdam"
+              ],
+              "explanation": "Follow up with + person; follow up on + topic.",
+              "lensId": "p3-phrasal-follow-up"
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Boss Gate: 5-Intent Spontaneous Panel",
+          "items": [
+            {
+              "id": "w12d7-pr-01",
+              "question": "How are returned leather bags inspected before going back into stock?",
+              "intent": "process",
+              "signal": "How are returned",
+              "replyChunks": [
+                "First, each bag is checked",
+                "for stitching wear.",
+                "Once approved by quality control,",
+                "it is steamed and relabeled."
+              ],
+              "distractorChunks": [
+                "Last year I bought a leather bag",
+                "If I lived in Italy, I would design bags"
+              ]
+            },
+            {
+              "id": "w12d7-pr-02",
+              "question": "What is your opinion on four-day workweeks for operations teams?",
+              "intent": "opinion",
+              "signal": "your opinion on",
+              "replyChunks": [
+                "In my view, rotating four-day shifts",
+                "can protect coverage.",
+                "However, clear handoff SOPs",
+                "must be set up first."
+              ],
+              "distractorChunks": [
+                "Although coverage helps, but shifts fail",
+                "I worked four days last April"
+              ]
+            },
+            {
+              "id": "w12d7-pr-03",
+              "question": "Why are you excited about joining our company's European launch?",
+              "intent": "interview",
+              "signal": "our company's European launch",
+              "replyChunks": [
+                "Your company's focus on eco-packaging",
+                "matches my six years of experience,",
+                "and in my team we already cut",
+                "breakage under two percent."
+              ],
+              "distractorChunks": [
+                "Because I want to work at our company",
+                "Nowadays I watch a TV"
+              ]
+            },
+            {
+              "id": "w12d7-pr-04",
+              "question": "Looking back, what would have saved last autumn's outdoor festival?",
+              "intent": "hypothetical",
+              "signal": "what would have saved",
+              "replyChunks": [
+                "If organizers had booked",
+                "a standby indoor hall in July,",
+                "they would have hosted every screening",
+                "on schedule."
+              ],
+              "distractorChunks": [
+                "If they booked a hall, they will host it",
+                "Every October they watch films"
+              ]
+            },
+            {
+              "id": "w12d7-pr-05",
+              "question": "How has your spoken fluency changed since Day 1 of FluentForge?",
+              "intent": "experience",
+              "signal": "since Day 1",
+              "replyChunks": [
+                "Since Day 1, I have eliminated",
+                "my core spelling fossils",
+                "and learned to replace fillers",
+                "with calm half-second pauses."
+              ],
+              "distractorChunks": [
+                "Since Day 1 I speak better yesterday",
+                "I work at marketplace manager"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 6-sentence spontaneous executive status email synthesizing a weekly metric, an active phrasal-verb repair, one Third Conditional lesson, and a clear next-week commitment.",
+          "minSentences": 6,
+          "checklist": [
+            "At least two workplace phrasal verbs (set up, figure out, look into, follow up)",
+            "One accurate Third Conditional sentence",
+            "One Present Perfect with since or Present Simple with nowadays",
+            "Zero spelling, article, or pronoun fossils"
+          ],
+          "model": "Team, since rolling out our revised packing checklist in March, fragile parcel claims have fallen by thirty-four percent. This morning, however, we spotted a delayed carrier webhook affecting eight Nordic orders. Our lead engineer is looking into the log now and expects to figure it out before one o'clock. If we had caught the API token expiry last Friday, those eight tracking links would have updated automatically overnight. I have already set up an automated expiry alert and will follow up with the affected sellers right after noon. Nowadays, quick transparent updates keep partner trust high even when minor glitches arise."
+        },
+        "speaking": {
+          "prompt": "Speak spontaneously for 2 minutes answering: 'What is one hard professional skill you built this year, how did you figure it out, and how does it help your team today?' Zero fillers—use calm pauses!",
+          "intent": "experience",
+          "seconds": 120,
+          "prep": {
+            "point": "Over the past ninety days, my biggest breakthrough was learning to deliver calm, structured updates in live English.",
+            "reason": "Clear spoken structure saves teams hours of messy follow-up chats.",
+            "example": "I figured it out by shadowing speakers daily, replacing 'um' with silent pauses, and practicing one-beat self-corrections.",
+            "pointAgain": "Nowadays I lead briefings with far stronger clarity and confidence."
+          },
+          "ideaSpark": [
+            "The Skill",
+            "How I Learned",
+            "Impact Today"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-phrasal-pronoun-position",
+          "p3-third-conditional",
+          "p3-since-present-perfect",
+          "p3-nowadays-present",
+          "p3-filler-reduction"
+        ],
+        "note": "Review every missed Week 12 checkpoint item ahead of tomorrow's full Phase 3 Consolidation Sweep."
+      },
+      "checkpoint": {
+        "title": "Week 12 Spontaneous Fluency & Phrasal Verbs Checkpoint",
+        "passScore": 75,
+        "questions": [
+          {
+            "id": "w12d7-cp-1",
+            "prompt": "Choose the ONLY sentence with accurate phrasal-verb pronoun placement.",
+            "options": [
+              "Do not worry, our engineer will figure out it by noon.",
+              "Do not worry, our engineer will figure it out by noon.",
+              "Do not worry, our engineer will look it into by noon."
+            ],
+            "answerIndex": 1,
+            "explanation": "Separable figure out puts 'it' in the middle (figure it out); inseparable look into keeps 'it' after into.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d7-cp-2",
+            "prompt": "I will follow up ___ the freight broker tomorrow ___ our missing receipt.",
+            "options": [
+              "with / on",
+              "on / with",
+              "to / into",
+              "at / up"
+            ],
+            "answerIndex": 0,
+            "explanation": "Follow up with a person; follow up on a topic or item.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d7-cp-3",
+            "prompt": "Our operations team ___ a weekend returns desk near the central station.",
+            "options": [
+              "installed up",
+              "set up",
+              "figured into",
+              "looked up to"
+            ],
+            "answerIndex": 1,
+            "explanation": "Set up means establish, create, or arrange.",
+            "skill": "vocabulary"
+          },
+          {
+            "id": "w12d7-cp-4",
+            "prompt": "If we ___ a standby indoor hall in July, we would have saved opening night.",
+            "options": [
+              "reserved",
+              "had reserved",
+              "would have reserved",
+              "have reserved"
+            ],
+            "answerIndex": 1,
+            "explanation": "Third Conditional if-clause takes had + V3.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d7-cp-5",
+            "prompt": "If the vendor had checked every label, those cartons ___ delayed at customs.",
+            "options": [
+              "would not have been",
+              "would not be yesterday",
+              "had not been",
+              "will not have been"
+            ],
+            "answerIndex": 0,
+            "explanation": "Third Conditional passive result: would not have been + V3.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d7-cp-6",
+            "prompt": "Since 2021, our marketplace ___ over three hundred regional makers.",
+            "options": [
+              "onboards",
+              "onboarded yesterday",
+              "has onboarded",
+              "is onboarding"
+            ],
+            "answerIndex": 2,
+            "explanation": "Since + past year up to now triggers Present Perfect.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d7-cp-7",
+            "prompt": "Nowadays, transparent delivery dates ___ essential for repeat trust.",
+            "options": [
+              "were",
+              "was",
+              "are",
+              "had been"
+            ],
+            "answerIndex": 2,
+            "explanation": "Nowadays refers to the present era → Present Simple (are).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d7-cp-8",
+            "prompt": "Which sentence has ZERO Appendix A baseline fossils?",
+            "options": [
+              "Because I work as a marketplace manager, I like reading reports and rarely watch TV.",
+              "Becouse i work at marcetplace menager, i like read reports and rarely watch a TV.",
+              "Because I work as a marketplace manager, I want change jobs and choose live in Canada."
+            ],
+            "answerIndex": 0,
+            "explanation": "All spelling, capitalization, article, and verb-pattern fossils are repaired.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d7-cp-9",
+            "prompt": "What is the strongest way to handle a sudden grammar slip during a live standup?",
+            "options": [
+              "Apologize repeatedly and explain that English is hard.",
+              "Use a one-beat repair ('sorry, we launched') and glide straight ahead.",
+              "Fill the next five seconds with 'um, uh, like'."
+            ],
+            "answerIndex": 1,
+            "explanation": "A brief one-beat repair keeps confidence and audience momentum intact.",
+            "skill": "pragmatics"
+          },
+          {
+            "id": "w12d7-cp-10",
+            "prompt": "What should replace 'um' and 'uh' when pausing to recall a metric?",
+            "options": [
+              "A quiet half-second silent pause.",
+              "Rapidly repeating the previous sentence.",
+              "Speaking twice as loudly."
+            ],
+            "answerIndex": 0,
+            "explanation": "A calm silent pause projects executive authority.",
+            "skill": "pronunciation"
+          }
+        ]
+      }
+    },
+    {
+      "day": 89,
+      "week": 12,
+      "dayOfWeek": 8,
+      "phase": 3,
+      "kind": "consolidation",
+      "title": "Phase 3 Consolidation & Full FSRS Sweep",
+      "summary": "Unify Weeks 9–12—passives, relative clauses, persuasive linkers, gerunds II, Past Perfect, reported speech, phrasal verbs, Third Conditional, and all 15 baseline fossils—before Day 90's Exit Showcase.",
+      "objectives": [
+        "Complete a full three-game consolidation sweep spanning Weeks 9 through 12",
+        "Clear every remaining card due in your Personal Review Deck (FSRS)",
+        "Run a final dress rehearsal of your 4-minute Live Standup & B1+ Showcase"
+      ],
+      "estimatedMinutes": 50,
+      "contrastiveLensIds": [
+        "p3-passive-present-perfect",
+        "p3-relative-nondefining",
+        "p3-although-no-but",
+        "p3-responsible-for-ing",
+        "p3-your-company-perspective",
+        "p3-past-perfect-earlier",
+        "p3-reported-question-order",
+        "p3-third-conditional"
+      ],
+      "warmup": {
+        "title": "Full Phase 3 FSRS Sweep Warm-up",
+        "items": [
+          {
+            "id": "w12d8-wu-1",
+            "broken": "All forty sensor gates has been calibrated from our Ljubljana hub.",
+            "fixed": "All forty sensor gates have been calibrated by our Ljubljana hub.",
+            "focus": "have been + V3 · agent takes by",
+            "lensId": "p3-passive-present-perfect"
+          },
+          {
+            "id": "w12d8-wu-2",
+            "broken": "Despite of rising freight costs, I am responsible for grow our margins.",
+            "fixed": "Despite rising freight costs, I am responsible for growing our margins.",
+            "focus": "despite (no of) · responsible for + -ing",
+            "lensId": "p3-responsible-for-ing"
+          },
+          {
+            "id": "w12d8-wu-3",
+            "broken": "She said me she wanted to work at our company and asked where was the depot.",
+            "fixed": "She told me she wanted to work at your company and asked where the depot was.",
+            "focus": "told me · your company · reported question order",
+            "lensId": "p3-reported-question-order"
+          },
+          {
+            "id": "w12d8-wu-4",
+            "broken": "If we tested the firmware earlier, we would avoid the dock delay and figured out it.",
+            "fixed": "If we had tested the firmware earlier, we would have avoided the dock delay and figured it out.",
+            "focus": "Third Conditional · middle pronoun figure it out",
+            "lensId": "p3-third-conditional"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Phase 3 Grand Fossil Sweep",
+          "items": [
+            {
+              "id": "w12d8-fh-01",
+              "sentence": "Our regional fulfillment hub, that opened in Utrecht, processes six thousand boxes daily.",
+              "fossil": "that opened",
+              "fix": "which opened",
+              "options": [
+                "which opened",
+                "who opened",
+                "where opened"
+              ],
+              "explanation": "Non-defining relative clauses inside commas take which or who, never that.",
+              "lensId": "p3-relative-nondefining"
+            },
+            {
+              "id": "w12d8-fh-02",
+              "sentence": "Although our packaging pilot needed a deposit, but net savings beat projections.",
+              "fossil": ", but",
+              "fix": ",",
+              "options": [
+                ",",
+                ", however",
+                ", yet but"
+              ],
+              "explanation": "Use although OR but, never both together.",
+              "lensId": "p3-although-no-but"
+            },
+            {
+              "id": "w12d8-fh-03",
+              "sentence": "When the CFO reviewed Q3, our team already cut spoilage below one percent.",
+              "fossil": "already cut",
+              "fix": "had already cut",
+              "options": [
+                "had already cut",
+                "have already cut",
+                "was already cut"
+              ],
+              "explanation": "Earlier past before a Past Simple anchor requires Past Perfect.",
+              "lensId": "p3-past-perfect-earlier"
+            },
+            {
+              "id": "w12d8-fh-04",
+              "sentence": "The recruiter asked why did I apply for the senior category position.",
+              "fossil": "why did I apply",
+              "fix": "why I had applied",
+              "options": [
+                "why I had applied",
+                "why had I applied",
+                "why did I applied"
+              ],
+              "explanation": "Reported wh-questions drop 'did' and use statement word order.",
+              "lensId": "p3-reported-question-order"
+            },
+            {
+              "id": "w12d8-fh-05",
+              "sentence": "If our buyers had seen the fit video, return claims would drop by half.",
+              "fossil": "would drop",
+              "fix": "would have dropped",
+              "options": [
+                "would have dropped",
+                "had dropped",
+                "will drop"
+              ],
+              "explanation": "Unreal past result needs would have + V3.",
+              "lensId": "p3-would-have-v3"
+            },
+            {
+              "id": "w12d8-fh-06",
+              "sentence": "I want to work at our company because your seller handbook aligns with my values.",
+              "fossil": "our company",
+              "fix": "your company",
+              "options": [
+                "your company",
+                "my company",
+                "mine company"
+              ],
+              "explanation": "Address a prospective employer as your company.",
+              "lensId": "p3-your-company-perspective"
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Phase 3 Grammar Connector Bridge",
+          "items": [
+            {
+              "id": "w12d8-pb-01",
+              "sentence": "Every botanical serum bottle ___ in insulated plant-fiber liners during summer.",
+              "answer": "is shipped",
+              "options": [
+                "is shipped",
+                "shipped",
+                "are shipped",
+                "is ship"
+              ],
+              "explanation": "Singular routine passive: is shipped."
+            },
+            {
+              "id": "w12d8-pb-02",
+              "sentence": "We partnered with the craftsman ___ mulberry mailers survived monsoon trials.",
+              "answer": "whose",
+              "options": [
+                "whose",
+                "who",
+                "which",
+                "where"
+              ],
+              "explanation": "Possession inside a relative clause uses whose."
+            },
+            {
+              "id": "w12d8-pb-03",
+              "sentence": "By the time the harbor sirens rang, clerks ___ ninety-five percent of rare volumes.",
+              "answer": "had moved",
+              "options": [
+                "had moved",
+                "moved",
+                "have moved",
+                "were moving"
+              ],
+              "explanation": "By the time + Past Simple pairs with Past Perfect (had moved)."
+            },
+            {
+              "id": "w12d8-pb-04",
+              "sentence": "All lithium parcels ___ marked with compliant hazard icons prior to loading.",
+              "answer": "must be",
+              "options": [
+                "must be",
+                "must to be",
+                "must being",
+                "are must"
+              ],
+              "explanation": "Modal passive uses must be + V3."
+            },
+            {
+              "id": "w12d8-pb-05",
+              "sentence": "She applied ___ the Zurich sustainability hub after reading their annual report.",
+              "answer": "to",
+              "options": [
+                "to",
+                "for",
+                "on",
+                "into"
+              ],
+              "explanation": "Apply to a company/organization; apply for a job title."
+            },
+            {
+              "id": "w12d8-pb-06",
+              "sentence": "Our regional lead will look ___ the customs hold and report back at noon.",
+              "answer": "into",
+              "options": [
+                "into",
+                "up",
+                "out",
+                "with"
+              ],
+              "explanation": "Look into = investigate."
+            }
+          ]
+        },
+        {
+          "gameId": "verb_magnet",
+          "title": "Phase 3 Complete Verb & Gerund Magnet",
+          "items": [
+            {
+              "id": "w12d8-vm-01",
+              "verb": "responsible for",
+              "magnet": "ing",
+              "sentence": "She is responsible for ___ (oversee) cross-border vendor quality.",
+              "answer": "overseeing"
+            },
+            {
+              "id": "w12d8-vm-02",
+              "verb": "look forward to",
+              "magnet": "ing",
+              "sentence": "We look forward to ___ (celebrate) your Day 90 B1+ showcase.",
+              "answer": "celebrating"
+            },
+            {
+              "id": "w12d8-vm-03",
+              "verb": "instead of",
+              "magnet": "ing",
+              "sentence": "Pause calmly for half a second instead of ___ (say) 'um' or 'uh'.",
+              "answer": "saying"
+            },
+            {
+              "id": "w12d8-vm-04",
+              "verb": "choose",
+              "magnet": "to",
+              "sentence": "Ninety-four percent of pass holders chose ___ (keep) their festival tickets.",
+              "answer": "to keep"
+            },
+            {
+              "id": "w12d8-vm-05",
+              "verb": "be used to",
+              "magnet": "ing",
+              "sentence": "Our distributed guild is used to ___ (review) short async videos.",
+              "answer": "reviewing"
+            },
+            {
+              "id": "w12d8-vm-06",
+              "verb": "good at",
+              "magnet": "ing",
+              "sentence": "Our logistics analyst is exceptionally good at ___ (spot) carrier bottlenecks.",
+              "answer": "spotting"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 7-sentence integrated B1+ operations brief demonstrating passive voice, a relative clause, two contrast/result linkers, preposition + gerund, Past Perfect or Third Conditional, and a workplace phrasal verb.",
+          "minSentences": 7,
+          "checklist": [
+            "At least one passive verb + one relative clause",
+            "At least two linkers (Although / Despite / However / Therefore)",
+            "At least one preposition + gerund + one phrasal verb",
+            "One Past Perfect or Third Conditional sentence + zero fossils"
+          ],
+          "model": "This quarter, every high-value ceramic parcel is packed in molded pulp trays at our Utrecht hub, which handles northern European fulfillment. Before we launched this change, breakage had climbed to eight percent during rainy autumn sorting. Although the new bio-trays required a modest mold deposit, damage claims fell below one percent within sixty days. Therefore, our team recovered the upfront expense well ahead of schedule. Earlier this week, our lead coordinator looked into one lingering tariff mismatch and figured it out before the evening cutoff. If we had waited until December to upgrade our packing line, holiday replacements would have erased our Q4 margin. I am responsible for auditing our quarterly results, and I look forward to presenting the final report tomorrow."
+        },
+        "speaking": {
+          "prompt": "Dress Rehearsal for Day 90: deliver a continuous 3-minute (180-second) showcase combining (1) a 60s Operations SOP summary, (2) a 60s STAR Career Story, and (3) a 60s Day 1 vs Day 90 Reflection.",
+          "intent": "interview",
+          "seconds": 180,
+          "prep": {
+            "point": "Across operations, interviews, and live standups, I now communicate in structured, fossil-free B1+ English.",
+            "reason": "Consistent contrastive drills turned every weak point—tenses, linkers, spelling, and pacing—into reliable habits.",
+            "example": "I can explain how orders are inspected and dispatched, defend a packaging recommendation with Although and Therefore, and tell a Past Perfect STAR story with exact metrics.",
+            "pointAgain": "Tomorrow I am ready to showcase ninety days of measurable growth."
+          },
+          "ideaSpark": [
+            "SOP Flow",
+            "STAR Story",
+            "90-Day Arc"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-passive-present-perfect",
+          "p3-although-no-but",
+          "p3-responsible-for-ing",
+          "p3-your-company-perspective",
+          "p3-third-conditional"
+        ],
+        "note": "Clear every due card in your FSRS Review Deck tonight so you enter Day 90 sharp and rested."
+      }
+    },
+    {
+      "day": 90,
+      "week": 12,
+      "dayOfWeek": 9,
+      "phase": 3,
+      "kind": "milestone_exam",
+      "title": "Day 90 B1+ Exit Showcase & Final Milestone Exam",
+      "summary": "Complete your 90-day FluentForge journey with the comprehensive B1+ Exit Showcase Exam: reading, integrated grammar, spelling X-Ray, executive writing, and your 4-minute Live Standup & Day 1 vs Day 90 Report.",
+      "objectives": [
+        "Pass the B1+ Exit Showcase reading, grammar, and spelling exam at 75% or higher",
+        "Write a polished B1+ strategic recommendation and Day 1 vs Day 90 reflection (140+ words)",
+        "Deliver your crowning 4-minute Live Standup & Day 1 vs Day 90 Showcase with poised rhythm and zero baseline fossils"
+      ],
+      "estimatedMinutes": 65,
+      "contrastiveLensIds": [
+        "p3-passive-be-v3",
+        "p3-relative-whose",
+        "p3-although-no-but",
+        "p3-responsible-for-ing",
+        "p3-your-company-perspective",
+        "p3-past-perfect-earlier",
+        "p3-phrasal-pronoun-position",
+        "p3-third-conditional"
+      ],
+      "warmup": {
+        "title": "Final B1+ Readiness Warm-up",
+        "items": [
+          {
+            "id": "w12d9-wu-1",
+            "broken": "becouse i work at marcetplace menager, i whant to cheange our Kanada schedule.",
+            "fixed": "Because I work as a marketplace manager, I want to change our Canada schedule.",
+            "focus": "Zero Appendix A fossils!",
+            "lensId": "p3-fossil-work-as-a"
+          },
+          {
+            "id": "w12d9-wu-2",
+            "broken": "Although the auction was small, but every harvest batch graded transparently.",
+            "fixed": "Although the auction was small, every harvest batch was graded transparently.",
+            "focus": "no 'but' after although · Past Passive (was graded)",
+            "lensId": "p3-although-no-but"
+          },
+          {
+            "id": "w12d9-wu-3",
+            "broken": "I am responsable for look into claims and look forward to meet your panel.",
+            "fixed": "I am responsible for looking into claims and look forward to meeting your panel.",
+            "focus": "responsible (-ible) · for + -ing · look forward to + -ing",
+            "lensId": "p3-responsible-for-ing"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Final Exit Inspection: Zero Fossils Permitted",
+          "items": [
+            {
+              "id": "w12d9-fh-01",
+              "sentence": "Since 2022, every certified clove lot is graded by independent tasters before auction.",
+              "fossil": "is graded",
+              "fix": "has been graded",
+              "options": [
+                "has been graded",
+                "was graded",
+                "graded"
+              ],
+              "explanation": "Since 2022 up to now pairs with Present Perfect Passive (has been graded).",
+              "lensId": "p3-passive-present-perfect"
+            },
+            {
+              "id": "w12d9-fh-02",
+              "sentence": "Despite of slow harbor bandwidth, cooperatives uploaded harvest ledgers on schedule.",
+              "fossil": "Despite of",
+              "fix": "Despite",
+              "options": [
+                "Despite",
+                "Although of",
+                "Despite that"
+              ],
+              "explanation": "Never add 'of' after despite.",
+              "lensId": "p3-despite-no-of"
+            },
+            {
+              "id": "w12d9-fh-03",
+              "sentence": "We interviewed the smallholder who her vanilla harvest doubled after digital grading.",
+              "fossil": "who her",
+              "fix": "whose",
+              "options": [
+                "whose",
+                "which her",
+                "that her"
+              ],
+              "explanation": "Whose replaces his/her/their inside a relative clause.",
+              "lensId": "p3-relative-whose"
+            },
+            {
+              "id": "w12d9-fh-04",
+              "sentence": "Before the exchange opened, farmers had waited weeks and asked why did payments lag.",
+              "fossil": "why did payments lag",
+              "fix": "why payments lagged",
+              "options": [
+                "why payments lagged",
+                "why lagged payments",
+                "why do payments lag"
+              ],
+              "explanation": "Reported questions drop 'did' and use subject + verb statement order.",
+              "lensId": "p3-reported-question-order"
+            },
+            {
+              "id": "w12d9-fh-05",
+              "sentence": "If organizers had ignored rural growers, many farms would abandon spice cultivation.",
+              "fossil": "would abandon",
+              "fix": "would have abandoned",
+              "options": [
+                "would have abandoned",
+                "had abandoned",
+                "will abandon"
+              ],
+              "explanation": "Third Conditional result clause takes would have + V3.",
+              "lensId": "p3-would-have-v3"
+            },
+            {
+              "id": "w12d9-fh-06",
+              "sentence": "Once we caught the mobile payout glitch, developers figured out it within an hour.",
+              "fossil": "figured out it",
+              "fix": "figured it out",
+              "options": [
+                "figured it out",
+                "figured it",
+                "out figured it"
+              ],
+              "explanation": "Put short pronouns between verb and particle: figured it out.",
+              "lensId": "p3-phrasal-pronoun-position"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Day 90 Exit Writing Showcase: Write a polished 2-paragraph piece (at least 8 sentences) combining (1) a concise B1+ operations or career recommendation using linkers and passive voice, and (2) your Day 1 vs Day 90 reflection noting how your English has evolved.",
+          "minSentences": 8,
+          "checklist": [
+            "Accurate passive voice, relative clause, and concession/result linkers",
+            "Preposition + gerund and workplace phrasal verb used naturally",
+            "Clear Day 1 vs Day 90 timeline shift (Past Perfect -> Present Perfect -> Nowadays -> Future)",
+            "100% fossil-free spelling, capitalization, and article usage"
+          ],
+          "model": "In my view, scaling transparent quality checks across regional partner hubs is the highest-value initiative our marketplace can launch this year. Although building shared inspection SOPs requires upfront coordinator hours, our recent pilot proved that standardized packaging guidelines cut breakage claims by half. Every fragile SKU is now audited by trained specialists whose scorecards are published weekly. Therefore, both independent makers and international buyers gain dependable predictability across peak seasons.\n\nReaching Day 90 of FluentForge feels equally transformative for my own career. Before starting this program, I had struggled with recurring spelling habits and rushed through spontaneous questions during international calls. Since Day 1, I have systematically replaced verbal fillers with poised half-second pauses, mastered Past Perfect STAR storytelling, and learned to figure out tricky grammar patterns in real time. Nowadays, I step into executive interviews, stakeholder recommendations, and four-minute global standups with genuine B1+ confidence, and I look forward to carrying these habits into every chapter ahead."
+        },
+        "speaking": {
+          "prompt": "Day 90 B1+ Exit Speaking Showcase (4 minutes / 240 seconds): Deliver a composed Live Standup + Day 1 vs Day 90 Report covering (1) an end-to-end operational win using passive voice & linkers, (2) one Past Perfect STAR achievement, and (3) how your English voice transformed from Day 1 to Day 90.",
+          "intent": "interview",
+          "seconds": 240,
+          "prep": {
+            "point": "Over the past ninety days, I have built reliable B1+ fluency across operations, persuasion, executive interviews, and live global standups.",
+            "reason": "Structured daily practice cured my core spelling and grammar fossils while training calm thought-group pacing.",
+            "example": "Today I can explain how parcels are inspected and shipped, recommend strategic changes with Although and Therefore, and share quantified Past Perfect STAR stories without fillers.",
+            "pointAgain": "As a result, I am graduating at B1+ ready to lead high-stakes conversations in English."
+          },
+          "ideaSpark": [
+            "Operations Win",
+            "STAR Story",
+            "90-Day Growth"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p3-passive-be-v3",
+          "p3-although-no-but",
+          "p3-your-company-perspective",
+          "p3-third-conditional",
+          "p3-filler-reduction"
+        ],
+        "note": "Congratulations on reaching Day 90! Keep reviewing your FSRS Review Deck periodically to maintain long-term B1+ mastery."
+      },
+      "exam": {
+        "title": "Day 90 B1+ Exit Showcase Milestone Exam",
+        "cefrTarget": "B1+",
+        "passScore": 75,
+        "reading": {
+          "title": "How a Harbor Spice Auction Became a Transparent Global Exchange",
+          "text": "Along the coral-stone waterfront of Zanzibar's historic port, whole cloves, cinnamon quills, and black peppercorns have been traded for centuries. Until five years ago, however, small family growers rarely saw what international roasters actually paid for their harvests. Farmers delivered woven sacks to middlemen at dawn, waited weeks for handwritten receipts, and had no reliable way to verify moisture grades. Many younger growers were preparing to abandon spice orchards entirely.\n\nIn 2021, agricultural economist Amina Bakari and software architect Salim Juma set up SpiceLedger, a transparent cooperative exchange designed around smallholder trust. Today, every incoming harvest sack is weighed digitally, sampled for oil aroma, and graded by certified tasters whose scores appear immediately on a solar-powered harbor board. Once a batch clears grading, international buyers in Rotterdam, Tokyo, and Toronto place live bids directly through the mobile exchange, and payouts are transferred to farmers' phones within twenty-four hours.\n\nThe transition was far from effortless. Although early pilot sales earned farmers twenty-eight percent higher prices right away, veteran traders initially resisted open pricing screens. Despite facing noisy skepticism during the first harvest season, Amina kept holding weekly harbor town halls where elders could examine every ledger line in person. When a mobile gateway hiccup delayed forty payouts in November, Salim looked into the bank interface overnight, figured it out before sunrise, and followed up with every affected grower personally. He later told reporters that honest communication had mattered just as much as clean code.\n\nSince 2021, more than fourteen hundred Zanzibar households have joined the exchange, and average smallholder income has nearly doubled. If the founders had built a closed portal strictly for large exporters, dozens of family orchards would have vanished within a decade. Instead, by pairing local craft with clear digital accountability, SpiceLedger proved that modern global marketplaces thrive best when every contributor sees the true value of their work.",
+          "questions": [
+            {
+              "id": "w12d9-ex-r1",
+              "prompt": "Why were younger Zanzibar farmers preparing to abandon spice orchards before 2021?",
+              "options": [
+                "International demand for cloves and cinnamon had disappeared.",
+                "Growers lacked transparent pricing, reliable grading, and timely payouts from middlemen.",
+                "Solar panels were banned along the historic harbor."
+              ],
+              "answerIndex": 1,
+              "explanation": "Paragraph one explains farmers waited weeks for handwritten receipts and could not verify moisture grades or true prices.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w12d9-ex-r2",
+              "prompt": "How quickly do farmers receive payment once their harvest clears grading on SpiceLedger?",
+              "options": [
+                "Within twenty-four hours via mobile transfer.",
+                "After three weeks by handwritten check.",
+                "At the end of the annual harvest season."
+              ],
+              "answerIndex": 0,
+              "explanation": "Paragraph two states payouts are transferred to farmers' phones within twenty-four hours.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w12d9-ex-r3",
+              "prompt": "How did Amina Bakari overcome initial resistance from veteran traders?",
+              "options": [
+                "She closed the harbor exchange to local elders.",
+                "She held weekly town halls where elders could inspect every ledger line in person.",
+                "She stopped posting live grading scores publicly."
+              ],
+              "answerIndex": 1,
+              "explanation": "Paragraph three notes Amina held weekly harbor town halls where elders examined every ledger line directly.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w12d9-ex-r4",
+              "prompt": "What happened when a mobile gateway error delayed forty November payouts?",
+              "options": [
+                "Salim investigated overnight, fixed the issue before sunrise, and personally followed up with every affected farmer.",
+                "Growers canceled their memberships immediately.",
+                "The exchange switched back to paper receipts permanently."
+              ],
+              "answerIndex": 0,
+              "explanation": "Paragraph three highlights Salim looking into the interface overnight, figuring it out before sunrise, and following up personally.",
+              "skill": "comprehension"
+            },
+            {
+              "id": "w12d9-ex-r5",
+              "prompt": "What is the author's main takeaway in the final paragraph?",
+              "options": [
+                "Only large exporters can afford modern digital platforms.",
+                "Global marketplaces thrive best when digital transparency lets every contributor see and earn true value.",
+                "Traditional farming requires zero modern software."
+              ],
+              "answerIndex": 1,
+              "explanation": "The closing sentence argues that modern global marketplaces thrive best when transparency shows every contributor the true value of their work.",
+              "skill": "inference"
+            },
+            {
+              "id": "w12d9-ex-r6",
+              "prompt": "Which sentence from the passage correctly demonstrates a Third Conditional reflection?",
+              "options": [
+                "Once a batch clears grading, international buyers place live bids.",
+                "If the founders had built a closed portal strictly for large exporters, dozens of family orchards would have vanished within a decade.",
+                "Since 2021, more than fourteen hundred Zanzibar households have joined the exchange."
+              ],
+              "answerIndex": 1,
+              "explanation": "'If the founders had built..., dozens of family orchards would have vanished' uses exact Third Conditional structure.",
+              "skill": "grammar"
+            }
+          ]
+        },
+        "grammar": [
+          {
+            "id": "w12d9-ex-g1",
+            "prompt": "Since January, all forty barcode scanners ___ with an emergency rollback switch.",
+            "options": [
+              "has been upgraded",
+              "have been upgraded",
+              "have upgraded",
+              "were upgrade"
+            ],
+            "answerIndex": 1,
+            "explanation": "Since January + plural subject → Present Perfect Passive: have been upgraded.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d9-ex-g2",
+            "prompt": "Every fragile glass pitcher ___ in molded pulp trays before dispatch.",
+            "options": [
+              "must packed",
+              "must to be packed",
+              "must be packed",
+              "is must packed"
+            ],
+            "answerIndex": 2,
+            "explanation": "Modal passive uses must + be + V3.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d9-ex-g3",
+            "prompt": "Choose the grammatically clean sentence with a non-defining relative clause.",
+            "options": [
+              "Our Ghent micro-depot, that opened in spring, runs electric cargo trikes.",
+              "Our Ghent micro-depot, which opened in spring, runs electric cargo trikes.",
+              "Our Ghent micro-depot, where opened in spring, runs electric cargo trikes."
+            ],
+            "answerIndex": 1,
+            "explanation": "Extra information between commas takes which or who, never that.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d9-ex-g4",
+            "prompt": "We assisted the cooperative ___ harvest certificate had expired overnight.",
+            "options": [
+              "who",
+              "which",
+              "whose",
+              "where"
+            ],
+            "answerIndex": 2,
+            "explanation": "Whose shows possession inside a relative clause.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d9-ex-g5",
+            "prompt": "___ facing higher winter freight rates, our store kept free tracking for every buyer.",
+            "options": [
+              "Although",
+              "Despite",
+              "Despite of",
+              "Even though"
+            ],
+            "answerIndex": 1,
+            "explanation": "Verb-ing ('facing') follows Despite directly without 'of'.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d9-ex-g6",
+            "prompt": "Choose the accurately punctuated executive conclusion.",
+            "options": [
+              "Breakage dropped under one percent, therefore that we propose scaling the pilot.",
+              "Breakage dropped under one percent. Therefore, we propose scaling the pilot.",
+              "Breakage dropped under one percent, however we propose scaling the pilot."
+            ],
+            "answerIndex": 1,
+            "explanation": "Period before Therefore, comma after, no 'that'.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d9-ex-g7",
+            "prompt": "I am responsible for ___ regional seller audits, and I look forward to ___ your panel next Tuesday.",
+            "options": [
+              "lead / meet",
+              "leading / meeting",
+              "to lead / meeting",
+              "leading / to meet"
+            ],
+            "answerIndex": 1,
+            "explanation": "Both 'responsible for' and 'look forward to' take verb-ing.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d9-ex-g8",
+            "prompt": "Interviewer: 'Why do you want to join our company?' Choose the best B1+ response.",
+            "options": [
+              "Because I want to work at our company and gain many experiences.",
+              "I applied to your company because your quality standards match my six years of experience.",
+              "I applied on your company because I like your office."
+            ],
+            "answerIndex": 1,
+            "explanation": "Clean perspective ('your company'), accurate 'apply to', and uncountable 'experience'.",
+            "skill": "pragmatics"
+          },
+          {
+            "id": "w12d9-ex-g9",
+            "prompt": "By the time the coastal gale struck Halifax, clerks ___ ninety-five percent of archival stock.",
+            "options": [
+              "moved",
+              "had moved",
+              "have moved",
+              "were moving"
+            ],
+            "answerIndex": 1,
+            "explanation": "By the time + Past Simple pairs with Past Perfect (had moved).",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d9-ex-g10",
+            "prompt": "Report this interview question cleanly: 'Did you renegotiate carrier contracts last year?'",
+            "options": [
+              "The finance director asked did I renegotiate carrier contracts.",
+              "The finance director asked whether I had renegotiated carrier contracts the year before.",
+              "The finance director said me if I renegotiated carrier contracts."
+            ],
+            "answerIndex": 1,
+            "explanation": "Yes/no reported questions take asked + if/whether + statement word order + backshift.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d9-ex-g11",
+            "prompt": "The tracking bug is minor—our Warsaw developer will ___ before lunch.",
+            "options": [
+              "figure out it",
+              "figure it out",
+              "look it into",
+              "set up it"
+            ],
+            "answerIndex": 1,
+            "explanation": "Separable phrasal verb + pronoun puts 'it' in the middle: figure it out.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w12d9-ex-g12",
+            "prompt": "If our team ___ a live test coupon on Thursday, we ___ the weekend delay.",
+            "options": [
+              "tested / would avoid",
+              "had tested / would have avoided",
+              "would have tested / had avoided",
+              "have tested / will avoid"
+            ],
+            "answerIndex": 1,
+            "explanation": "Third Conditional: If + had + V3, would have + V3.",
+            "skill": "grammar"
+          }
+        ],
+        "spelling": [
+          {
+            "id": "w12d9-ex-s1",
+            "word": "warehouse",
+            "context": "Every fragile crate is drop-tested at our central ___.",
+            "ipa": "/ˈwerhaʊs/"
+          },
+          {
+            "id": "w12d9-ex-s2",
+            "word": "schedule",
+            "context": "Please confirm the winter freight ___ before Friday noon.",
+            "ipa": "/ˈskedʒuːl/"
+          },
+          {
+            "id": "w12d9-ex-s3",
+            "word": "strengths",
+            "context": "Clear communication and calm triage are my core ___.",
+            "ipa": "/streŋkθs/"
+          },
+          {
+            "id": "w12d9-ex-s4",
+            "word": "responsible",
+            "context": "In my current role, I am ___ for auditing vendor quality.",
+            "ipa": "/rɪˈspɑːnsəbəl/"
+          },
+          {
+            "id": "w12d9-ex-s5",
+            "word": "achievement",
+            "context": "Cutting ceramic breakage below one percent was our biggest ___.",
+            "ipa": "/əˈtʃiːvmənt/"
+          },
+          {
+            "id": "w12d9-ex-s6",
+            "word": "marketplace",
+            "context": "Our artisan ___ expanded into twelve European cities this year.",
+            "ipa": "/ˈmɑːrkɪtpleɪs/"
+          },
+          {
+            "id": "w12d9-ex-s7",
+            "word": "because",
+            "context": "Silent pauses sound authoritative ___ they signal composed thinking.",
+            "ipa": "/bɪˈkɔːz/"
+          },
+          {
+            "id": "w12d9-ex-s8",
+            "word": "manager",
+            "context": "She works as a senior category ___ supporting independent makers.",
+            "ipa": "/ˈmænɪdʒər/"
+          }
+        ],
+        "writing": {
+          "prompt": "Write a cohesive 2-paragraph B1+ showcase (minimum 140 words): Paragraph 1 recommends one concrete operational or workplace improvement using passive voice, a relative clause, and concession/result linkers; Paragraph 2 reflects on your Day 1 vs Day 90 English journey using Present Perfect (since), Nowadays + Present, a phrasal verb, and zero Appendix A fossils.",
+          "minWords": 140,
+          "rubric": [
+            "Accurate passive voice and relative clause structure with zero redundant pronouns",
+            "Clean concession, contrast, and result linkers (Although / Despite / However / Therefore) with correct punctuation",
+            "Accurate preposition + gerund (responsible for / look forward to) and separable phrasal verb usage",
+            "Coherent timeline control across Past Perfect, Present Perfect (since), Nowadays, and Future goals",
+            "100% fossil-free spelling, capitalization (I, proper nouns), and article usage"
+          ]
+        },
+        "speaking": {
+          "prompt": "Deliver your 4-minute B1+ Exit Showcase & Live Standup: (1) Present a 60-second operations status update (Metric -> Blocker -> Owner), (2) Answer 'Why should a global marketplace hire you?' with one Past Perfect STAR achievement, and (3) Close with your Day 1 vs Day 90 reflection—using calm thought-group pauses, clean General American [ɹ], pure /ŋ/, and zero 'um/uh' fillers.",
+          "intent": "interview",
+          "seconds": 240
+        }
+      }
+    }
+  ]
+}

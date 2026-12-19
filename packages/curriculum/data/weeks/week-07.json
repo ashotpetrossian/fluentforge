@@ -1,0 +1,2740 @@
+{
+  "week": 7,
+  "phase": 2,
+  "theme": "Comparing Ideas, Cities & Trends",
+  "grammarFocus": "Comparatives, superlatives & modifiers (much more important, not as fast as); quantifiers (plenty of, fewer vs less)",
+  "pronunciationFocus": "/θ/ & /ð/ (think, growth, month, this, than); numbers & percentages",
+  "outputDeliverable": "Speak: 90s Marketplace KPI Trend Briefing. Write: Category comparison summary",
+  "featuredGame": "spell_xray",
+  "days": [
+    {
+      "day": 45,
+      "week": 7,
+      "dayOfWeek": 1,
+      "phase": 2,
+      "kind": "core",
+      "title": "Comparatives, Superlatives & Modifiers",
+      "summary": "Compare KPIs cleanly with much/far + comparative, than (never that), the + superlative, and rise by / rise to.",
+      "objectives": [
+        "Modify comparatives with much, far, or a bit instead of very",
+        "Use than after comparatives and the before superlatives",
+        "Report percentage movements accurately with rise by, rise to, and percent (no -s)"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-no-more-er",
+        "p2-than-not-that",
+        "p2-much-more-modifier",
+        "p2-the-superlative",
+        "p2-percent-no-s",
+        "p2-rise-by-to"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w07d1-wu-1",
+            "broken": "Rail shipping is more cheaper that air freight.",
+            "fixed": "Rail shipping is cheaper than air freight.",
+            "focus": "never more + -er · than (not that)",
+            "lensId": "p2-no-more-er"
+          },
+          {
+            "id": "w07d1-wu-2",
+            "broken": "Repeat buyers are very more profitable than one-time clicks.",
+            "fixed": "Repeat buyers are much more profitable than one-time clicks.",
+            "focus": "much / far + comparative (not very)",
+            "lensId": "p2-much-more-modifier"
+          },
+          {
+            "id": "w07d1-wu-3",
+            "broken": "Kitchenware is fastest-growing category on our platform.",
+            "fixed": "Kitchenware is the fastest-growing category on our platform.",
+            "focus": "the + superlative",
+            "lensId": "p2-the-superlative"
+          },
+          {
+            "id": "w07d1-wu-4",
+            "broken": "Checkout conversion rose on 4 percents this quarter.",
+            "fixed": "Checkout conversion rose by 4 percent this quarter.",
+            "focus": "rise by (change) · percent (no -s)",
+            "lensId": "p2-rise-by-to"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Q3 Category Performance: Home Fitness vs. Kitchen Gear",
+        "genre": "report",
+        "text": "Quarterly Merchandising Summary — Amsterdam Regional Marketplace\nAuthor: Bram de Vries, Senior Category Analyst\n\nBetween July and September, two flagship lifestyle categories moved in opposite directions. While Home Fitness cooled after its early-summer surge, Kitchen Gear became the fastest-growing category across our Benelux storefront.\n\nTotal Kitchen Gear revenue rose by 18 percent to 1.4 million euros, driven by cast-iron Dutch ovens and compact fresh kettles. Average basket value in kitchenware is now much higher than in fitness accessories, and mobile conversion is far stronger than desktop conversion across both verticals. Shoppers spent a bit longer browsing ceramic cookware pages, yet once they added an item to their basket, checkout completion rose by 2.4 percent to 71.6 percent.\n\nHome Fitness told a more mixed story. Unit sales still reached four thousand orders in September, so demand remains healthy. However, kettlebells and folding benches are far heavier than spice grinders, making return shipping far costlier when buyers change their minds. Consequently, Home Fitness delivered the lowest net margin of our five core home departments.\n\nProduct quality photos proved much more important than aggressive discounting. Kitchen sellers who upgraded to natural-light lifestyle galleries achieved higher repeat-buyer rates than rivals offering twenty-percent coupons. For Q4, we recommend shifting thirty percent of our paid-search budget toward compact kitchen appliances and introducing clearer dimension diagrams on heavy fitness listings to prevent sizing surprises before peak November traffic arrives.",
+        "collocations": [
+          "opposite directions",
+          "average basket value",
+          "checkout completion",
+          "net margin",
+          "lifestyle galleries",
+          "dimension diagrams"
+        ],
+        "pattern": {
+          "label": "Modified comparatives, superlatives & KPI prepositions",
+          "examples": [
+            "Kitchen Gear became the fastest-growing category",
+            "Total Kitchen Gear revenue rose by 18 percent to 1.4 million euros",
+            "Average basket value in kitchenware is now much higher than in fitness accessories",
+            "mobile conversion is far stronger than desktop conversion",
+            "Product quality photos proved much more important than aggressive discounting"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w07d1-rq-1",
+            "prompt": "Which category grew the fastest during Q3?",
+            "options": [
+              "Home Fitness",
+              "Kitchen Gear",
+              "Desktop Electronics"
+            ],
+            "answerIndex": 1,
+            "explanation": "The report states that Kitchen Gear became the fastest-growing category across the storefront.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d1-rq-2",
+            "prompt": "Why did Home Fitness end up with the lowest net margin?",
+            "options": [
+              "Nobody bought kettlebells in September.",
+              "Heavy fitness items are much costlier to ship back when buyers return them.",
+              "Fitness sellers refused to run twenty-percent coupons."
+            ],
+            "answerIndex": 1,
+            "explanation": "Because kettlebells and benches are far heavier than small kitchen tools, return shipping eats into net margin.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d1-rq-3",
+            "prompt": "What drove higher repeat-buyer rates among kitchen sellers?",
+            "options": [
+              "Natural-light lifestyle product photography",
+              "Twenty-percent discount coupons",
+              "Lowering average basket value"
+            ],
+            "answerIndex": 0,
+            "explanation": "Product quality photos proved much more important than aggressive discounting.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d1-rq-4",
+            "prompt": "In 'revenue rose by 18 percent to 1.4 million euros', what does 'by' show?",
+            "options": [
+              "The final total reached",
+              "The size of the increase",
+              "The month the increase stopped"
+            ],
+            "answerIndex": 1,
+            "explanation": "Use rise by for the amount of change (18 percent) and rise to for the ending level (1.4 million).",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: Comparative Modifiers & KPI Numbers",
+        "explanation": "Short adjectives take -er (higher, stronger); longer adjectives take more (more profitable)—never combine both. Strengthen comparatives with much, far, or a bit (never very). Always use than (not that) and put the before superlatives (the lowest, the fastest). For KPIs: percent and thousand take no plural -s after a number; use by for the gap and to for the endpoint.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w07d1-lab-1",
+            "prompt": "Clear sizing charts are ___ helpful than tiny text tables.",
+            "options": [
+              "much more",
+              "very more",
+              "more much"
+            ],
+            "answer": "much more",
+            "explanation": "Use much, far, or a bit before comparatives, never very."
+          },
+          {
+            "id": "w07d1-lab-2",
+            "prompt": "Kitchen Gear had ___ net margin of all five departments.",
+            "options": [
+              "the highest",
+              "highest",
+              "the most high"
+            ],
+            "answer": "the highest",
+            "explanation": "Superlatives need the + -est (for short adjectives)."
+          },
+          {
+            "id": "w07d1-lab-3",
+            "prompt": "Mobile checkout speed is faster ___ last year's desktop flow.",
+            "options": [
+              "than",
+              "that",
+              "then"
+            ],
+            "answer": "than",
+            "explanation": "Comparisons always use than (/ðæn/)."
+          },
+          {
+            "id": "w07d1-lab-4",
+            "prompt": "Repeat purchases climbed ___ 12 percent, reaching 38 percent overall.",
+            "options": [
+              "by",
+              "on",
+              "at"
+            ],
+            "answer": "by",
+            "explanation": "Use by for the amount of change."
+          },
+          {
+            "id": "w07d1-lab-5",
+            "prompt": "Our Benelux warehouse shipped four ___ parcels in September.",
+            "options": [
+              "thousand",
+              "thousands",
+              "thousand of"
+            ],
+            "answer": "thousand",
+            "explanation": "After an exact number, hundred, thousand, and million take no -s."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "spell_xray",
+          "title": "KPI & Comparison X-Ray",
+          "items": [
+            {
+              "id": "w07d1-sx-01",
+              "word": "growth",
+              "ipa": "/ɡroʊθ/",
+              "syllables": [
+                "growth"
+              ],
+              "trickyLetters": "ow + final th (/θ/)",
+              "commonError": "growt",
+              "context": "Quarterly ___ in kitchen cookware beat every other department."
+            },
+            {
+              "id": "w07d1-sx-02",
+              "word": "percent",
+              "ipa": "/pərˈsent/",
+              "syllables": [
+                "per",
+                "cent"
+              ],
+              "trickyLetters": "soft c (/s/), no plural s",
+              "commonError": "percents",
+              "context": "Mobile conversion rose by four ___ during the autumn sale."
+            },
+            {
+              "id": "w07d1-sx-03",
+              "word": "thousand",
+              "ipa": "/ˈθaʊzənd/",
+              "syllables": [
+                "thou",
+                "sand"
+              ],
+              "trickyLetters": "th (/θ/) + ou (/aʊ/)",
+              "commonError": "tousand",
+              "context": "Fitness sellers fulfilled four ___ orders in September alone."
+            },
+            {
+              "id": "w07d1-sx-04",
+              "word": "month",
+              "ipa": "/mʌnθ/",
+              "syllables": [
+                "month"
+              ],
+              "trickyLetters": "o sounds /ʌ/ + final th",
+              "commonError": "mont",
+              "context": "Average basket value climbed every ___ from July to October."
+            },
+            {
+              "id": "w07d1-sx-05",
+              "word": "margin",
+              "ipa": "/ˈmɑːrdʒɪn/",
+              "syllables": [
+                "mar",
+                "gin"
+              ],
+              "trickyLetters": "g before i sounds /dʒ/",
+              "commonError": "marjin",
+              "context": "Heavy return freight lowered our net ___ on kettlebells."
+            },
+            {
+              "id": "w07d1-sx-06",
+              "word": "higher",
+              "ipa": "/ˈhaɪər/",
+              "syllables": [
+                "high",
+                "er"
+              ],
+              "trickyLetters": "silent gh",
+              "commonError": "hiher",
+              "context": "Repeat-buyer rates were much ___ than last quarter's average."
+            }
+          ]
+        },
+        {
+          "gameId": "preposition_bridge",
+          "title": "Trend & Metric Bridge",
+          "items": [
+            {
+              "id": "w07d1-pb-01",
+              "sentence": "Kitchen Gear revenue jumped ___ 18 percent between July and September.",
+              "answer": "by",
+              "options": [
+                "by",
+                "on",
+                "at",
+                "with"
+              ],
+              "explanation": "Use by to name the size of a rise or fall."
+            },
+            {
+              "id": "w07d1-pb-02",
+              "sentence": "Checkout completion climbed steadily ___ 71.6 percent.",
+              "answer": "to",
+              "options": [
+                "to",
+                "by",
+                "on",
+                "until"
+              ],
+              "explanation": "Use to for the final number reached."
+            },
+            {
+              "id": "w07d1-pb-03",
+              "sentence": "Natural-light photos proved far more effective ___ steep discounts.",
+              "answer": "than",
+              "options": [
+                "than",
+                "that",
+                "then",
+                "as"
+              ],
+              "explanation": "Comparatives pair with than."
+            },
+            {
+              "id": "w07d1-pb-04",
+              "sentence": "Cast-iron cookware was ___ strongest performer in Q3.",
+              "answer": "the",
+              "options": [
+                "the",
+                "a",
+                "Ø",
+                "most"
+              ],
+              "explanation": "Superlatives require the: the strongest performer."
+            },
+            {
+              "id": "w07d1-pb-05",
+              "sentence": "We allocate thirty percent ___ our search budget to top-margin goods.",
+              "answer": "of",
+              "options": [
+                "of",
+                "from",
+                "in",
+                "by"
+              ],
+              "explanation": "Use percent of + noun."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 4-sentence Q3 comparison note contrasting two product categories (or two channels such as mobile vs desktop). Include much/far + comparative, than, the + superlative, and rise by ... to ...",
+          "minSentences": 4,
+          "checklist": [
+            "much / far / a bit + comparative + than",
+            "the + superlative",
+            "rise by (change) and/or to (ending number)",
+            "percent / thousand with zero plural -s"
+          ],
+          "model": "In Q3, our Kitchen Gear category performed much better than Home Fitness across every profitability metric. Revenue in kitchenware rose by 18 percent to 1.4 million euros, making it the fastest-growing department on our platform. Mobile checkout conversion was far stronger than desktop conversion, even though fitness listings still logged four thousand orders in September. Clear photography proved much more important than heavy couponing for driving repeat purchases."
+        },
+        "speaking": {
+          "prompt": "Deliver a 60-second snapshot comparing two work channels or product lines using much/far + comparative, the + superlative, and at least two exact percentages.",
+          "intent": "comparison",
+          "seconds": 60,
+          "prep": {
+            "point": "Kitchen Gear clearly outperformed Home Fitness in the third quarter.",
+            "reason": "Compact cookware costs far less to ship back than heavy gym gear.",
+            "example": "Kitchenware revenue rose by 18 percent to 1.4 million euros, making it the fastest-growing category on the site.",
+            "pointAgain": "So shifting more search budget to high-margin kitchen items is our smartest Q4 move."
+          },
+          "ideaSpark": [
+            "Much higher than",
+            "Rose by ... to",
+            "The fastest-growing"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-no-more-er",
+          "p2-than-not-that",
+          "p2-much-more-modifier",
+          "p2-the-superlative",
+          "p2-rise-by-to"
+        ],
+        "note": "Read aloud: 'Revenue rose by 14 percent to two thousand orders, much higher than last month.'"
+      }
+    },
+    {
+      "day": 46,
+      "week": 7,
+      "dayOfWeek": 2,
+      "phase": 2,
+      "kind": "core",
+      "title": "Not As Fast As & Plenty Of",
+      "summary": "Compare options smoothly with not as...as, the same as, irregular better/worse/best, and plenty of.",
+      "objectives": [
+        "Build nuanced comparisons with not as + adjective + as",
+        "Use the same as (never the same like) and plenty of + noun",
+        "Master irregular comparatives and superlatives (better, best, worse, worst)"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-not-as-as",
+        "p2-same-as",
+        "p2-irregular-better-best",
+        "p2-plenty-of",
+        "p2-much-more-modifier"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w07d2-wu-1",
+            "broken": "A sleeper train is not so quick like a direct flight.",
+            "fixed": "A sleeper train is not as quick as a direct flight.",
+            "focus": "not as + adj + as",
+            "lensId": "p2-not-as-as"
+          },
+          {
+            "id": "w07d2-wu-2",
+            "broken": "The ticket price was the same like last autumn.",
+            "fixed": "The ticket price was the same as last autumn.",
+            "focus": "the same as (not like)",
+            "lensId": "p2-same-as"
+          },
+          {
+            "id": "w07d2-wu-3",
+            "broken": "Overnight cabins have plenty space for two carry-on bags.",
+            "fixed": "Overnight cabins have plenty of space for two carry-on bags.",
+            "focus": "plenty of + noun",
+            "lensId": "p2-plenty-of"
+          },
+          {
+            "id": "w07d2-wu-4",
+            "broken": "This Alpine rail pass is our goodest travel purchase.",
+            "fixed": "This Alpine rail pass is our best travel purchase.",
+            "focus": "good · better · the best",
+            "lensId": "p2-irregular-better-best"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Why Night Trains Are Faster Than They Look",
+        "genre": "magazine",
+        "text": "On paper, a sleeper train from Vienna to Milan looks slow. The timetable lists eleven hours overnight, whereas a morning flight takes barely ninety minutes in the air. Yet frequent business travelers across central Europe have started running a different calculation—and rail is winning more converts every season.\n\nWait until you add airport transfers, security lines, and early check-in counters, writes rail journalist Clara Rossi. Once you count door-to-door energy rather than raw cruising speed, flying is not as effortless as airline brochures suggest. A sleeper cabin is not as fast as a jet, certainly, yet passengers step onto the platform in downtown Milan at eight-thirty having already slept seven full hours.\n\nModern double-decker sleeper carriages have also solved the old comfort complaints. Today's private mini-cabins are far quieter than economy airplane rows, with sound-dampened doors, reading lamps, and plenty of room beneath the berth for a wheeled suitcase. Ticket prices booked six weeks ahead are often the same as a midweek budget flight once you include a checked bag and city-center shuttle.\n\nOf course, overnight rail is not perfect on every corridor. Track maintenance in January made winter reliability worse than summer schedules, and onboard dining menus are still not as varied as station cafés. Still, for routes under a thousand kilometers, regular commuters call the sleeper the best way to protect a full workday—turning dead transit time into genuine rest.",
+        "collocations": [
+          "door-to-door energy",
+          "raw cruising speed",
+          "sound-dampened doors",
+          "wheeled suitcase",
+          "track maintenance",
+          "dead transit time"
+        ],
+        "pattern": {
+          "label": "Equative comparisons (not as...as, the same as) & irregulars",
+          "examples": [
+            "flying is not as effortless as airline brochures suggest",
+            "A sleeper cabin is not as fast as a jet",
+            "plenty of room beneath the berth",
+            "often the same as a midweek budget flight",
+            "made winter reliability worse than summer schedules",
+            "call the sleeper the best way to protect a full workday"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w07d2-rq-1",
+            "prompt": "Why do many European business travelers prefer the Vienna–Milan sleeper train despite its 11-hour timetable?",
+            "options": [
+              "It moves faster through the Alps than a commercial jet.",
+              "They sleep overnight and arrive rested in downtown Milan without airport friction.",
+              "Tickets are always completely free for corporate commuters."
+            ],
+            "answerIndex": 1,
+            "explanation": "Counting door-to-door energy, passengers arrive rested in the city center at 8:30 without transfers or security queues.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d2-rq-2",
+            "prompt": "When do sleeper train fares match budget airline fares?",
+            "options": [
+              "When booked six weeks ahead and compared against flights with checked luggage and airport shuttles",
+              "Only during January track maintenance periods",
+              "When passengers skip buying a private mini-cabin"
+            ],
+            "answerIndex": 0,
+            "explanation": "Booked six weeks early, prices are often the same as budget flights once bag and shuttle fees are included.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d2-rq-3",
+            "prompt": "What drawback did winter rail travelers experience?",
+            "options": [
+              "Zero space under the berth for suitcases",
+              "Track maintenance made winter reliability worse than summer schedules.",
+              "Trains stopped serving downtown Milan."
+            ],
+            "answerIndex": 1,
+            "explanation": "Clara notes that January track maintenance made winter reliability worse than summer schedules.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d2-rq-4",
+            "prompt": "Which sentence compares two options with accurate grammar?",
+            "options": [
+              "Onboard menus are not so varied like station cafés.",
+              "Onboard menus are not as varied as station cafés.",
+              "Onboard menus are more worse that station cafés."
+            ],
+            "answerIndex": 1,
+            "explanation": "Use not as + adjective + as.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: Not As...As, Same As & Irregular Scales",
+        "explanation": "To say option A falls short of option B without sounding harsh, use not as + base adjective + as (not as fast as, not as varied as). Match equality with the same as (never like). Memorize the irregular trio: good → better → the best; bad → worse → the worst; far → farther/further → the farthest. Always put of after plenty before a noun.",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w07d2-lab-1",
+            "prompt": "Economy seats are not ___ comfortable ___ a private sleeper berth.",
+            "options": [
+              "as ... as",
+              "so ... like",
+              "more ... as"
+            ],
+            "answer": "as ... as",
+            "explanation": "Use not as + adjective + as."
+          },
+          {
+            "id": "w07d2-lab-2",
+            "prompt": "Our autumn return rate is almost the same ___ last year's benchmark.",
+            "options": [
+              "as",
+              "like",
+              "than"
+            ],
+            "answer": "as",
+            "explanation": "Always pair the same with as."
+          },
+          {
+            "id": "w07d2-lab-3",
+            "prompt": "January's snowstorms made courier delays ___ than December's.",
+            "options": [
+              "worse",
+              "badder",
+              "more bad"
+            ],
+            "answer": "worse",
+            "explanation": "Bad → worse → the worst."
+          },
+          {
+            "id": "w07d2-lab-4",
+            "prompt": "There is plenty ___ storage space underneath the lower bunk.",
+            "options": [
+              "of",
+              "Ø",
+              "for"
+            ],
+            "answer": "of",
+            "explanation": "Plenty needs of before a noun: plenty of storage space."
+          },
+          {
+            "id": "w07d2-lab-5",
+            "prompt": "Booking six weeks early is ___ way to secure a lower fare.",
+            "options": [
+              "the best",
+              "the goodest",
+              "best"
+            ],
+            "answer": "the best",
+            "explanation": "Good → better → the best (with the)."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "fossil_hunter",
+          "title": "Comparison Scale Inspector",
+          "items": [
+            {
+              "id": "w07d2-fh-01",
+              "sentence": "Regional parcel lockers are not so fast like same-day bike couriers.",
+              "fossil": "so fast like",
+              "fix": "as fast as",
+              "options": [
+                "as fast as",
+                "as faster as",
+                "so fast than"
+              ],
+              "explanation": "Negative comparisons use not as + base adjective + as.",
+              "lensId": "p2-not-as-as"
+            },
+            {
+              "id": "w07d2-fh-02",
+              "sentence": "Our new freight tariff is the same like the contract we signed in May.",
+              "fossil": "the same like",
+              "fix": "the same as",
+              "options": [
+                "the same as",
+                "the same than",
+                "same to"
+              ],
+              "explanation": "Say the same as (and similar to).",
+              "lensId": "p2-same-as"
+            },
+            {
+              "id": "w07d2-fh-03",
+              "sentence": "This overnight rail route is definitely our goodest choice for Milan.",
+              "fossil": "goodest",
+              "fix": "best",
+              "options": [
+                "best",
+                "more good",
+                "betterest"
+              ],
+              "explanation": "Good is irregular: good → better → best.",
+              "lensId": "p2-irregular-better-best"
+            },
+            {
+              "id": "w07d2-fh-04",
+              "sentence": "We have plenty inventory ready for the winter clearance event.",
+              "fossil": "plenty inventory",
+              "fix": "plenty of inventory",
+              "options": [
+                "plenty of inventory",
+                "plenty for inventory",
+                "a plenty inventory"
+              ],
+              "explanation": "Plenty requires of before a noun.",
+              "lensId": "p2-plenty-of"
+            },
+            {
+              "id": "w07d2-fh-05",
+              "sentence": "Private sleeper cabins feel very more restful than airport lounges.",
+              "fossil": "very more restful",
+              "fix": "much more restful",
+              "options": [
+                "much more restful",
+                "very restfuler",
+                "more very restful"
+              ],
+              "explanation": "Use much or far (never very) to boost comparatives.",
+              "lensId": "p2-much-more-modifier"
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "Trade-Off Comparison Radar",
+          "items": [
+            {
+              "id": "w07d2-pr-01",
+              "question": "How does the overnight train compare with flying from Vienna to Milan?",
+              "intent": "comparison",
+              "signal": "compare with",
+              "replyChunks": [
+                "It is not as fast",
+                "as flying,",
+                "but it is far",
+                "more restful."
+              ],
+              "distractorChunks": [
+                "not so fast like",
+                "very more restful."
+              ]
+            },
+            {
+              "id": "w07d2-pr-02",
+              "question": "Is the sleeper ticket cheaper than a budget airline fare?",
+              "intent": "comparison",
+              "signal": "cheaper than",
+              "replyChunks": [
+                "Booked early,",
+                "the price is",
+                "nearly the same as",
+                "a flight with luggage."
+              ],
+              "distractorChunks": [
+                "the same like",
+                "more cheaper that."
+              ]
+            },
+            {
+              "id": "w07d2-pr-03",
+              "question": "Which quarter had the worst courier reliability this year?",
+              "intent": "comparison",
+              "signal": "the worst",
+              "replyChunks": [
+                "January was",
+                "much worse than",
+                "spring because of",
+                "winter storms."
+              ],
+              "distractorChunks": [
+                "very badder than",
+                "the baddest month."
+              ]
+            },
+            {
+              "id": "w07d2-pr-04",
+              "question": "Is there enough room for luggage inside a mini-cabin?",
+              "intent": "comparison",
+              "signal": "enough room",
+              "replyChunks": [
+                "Yes, there is",
+                "plenty of space",
+                "under the berth",
+                "for two bags."
+              ],
+              "distractorChunks": [
+                "plenty space",
+                "much spaces."
+              ]
+            },
+            {
+              "id": "w07d2-pr-05",
+              "question": "Which checkout channel converts better on your storefront?",
+              "intent": "comparison",
+              "signal": "converts better",
+              "replyChunks": [
+                "Mobile checkout",
+                "is far stronger",
+                "than desktop",
+                "this quarter."
+              ],
+              "distractorChunks": [
+                "very stronger that",
+                "more better than."
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 4-sentence comparison between two ways of traveling or two shipping methods (e.g., rail vs air, or express courier vs parcel locker). Use not as...as, the same as, plenty of, and better/worse or the best.",
+          "minSentences": 4,
+          "checklist": [
+            "Uses not as + adjective + as",
+            "Uses the same as",
+            "Uses plenty of + noun",
+            "Uses an irregular comparative or superlative (better, best, worse, worst)"
+          ],
+          "model": "Parcel lockers are not as fast as same-day bike couriers, yet they are often the best option for busy apartment residents. Pickup costs are almost the same as standard depot delivery, and most neighborhoods now have plenty of 24-hour locker banks near metro stations. By contrast, unattended doorstep drop-offs led to worse theft rates last winter than locker pickups. For fragile ceramic orders, lockers give buyers far better peace of mind."
+        },
+        "speaking": {
+          "prompt": "Compare two options you use in daily life or work (such as train vs plane, or two delivery services) in 60 seconds using not as...as, plenty of, and better/best.",
+          "intent": "comparison",
+          "seconds": 60,
+          "prep": {
+            "point": "Overnight trains are my favorite option for mid-distance business trips.",
+            "reason": "Although a train is not as fast as a plane in raw hours, you arrive rested in the city center.",
+            "example": "Modern mini-cabins have plenty of room for luggage, and the fare is often the same as a flight with bags.",
+            "pointAgain": "So for trips under a thousand kilometers, sleeper rail is clearly the best balance."
+          },
+          "ideaSpark": [
+            "Not as ... as",
+            "The same as",
+            "Plenty of"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-not-as-as",
+          "p2-same-as",
+          "p2-irregular-better-best",
+          "p2-plenty-of"
+        ],
+        "note": "Catch two sneaky transfer errors this week: replace 'not so ... like' with 'not as ... as', and 'same like' with 'same as'."
+      }
+    },
+    {
+      "day": 47,
+      "week": 7,
+      "dayOfWeek": 3,
+      "phase": 2,
+      "kind": "core",
+      "title": "Fewer vs. Less & Spelling Changes",
+      "summary": "Separate fewer from less and the number of from the amount of, and master bigger / busier comparative spelling.",
+      "objectives": [
+        "Pair fewer and the number of with countable plurals, less and the amount of with uncountables",
+        "Double single final consonants in CVC adjectives (big → bigger, hot → hotter)",
+        "Change consonant + y to -ier / -iest (busy → busier, easy → easiest)"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-fewer-less",
+        "p2-number-amount",
+        "p2-double-consonant-er",
+        "p2-y-to-ier",
+        "p2-plenty-of"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w07d3-wu-1",
+            "broken": "We handled less complaints after simplifying the menu.",
+            "fixed": "We handled fewer complaints after simplifying the menu.",
+            "focus": "countable plural → fewer (not less)",
+            "lensId": "p2-fewer-less"
+          },
+          {
+            "id": "w07d3-wu-2",
+            "broken": "The amount of regular guests rose steadily in May.",
+            "fixed": "The number of regular guests rose steadily in May.",
+            "focus": "countable plural → the number of",
+            "lensId": "p2-number-amount"
+          },
+          {
+            "id": "w07d3-wu-3",
+            "broken": "The corner tea room is biger and busyer on Saturdays.",
+            "fixed": "The corner tea room is bigger and busier on Saturdays.",
+            "focus": "CVC doubling (bigger) · y → ier (busier)",
+            "lensId": "p2-double-consonant-er"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Smaller Menus, Bigger Margins",
+        "genre": "blog",
+        "text": "Walk down Seongsu-dong's side streets in Seoul on a crisp Saturday afternoon and you will spot a striking pattern. Several massive chain cafés with fifty-item drinks boards stand half empty, while tiny neighborhood tea houses serving just six seasonal infusions keep a quiet queue outside the door.\n\nWhy are smaller menus delivering bigger profits? Last spring I interviewed four independent founders for my hospitality notes, and every one gave the same answer: discipline. A streamlined menu means fewer ingredients expiring in the fridge, less dairy waste at closing time, and faster training for new staff.\n\nAt Onda Tea Salon, owner Min-seo Jang serves only three roasted oolongs, two herbal blends, and one chestnut tart baked fresh each morning. Even though her kitchen is far tinier than a chain franchise, Saturday afternoons are busier than ever. Over the past twelve months, the number of repeat visitors climbed by thirty-four percent, while the amount of unsold food dropped to nearly zero.\n\nMin-seo noticed a second unexpected benefit. Because baristas memorize six recipes effortlessly, service feels steadier and calmer during peak hours. Customers face fewer confusing choices, spend less time hesitating at the register, and leave happier reviews. \"People think adding twenty flavors creates value,\" she told me while pouring amber barley tea. \"Actually, doing six things cleanly is the easiest way to build trust—and it leaves plenty of energy to welcome every guest by name.\"",
+        "collocations": [
+          "striking pattern",
+          "streamlined menu",
+          "closing time",
+          "peak hours",
+          "at the register",
+          "build trust"
+        ],
+        "pattern": {
+          "label": "Fewer/less, number/amount & -er/-ier spelling rules",
+          "examples": [
+            "smaller menus delivering bigger profits",
+            "fewer ingredients expiring in the fridge, less dairy waste at closing time",
+            "Saturday afternoons are busier than ever",
+            "the number of repeat visitors climbed by thirty-four percent",
+            "the amount of unsold food dropped to nearly zero",
+            "the easiest way to build trust"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w07d3-rq-1",
+            "prompt": "What core operational advantage do the tiny Seoul tea houses gain from shorter menus?",
+            "options": [
+              "They never need to hire weekend staff.",
+              "They have fewer expiring ingredients, less waste, and faster staff training.",
+              "They charge higher prices than every espresso chain."
+            ],
+            "answerIndex": 1,
+            "explanation": "A streamlined menu leads to fewer expiring ingredients, less dairy waste, and quicker training.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d3-rq-2",
+            "prompt": "What happened to Onda Tea Salon's repeat visitors and unsold food over the past year?",
+            "options": [
+              "Repeat visitors rose by 34 percent while unsold food fell to nearly zero.",
+              "Both repeat visitors and food waste dropped sharply.",
+              "Unsold food rose because of the new chestnut tart."
+            ],
+            "answerIndex": 0,
+            "explanation": "The number of repeat visitors climbed by 34 percent, while the amount of unsold food dropped to nearly zero.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d3-rq-3",
+            "prompt": "How does a six-item menu change the customer experience at the counter?",
+            "options": [
+              "Customers leave early because they want fifty choices.",
+              "Customers face fewer confusing choices and spend less time hesitating.",
+              "Baristas spend more time checking written recipes."
+            ],
+            "answerIndex": 1,
+            "explanation": "Customers encounter fewer confusing choices, hesitate less at the register, and leave happier reviews.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d3-rq-4",
+            "prompt": "Which sentence uses fewer/less and number/amount accurately?",
+            "options": [
+              "We had less returns and a bigger amount of loyal buyers.",
+              "We had fewer returns and a bigger number of loyal buyers.",
+              "We had fewer waste and less tickets."
+            ],
+            "answerIndex": 1,
+            "explanation": "Returns and buyers are countable plurals → fewer returns, number of buyers.",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "grammar",
+        "title": "Spotlight: Countable Quantifiers & Comparative Spelling",
+        "explanation": "Count it? Use fewer + plural noun (fewer complaints, fewer boxes) and the number of (the number of visitors). Measure it as a mass? Use less + uncountable noun (less waste, less time) and the amount of (the amount of packaging). Spelling rules: short vowel + single consonant doubles before -er/-est (big → bigger, hot → hotter); consonant + y shifts to -ier/-iest (busy → busier, easy → easiest).",
+        "tool": "spotlight",
+        "items": [
+          {
+            "id": "w07d3-lab-1",
+            "prompt": "After redesigning the boxes, we recorded ___ damaged parcels.",
+            "options": [
+              "fewer",
+              "less",
+              "little"
+            ],
+            "answer": "fewer",
+            "explanation": "Parcels is a countable plural → fewer."
+          },
+          {
+            "id": "w07d3-lab-2",
+            "prompt": "The streamlined carton uses ___ plastic filler per shipment.",
+            "options": [
+              "less",
+              "fewer",
+              "few"
+            ],
+            "answer": "less",
+            "explanation": "Plastic filler is uncountable → less."
+          },
+          {
+            "id": "w07d3-lab-3",
+            "prompt": "___ daily shoppers visiting our storefront doubled in October.",
+            "options": [
+              "The number of",
+              "The amount of",
+              "A less of"
+            ],
+            "answer": "The number of",
+            "explanation": "Shoppers are countable people → The number of."
+          },
+          {
+            "id": "w07d3-lab-4",
+            "prompt": "Choose the correct spelling: Friday is always ___ than Tuesday.",
+            "options": [
+              "busier",
+              "busyer",
+              "more busy"
+            ],
+            "answer": "busier",
+            "explanation": "Consonant + y changes to i before -er: busy → busier."
+          },
+          {
+            "id": "w07d3-lab-5",
+            "prompt": "Choose the correct spelling: Our new sorting floor is ___ than the old garage.",
+            "options": [
+              "bigger",
+              "biger",
+              "more big"
+            ],
+            "answer": "bigger",
+            "explanation": "One short vowel + one consonant doubles the g: big → bigger."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "spell_xray",
+          "title": "Comparative & Quantifier X-Ray",
+          "items": [
+            {
+              "id": "w07d3-sx-01",
+              "word": "bigger",
+              "ipa": "/ˈbɪɡər/",
+              "syllables": [
+                "big",
+                "ger"
+              ],
+              "trickyLetters": "double g (CVC rule)",
+              "commonError": "biger",
+              "context": "Smaller café menus often produce ___ monthly profits."
+            },
+            {
+              "id": "w07d3-sx-02",
+              "word": "busier",
+              "ipa": "/ˈbɪziər/",
+              "syllables": [
+                "bus",
+                "i",
+                "er"
+              ],
+              "trickyLetters": "u sounds /ɪ/ + y → ier",
+              "commonError": "busyer",
+              "context": "Saturday afternoons at the tea salon are ___ than weekdays."
+            },
+            {
+              "id": "w07d3-sx-03",
+              "word": "easiest",
+              "ipa": "/ˈiːziəst/",
+              "syllables": [
+                "eas",
+                "i",
+                "est"
+              ],
+              "trickyLetters": "ea (/iː/) + y → iest",
+              "commonError": "easyest",
+              "context": "Doing six recipes cleanly is the ___ way to win regulars."
+            },
+            {
+              "id": "w07d3-sx-04",
+              "word": "heavier",
+              "ipa": "/ˈheviər/",
+              "syllables": [
+                "heav",
+                "i",
+                "er"
+              ],
+              "trickyLetters": "ea sounds /e/ + y → ier",
+              "commonError": "heavyer",
+              "context": "Cast-iron pans are ___ than aluminum kettles."
+            },
+            {
+              "id": "w07d3-sx-05",
+              "word": "fewer",
+              "ipa": "/ˈfjuːər/",
+              "syllables": [
+                "few",
+                "er"
+              ],
+              "trickyLetters": "ew sounds /juː/",
+              "commonError": "feuar",
+              "context": "Streamlined catalogs create ___ sizing errors at checkout."
+            },
+            {
+              "id": "w07d3-sx-06",
+              "word": "amount",
+              "ipa": "/əˈmaʊnt/",
+              "syllables": [
+                "a",
+                "mount"
+              ],
+              "trickyLetters": "ou sounds /aʊ/",
+              "commonError": "amaunt",
+              "context": "The ___ of unsold pastry fell to almost zero in spring."
+            }
+          ]
+        },
+        {
+          "gameId": "logic_linker_towers",
+          "title": "Efficiency Linker Towers",
+          "items": [
+            {
+              "id": "w07d3-ll-01",
+              "claim": "The tea salon narrowed its board to six seasonal drinks.",
+              "second": "It saw fewer expired ingredients and far less milk waste.",
+              "relation": "result",
+              "answer": "as a result",
+              "options": [
+                "as a result",
+                "although",
+                "however"
+              ],
+              "combined": "The tea salon narrowed its board to six seasonal drinks; as a result, it saw fewer expired ingredients and far less milk waste."
+            },
+            {
+              "id": "w07d3-ll-02",
+              "claim": "Her kitchen is much smaller than a chain franchise.",
+              "second": "The number of weekend regulars climbed by thirty-four percent.",
+              "relation": "concession",
+              "answer": "although",
+              "options": [
+                "although",
+                "therefore",
+                "so"
+              ],
+              "combined": "Although her kitchen is much smaller than a chain franchise, the number of weekend regulars climbed by thirty-four percent."
+            },
+            {
+              "id": "w07d3-ll-03",
+              "claim": "Large chains advertise fifty flavored syrups on bright screens.",
+              "second": "Shoppers often prefer fewer choices and steadier quality.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "therefore",
+                "as a result"
+              ],
+              "combined": "Large chains advertise fifty flavored syrups on bright screens; however, shoppers often prefer fewer choices and steadier quality."
+            },
+            {
+              "id": "w07d3-ll-04",
+              "claim": "Baristas memorize six recipes within their first shift.",
+              "second": "Queue waiting times stay shorter even on the busiest afternoons.",
+              "relation": "result",
+              "answer": "therefore",
+              "options": [
+                "therefore",
+                "although",
+                "however"
+              ],
+              "combined": "Baristas memorize six recipes within their first shift; therefore, queue waiting times stay shorter even on the busiest afternoons."
+            },
+            {
+              "id": "w07d3-ll-05",
+              "claim": "We switched to right-sized boxes across our glassware line.",
+              "second": "Both the amount of foam filler and the number of breakage claims fell.",
+              "relation": "result",
+              "answer": "as a result",
+              "options": [
+                "as a result",
+                "however",
+                "although"
+              ],
+              "combined": "We switched to right-sized boxes across our glassware line; as a result, both the amount of foam filler and the number of breakage claims fell."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 4-sentence operational summary showing how simplifying a workflow (or product range) improved KPIs. Use fewer, less, the number of, the amount of, and at least one CVC or -ier comparative (bigger, busier, easier, steadier).",
+          "minSentences": 4,
+          "checklist": [
+            "fewer + countable plural noun",
+            "less + uncountable noun",
+            "the number of (count) and the amount of (uncountable)",
+            "Clean spelling of bigger, busier, easier, or heavier"
+          ],
+          "model": "This quarter, we simplified our glassware packaging from nine carton sizes to four sturdy standards. Although orders were much busier in October, the number of breakage claims dropped by forty percent. Warehouse staff used far less bubble wrap and spent less time taping custom boxes. Having fewer packaging choices turned out to be the easiest way to achieve bigger savings."
+        },
+        "speaking": {
+          "prompt": "Explain in 60 seconds why fewer options can produce better results in a store, café, or marketplace, using fewer, less, the number of, and the amount of.",
+          "intent": "comparison",
+          "seconds": 60,
+          "prep": {
+            "point": "Focused catalogs almost always outperform cluttered ones.",
+            "reason": "When teams manage fewer items, quality stays steadier even on the busiest days.",
+            "example": "In our warehouse, using fewer box sizes cut the amount of wasted filler and reduced the number of broken parcels immediately.",
+            "pointAgain": "So less clutter leads directly to bigger customer trust."
+          },
+          "ideaSpark": [
+            "Fewer + plural",
+            "Less + mass",
+            "Bigger impact"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-fewer-less",
+          "p2-number-amount",
+          "p2-double-consonant-er",
+          "p2-y-to-ier"
+        ],
+        "note": "Check every metric noun before speaking: countable → fewer / number of; uncountable → less / amount of."
+      }
+    },
+    {
+      "day": 48,
+      "week": 7,
+      "dayOfWeek": 4,
+      "phase": 2,
+      "kind": "core",
+      "title": "Mastering /θ/ & /ð/ in Data Talk",
+      "summary": "Place the tongue tip cleanly for voiceless /θ/ (think, growth, month, thousand) and voiced /ð/ (this, than, although).",
+      "objectives": [
+        "Produce voiceless /θ/ in think, growth, month, and thousand instead of /s/ or /t/",
+        "Produce voiced /ð/ in this, than, that, and although instead of /d/ or /z/",
+        "Say exact numbers and percentages without adding plural -s"
+      ],
+      "estimatedMinutes": 40,
+      "contrastiveLensIds": [
+        "p2-th-think",
+        "p2-th-growth-month",
+        "p2-th-voiced-this-than",
+        "p2-percent-no-s",
+        "p2-thousand-no-s"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w07d4-wu-1",
+            "broken": "Our digital growt this mont reached twelve percents.",
+            "fixed": "Our digital growth this month reached twelve percent.",
+            "focus": "growth · month (/θ/) · percent (no -s)",
+            "lensId": "p2-th-growth-month"
+          },
+          {
+            "id": "w07d4-wu-2",
+            "broken": "Over three thousands readers borrowed audiobooks in autumn.",
+            "fixed": "Over three thousand readers borrowed audiobooks in autumn.",
+            "focus": "three thousand (no plural -s)",
+            "lensId": "p2-thousand-no-s"
+          },
+          {
+            "id": "w07d4-wu-3",
+            "broken": "Audiobook circulation grew faster that print novels.",
+            "fixed": "Audiobook circulation grew faster than print novels.",
+            "focus": "than (/ðæn/) for comparison",
+            "lensId": "p2-th-voiced-this-than"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Reading Habits Across Four Seasons",
+        "genre": "newsletter",
+        "text": "Vancouver Civic Library — Annual Reader Insights\nFrom the desk of Owen MacLeod, Collections Lead\n\nEvery November, residents ask whether print books are quietly disappearing. Our latest circulation figures tell a far more interesting story: print is healthy, digital audio is booming, and the way people read changes dramatically from one season to the next.\n\nAcross all twenty-one neighborhood branches, overall borrowing saw steady growth of nine percent compared with last year. Although print non-fiction remained popular all year, audiobook loans jumped by twenty-three percent to three hundred forty thousand checkouts. Commuters tell us they think audiobooks turn rainy Pacific bus rides into productive thinking time.\n\nSeasonal shifts stood out clearly this year. October was our busiest single month for mystery fiction, while January brought the highest demand for cookbooks, financial guides, and home-repair manuals. Interestingly, evening study rooms stayed much fuller on Thursdays than on Fridays, especially among adult learners preparing for professional certificates.\n\nEliminating overdue fines two years ago also produced a cleaner trend than skeptics predicted. Instead of losing books, branches recorded fewer unreturned items and less administrative friction at the front desk. More than four thousand dormant library cards became active again within twelve months.\n\nWe think the strongest lesson is simple: readers don't abandon paper when audio arrives—they read across more moments of the day. Thank you for making this year our most active chapter yet.",
+        "collocations": [
+          "circulation figures",
+          "neighborhood branches",
+          "seasonal shifts",
+          "professional certificates",
+          "overdue fines",
+          "dormant library cards"
+        ],
+        "pattern": {
+          "label": "High-frequency /θ/ and /ð/ data words in natural context",
+          "examples": [
+            "overall borrowing saw steady growth of nine percent",
+            "Although print non-fiction remained popular all year",
+            "audiobook loans jumped by twenty-three percent to three hundred forty thousand checkouts",
+            "they think audiobooks turn rainy Pacific bus rides",
+            "October was our busiest single month for mystery fiction",
+            "much fuller on Thursdays than on Fridays"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w07d4-rq-1",
+            "prompt": "By how much did audiobook loans increase compared with the previous year?",
+            "options": [
+              "Nine percent",
+              "Twenty-three percent",
+              "Thirty-four percent"
+            ],
+            "answerIndex": 1,
+            "explanation": "Overall borrowing grew by 9 percent, while audiobook loans jumped by 23 percent.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d4-rq-2",
+            "prompt": "What happened after the library stopped charging overdue fines?",
+            "options": [
+              "Branches lost thousands of cookbooks in January.",
+              "Branches saw fewer unreturned items, less desk friction, and over four thousand reactivated cards.",
+              "Evening study rooms became emptier on Thursdays."
+            ],
+            "answerIndex": 1,
+            "explanation": "Removing fines brought fewer unreturned books, less desk friction, and over four thousand reactivated cards.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d4-rq-3",
+            "prompt": "Which month showed the highest borrowing of mystery fiction?",
+            "options": [
+              "January",
+              "October",
+              "November"
+            ],
+            "answerIndex": 1,
+            "explanation": "Owen writes that October was their busiest single month for mystery fiction.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d4-rq-4",
+            "prompt": "Which pair of words from the newsletter BOTH use voiceless /θ/?",
+            "options": [
+              "this / than",
+              "growth / month",
+              "although / that"
+            ],
+            "answerIndex": 1,
+            "explanation": "Growth (/ɡroʊθ/) and month (/mʌnθ/) both end with voiceless /θ/; this, than, although, and that use voiced /ð/.",
+            "skill": "pronunciation"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Acoustic Mirror: Voiceless /θ/ vs Voiced /ð/",
+        "explanation": "Both th sounds place the very tip of your tongue gently between your front teeth—never press behind the teeth like /t, d/ or hiss like /s, z/. For voiceless /θ/ (think, growth, month, thousand), blow soft air with a silent throat. For voiced /ð/ (this, than, although), keep the same tongue spot and vibrate your throat!",
+        "tool": "mouth_mirror",
+        "contrast": "th",
+        "words": [
+          {
+            "word": "think",
+            "ipa": "/θɪŋk/",
+            "syllables": [
+              "think"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "growth",
+            "ipa": "/ɡroʊθ/",
+            "syllables": [
+              "growth"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "month",
+            "ipa": "/mʌnθ/",
+            "syllables": [
+              "month"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "this",
+            "ipa": "/ðɪs/",
+            "syllables": [
+              "this"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "than",
+            "ipa": "/ðæn/",
+            "syllables": [
+              "than"
+            ],
+            "stress": "●"
+          },
+          {
+            "word": "although",
+            "ipa": "/ɔːlˈðoʊ/",
+            "syllables": [
+              "al",
+              "though"
+            ],
+            "stress": "· ●"
+          }
+        ],
+        "items": [
+          {
+            "id": "w07d4-lab-1",
+            "prompt": "Touch your throat as you say it: which word has VOICED /ð/?",
+            "options": [
+              "think",
+              "than",
+              "month"
+            ],
+            "answer": "than",
+            "explanation": "Than (/ðæn/) vibrates the vocal cords; think and month use voiceless /θ/."
+          },
+          {
+            "id": "w07d4-lab-2",
+            "prompt": "Which word finishes with soft voiceless /θ/ (not /t/)?",
+            "options": [
+              "growth",
+              "grew",
+              "great"
+            ],
+            "answer": "growth",
+            "explanation": "Let air pass over the tongue tip at the end of growth (/ɡroʊθ/)."
+          },
+          {
+            "id": "w07d4-lab-3",
+            "prompt": "Which word contrasts /θ/ with /s/ in 'I ___ sales will rise'?",
+            "options": [
+              "think",
+              "sink"
+            ],
+            "answer": "think",
+            "explanation": "Think starts with tongue-tip /θ/, whereas sink starts with /s/."
+          },
+          {
+            "id": "w07d4-lab-4",
+            "prompt": "Where does primary stress sit in 'although'?",
+            "options": [
+              "AL-though (● ·)",
+              "al-THOUGH (· ●)"
+            ],
+            "answer": "al-THOUGH (· ●)",
+            "explanation": "Stress the second syllable with voiced /ð/: al-THOUGH /ɔːlˈðoʊ/."
+          },
+          {
+            "id": "w07d4-lab-5",
+            "prompt": "Choose the accurate spoken figure: 'We served over four ___ members.'",
+            "options": [
+              "thousand",
+              "thousands"
+            ],
+            "answer": "thousand",
+            "explanation": "Never add -s to thousand right after a specific number."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "minimal_pair_duel",
+          "title": "/θ/ & /ð/ Acoustic Duel",
+          "items": [
+            {
+              "id": "w07d4-mp-01",
+              "contrast": "th",
+              "target": "think",
+              "foil": "sink",
+              "targetIpa": "/θɪŋk/",
+              "foilIpa": "/sɪŋk/",
+              "sentence": "Analysts think seasonal borrowing will climb nine percent."
+            },
+            {
+              "id": "w07d4-mp-02",
+              "contrast": "th",
+              "target": "thank",
+              "foil": "tank",
+              "targetIpa": "/θæŋk/",
+              "foilIpa": "/tæŋk/",
+              "sentence": "We want to thank every regular member for returning books promptly."
+            },
+            {
+              "id": "w07d4-mp-03",
+              "contrast": "th",
+              "target": "thick",
+              "foil": "sick",
+              "targetIpa": "/θɪk/",
+              "foilIpa": "/sɪk/",
+              "sentence": "Use thick recycled cardboard for heavy autumn book parcels."
+            },
+            {
+              "id": "w07d4-mp-04",
+              "contrast": "th",
+              "target": "path",
+              "foil": "pass",
+              "targetIpa": "/pæθ/",
+              "foilIpa": "/pæs/",
+              "sentence": "Our growth path stayed steadier than last year's forecast."
+            },
+            {
+              "id": "w07d4-mp-05",
+              "contrast": "th",
+              "target": "they",
+              "foil": "day",
+              "targetIpa": "/ðeɪ/",
+              "foilIpa": "/deɪ/",
+              "sentence": "They listen to historical audiobooks during rainy commutes."
+            },
+            {
+              "id": "w07d4-mp-06",
+              "contrast": "th",
+              "target": "both",
+              "foil": "boat",
+              "targetIpa": "/boʊθ/",
+              "foilIpa": "/boʊt/",
+              "sentence": "Both print manuals and digital guides grew this month."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Numbers & Percentages Belt",
+          "items": [
+            {
+              "id": "w07d4-fh-01",
+              "sentence": "Audiobook downloads climbed by twenty-three percents in twelve months.",
+              "fossil": "percents",
+              "fix": "percent",
+              "options": [
+                "percent",
+                "percentes",
+                "of percents"
+              ],
+              "explanation": "Percent never takes plural -s after a number.",
+              "lensId": "p2-percent-no-s"
+            },
+            {
+              "id": "w07d4-fh-02",
+              "sentence": "More than four thousands dormant accounts reactivated after the policy update.",
+              "fossil": "four thousands",
+              "fix": "four thousand",
+              "options": [
+                "four thousand",
+                "four thousand of",
+                "fourth thousand"
+              ],
+              "explanation": "Drop -s after an exact number: four thousand.",
+              "lensId": "p2-thousand-no-s"
+            },
+            {
+              "id": "w07d4-fh-03",
+              "sentence": "Thursday evening attendance was much higher that Friday attendance.",
+              "fossil": "that Friday",
+              "fix": "than Friday",
+              "options": [
+                "than Friday",
+                "then Friday",
+                "as Friday"
+              ],
+              "explanation": "Use than (/ðæn/) after a comparative.",
+              "lensId": "p2-than-not-that"
+            },
+            {
+              "id": "w07d4-fh-04",
+              "sentence": "Branches logged less unreturned novels after dropping overdue fines.",
+              "fossil": "less unreturned novels",
+              "fix": "fewer unreturned novels",
+              "options": [
+                "fewer unreturned novels",
+                "little unreturned novels",
+                "amount of unreturned novels"
+              ],
+              "explanation": "Novels are countable plurals → fewer.",
+              "lensId": "p2-fewer-less"
+            },
+            {
+              "id": "w07d4-fh-05",
+              "sentence": "Overall lending rose on nine percent compared with last autumn.",
+              "fossil": "rose on nine percent",
+              "fix": "rose by nine percent",
+              "options": [
+                "rose by nine percent",
+                "rose to nine percents",
+                "rose at nine percent"
+              ],
+              "explanation": "Use by for the amount of change.",
+              "lensId": "p2-rise-by-to"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 4-sentence trend summary based on real or imagined annual statistics (reading, sales, or web traffic). Include growth, month, although, than, one exact percentage, and one exact number in thousands.",
+          "minSentences": 4,
+          "checklist": [
+            "Uses growth and month accurately",
+            "Uses although + comparative with than",
+            "Percent and thousand with no plural -s",
+            "fewer or less used accurately"
+          ],
+          "model": "Although desktop traffic stayed flat this quarter, overall storefront growth reached twelve percent compared with last year. October was our busiest month, with six thousand completed orders and much higher mobile conversion than September. Removing confusing return rules produced fewer support chats and less stress for our warehouse desk. We think this positive trend will continue through the winter holiday rush."
+        },
+        "speaking": {
+          "prompt": "Read and riff on a 60-second trend update hitting all six target th words clearly: think, growth, month, this, than, and although—plus two numbers with percent and thousand.",
+          "intent": "comparison",
+          "seconds": 60,
+          "prep": {
+            "point": "I think our monthly growth shows a very healthy trend this year.",
+            "reason": "Although print volumes stayed steady, digital audio rose much faster than expected.",
+            "example": "This month we recorded twenty-three percent growth and over four thousand reactivated member accounts.",
+            "pointAgain": "So removing friction clearly gave our numbers a lasting boost."
+          },
+          "ideaSpark": [
+            "Think / Growth / Month",
+            "This / Than / Although",
+            "Percent & Thousand"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-th-think",
+          "p2-th-growth-month",
+          "p2-th-voiced-this-than",
+          "p2-percent-no-s",
+          "p2-thousand-no-s"
+        ],
+        "note": "Practice this tongue-tip warm-up aloud: 'I think this month's growth is higher than three thousand—although next month could be even bigger!'"
+      }
+    },
+    {
+      "day": 49,
+      "week": 7,
+      "dayOfWeek": 5,
+      "phase": 2,
+      "kind": "core",
+      "title": "Numbers, Percentages & KPI Briefings",
+      "summary": "Deliver crisp 90-second comparisons and KPI trend briefings with confident number stress and structured trade-offs.",
+      "objectives": [
+        "Pronounce numbers, decimals, and percentages with clear stress and rhythm",
+        "Synthesize comparatives, superlatives, and quantifiers in a category comparison",
+        "Deliver a structured 90-second Marketplace KPI Trend Briefing"
+      ],
+      "estimatedMinutes": 38,
+      "contrastiveLensIds": [
+        "p2-rise-by-to",
+        "p2-thousand-no-s",
+        "p2-percent-no-s",
+        "p2-not-as-as",
+        "p2-fewer-less",
+        "p2-the-superlative"
+      ],
+      "warmup": {
+        "title": "Fossil Warm-up",
+        "items": [
+          {
+            "id": "w07d5-wu-1",
+            "broken": "Model B is not so nimble like Model A on icy hills.",
+            "fixed": "Model B is not as nimble as Model A on icy hills.",
+            "focus": "not as + adj + as",
+            "lensId": "p2-not-as-as"
+          },
+          {
+            "id": "w07d5-wu-2",
+            "broken": "Battery range rose on 15 percents to 85 kilometers.",
+            "fixed": "Battery range rose by 15 percent to 85 kilometers.",
+            "focus": "rise by ... to ... · percent (no -s)",
+            "lensId": "p2-rise-by-to"
+          },
+          {
+            "id": "w07d5-wu-3",
+            "broken": "Winter riders faced less mechanical failures and fewer noise.",
+            "fixed": "Winter riders faced fewer mechanical failures and less noise.",
+            "focus": "fewer (count) · less (uncountable)",
+            "lensId": "p2-fewer-less"
+          }
+        ]
+      },
+      "reading": {
+        "title": "Two Winter Commuters, One Honest Verdict",
+        "genre": "review",
+        "text": "Gear Test: Oslo Urban Mobility Monthly\nReviewed by Henrik Solberg\n\nChoosing a compact electric cargo bicycle for a hilly Nordic winter involves real trade-offs. Over the past two months, I rode two leading city models—the Fjord Utility 20 and the Nordik Compact Pro—for six hundred kilometers through slush, sleet, and steep cobbles.\n\nOn tight residential corners, the Nordik Compact Pro is far lighter and much easier to lift into basement storage. Its belt drive needs far less maintenance than an open metal chain, and riders deal with fewer greasy adjustments after wet weeks. However, its front basket is not as spacious as the Fjord's modular deck, and its battery range dropped by fourteen percent once morning temperatures dipped below minus five.\n\nThe Fjord Utility 20 feels heavier than the Nordik when rolling unassisted, yet on icy slopes it proved the most reliable commuter of the pair. Its wider studded tires grip wet tram tracks far better than skinny city treads, and its dual-battery bay offers plenty of range for a forty-kilometer round trip with two full grocery crates. Even carrying thirty kilograms of freight, braking distance stayed nearly the same as an unloaded ride.\n\nPrice separates the two by four hundred euros—roughly twelve percent. Which one deserves your garage space? If you climb stairs with your bike or prioritize nimble errands, the Nordik is the smarter everyday choice. If winter weather never stops your commute and stability matters most, the Fjord earns our top recommendation this year.",
+        "collocations": [
+          "real trade-offs",
+          "belt drive",
+          "modular deck",
+          "studded tires",
+          "braking distance",
+          "top recommendation"
+        ],
+        "pattern": {
+          "label": "Head-to-head review structure (strengths, limits & verdict)",
+          "examples": [
+            "the Nordik Compact Pro is far lighter and much easier to lift",
+            "needs far less maintenance than an open metal chain",
+            "not as spacious as the Fjord's modular deck",
+            "its battery range dropped by fourteen percent",
+            "it proved the most reliable commuter of the pair",
+            "nearly the same as an unloaded ride"
+          ]
+        },
+        "questions": [
+          {
+            "id": "w07d5-rq-1",
+            "prompt": "Why does the Nordik Compact Pro require less weekly upkeep?",
+            "options": [
+              "It uses a belt drive instead of an open metal chain.",
+              "It never needs battery charging in cold weather.",
+              "It cannot be ridden in sleet or slush."
+            ],
+            "answerIndex": 0,
+            "explanation": "Henrik explains that the Nordik's belt drive needs far less maintenance and fewer greasy adjustments than an open chain.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d5-rq-2",
+            "prompt": "What happened to the Nordik's battery range below minus five degrees?",
+            "options": [
+              "It stayed the same as in summer.",
+              "It dropped by fourteen percent.",
+              "It doubled thanks to the dual-battery bay."
+            ],
+            "answerIndex": 1,
+            "explanation": "Its battery range dropped by fourteen percent in sub-minus-five mornings.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d5-rq-3",
+            "prompt": "Who should choose the Fjord Utility 20 according to Henrik's verdict?",
+            "options": [
+              "Riders who carry their bike up narrow stairs daily",
+              "All-weather winter commuters who prioritize grip, cargo room, and stability",
+              "Shoppers looking solely for the lowest sticker price"
+            ],
+            "answerIndex": 1,
+            "explanation": "He recommends the Fjord if winter weather never stops your commute and stability matters most.",
+            "skill": "comprehension"
+          },
+          {
+            "id": "w07d5-rq-4",
+            "prompt": "Which sentence combines comparative modifiers and quantifiers cleanly?",
+            "options": [
+              "The Fjord has plenty range and less repairs than other bikes.",
+              "The Fjord offers plenty of range and far better stability on wet tracks.",
+              "The Fjord is most reliable commuter and more heavier than Nordik."
+            ],
+            "answerIndex": 1,
+            "explanation": "Plenty of + noun and far better (no double comparative).",
+            "skill": "grammar"
+          }
+        ]
+      },
+      "lab": {
+        "kind": "pronunciation",
+        "title": "Rhythm Metronome: Numbers, Percentages & Contrast Stress",
+        "explanation": "In a KPI briefing, listeners remember the numbers you stress and pause around. Read decimals clearly ('three point four percent'), stress -TEEN vs -TY distinctly (four-TEEN vs FOR-ty), keep percent stressed on the second beat (per-CENT), and punch contrast words (higher, fewer, kitchenware, fitness) so your verdict lands cleanly.",
+        "tool": "metronome",
+        "contrast": "stress",
+        "words": [
+          {
+            "word": "percent",
+            "ipa": "/pərˈsent/",
+            "syllables": [
+              "per",
+              "cent"
+            ],
+            "stress": "· ●"
+          },
+          {
+            "word": "thousand",
+            "ipa": "/ˈθaʊzənd/",
+            "syllables": [
+              "thou",
+              "sand"
+            ],
+            "stress": "● ·"
+          },
+          {
+            "word": "category",
+            "ipa": "/ˈkætəɡɔːri/",
+            "syllables": [
+              "cat",
+              "e",
+              "go",
+              "ry"
+            ],
+            "stress": "● · · ·"
+          },
+          {
+            "word": "comparison",
+            "ipa": "/kəmˈpærəsən/",
+            "syllables": [
+              "com",
+              "par",
+              "i",
+              "son"
+            ],
+            "stress": "· ● · ·"
+          },
+          {
+            "word": "reliable",
+            "ipa": "/rɪˈlaɪəbəl/",
+            "syllables": [
+              "re",
+              "li",
+              "a",
+              "ble"
+            ],
+            "stress": "· ● · ·"
+          }
+        ],
+        "items": [
+          {
+            "id": "w07d5-lab-1",
+            "prompt": "How do you say '3.4%' clearly in a spoken KPI briefing?",
+            "options": [
+              "three point four percent",
+              "three comma four percents",
+              "three and four percent"
+            ],
+            "answer": "three point four percent",
+            "explanation": "Read the decimal dot as 'point', and say singular 'percent'."
+          },
+          {
+            "id": "w07d5-lab-2",
+            "prompt": "Where does main stress fall in 'category'?",
+            "options": [
+              "CAT-e-go-ry (● · · ·)",
+              "ca-TEG-o-ry (· ● · ·)",
+              "cat-e-GO-ry (· · ● ·)"
+            ],
+            "answer": "CAT-e-go-ry (● · · ·)",
+            "explanation": "Category puts crisp first-syllable stress on CAT-."
+          },
+          {
+            "id": "w07d5-lab-3",
+            "prompt": "Where does main stress fall in 'comparison'?",
+            "options": [
+              "COM-par-i-son (● · · ·)",
+              "com-PAR-i-son (· ● · ·)",
+              "com-par-i-SON (· · · ●)"
+            ],
+            "answer": "com-PAR-i-son (· ● · ·)",
+            "explanation": "Stress the second syllable: com-PAR-i-son."
+          },
+          {
+            "id": "w07d5-lab-4",
+            "prompt": "How do speakers distinguish '14' from '40' clearly on a phone call?",
+            "options": [
+              "four-TEEN (stress second syllable) vs FOR-ty (stress first syllable)",
+              "FOR-teen vs for-TY",
+              "Say both with identical flat stress"
+            ],
+            "answer": "four-TEEN (stress second syllable) vs FOR-ty (stress first syllable)",
+            "explanation": "Shifting stress between four-TEEN and FOR-ty prevents costly KPI misunderstandings."
+          },
+          {
+            "id": "w07d5-lab-5",
+            "prompt": "Which syllable takes primary stress in 'percent'?",
+            "options": [
+              "PER-cent (● ·)",
+              "per-CENT (· ●)"
+            ],
+            "answer": "per-CENT (· ●)",
+            "explanation": "Reduce per- to /pər/ and punch -CENT."
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "preposition_bridge",
+          "title": "Executive Briefing Bridge",
+          "items": [
+            {
+              "id": "w07d5-pb-01",
+              "sentence": "Cold-weather range dipped ___ fourteen percent during morning frost.",
+              "answer": "by",
+              "options": [
+                "by",
+                "on",
+                "at",
+                "from"
+              ],
+              "explanation": "Dropped / rose by + amount of change."
+            },
+            {
+              "id": "w07d5-pb-02",
+              "sentence": "Repeat orders climbed from 28 percent ___ 35.5 percent in Q3.",
+              "answer": "to",
+              "options": [
+                "to",
+                "by",
+                "until",
+                "at"
+              ],
+              "explanation": "From X to Y for starting and ending figures."
+            },
+            {
+              "id": "w07d5-pb-03",
+              "sentence": "The dual-battery bay offers plenty ___ range for hilly round trips.",
+              "answer": "of",
+              "options": [
+                "of",
+                "for",
+                "Ø",
+                "in"
+              ],
+              "explanation": "Plenty of + noun."
+            },
+            {
+              "id": "w07d5-pb-04",
+              "sentence": "Loaded stopping distance remained almost the same ___ an empty bike.",
+              "answer": "as",
+              "options": [
+                "as",
+                "like",
+                "than",
+                "to"
+              ],
+              "explanation": "The same as + comparison target."
+            },
+            {
+              "id": "w07d5-pb-05",
+              "sentence": "Studded winter tires grip tram tracks far better ___ narrow slicks.",
+              "answer": "than",
+              "options": [
+                "than",
+                "that",
+                "as",
+                "then"
+              ],
+              "explanation": "Comparatives take than."
+            }
+          ]
+        },
+        {
+          "gameId": "prompt_radar",
+          "title": "KPI Briefing Q&A Radar",
+          "items": [
+            {
+              "id": "w07d5-pr-01",
+              "question": "Which category delivered the strongest growth this quarter?",
+              "intent": "comparison",
+              "signal": "strongest growth",
+              "replyChunks": [
+                "Kitchen Gear was",
+                "the fastest-growing",
+                "category, rising",
+                "by 18 percent."
+              ],
+              "distractorChunks": [
+                "fastest growing",
+                "rising on 18 percents."
+              ]
+            },
+            {
+              "id": "w07d5-pr-02",
+              "question": "How did return rates change after we added sizing diagrams?",
+              "intent": "comparison",
+              "signal": "return rates change",
+              "replyChunks": [
+                "We recorded",
+                "fewer returns",
+                "and far less",
+                "shipping waste."
+              ],
+              "distractorChunks": [
+                "less returns",
+                "fewer waste."
+              ]
+            },
+            {
+              "id": "w07d5-pr-03",
+              "question": "Is desktop conversion as strong as mobile conversion right now?",
+              "intent": "comparison",
+              "signal": "as strong as",
+              "replyChunks": [
+                "No, desktop is",
+                "not as strong as",
+                "mobile this",
+                "quarter."
+              ],
+              "distractorChunks": [
+                "not so strong like",
+                "more weaker that."
+              ]
+            },
+            {
+              "id": "w07d5-pr-04",
+              "question": "What happened to the number of active sellers since August?",
+              "intent": "comparison",
+              "signal": "number of active",
+              "replyChunks": [
+                "The number of",
+                "active sellers",
+                "rose by twelve",
+                "percent to two thousand."
+              ],
+              "distractorChunks": [
+                "The amount of",
+                "two thousands."
+              ]
+            },
+            {
+              "id": "w07d5-pr-05",
+              "question": "Why do you recommend model A over model B for city errands?",
+              "intent": "comparison",
+              "signal": "over model B",
+              "replyChunks": [
+                "Model A is",
+                "much lighter",
+                "and needs far",
+                "less upkeep."
+              ],
+              "distractorChunks": [
+                "very lighter",
+                "fewer upkeep."
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence Category Comparison Summary for a quarterly leadership deck contrasting two marketplace categories (e.g., Kitchenware vs Lighting, or Home Office vs Outdoor Gear) with exact metrics and a clear Q4 recommendation.",
+          "minSentences": 5,
+          "checklist": [
+            "At least two modified comparatives (much / far / a bit + ... + than)",
+            "One not as...as or the same as comparison",
+            "fewer + count noun and less + uncountable noun",
+            "rise by / drop by + percent (no -s)"
+          ],
+          "model": "In Q3, Home Lighting outperformed Outdoor Furniture in both margin and delivery reliability. Lighting revenue rose by 16 percent to 920 thousand euros, making it the second fastest-growing category on our marketplace. Although Outdoor Furniture still generated plenty of weekend traffic, its heavy frames caused far higher return costs than compact table lamps. Lighting sellers logged fewer damaged parcels and needed less customer-support intervention per hundred orders. Because conversion is not as strong on outdoor listings yet, we recommend prioritizing lighting photography upgrades before November."
+        },
+        "speaking": {
+          "prompt": "Deliver a 90-second Marketplace KPI Trend Briefing comparing two categories: state the headline winner, share two percentage movements, contrast fewer/less operational costs, and close with your Q4 recommendation.",
+          "intent": "comparison",
+          "seconds": 90,
+          "prep": {
+            "point": "This quarter, Kitchen Gear delivered much stronger profitability than Home Fitness.",
+            "reason": "Compact products produce fewer costly returns and require less protective packaging.",
+            "example": "Kitchen revenue rose by 18 percent to 1.4 million euros, while conversion climbed to 71.6 percent—far higher than desktop last year.",
+            "pointAgain": "So I recommend shifting thirty percent of our Q4 search spend into high-margin kitchenware."
+          },
+          "ideaSpark": [
+            "Headline winner",
+            "Percent & thousand",
+            "Q4 recommendation"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-rise-by-to",
+          "p2-percent-no-s",
+          "p2-thousand-no-s",
+          "p2-fewer-less",
+          "p2-not-as-as"
+        ],
+        "note": "Practice stressing four-TEEN vs FOR-ty and per-CENT cleanly before tomorrow's Arena sprint."
+      }
+    },
+    {
+      "day": 50,
+      "week": 7,
+      "dayOfWeek": 6,
+      "phase": 2,
+      "kind": "arena",
+      "title": "Week 7 Game Arena: X-Ray & Trend Sprint",
+      "summary": "Blitz eight KPI and comparative spelling X-Rays, audit comparison fossils, and stack trend linkers.",
+      "objectives": [
+        "Spell eight high-frequency KPI, comparative, and th words under time pressure",
+        "Eliminate double comparatives, fewer/less swaps, and number fossils",
+        "Build a Two-Category KPI Scorecard and rehearse your 90-second briefing"
+      ],
+      "estimatedMinutes": 45,
+      "contrastiveLensIds": [
+        "p2-no-more-er",
+        "p2-than-not-that",
+        "p2-fewer-less",
+        "p2-number-amount",
+        "p2-double-consonant-er",
+        "p2-y-to-ier",
+        "p2-th-growth-month",
+        "p2-percent-no-s"
+      ],
+      "warmup": {
+        "title": "Arena Warm-up",
+        "items": [
+          {
+            "id": "w07d6-wu-1",
+            "broken": "December is always busyer and biger that November.",
+            "fixed": "December is always busier and bigger than November.",
+            "focus": "busier · bigger · than",
+            "lensId": "p2-y-to-ier"
+          },
+          {
+            "id": "w07d6-wu-2",
+            "broken": "We had less damaged returns and a smaller amount of complaints.",
+            "fixed": "We had fewer damaged returns and a smaller number of complaints.",
+            "focus": "fewer · number of (countable plurals)",
+            "lensId": "p2-number-amount"
+          },
+          {
+            "id": "w07d6-wu-3",
+            "broken": "Q3 growt reached fifteen percents across three thousands orders.",
+            "fixed": "Q3 growth reached fifteen percent across three thousand orders.",
+            "focus": "growth · percent · thousand",
+            "lensId": "p2-percent-no-s"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "spell_xray",
+          "title": "Arena X-Ray: KPI & /θ/ Speed Round",
+          "items": [
+            {
+              "id": "w07d6-sx-01",
+              "word": "although",
+              "ipa": "/ɔːlˈðoʊ/",
+              "syllables": [
+                "al",
+                "though"
+              ],
+              "trickyLetters": "single l + -ough (silent gh)",
+              "commonError": "altho",
+              "context": "___ winter shipping took longer, satisfaction stayed high."
+            },
+            {
+              "id": "w07d6-sx-02",
+              "word": "comparison",
+              "ipa": "/kəmˈpærəsən/",
+              "syllables": [
+                "com",
+                "par",
+                "i",
+                "son"
+              ],
+              "trickyLetters": "-par- (no e) + -ison",
+              "commonError": "compareson",
+              "context": "Our quarterly ___ showed kitchenware ahead by twelve points."
+            },
+            {
+              "id": "w07d6-sx-03",
+              "word": "category",
+              "ipa": "/ˈkætəɡɔːri/",
+              "syllables": [
+                "cat",
+                "e",
+                "go",
+                "ry"
+              ],
+              "trickyLetters": "e in middle + -gory",
+              "commonError": "catagory",
+              "context": "Lighting was the second fastest-growing ___ in autumn."
+            },
+            {
+              "id": "w07d6-sx-04",
+              "word": "quarterly",
+              "ipa": "/ˈkwɔːrtərli/",
+              "syllables": [
+                "quar",
+                "ter",
+                "ly"
+              ],
+              "trickyLetters": "qu + ar (/ɔːr/)",
+              "commonError": "quaterly",
+              "context": "Every team lead presents a ___ KPI briefing on Thursday."
+            },
+            {
+              "id": "w07d6-sx-05",
+              "word": "average",
+              "ipa": "/ˈævrɪdʒ/",
+              "syllables": [
+                "av",
+                "er",
+                "age"
+              ],
+              "trickyLetters": "silent middle e + soft g (/dʒ/)",
+              "commonError": "avrage",
+              "context": "Our return rate stayed well below the market ___."
+            },
+            {
+              "id": "w07d6-sx-06",
+              "word": "conversion",
+              "ipa": "/kənˈvɜːrʒən/",
+              "syllables": [
+                "con",
+                "ver",
+                "sion"
+              ],
+              "trickyLetters": "-sion (/ʒən/)",
+              "commonError": "convertion",
+              "context": "Mobile ___ rose by two point four percent after checkout redesign."
+            },
+            {
+              "id": "w07d6-sx-07",
+              "word": "hotter",
+              "ipa": "/ˈhɑːtər/",
+              "syllables": [
+                "hot",
+                "ter"
+              ],
+              "trickyLetters": "double t (CVC doubling)",
+              "commonError": "hoter",
+              "context": "July was three degrees ___ than the ten-year average."
+            },
+            {
+              "id": "w07d6-sx-08",
+              "word": "thorough",
+              "ipa": "/ˈθɜːroʊ/",
+              "syllables": [
+                "thor",
+                "ough"
+              ],
+              "trickyLetters": "th (/θ/) + -ough (/oʊ/)",
+              "commonError": "thurough",
+              "context": "A ___ audit uncovered why fitness returns cost so much."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "KPI Deck Proofreader",
+          "items": [
+            {
+              "id": "w07d6-fh-01",
+              "sentence": "Direct rail freight turned out more faster than coastal trucking.",
+              "fossil": "more faster",
+              "fix": "faster",
+              "options": [
+                "faster",
+                "more fast",
+                "fastest"
+              ],
+              "explanation": "Never combine more with -er.",
+              "lensId": "p2-no-more-er"
+            },
+            {
+              "id": "w07d6-fh-02",
+              "sentence": "Our loyalty tier is most rewarding option for frequent buyers.",
+              "fossil": "most rewarding",
+              "fix": "the most rewarding",
+              "options": [
+                "the most rewarding",
+                "a most rewarding",
+                "more rewarding"
+              ],
+              "explanation": "Superlatives need the: the most rewarding.",
+              "lensId": "p2-the-superlative"
+            },
+            {
+              "id": "w07d6-fh-03",
+              "sentence": "The amount of new storefronts in Oslo doubled during spring.",
+              "fossil": "The amount of",
+              "fix": "The number of",
+              "options": [
+                "The number of",
+                "A amount of",
+                "The much of"
+              ],
+              "explanation": "Storefronts are countable plurals → The number of.",
+              "lensId": "p2-number-amount"
+            },
+            {
+              "id": "w07d6-fh-04",
+              "sentence": "Weekend checkout traffic is much more busier than Tuesday mornings.",
+              "fossil": "much more busier",
+              "fix": "much busier",
+              "options": [
+                "much busier",
+                "very busier",
+                "more busy"
+              ],
+              "explanation": "Use much + busier without adding more.",
+              "lensId": "p2-y-to-ier"
+            },
+            {
+              "id": "w07d6-fh-05",
+              "sentence": "This storage facility is fifty percent biger than our old annex.",
+              "fossil": "biger",
+              "fix": "bigger",
+              "options": [
+                "bigger",
+                "more big",
+                "bigest"
+              ],
+              "explanation": "Double the g before -er: bigger.",
+              "lensId": "p2-double-consonant-er"
+            },
+            {
+              "id": "w07d6-fh-06",
+              "sentence": "Our regional hub keeps plenty packaging supplies ahead of peak week.",
+              "fossil": "plenty packaging",
+              "fix": "plenty of packaging",
+              "options": [
+                "plenty of packaging",
+                "plenty for packaging",
+                "plenties of packaging"
+              ],
+              "explanation": "Plenty takes of before a noun.",
+              "lensId": "p2-plenty-of"
+            }
+          ]
+        },
+        {
+          "gameId": "logic_linker_towers",
+          "title": "KPI Argument Towers",
+          "items": [
+            {
+              "id": "w07d6-ll-01",
+              "claim": "Home Fitness maintained four thousand monthly orders.",
+              "second": "Heavy return freight kept its net margin far below Kitchen Gear.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "therefore",
+                "as a result"
+              ],
+              "combined": "Home Fitness maintained four thousand monthly orders; however, heavy return freight kept its net margin far below Kitchen Gear."
+            },
+            {
+              "id": "w07d6-ll-02",
+              "claim": "Studded tires make the cargo bike heavier on stairs.",
+              "second": "They provide far better stability across icy Oslo tram tracks.",
+              "relation": "concession",
+              "answer": "although",
+              "options": [
+                "although",
+                "therefore",
+                "so"
+              ],
+              "combined": "Although studded tires make the cargo bike heavier on stairs, they provide far better stability across icy Oslo tram tracks."
+            },
+            {
+              "id": "w07d6-ll-03",
+              "claim": "Sellers replaced tiny spec tables with clear dimension diagrams.",
+              "second": "The number of size-related returns dropped by nineteen percent.",
+              "relation": "result",
+              "answer": "therefore",
+              "options": [
+                "therefore",
+                "although",
+                "however"
+              ],
+              "combined": "Sellers replaced tiny spec tables with clear dimension diagrams; therefore, the number of size-related returns dropped by nineteen percent."
+            },
+            {
+              "id": "w07d6-ll-04",
+              "claim": "Mobile shoppers convert much faster than desktop visitors.",
+              "second": "We redesigned our product gallery for vertical thumb scrolling first.",
+              "relation": "result",
+              "answer": "as a result",
+              "options": [
+                "as a result",
+                "although",
+                "however"
+              ],
+              "combined": "Mobile shoppers convert much faster than desktop visitors; as a result, we redesigned our product gallery for vertical thumb scrolling first."
+            },
+            {
+              "id": "w07d6-ll-05",
+              "claim": "Our library eliminated overdue fines across all neighborhood branches.",
+              "second": "Over four thousand dormant cards became active again within a year.",
+              "relation": "result",
+              "answer": "as a result",
+              "options": [
+                "as a result",
+                "however",
+                "although"
+              ],
+              "combined": "Our library eliminated overdue fines across all neighborhood branches; as a result, over four thousand dormant cards became active again within a year."
+            },
+            {
+              "id": "w07d6-ll-06",
+              "claim": "Coupon campaigns brought a quick spike in one-time visitors.",
+              "second": "Lifestyle product galleries generated much stronger repeat loyalty.",
+              "relation": "contrast",
+              "answer": "however",
+              "options": [
+                "however",
+                "therefore",
+                "as a result"
+              ],
+              "combined": "Coupon campaigns brought a quick spike in one-time visitors; however, lifestyle product galleries generated much stronger repeat loyalty."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Write a 5-sentence category comparison summary contrasting two real or imagined marketplace segments for your team newsletter. Include exact numbers, fewer/less, and one clear budget recommendation.",
+          "minSentences": 5,
+          "checklist": [
+            "At least two modified comparatives (much/far/a bit + ... + than)",
+            "the + superlative",
+            "fewer + count noun and less + mass noun",
+            "Clean spelling of growth, month, percent, thousand, bigger, or busier"
+          ],
+          "model": "This month's marketplace scorecard highlights a clear gap between Specialty Coffee Gear and Bulk Pantry Staples. Coffee Gear was the fastest-growing category in Q3, with revenue rising by 22 percent to 640 thousand euros. Average order value is much higher than in pantry refills, and boutique roasters generate fewer damaged-parcel tickets. Although Pantry Staples bring plenty of repeat visits on busier Mondays, their heavier cartons require more labor and leave less profit per shipment. For Q4, we recommend expanding our coffee-gear showcase while tightening box standards for pantry merchants."
+        },
+        "speaking": {
+          "prompt": "Rehearse your 90-second Marketplace KPI Trend Briefing aloud. Keep /θ/ and /ð/ crisp on think, growth, month, this, than, and although, and punch your contrast words.",
+          "intent": "comparison",
+          "seconds": 90,
+          "prep": {
+            "point": "I think this quarter's comparison gives us a very clear Q4 roadmap.",
+            "reason": "High-margin compact categories are growing faster and creating fewer returns.",
+            "example": "Although pantry traffic stayed busy, coffee gear grew by 22 percent to 640 thousand euros, with much stronger margins and less freight waste.",
+            "pointAgain": "So backing our top-margin categories this month is the smartest investment."
+          },
+          "ideaSpark": [
+            "Category winner",
+            "Fewer vs Less",
+            "Budget shift"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-th-think",
+          "p2-th-growth-month",
+          "p2-th-voiced-this-than",
+          "p2-fewer-less",
+          "p2-double-consonant-er"
+        ],
+        "note": "Re-run any Spell X-Ray word you missed twice so comparative and KPI spellings feel effortless."
+      },
+      "miniProject": {
+        "title": "Two-Category KPI Scorecard & Briefing",
+        "brief": "Prepare a crisp executive comparison between two marketplace categories (or two operational options from your own work) ready for both a written summary and a 90-second briefing.",
+        "steps": [
+          "Pick two categories and list three concrete figures for each (growth percent, order count in thousands, and return or margin trend).",
+          "Draft five comparative sentences using much/far + comparative, not as...as, the + superlative, fewer, and less.",
+          "Check every number rule: singular percent, singular thousand, rise by (gap) vs rise to (final figure).",
+          "Deliver your 90-second spoken briefing aloud, marking contrast stress and clean /θ/ & /ð/ tongue placement."
+        ]
+      }
+    },
+    {
+      "day": 51,
+      "week": 7,
+      "dayOfWeek": 7,
+      "phase": 2,
+      "kind": "boss",
+      "title": "Week 7 Checkpoint: Comparisons, Trends & KPIs",
+      "summary": "Clear the final Spell X-Ray boss gauntlet, score 75%+ on the Week 7 checkpoint, and deliver your polished KPI briefing.",
+      "objectives": [
+        "Pass the six-word Spell X-Ray boss round with zero spelling fossils",
+        "Score 75% or higher on the 10-question Week 7 checkpoint",
+        "Deliver your final 90s Marketplace KPI Trend Briefing and Category Comparison Summary"
+      ],
+      "estimatedMinutes": 42,
+      "contrastiveLensIds": [
+        "p2-no-more-er",
+        "p2-than-not-that",
+        "p2-much-more-modifier",
+        "p2-not-as-as",
+        "p2-fewer-less",
+        "p2-th-growth-month",
+        "p2-th-voiced-this-than",
+        "p2-rise-by-to"
+      ],
+      "warmup": {
+        "title": "Checkpoint Warm-up",
+        "items": [
+          {
+            "id": "w07d7-wu-1",
+            "broken": "Mobile conversion is very more important that desktop clicks.",
+            "fixed": "Mobile conversion is much more important than desktop clicks.",
+            "focus": "much more + than",
+            "lensId": "p2-much-more-modifier"
+          },
+          {
+            "id": "w07d7-wu-2",
+            "broken": "We shipped two thousands parcels with less customer complaints.",
+            "fixed": "We shipped two thousand parcels with fewer customer complaints.",
+            "focus": "two thousand · fewer complaints",
+            "lensId": "p2-thousand-no-s"
+          },
+          {
+            "id": "w07d7-wu-3",
+            "broken": "The autumn margin was the same like spring, though traffic was busyer.",
+            "fixed": "The autumn margin was the same as spring, though traffic was busier.",
+            "focus": "the same as · busier",
+            "lensId": "p2-same-as"
+          }
+        ]
+      },
+      "games": [
+        {
+          "gameId": "spell_xray",
+          "title": "Boss X-Ray: Final KPI Spelling Gate",
+          "items": [
+            {
+              "id": "w07d7-sx-01",
+              "word": "think",
+              "ipa": "/θɪŋk/",
+              "syllables": [
+                "think"
+              ],
+              "trickyLetters": "th (/θ/) + nk (/ŋk/)",
+              "commonError": "tink",
+              "context": "We ___ home cookware will stay our strongest category in Q4."
+            },
+            {
+              "id": "w07d7-sx-02",
+              "word": "though",
+              "ipa": "/ðoʊ/",
+              "syllables": [
+                "though"
+              ],
+              "trickyLetters": "th (/ð/) + silent gh",
+              "commonError": "thow",
+              "context": "Traffic dipped slightly, ___ net profit reached a record high."
+            },
+            {
+              "id": "w07d7-sx-03",
+              "word": "plenty",
+              "ipa": "/ˈplenti/",
+              "syllables": [
+                "plen",
+                "ty"
+              ],
+              "trickyLetters": "-en + -ty",
+              "commonError": "planty",
+              "context": "The mezzanine warehouse holds ___ of stock for November."
+            },
+            {
+              "id": "w07d7-sx-04",
+              "word": "steadier",
+              "ipa": "/ˈstediər/",
+              "syllables": [
+                "stead",
+                "i",
+                "er"
+              ],
+              "trickyLetters": "ea (/e/) + y → ier",
+              "commonError": "steadyer",
+              "context": "Smaller café menus create ___ service during weekend rushes."
+            },
+            {
+              "id": "w07d7-sx-05",
+              "word": "profitable",
+              "ipa": "/ˈprɑːfɪtəbəl/",
+              "syllables": [
+                "prof",
+                "it",
+                "a",
+                "ble"
+              ],
+              "trickyLetters": "single f + -able",
+              "commonError": "proffitable",
+              "context": "Repeat buyers are far more ___ than one-off coupon hunters."
+            },
+            {
+              "id": "w07d7-sx-06",
+              "word": "percentage",
+              "ipa": "/pərˈsentɪdʒ/",
+              "syllables": [
+                "per",
+                "cent",
+                "age"
+              ],
+              "trickyLetters": "soft c (/s/) + soft g (/dʒ/)",
+              "commonError": "persentage",
+              "context": "A higher ___ of buyers chose locker delivery this autumn."
+            }
+          ]
+        },
+        {
+          "gameId": "fossil_hunter",
+          "title": "Boss Gate: Trend & Grammar Inspection",
+          "items": [
+            {
+              "id": "w07d7-fh-01",
+              "sentence": "This courier route is not so reliable like our primary carrier.",
+              "fossil": "so reliable like",
+              "fix": "as reliable as",
+              "options": [
+                "as reliable as",
+                "as more reliable as",
+                "so reliable than"
+              ],
+              "explanation": "Use not as + base adjective + as.",
+              "lensId": "p2-not-as-as"
+            },
+            {
+              "id": "w07d7-fh-02",
+              "sentence": "October conversion jumped on 3.2 percent after the gallery launch.",
+              "fossil": "jumped on 3.2 percent",
+              "fix": "jumped by 3.2 percent",
+              "options": [
+                "jumped by 3.2 percent",
+                "jumped to 3.2 percents",
+                "jumped at 3.2 percent"
+              ],
+              "explanation": "Use by to describe the size of an increase.",
+              "lensId": "p2-rise-by-to"
+            },
+            {
+              "id": "w07d7-fh-03",
+              "sentence": "Our worstest bottleneck last month was weekend parcel scanning.",
+              "fossil": "worstest",
+              "fix": "worst",
+              "options": [
+                "worst",
+                "baddest",
+                "more worse"
+              ],
+              "explanation": "Bad → worse → the worst.",
+              "lensId": "p2-irregular-better-best"
+            },
+            {
+              "id": "w07d7-fh-04",
+              "sentence": "Sellers logged less sizing disputes once dimension diagrams went live.",
+              "fossil": "less sizing disputes",
+              "fix": "fewer sizing disputes",
+              "options": [
+                "fewer sizing disputes",
+                "little sizing disputes",
+                "lesser sizing dispute"
+              ],
+              "explanation": "Disputes are countable plurals → fewer.",
+              "lensId": "p2-fewer-less"
+            },
+            {
+              "id": "w07d7-fh-05",
+              "sentence": "Kitchenware delivered highest margin of any lifestyle department.",
+              "fossil": "highest margin",
+              "fix": "the highest margin",
+              "options": [
+                "the highest margin",
+                "a highest margin",
+                "most high margin"
+              ],
+              "explanation": "Always put the before a superlative.",
+              "lensId": "p2-the-superlative"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "writing": {
+          "prompt": "Final Week 7 Writing: Write a 6-sentence Category Comparison Summary for leadership comparing two marketplace categories across revenue growth, order count, return friction, and Q4 priority.",
+          "minSentences": 6,
+          "checklist": [
+            "Modified comparatives (much / far / a bit + ... + than)",
+            "One superlative with the + one not as...as comparison",
+            "fewer + countable plural and less + uncountable mass noun",
+            "the number of / the amount of or plenty of",
+            "Exact percent and thousand without plural -s"
+          ],
+          "model": "This quarter's category comparison puts Kitchen Gear well ahead of Home Fitness in overall efficiency. Kitchen Gear was the fastest-growing department on our storefront, rising by 18 percent to 1.4 million euros across six thousand orders. Although Home Fitness still drew plenty of search interest during busier weekends, its checkout conversion was not as strong as kitchenware's 71.6 percent rate. Because cookware boxes are far lighter than dumbbells, kitchen merchants logged fewer damage claims and required less support time per hundred orders. Meanwhile, the number of repeat kitchen buyers climbed steadily, while the amount of wasted packaging dropped after our box redesign. For Q4, we think shifting thirty percent of search spend toward compact kitchenware is the best way to protect net margin."
+        },
+        "speaking": {
+          "prompt": "Final Week 7 Speaking: Deliver your 90-second Marketplace KPI Trend Briefing clearly—hit modified comparatives, fewer vs less, exact percentages/thousands, and crisp /θ/ & /ð/ sounds.",
+          "intent": "comparison",
+          "seconds": 90,
+          "prep": {
+            "point": "I think our third-quarter KPIs show a clear shift toward lighter, higher-margin categories.",
+            "reason": "Compact goods convert better on mobile and create fewer costly returns.",
+            "example": "This month, Kitchen Gear rose by 18 percent to six thousand orders, with far less return waste than Home Fitness—although fitness still brings plenty of weekend traffic.",
+            "pointAgain": "So focusing our Q4 search budget on kitchenware is the smartest way to grow net profit."
+          },
+          "ideaSpark": [
+            "Growth & Month",
+            "Fewer vs Less",
+            "Q4 Priority"
+          ]
+        }
+      },
+      "review": {
+        "focusLensIds": [
+          "p2-no-more-er",
+          "p2-fewer-less",
+          "p2-th-think",
+          "p2-th-growth-month",
+          "p2-th-voiced-this-than",
+          "p2-rise-by-to"
+        ],
+        "note": "Send any missed Week 7 items to your Review Deck before entering Milestone Week 8."
+      },
+      "checkpoint": {
+        "title": "Week 7 Checkpoint",
+        "passScore": 75,
+        "questions": [
+          {
+            "id": "w07d7-cp-1",
+            "prompt": "Choose the grammatically accurate comparative sentence.",
+            "options": [
+              "Mobile traffic is very more important that desktop clicks.",
+              "Mobile traffic is much more important than desktop clicks.",
+              "Mobile traffic is more higher than desktop clicks."
+            ],
+            "answerIndex": 1,
+            "explanation": "Modify comparatives with much/far/a bit (not very) and follow with than.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w07d7-cp-2",
+            "prompt": "Complete: Our new app is not ___ the flagship version yet.",
+            "options": [
+              "so fast like",
+              "as fast as",
+              "as faster as"
+            ],
+            "answerIndex": 1,
+            "explanation": "Negative equality uses not as + base adjective + as.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w07d7-cp-3",
+            "prompt": "Which sentence uses fewer and less accurately?",
+            "options": [
+              "We recorded less returns and fewer packaging waste.",
+              "We recorded fewer returns and less packaging waste.",
+              "We recorded fewer waste and less tickets."
+            ],
+            "answerIndex": 1,
+            "explanation": "Fewer + plural countable (returns); less + uncountable (waste).",
+            "skill": "vocabulary"
+          },
+          {
+            "id": "w07d7-cp-4",
+            "prompt": "___ active sellers grew by 14 percent, while ___ foam filler dropped.",
+            "options": [
+              "The amount of / the number of",
+              "The number of / the amount of",
+              "Plenty / the number of"
+            ],
+            "answerIndex": 1,
+            "explanation": "Number of + countable plurals (sellers); amount of + uncountable nouns (filler).",
+            "skill": "vocabulary"
+          },
+          {
+            "id": "w07d7-cp-5",
+            "prompt": "Choose the accurate KPI phrasing.",
+            "options": [
+              "Sales rose on 12 percents across three thousands orders.",
+              "Sales rose by 12 percent across three thousand orders.",
+              "Sales rose at 12 percent across three thousands orders."
+            ],
+            "answerIndex": 1,
+            "explanation": "Rise by + change; no plural -s on percent or thousand after exact numbers.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w07d7-cp-6",
+            "prompt": "Select the correctly spelled pair of comparatives.",
+            "options": [
+              "biger / busyer",
+              "bigger / busier",
+              "biggar / buisier"
+            ],
+            "answerIndex": 1,
+            "explanation": "Double g in big → bigger; change y to i in busy → busier.",
+            "skill": "spelling"
+          },
+          {
+            "id": "w07d7-cp-7",
+            "prompt": "Which sentence uses 'the same' and 'plenty' correctly?",
+            "options": [
+              "The margin is the same like May, and we have plenty stock.",
+              "The margin is the same as May, and we have plenty of stock.",
+              "The margin is the same than May, and we have plenty of stock."
+            ],
+            "answerIndex": 1,
+            "explanation": "Say the same as and plenty of + noun.",
+            "skill": "grammar"
+          },
+          {
+            "id": "w07d7-cp-8",
+            "prompt": "Which trio contains ONLY voiced /ð/ sounds?",
+            "options": [
+              "this, than, although",
+              "think, growth, month",
+              "thousand, thick, both"
+            ],
+            "answerIndex": 0,
+            "explanation": "This, than, and although all use voiced /ð/; think, growth, month, thousand, thick, and both use voiceless /θ/.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w07d7-cp-9",
+            "prompt": "How is 'percent' stressed in General American English?",
+            "options": [
+              "PER-cent (● ·)",
+              "per-CENT (· ●)",
+              "Equal heavy stress on both"
+            ],
+            "answerIndex": 1,
+            "explanation": "Percent stresses the second syllable: /pərˈsent/.",
+            "skill": "pronunciation"
+          },
+          {
+            "id": "w07d7-cp-10",
+            "prompt": "In a 90-second KPI briefing, which closing sentence gives the clearest executive verdict?",
+            "options": [
+              "Both categories are kind of okay, maybe.",
+              "Because Kitchen Gear is the most profitable category with fewer returns, we recommend shifting thirty percent of Q4 search spend there.",
+              "Fitness is badder and very more expensive that kitchen."
+            ],
+            "answerIndex": 1,
+            "explanation": "Combines clean superlative, fewer + plural, and an actionable budget recommendation.",
+            "skill": "pragmatics"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1175 @@
+/**
+ * Goal-Driven Spoken AI Coach Interview engine (Section 5 of every coursebook lesson).
+ *
+ * Design principles:
+ *  - ONE focused topic per lesson, aligned directly with the unit's grammar & vocabulary.
+ *  - Objective satisfaction metrics computed deterministically server-side from the full
+ *    conversation history so the AI can neither stop prematurely nor ramble endlessly.
+ *  - Incorporates the learner's saved Topics of Enjoyment (`profile.interests`, REQ-01).
+ *  - Gives gentle corrections + a natural phrasing suggestion on every turn, then wraps up
+ *    warmly ("See you in Day 2!" / "See you next lesson!") once all goals are satisfied
+ *    or the 5-turn ceiling is reached.
+ */
+import { z } from 'zod';
+import {
+  LocalDeterministicCoach,
+  type EvaluationResult,
+  type LessonId,
+  type LessonInterviewCorrection,
+  type LessonInterviewMetrics,
+  type LessonInterviewResponse,
+  type LessonInterviewTurn,
+} from '@fluentforge/curriculum';
+
+export interface LessonInterviewConfig {
+  lessonId: LessonId;
+  day: number;
+  topicTitle: string;
+  goalDescription: string;
+  grammarLabel: string;
+  grammarTarget: number;
+  grammarExtraRequired: boolean;
+  grammarExtraHint: string;
+  vocabTarget: number;
+  vocabHints: readonly string[];
+  turnsTarget: number;
+  maxTurns: number;
+  closingSignOff: string;
+}
+
+const DAY1_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'wake up', rx: /\bwak(?:e|es|ing) up\b|\bwoke up\b/i },
+  { label: 'get up', rx: /\bget(?:s|ting)? up\b/i },
+  { label: 'set an alarm', rx: /\balarm\b/i },
+  { label: 'early bird', rx: /\bearly bird\b/i },
+  { label: 'night owl', rx: /\bnight owl\b/i },
+  { label: 'stay up late', rx: /\bstay(?:s|ing)? up late\b/i },
+  { label: 'take a nap', rx: /\bnaps?\b/i },
+  { label: 'work the night shift', rx: /\bnight shift\b/i },
+  { label: 'sleepy', rx: /\bsleepy\b/i },
+  { label: 'energy', rx: /\benergy\b/i },
+];
+
+const DAY2_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'book a flight', rx: /\bbook(?:ed|ing|s)? (?:a |my |our |the )?flights?\b/i },
+  { label: 'miss the bus', rx: /\bmiss(?:ed|ing|es)? (?:the |my |our |a )?(?:[a-z]+ )?bus\b/i },
+  { label: 'cancel', rx: /\bcancel(?:ed|led|s|ing)?\b/i },
+  { label: 'gate', rx: /\bgate\b/i },
+  { label: 'passenger', rx: /\bpassengers?\b/i },
+  { label: 'rent a car', rx: /\brent(?:ed|ing|s)? (?:a |the |my |our )?(?:[a-z]+ )?cars?\b/i },
+  { label: 'disappointed', rx: /\bdisappointed\b/i },
+  { label: 'on schedule', rx: /\bon schedule\b/i },
+  { label: 'road trip', rx: /\broad trip\b/i },
+  { label: 'make memories', rx: /\b(?:make|made|making) (?:[a-z]+ )?memories\b/i },
+];
+
+const DAY3_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'move in', rx: /\bmov(?:e|es|ing|ed) in(?:to)?\b/i },
+  { label: 'pack', rx: /\bpack(?:s|ed|ing)?\b/i },
+  { label: 'neighborhood', rx: /\bneighborhoods?\b/i },
+  { label: 'furniture', rx: /\bfurniture\b/i },
+  { label: 'save money', rx: /\bsav(?:e|es|ed|ing) money\b/i },
+  { label: 'sign up', rx: /\bsign(?:s|ed|ing)? up\b/i },
+  { label: 'goal', rx: /\bgoals?\b/i },
+  { label: 'invite', rx: /\binvit(?:e|es|ed|ing)\b/i },
+  { label: 'decision', rx: /\bdecisions?\b/i },
+  { label: 'look forward to', rx: /\blook(?:s|ed|ing)? forward to\b/i },
+];
+
+const DAY4_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'downtown', rx: /\bdowntown\b/i },
+  { label: 'crowded', rx: /\bcrowded\b/i },
+  { label: 'convenient', rx: /\bconvenient\b/i },
+  { label: 'lively', rx: /\blivel(?:y|ier|iest)\b/i },
+  { label: 'peaceful', rx: /\bpeaceful\b/i },
+  { label: 'commute', rx: /\bcommut(?:e|es|ing|ed)\b/i },
+  { label: 'affordable', rx: /\baffordable\b/i },
+  { label: 'scenery', rx: /\bscenery\b/i },
+  { label: 'local', rx: /\blocal\b/i },
+  { label: 'atmosphere', rx: /\batmosphere\b/i },
+];
+
+const DAY5_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'experience', rx: /\bexperiences?\b/i },
+  { label: 'brave', rx: /\bbrave\b/i },
+  { label: 'nervous', rx: /\bnervous\b/i },
+  { label: 'proud', rx: /\bproud\b/i },
+  { label: 'abroad', rx: /\babroad\b/i },
+  { label: 'dish', rx: /\bdish(?:es)?\b/i },
+  { label: 'recipe', rx: /\brecipes?\b/i },
+  { label: 'perform', rx: /\bperform(?:s|ed|ing)?\b/i },
+  { label: 'stage', rx: /\bstage\b/i },
+  { label: 'unforgettable', rx: /\bunforgettable\b/i },
+];
+
+const DAY6_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'advice', rx: /\badvice\b/i },
+  { label: 'stretch', rx: /\bstretch(?:es|ed|ing)?\b/i },
+  { label: 'screen', rx: /\bscreens?\b/i },
+  { label: 'focus', rx: /\bfocus(?:es|ed|ing)?\b/i },
+  { label: 'active', rx: /\bactive\b/i },
+  { label: 'membership', rx: /\bmemberships?\b/i },
+  { label: 'safety', rx: /\bsafety\b/i },
+  { label: 'equipment', rx: /\bequipment\b/i },
+  { label: 'warm up', rx: /\bwarm(?:s|ed|ing)? up\b/i },
+  { label: 'helmet', rx: /\bhelmets?\b/i },
+];
+
+const DAY7_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'hobby', rx: /\bhobb(?:y|ies)\b/i },
+  { label: 'creative', rx: /\bcreative\b/i },
+  { label: 'community', rx: /\bcommunit(?:y|ies)\b/i },
+  { label: 'garden', rx: /\bgarden(?:s|ing|er|ers)?\b/i },
+  { label: 'relaxing', rx: /\brelaxing\b/i },
+  { label: 'skill', rx: /\bskills?\b/i },
+  { label: 'tool', rx: /\btools?\b/i },
+  { label: 'measure', rx: /\bmeasur(?:e|es|ed|ing)\b/i },
+  { label: 'wooden', rx: /\bwooden\b/i },
+  { label: 'handmade', rx: /\bhandmade\b/i },
+];
+
+const NON_GERUND_ING =
+  '(?:something|nothing|everything|anything|morning|evening|spring|thing|things|ring|king|wing|string|ceiling|wedding|building|clothing|feeling|meaning|beijing)';
+const NON_FUTURE_ING_ADJ =
+  '(?:exciting|amazing|relaxing|boring|interesting|surprising|tiring|confusing|disappointing|worrying|annoying|challenging|rewarding|encouraging|missing|willing|following|looking)';
+
+const DAY1_FREQ_RX = /\b(always|usually|often|sometimes|rarely|never)\b/gi;
+const DAY2_PAST_RX =
+  /\b(went|took|met|gave|drove|made|felt|got|bought|saw|ate|came|left|found|had|told|sat|knew|was|were|did|didn['’]t|planned|missed|started|walked|played|talked|stopped|booked|arrived|checked|waited|canceled|cancelled|decided|laughed|visited|stayed|enjoyed|traveled|travelled|rented|wanted|died|rained|snowed|changed|helped|called|hoped|turned|ended)\b/gi;
+const DAY3_FUTURE_RX = new RegExp(
+  `\\b(?:(?:am|is|are|['’]m|['’]s|['’]re|isn['’]t|aren['’]t)\\s+(?:not\\s+)?(?:also\\s+)?(?:really\\s+)?(?:going to\\s+[a-z]{2,}|(?!${NON_FUTURE_ING_ADJ}\\b)[a-z]{2,}ing)|(?:are|is|am)\\s+(?:you|we|they|he|she|it|i)\\s+(?:going to\\s+[a-z]{2,}|(?!${NON_FUTURE_ING_ADJ}\\b)[a-z]{2,}ing))\\b`,
+  'gi',
+);
+const DAY3_ARRANGEMENT_RX = new RegExp(
+  `\\b(?:(?:am|is|are|['’]m|['’]s|['’]re|isn['’]t|aren['’]t)\\s+(?:not\\s+)?(?:also\\s+)?(?:really\\s+)?(?!going\\b|${NON_FUTURE_ING_ADJ}\\b)[a-z]{2,}ing|(?:are|is|am)\\s+(?:you|we|they|he|she|it|i)\\s+(?!going\\b|${NON_FUTURE_ING_ADJ}\\b)[a-z]{2,}ing)\\b`,
+  'i',
+);
+const DAY4_SUPERLATIVE_CORE =
+  'most\\s+[a-z]{3,}|least\\s+[a-z]{3,}|best|worst|farthest|furthest|quietest|noisiest|cheapest|fastest|slowest|shortest|smallest|biggest|highest|lowest|busiest|easiest|happiest|nicest|closest|warmest|coldest|cleanest|safest|liveliest|newest|oldest|calmest|loudest|hottest|prettiest|sunniest|friendliest|greenest|brightest|widest|simplest';
+const DAY4_COMPARE_RX = new RegExp(
+  `\\b(?:the\\s+(?:${DAY4_SUPERLATIVE_CORE})|(?:more|less)\\s+(?:crowded|convenient|affordable|peaceful|lively|beautiful|expensive|interesting|relaxing|comfortable|modern|popular|famous|exciting|boring|difficult|important|friendly|useful|colorful|dangerous)\\b|better|worse|farther|further|quieter|louder|noisier|cheaper|faster|slower|shorter|smaller|bigger|higher|lower|busier|easier|happier|nicer|closer|warmer|colder|cleaner|safer|livelier|newer|older|calmer|hotter|prettier|sunnier|friendlier|greener|brighter|wider|simpler)\\b`,
+  'gi',
+);
+const DAY4_SUPERLATIVE_RX = new RegExp(`\\bthe\\s+(?:${DAY4_SUPERLATIVE_CORE})\\b`, 'i');
+const DAY5_PARTICIPLES =
+  'been|gone|eaten|seen|taken|written|sung|swum|ridden|made|had|done|forgotten|felt|found|known|met|spoken|driven|broken|chosen|given|left|lost|paid|read|run|sent|spent|told|won|bought|brought|built|come|drunk|flown|gotten|got|grown|heard|kept|slept|taught|thought|worn|[a-z]{2,}ed';
+const DAY5_PERFECT_RX = new RegExp(
+  `\\b(?:(?:have|has|haven['’]t|hasn['’]t|have not|has not|['’]ve|['’]s)\\s+(?:never\\s+|ever\\s+|always\\s+|also\\s+|already\\s+|just\\s+|only\\s+)?(?:${DAY5_PARTICIPLES})\\b|(?:have|has)\\s+(?:you|we|they|he|she|it|i)\\s+(?:ever\\s+)?(?:${DAY5_PARTICIPLES})\\b)`,
+  'gi',
+);
+const DAY5_EVER_NEVER_RX = /\b(ever|never)\b/i;
+const DAY6_MODAL_RX =
+  /\b(?:(?:(?<!\b(?:don['’]t|doesn['’]t|do not|does not)\s+)(?:shouldn['’]t|should not|should|mustn['’]t|must not|must)\s+(?!to\b)(?:i\b|[a-z]{2,}))|(?:(?:don['’]t|do not|doesn['’]t|does not)\s+have to|(?<!\b(?:he|she|it|everyone|everybody)\s+)have to|(?<!\b(?:doesn['’]t|does not|don['’]t|do not)\s+)has to)\s+[a-z]{2,})\b/gi;
+const DAY6_ADVICE_RX = /\b(shouldn['’]t|should not|should)\b/i;
+const DAY6_OBLIGATION_RX = /\b(have to|has to|don['’]t have to|do not have to|doesn['’]t have to|does not have to|mustn['’]t|must not|must)\b/i;
+const DAY7_ING_RX = new RegExp(
+  `\\b(?:enjoys?|enjoyed|finish(?:es|ed)?|avoids?|avoided|keeps?|kept|minds?|minded|suggests?|suggested|practi[cs](?:es?|ed)|miss(?:es|ed)?)\\s+(?!${NON_GERUND_ING}\\b)[a-z]{2,}ing\\b`,
+  'i',
+);
+const DAY7_TO_RX =
+  /\b(?:decides?|decided|hopes?|hoped|hoping|plans?|planned|planning|wants?|wanted|learns?|learned|learning|promises?|promised|offers?|offered|would\s+(?:really\s+)?(?:like|love)|['’]d\s+(?:really\s+)?(?:like|love))\s+to\s+[a-z]{2,}\b/i;
+const DAY7_PATTERN_RX = new RegExp(
+  `\\b(?:(?:enjoys?|enjoyed|finish(?:es|ed)?|avoids?|avoided|keeps?|kept|minds?|minded|suggests?|suggested|practi[cs](?:es?|ed)|miss(?:es|ed)?)\\s+(?!${NON_GERUND_ING}\\b)[a-z]{2,}ing|(?:decides?|decided|hopes?|hoped|hoping|plans?|planned|planning|wants?|wanted|learns?|learned|learning|promises?|promised|offers?|offered|would\\s+(?:really\\s+)?(?:like|love)|['’]d\\s+(?:really\\s+)?(?:like|love))\\s+to\\s+[a-z]{2,})\\b`,
+  'gi',
+);
+
+function baseToGerund(base: string): string {
+  const b = base.toLowerCase();
+  const special: Record<string, string> = {
+    get: 'getting',
+    run: 'running',
+    sit: 'sitting',
+    cut: 'cutting',
+    plan: 'planning',
+    stop: 'stopping',
+    swim: 'swimming',
+    shop: 'shopping',
+    put: 'putting',
+    knit: 'knitting',
+    chat: 'chatting',
+    jog: 'jogging',
+    begin: 'beginning',
+    lie: 'lying',
+    tie: 'tying',
+    die: 'dying',
+  };
+  if (special[b]) return special[b]!;
+  if (b.endsWith('e') && !b.endsWith('ee') && b.length > 2) return `${b.slice(0, -1)}ing`;
+  return `${b}ing`;
+}
+
+function gerundToBase(ing: string): string {
+  const w = ing.toLowerCase();
+  const map: Record<string, string> = {
+    getting: 'get',
+    running: 'run',
+    sitting: 'sit',
+    cutting: 'cut',
+    planning: 'plan',
+    stopping: 'stop',
+    swimming: 'swim',
+    shopping: 'shop',
+    knitting: 'knit',
+    chatting: 'chat',
+    jogging: 'jog',
+    beginning: 'begin',
+    making: 'make',
+    writing: 'write',
+    practicing: 'practice',
+    practising: 'practise',
+    taking: 'take',
+    using: 'use',
+    having: 'have',
+    giving: 'give',
+    living: 'live',
+    moving: 'move',
+    baking: 'bake',
+    saving: 'save',
+    riding: 'ride',
+    coming: 'come',
+    leaving: 'leave',
+    sharing: 'share',
+    measuring: 'measure',
+    dancing: 'dance',
+    biking: 'bike',
+    hiking: 'hike',
+    hoping: 'hope',
+    smiling: 'smile',
+    driving: 'drive',
+    serving: 'serve',
+    choosing: 'choose',
+    closing: 'close',
+    losing: 'lose',
+    changing: 'change',
+    inviting: 'invite',
+    creating: 'create',
+    improving: 'improve',
+    arriving: 'arrive',
+    deciding: 'decide',
+    promising: 'promise',
+    organizing: 'organize',
+    exploring: 'explore',
+    lying: 'lie',
+    tying: 'tie',
+  };
+  if (map[w]) return map[w]!;
+  return w.endsWith('ing') ? w.slice(0, -3) : w;
+}
+
+const PAST_TO_BASE: Record<string, string> = {
+  went: 'go',
+  took: 'take',
+  met: 'meet',
+  gave: 'give',
+  drove: 'drive',
+  made: 'make',
+  felt: 'feel',
+  got: 'get',
+  bought: 'buy',
+  saw: 'see',
+  ate: 'eat',
+  came: 'come',
+  left: 'leave',
+  had: 'have',
+  arrived: 'arrive',
+  booked: 'book',
+  missed: 'miss',
+  canceled: 'cancel',
+  stayed: 'stay',
+  wanted: 'want',
+  walked: 'walk',
+  enjoyed: 'enjoy',
+  planned: 'plan',
+  visited: 'visit',
+  stopped: 'stop',
+  decided: 'decide',
+  rented: 'rent',
+};
+
+const IRREG_ED_MAP: Record<string, string> = {
+  goed: 'went',
+  taked: 'took',
+  meeted: 'met',
+  drived: 'drove',
+  maked: 'made',
+  feeled: 'felt',
+  buyed: 'bought',
+  eated: 'ate',
+};
+
+export const INTERVIEW_CONFIGS: Record<LessonId, LessonInterviewConfig> = {
+  'day-1': {
+    lessonId: 'day-1',
+    day: 1,
+    topicTitle: 'Your Daily Routine & Energy',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about the learner’s daily routine and energy, guiding them to use at least 3 frequency adverbs (always, usually, often, sometimes, rarely, never) and at least 2 Day 1 vocabulary phrases.',
+    grammarLabel: 'frequency adverbs (always, usually, often, sometimes, rarely, never)',
+    grammarTarget: 3,
+    grammarExtraRequired: false,
+    grammarExtraHint: '',
+    vocabTarget: 2,
+    vocabHints: ['wake up', 'get up', 'set an alarm', 'early bird', 'night owl', 'stay up late', 'take a nap', 'sleepy', 'energy'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Great work today! See you in Day 2!',
+  },
+  'day-2': {
+    lessonId: 'day-2',
+    day: 2,
+    topicTitle: 'A Time Your Plans Changed',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about a trip, weekend, or day when the learner’s plans changed, guiding them to use at least 3 Past Simple verbs, at least 1 negative with didn’t (or past question with did), and at least 2 Day 2 travel vocabulary phrases.',
+    grammarLabel: 'Past Simple verbs + at least one negative (didn’t + base verb) or past question',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Use at least one negative with didn’t + base verb (for example: "We didn’t arrive on schedule").',
+    vocabTarget: 2,
+    vocabHints: ['book a flight', 'miss the bus', 'cancel', 'gate', 'passenger', 'rent a car', 'disappointed', 'on schedule', 'road trip', 'make memories'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Awesome work today! See you in Day 3!',
+  },
+  'day-3': {
+    lessonId: 'day-3',
+    day: 3,
+    topicTitle: 'Your Plans & Goals for Next Month',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about one upcoming plan or goal for next month, guiding the learner to use at least 3 future forms (be going to + base verb and at least 1 fixed arrangement using am/is/are + verb-ing) and at least 2 Day 3 vocabulary phrases.',
+    grammarLabel: 'future forms (be going to + base verb and am/is/are + verb-ing for fixed plans)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Use at least one fixed arrangement with am / is / are + verb-ing (for example: "I’m meeting a friend on Friday").',
+    vocabTarget: 2,
+    vocabHints: ['move in', 'pack', 'neighborhood', 'furniture', 'save money', 'sign up', 'goal', 'invite', 'decision', 'look forward to'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Fantastic work today! See you in Day 4!',
+  },
+  'day-4': {
+    lessonId: 'day-4',
+    day: 4,
+    topicTitle: 'Comparing Two Places You Know',
+    goalDescription:
+      'Have a natural 3–5 turn conversation comparing two places the learner knows (cities, neighborhoods, or cafés), guiding them to use at least 3 comparisons (including at least 1 superlative such as the best / the most …) and at least 2 Day 4 vocabulary words.',
+    grammarLabel: 'comparatives (-er / more … than) and superlatives (the -est / the most / the best)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Use at least one superlative with "the" (for example: "the best atmosphere" or "the most peaceful park").',
+    vocabTarget: 2,
+    vocabHints: ['downtown', 'crowded', 'convenient', 'lively', 'peaceful', 'commute', 'affordable', 'scenery', 'local', 'atmosphere'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Great job today! See you in Day 5!',
+  },
+  'day-5': {
+    lessonId: 'day-5',
+    day: 5,
+    topicTitle: 'Memorable Experiences & Trying New Things',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about memorable experiences and new things the learner has tried (or has never tried yet), guiding them to use at least 3 Present Perfect forms (have/has + past participle, including at least one with ever or never) and at least 2 Day 5 vocabulary words.',
+    grammarLabel: 'Present Perfect forms (have / has + past participle) with ever or never',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Use "ever" or "never" with Present Perfect (for example: "I have never performed on a stage").',
+    vocabTarget: 2,
+    vocabHints: ['experience', 'brave', 'nervous', 'proud', 'abroad', 'dish', 'recipe', 'perform', 'stage', 'unforgettable'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Wonderful work today! See you in Day 6!',
+  },
+  'day-6': {
+    lessonId: 'day-6',
+    day: 6,
+    topicTitle: 'Healthy Habits, Focus & Everyday Rules',
+    goalDescription:
+      'Have a natural 3–5 turn conversation sharing practical health/focus advice and everyday rules, guiding the learner to use at least 3 modal expressions (including both advice with should/shouldn’t AND rules/choice with have to, don’t have to, must, or mustn’t) and at least 2 Day 6 vocabulary words.',
+    grammarLabel: 'advice & rule modals (should / shouldn’t + have to / don’t have to / must / mustn’t)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Use BOTH advice (should / shouldn’t) and a rule or optional choice (have to / don’t have to / must / mustn’t).',
+    vocabTarget: 2,
+    vocabHints: ['advice', 'stretch', 'screen', 'focus', 'active', 'membership', 'safety', 'equipment', 'warm up', 'helmet'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Terrific work today! See you in Day 7!',
+  },
+  'day-7': {
+    lessonId: 'day-7',
+    day: 7,
+    topicTitle: 'Creative Hobbies & Skills You Want to Learn',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about creative hobbies and skills the learner wants to learn, guiding them to use at least 3 verb patterns (including both verb + -ing like enjoy/avoid/finish/mind AND verb + to + base verb like decide/hope/plan/want/would like) and at least 2 Day 7 vocabulary words.',
+    grammarLabel: 'verb patterns (verb + -ing and verb + to + base verb)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint: 'Use BOTH a verb + -ing pattern (enjoy, avoid, finish, mind) and a verb + to pattern (decide, hope, plan, want, would like).',
+    vocabTarget: 2,
+    vocabHints: ['hobby', 'creative', 'community', 'garden', 'relaxing', 'skill', 'tool', 'measure', 'wooden', 'handmade'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Brilliant work today! See you next lesson!',
+  },
+};
+
+export interface EvaluatedProgress {
+  metrics: LessonInterviewMetrics;
+  shouldComplete: boolean;
+  isShortReply: boolean;
+  missingGoals: string[];
+}
+
+function countWords(text: string): number {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * Deterministically evaluates satisfaction metrics across ALL learner replies in the interview.
+ */
+export function evaluateInterviewProgress(
+  lessonId: LessonId,
+  history: readonly LessonInterviewTurn[],
+  latestReply: string,
+): EvaluatedProgress {
+  const cfg = INTERVIEW_CONFIGS[lessonId];
+  const learnerReplies = [
+    ...history.filter((m) => m.role === 'learner').map((m) => m.text),
+    latestReply.trim(),
+  ].filter(Boolean);
+
+  const combined = learnerReplies.join('\n');
+  const isShortReply = countWords(latestReply) < 4;
+
+  // Count substantive replies (≥4 words), while guaranteeing total messages still advance if stuck
+  const substantiveTurns = learnerReplies.filter((r) => countWords(r) >= 4).length;
+  const totalLearnerMessages = learnerReplies.length;
+  const turnsCompleted = Math.min(cfg.maxTurns, Math.max(substantiveTurns, totalLearnerMessages >= cfg.maxTurns + 1 ? cfg.maxTurns : substantiveTurns));
+
+  let grammarUsed: string[];
+  let grammarExtraMet = true;
+  let vocabUsed: string[];
+
+  if (lessonId === 'day-1') {
+    const found = (combined.match(DAY1_FREQ_RX) ?? []).map((w) => w.toLowerCase());
+    grammarUsed = [...new Set(found)];
+    vocabUsed = DAY1_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-2') {
+    const found = (combined.match(DAY2_PAST_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'"));
+    grammarUsed = [...new Set(found)];
+    grammarExtraMet = /\b(didn['’]t|did not)\b/i.test(combined) || /\bdid\s+(i|you|we|they|he|she|it|[a-z]+)\b[^.!?]*\?/i.test(combined);
+    vocabUsed = DAY2_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-3') {
+    const found = (combined.match(DAY3_FUTURE_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'"));
+    grammarUsed = [...new Set(found)];
+    grammarExtraMet = DAY3_ARRANGEMENT_RX.test(combined);
+    vocabUsed = DAY3_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-4') {
+    const found = (combined.match(DAY4_COMPARE_RX) ?? []).map((w) => w.toLowerCase().replace(/\s+/g, ' '));
+    grammarUsed = [...new Set(found)];
+    grammarExtraMet = DAY4_SUPERLATIVE_RX.test(combined);
+    vocabUsed = DAY4_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-5') {
+    const found = (combined.match(DAY5_PERFECT_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'"));
+    grammarUsed = [...new Set(found)];
+    grammarExtraMet = DAY5_EVER_NEVER_RX.test(combined);
+    vocabUsed = DAY5_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-6') {
+    const found = (combined.match(DAY6_MODAL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'"));
+    grammarUsed = [...new Set(found)];
+    grammarExtraMet = DAY6_ADVICE_RX.test(combined) && DAY6_OBLIGATION_RX.test(combined);
+    vocabUsed = DAY6_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else {
+    const found = (combined.match(DAY7_PATTERN_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'"));
+    grammarUsed = [...new Set(found)];
+    grammarExtraMet = DAY7_ING_RX.test(combined) && DAY7_TO_RX.test(combined);
+    vocabUsed = DAY7_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  }
+
+  const grammarMet = grammarUsed.length >= cfg.grammarTarget && (!cfg.grammarExtraRequired || grammarExtraMet);
+  const vocabMet = vocabUsed.length >= cfg.vocabTarget;
+  const goalSatisfied = turnsCompleted >= cfg.turnsTarget && grammarMet && vocabMet;
+  const hitCeiling = turnsCompleted >= cfg.maxTurns || totalLearnerMessages >= cfg.maxTurns + 2;
+  const shouldComplete = goalSatisfied || hitCeiling;
+
+  const missingGoals: string[] = [];
+  if (turnsCompleted < cfg.turnsTarget) {
+    missingGoals.push(`Need ${cfg.turnsTarget - turnsCompleted} more full-sentence answer(s) on the topic.`);
+  }
+  if (grammarUsed.length < cfg.grammarTarget) {
+    missingGoals.push(`Encourage ${cfg.grammarTarget - grammarUsed.length} more ${cfg.grammarLabel}.`);
+  }
+  if (cfg.grammarExtraRequired && !grammarExtraMet) {
+    missingGoals.push(cfg.grammarExtraHint);
+  }
+  if (vocabUsed.length < cfg.vocabTarget) {
+    const unused = cfg.vocabHints.filter((h) => !vocabUsed.includes(h)).slice(0, 4);
+    missingGoals.push(`Invite ${cfg.vocabTarget - vocabUsed.length} more lesson vocabulary word(s) such as: ${unused.join(', ')}.`);
+  }
+
+  return {
+    metrics: {
+      turnsCompleted,
+      turnsTarget: cfg.turnsTarget,
+      maxTurns: cfg.maxTurns,
+      grammarUsed,
+      grammarTarget: cfg.grammarTarget,
+      grammarExtraRequired: cfg.grammarExtraRequired,
+      grammarExtraMet,
+      grammarMet,
+      vocabUsed,
+      vocabTarget: cfg.vocabTarget,
+      vocabMet,
+      goalSatisfied,
+    },
+    shouldComplete,
+    isShortReply,
+    missingGoals,
+  };
+}
+
+function stripCaseAndPunct(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[.,!?;:'"\u201C\u201D()\-–—]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Drops capitalization-only, punctuation-only, or no-op nitpicks so spoken/chat
+ * interviews only highlight genuine grammar, verb tense, word-order, or word-choice fixes.
+ */
+export function filterMeaningfulCorrections(
+  items: readonly LessonInterviewCorrection[],
+): LessonInterviewCorrection[] {
+  const out: LessonInterviewCorrection[] = [];
+  const seen = new Set<string>();
+  for (const item of items) {
+    const original = item.original.trim();
+    const natural = item.natural.trim();
+    const reason = item.reason.trim();
+    if (!original || !natural || !reason) continue;
+    // Reject if the only difference is upper/lowercase letters or punctuation
+    if (stripCaseAndPunct(original) === stripCaseAndPunct(natural)) continue;
+    // Also reject reasons explicitly talking only about capitalization/punctuation
+    if (/^(start|begin|use|capitalize)\b.*\b(capital letter|uppercase|lowercase|period|full stop|punctuation)\b/i.test(reason)) {
+      continue;
+    }
+    const key = `${stripCaseAndPunct(original)}->${stripCaseAndPunct(natural)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ original: original.slice(0, 200), natural: natural.slice(0, 200), reason: reason.slice(0, 240) });
+    if (out.length >= 2) break;
+  }
+  return out;
+}
+
+/**
+ * Deterministic lesson-specific grammar & spelling check on the learner's latest reply.
+ */
+export function detectLessonMistakes(
+  lessonId: LessonId,
+  latestReply: string,
+  coach: LocalDeterministicCoach,
+): LessonInterviewCorrection[] {
+  const out: LessonInterviewCorrection[] = [];
+  const push = (original: string, natural: string, reason: string) => {
+    if (!original.trim() || !natural.trim()) return;
+    out.push({ original: original.trim(), natural: natural.trim(), reason });
+  };
+
+  if (lessonId === 'day-1') {
+    const beWrong = /\b(I|you|we|they|he|she|it)\s+(always|usually|often|sometimes|rarely|never)\s+(am|is|are)\b/gi;
+    for (const m of latestReply.matchAll(beWrong)) {
+      push(m[0], `${m[1]} ${m[3]} ${m[2]}`, 'Put frequency adverbs after am / is / are (Rule B).');
+    }
+    const verbWrong =
+      /\b(I|you|we|they|he|she)\s+(drink|drinks|eat|eats|go|goes|watch|watches|take|takes|get|gets|wake|wakes|play|plays|read|reads|work|works|walk|walks|have|has|cook|cooks|drive|drives)\s+(?:(always|usually|never|rarely)\b|(often|sometimes)(?=\s+[a-z]))/gi;
+    for (const m of latestReply.matchAll(verbWrong)) {
+      const adv = m[3] ?? m[4]!;
+      push(m[0], `${m[1]} ${adv} ${m[2]}`, 'Put the frequency adverb before the main verb (Rule A).');
+    }
+  } else if (lessonId === 'day-2') {
+    const pastKeys = Object.keys(PAST_TO_BASE).join('|');
+    const didntPast = new RegExp(`\\b(didn['’]t|did not)\\s+(${pastKeys})\\b`, 'gi');
+    for (const m of latestReply.matchAll(didntPast)) {
+      const base = PAST_TO_BASE[m[2]!.toLowerCase()];
+      if (base) push(m[0], `${m[1]} ${base}`, 'After didn’t / did not, always use the base verb (Rule B).');
+    }
+    const didSubjPast = new RegExp(`\\b(did)\\s+(I|you|we|they|he|she|it)\\s+(${pastKeys})\\b`, 'gi');
+    for (const m of latestReply.matchAll(didSubjPast)) {
+      const base = PAST_TO_BASE[m[3]!.toLowerCase()];
+      if (base) push(m[0], `${m[1]} ${m[2]} ${base}`, 'In questions with did, keep the main verb in its base form (Rule B).');
+    }
+    const irregEd = /\b(goed|taked|meeted|drived|maked|feeled|buyed|eated)\b/gi;
+    for (const m of latestReply.matchAll(irregEd)) {
+      const fixed = IRREG_ED_MAP[m[1]!.toLowerCase()];
+      if (fixed) push(m[0], fixed, `Irregular Past Simple form: use "${fixed}" (Rule A).`);
+    }
+  } else if (lessonId === 'day-3') {
+    const goingToIng = new RegExp(
+      `\\bgoing to\\s+(?!${NON_GERUND_ING}\\b)([a-z]{3,}ing)\\b(?!\\s+(?:club|class|classes|lesson|lessons|camp|pool|mall|center|lot|room|hall|party|yoga|walk|run|session|workshop|school|trip)\\b)`,
+      'gi',
+    );
+    for (const m of latestReply.matchAll(goingToIng)) {
+      const base = gerundToBase(m[1]!);
+      push(m[0], `going to ${base}`, 'After going to, always use the base verb without -ing (Rule A).');
+    }
+    const missingBeGoing = /(?<!\b(?:do|does|am|is|are|was|were)\s+)\b(I|you|we|they|he|she)\s+going to\b/gi;
+    for (const m of latestReply.matchAll(missingBeGoing)) {
+      const subj = m[1]!;
+      const lower = subj.toLowerCase();
+      const be = lower === 'i' ? 'am' : lower === 'he' || lower === 'she' ? 'is' : 'are';
+      push(m[0], `${subj} ${be} going to`, 'Include am / is / are before going to (Rule A).');
+    }
+    const doGoing = /\b(do|does)\s+(I|you|we|they|he|she)\s+going to\b/gi;
+    for (const m of latestReply.matchAll(doGoing)) {
+      const subj = m[2]!;
+      const lower = subj.toLowerCase();
+      const be = lower === 'i' ? 'Am' : lower === 'he' || lower === 'she' ? 'Is' : 'Are';
+      push(m[0], `${be} ${subj} going to`, 'Use Am / Is / Are (not Do / Does) in going to questions (Rule A).');
+    }
+  } else if (lessonId === 'day-4') {
+    const shortComp =
+      'better|worse|farther|further|quieter|louder|noisier|cheaper|faster|slower|shorter|smaller|bigger|higher|lower|busier|easier|happier|nicer|closer|warmer|colder|cleaner|safer|livelier|newer|older|calmer';
+    const doubleComp = new RegExp(`\\bmore\\s+(${shortComp})\\b`, 'gi');
+    for (const m of latestReply.matchAll(doubleComp)) {
+      push(m[0], m[1]!, `Never use "more" before "${m[1]}" — it is already a comparative (Rule A).`);
+    }
+    const doubleSup =
+      /\bmost\s+(best|worst|farthest|furthest|quietest|noisiest|cheapest|fastest|slowest|shortest|smallest|biggest|highest|lowest|busiest|easiest|happiest|nicest|closest|warmest|coldest|cleanest|safest|liveliest|newest|oldest|calmest|loudest)\b/gi;
+    for (const m of latestReply.matchAll(doubleSup)) {
+      push(m[0], m[1]!, `Never use "most" before "${m[1]}" — it is already a superlative (Rule B).`);
+    }
+    const wrongIrreg: Record<string, { to: string; rule: 'A' | 'B' }> = {
+      gooder: { to: 'better', rule: 'A' },
+      badder: { to: 'worse', rule: 'A' },
+      'more good': { to: 'better', rule: 'A' },
+      'more bad': { to: 'worse', rule: 'A' },
+      goodest: { to: 'best', rule: 'B' },
+      baddest: { to: 'worst', rule: 'B' },
+      'most good': { to: 'best', rule: 'B' },
+      'most bad': { to: 'worst', rule: 'B' },
+      convenienter: { to: 'more convenient', rule: 'A' },
+      crowdeder: { to: 'more crowded', rule: 'A' },
+      peacefuler: { to: 'more peaceful', rule: 'A' },
+      affordabler: { to: 'more affordable', rule: 'A' },
+    };
+    const irregRx = /\b(gooder|badder|more good|more bad|goodest|baddest|most good|most bad|convenienter|crowdeder|peacefuler|affordabler)\b/gi;
+    for (const m of latestReply.matchAll(irregRx)) {
+      const fix = wrongIrreg[m[1]!.toLowerCase()];
+      if (fix) push(m[0], fix.to, `Use "${fix.to}" instead of "${m[0]}" (Rule ${fix.rule}).`);
+    }
+    const compThen = new RegExp(`\\b(${shortComp}|(?:more|less)\\s+(?!(?:${shortComp})\\b)[a-z]{3,})\\s+then(?=\\s+[a-z])`, 'gi');
+    for (const m of latestReply.matchAll(compThen)) {
+      push(m[0], `${m[1]} than`, 'Use "than" (with an A) for comparisons, not "then" (Rule A).');
+    }
+  } else if (lessonId === 'day-5') {
+    const badParticiple: Record<string, string> = {
+      went: 'been',
+      ate: 'eaten',
+      saw: 'seen',
+      took: 'taken',
+      wrote: 'written',
+      sang: 'sung',
+      swam: 'swum',
+      rode: 'ridden',
+      did: 'done',
+      forgot: 'forgotten',
+    };
+    const badKeys = Object.keys(badParticiple).join('|');
+    const haveBadV3 = new RegExp(`\\b(have|has|haven['’]t|hasn['’]t|['’]ve)\\s+(ever\\s+|never\\s+|already\\s+|also\\s+)?(${badKeys})\\b`, 'gi');
+    for (const m of latestReply.matchAll(haveBadV3)) {
+      const fixed = badParticiple[m[3]!.toLowerCase()];
+      if (fixed) {
+        push(
+          m[0],
+          `${m[1]} ${m[2] ?? ''}${fixed}`.replace(/\s+/g, ' ').trim(),
+          `After have / has, use the past participle "${fixed}" instead of "${m[3]}" (Rule A).`,
+        );
+      }
+    }
+    const haveSubjBadV3 = new RegExp(`\\b(have|has)\\s+(I|you|we|they|he|she|it)\\s+(ever\\s+)?(${badKeys})\\b`, 'gi');
+    for (const m of latestReply.matchAll(haveSubjBadV3)) {
+      const fixed = badParticiple[m[4]!.toLowerCase()];
+      if (fixed) {
+        push(
+          m[0],
+          `${m[1]} ${m[2]} ${m[3] ?? ''}${fixed}`.replace(/\s+/g, ' ').trim(),
+          `In Present Perfect questions, use the past participle "${fixed}" (Rule A).`,
+        );
+      }
+    }
+    const doubleNeg = /\b(haven['’]t|hasn['’]t|have not|has not)\s+never\b/gi;
+    for (const m of latestReply.matchAll(doubleNeg)) {
+      const aux = m[1]!.toLowerCase().startsWith('has') ? 'has' : 'have';
+      push(m[0], `${aux} never`, 'Use a positive verb with "never" (have never / has never, not haven’t never) — Rule A.');
+    }
+  } else if (lessonId === 'day-6') {
+    const modalTo = /\b(shouldn['’]t|should not|should|mustn['’]t|must not|must)\s+to\s+([a-z]{2,})\b/gi;
+    for (const m of latestReply.matchAll(modalTo)) {
+      const isAdvice = m[1]!.toLowerCase().startsWith('should');
+      push(m[0], `${m[1]} ${m[2]}`, `Never put "to" after ${m[1]} — use the base verb directly (Rule ${isAdvice ? 'A' : 'B'}).`);
+    }
+    const dontShould = /\b(don['’]t|doesn['’]t|do not|does not)\s+should\b/gi;
+    for (const m of latestReply.matchAll(dontShould)) {
+      push(m[0], "shouldn't", 'Form the negative directly as "shouldn’t", never "don’t / doesn’t should" (Rule A).');
+    }
+    const thirdPersonHaveTo = /\b(he|she|it|everyone|everybody)\s+have to\b/gi;
+    for (const m of latestReply.matchAll(thirdPersonHaveTo)) {
+      push(m[0], `${m[1]} has to`, `With "${m[1]}", use "has to" instead of "have to" (Rule B).`);
+    }
+    const doesntHasTo = /\b(doesn['’]t|does not|don['’]t|do not)\s+has to\b/gi;
+    for (const m of latestReply.matchAll(doesntHasTo)) {
+      push(m[0], `${m[1]} have to`, 'After doesn’t / don’t, always use the base form "have to" (Rule B).');
+    }
+  } else {
+    const ingVerbWithTo =
+      /\b(enjoys?|enjoyed|finish(?:es|ed)?|avoids?|avoided|keeps?|kept|minds?|minded|suggests?|suggested|practi[cs](?:es?|ed))\s+to\s+([a-z]{2,})\b/gi;
+    for (const m of latestReply.matchAll(ingVerbWithTo)) {
+      const gerund = baseToGerund(m[2]!);
+      push(m[0], `${m[1]} ${gerund}`, `After "${m[1]}", use verb-ing ("${gerund}") instead of "to ${m[2]}" (Rule A).`);
+    }
+    const toVerbWithIng = new RegExp(
+      `\\b(decides?|decided|hopes?|hoped|plans?|planned|wants?|wanted|promises?|promised|offers?|offered|would\\s+(?:like|love)|['’]d\\s+(?:like|love))\\s+(?!${NON_GERUND_ING}\\b)([a-z]{3,}ing)\\b`,
+      'gi',
+    );
+    for (const m of latestReply.matchAll(toVerbWithIng)) {
+      const base = gerundToBase(m[2]!);
+      push(m[0], `${m[1]} to ${base}`, `After "${m[1]}", use "to ${base}" instead of "${m[2]}" (Rule B).`);
+    }
+  }
+
+  // Merge high-signal grammar & known misspelling checks from LocalDeterministicCoach
+  // Skip capitalization/capslock (conversational chat!) and low-confidence fuzzy dictionary guesses
+  const report = coach.analyze(latestReply);
+  for (const issue of report.issues) {
+    if (
+      issue.category === 'empty' ||
+      issue.category === 'expansion' ||
+      issue.category === 'capitalization' ||
+      issue.category === 'capslock'
+    ) {
+      continue;
+    }
+    if (issue.category === 'spelling' && !issue.fossilId && issue.message.startsWith('Possible spelling error')) continue;
+    if (issue.original.trim() && issue.suggestion.trim()) {
+      push(issue.original, issue.suggestion, issue.message);
+    }
+  }
+
+  return filterMeaningfulCorrections(out);
+}
+
+export const LESSON_INTERVIEW_SYSTEM_INSTRUCTION = `You are FluentForge's warm, focused American English speaking & writing coach for CEFR A2->B1 learners.
+You conduct a disciplined, goal-driven short interview on ONE single lesson topic.
+
+CRITICAL RULES:
+1. Stay strictly on the provided single lesson topic. Never drift to unrelated subjects.
+2. Naturally weave in one of the learner's saved enjoyment topics (learnerInterests) when asking a follow-up question so the conversation feels personal and engaging.
+3. Keep coachReply crisp, friendly, and spoken-natural (2-3 short A2/B1 sentences, max 55 words) because it is spoken aloud to the learner.
+4. Provide 0-2 gentle, accurate items in "corrections" for REAL spoken-English grammar, verb tense, word-order, or word-choice mistakes in latestLearnerReply. NEVER correct capitalization, lowercase/uppercase letters (such as "nothing" -> "Nothing" or "i" -> "I"), or missing punctuation/periods. If there are no real grammar or word-choice mistakes, return "corrections": [].
+5. Provide "suggestion": ONE short natural alternative sentence or upgrade the learner can reuse (max 18 words), or null if not needed.
+6. STRICT COMPLETION CONTROL:
+   - Check the field "mustCompleteNow" in the user prompt.
+   - If "mustCompleteNow" is false:
+     * Set "completed": false and "closingNote": null.
+     * End coachReply with EXACTLY ONE clear follow-up question on the topic that helps the learner hit any remaining item in "missingGoals".
+     * NEVER say goodbye or end the interview while "mustCompleteNow" is false.
+   - If "mustCompleteNow" is true:
+     * Set "completed": true.
+     * Do NOT ask another question.
+     * Praise 1-2 specific things the learner shared, give any final corrections/suggestion, and end coachReply warmly using the exact closing sign-off phrase provided in "closingSignOff".
+     * Provide "closingNote": one encouraging summary sentence of what they accomplished today.
+
+Return strictly valid JSON ONLY matching this exact schema:
+{
+  "coachReply": "string (max 380 chars)",
+  "corrections": [{"original": "string", "natural": "string", "reason": "string"}],
+  "suggestion": "string or null",
+  "completed": true or false,
+  "closingNote": "string or null"
+}`;
+
+const RawCorrectionItemSchema = z.object({
+  original: z.string().optional().default(''),
+  natural: z.string().optional().default(''),
+  reason: z.string().optional().default(''),
+});
+
+export const LessonInterviewJsonSchema = z.object({
+  coachReply: z.string().trim().min(1).transform((s) => s.slice(0, 600)),
+  corrections: z.preprocess(
+    (v) => (Array.isArray(v) ? v : []),
+    z.array(RawCorrectionItemSchema).transform((arr) =>
+      arr
+        .filter((c) => c.original.trim().length > 0 && c.natural.trim().length > 0 && c.reason.trim().length > 0)
+        .slice(0, 4),
+    ),
+  ),
+  suggestion: z
+    .string()
+    .nullable()
+    .optional()
+    .transform((s) => (s && s.trim() ? s.trim().slice(0, 240) : null)),
+  completed: z.boolean().optional(),
+  closingNote: z
+    .string()
+    .nullable()
+    .optional()
+    .transform((s) => (s && s.trim() ? s.trim().slice(0, 300) : null)),
+});
+
+export function buildInterviewUserPrompt(params: {
+  lessonId: LessonId;
+  learnerName: string;
+  learnerInterests: readonly string[];
+  history: readonly LessonInterviewTurn[];
+  latestReply: string;
+  progress: EvaluatedProgress;
+  localCorrections: readonly LessonInterviewCorrection[];
+}): string {
+  const cfg = INTERVIEW_CONFIGS[params.lessonId];
+  return JSON.stringify({
+    lessonDay: cfg.day,
+    singleTopic: cfg.topicTitle,
+    coachGoal: cfg.goalDescription,
+    learnerName: params.learnerName || 'Learner',
+    learnerInterests: params.learnerInterests,
+    satisfactionMetrics: params.progress.metrics,
+    missingGoals: params.progress.missingGoals,
+    isShortReply: params.progress.isShortReply,
+    mustCompleteNow: params.progress.shouldComplete,
+    closingSignOff: cfg.closingSignOff,
+    localPrecheckCorrections: params.localCorrections,
+    conversationHistory: params.history.slice(-10),
+    latestLearnerReply: params.latestReply,
+  });
+}
+
+/**
+ * High-quality deterministic offline fallback so Section 5 remains a complete,
+ * goal-driven 3–5 turn interview even without internet or when free-tier quota is busy.
+ */
+export function buildOfflineInterviewResponse(params: {
+  lessonId: LessonId;
+  learnerInterests: readonly string[];
+  progress: EvaluatedProgress;
+  localCorrections: readonly LessonInterviewCorrection[];
+  offlineReason: EvaluationResult['offlineReason'];
+}): LessonInterviewResponse {
+  const cfg = INTERVIEW_CONFIGS[params.lessonId];
+  const { metrics, shouldComplete, isShortReply } = params.progress;
+  const interest = params.learnerInterests[0] ?? null;
+  const hasCorrection = params.localCorrections.length > 0;
+
+  if (shouldComplete) {
+    const summaryParts: string[] = [];
+    if (metrics.grammarUsed.length > 0) {
+      summaryParts.push(
+        params.lessonId === 'day-1'
+          ? `used ${metrics.grammarUsed.length} frequency word${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 4).join(', ')})`
+          : params.lessonId === 'day-2'
+            ? `used ${metrics.grammarUsed.length} Past Simple verb${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 4).join(', ')})`
+            : params.lessonId === 'day-3'
+              ? `used ${metrics.grammarUsed.length} future form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+              : params.lessonId === 'day-4'
+                ? `used ${metrics.grammarUsed.length} comparison${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 4).join(', ')})`
+                : params.lessonId === 'day-5'
+                  ? `used ${metrics.grammarUsed.length} Present Perfect form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                  : params.lessonId === 'day-6'
+                    ? `used ${metrics.grammarUsed.length} modal expression${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                    : `used ${metrics.grammarUsed.length} verb pattern${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`,
+      );
+    }
+    if (metrics.vocabUsed.length > 0) {
+      summaryParts.push(`practiced today’s vocabulary (${metrics.vocabUsed.slice(0, 3).join(', ')})`);
+    }
+    const praise = summaryParts.length > 0 ? `You ${summaryParts.join(' and ')}.` : 'You answered every question clearly in your own words.';
+    const fixNote = hasCorrection ? ' Check the quick grammar note below so next time feels even smoother.' : '';
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `Thanks for sharing! ${praise}${fixNote} ${cfg.closingSignOff}`,
+      corrections: [...params.localCorrections],
+      suggestion:
+        params.lessonId === 'day-1'
+          ? '"I usually feel most energetic after a short walk."'
+          : params.lessonId === 'day-2'
+            ? '"We didn’t arrive on schedule, but we made great memories."'
+            : params.lessonId === 'day-3'
+              ? '"Next Saturday, I’m meeting a friend and starting my new goal."'
+              : params.lessonId === 'day-4'
+                ? '"My neighborhood is quieter and more affordable, and the local park has the best atmosphere."'
+                : params.lessonId === 'day-5'
+                  ? '"I have tried a new recipe from abroad, and I felt really proud after."'
+                  : params.lessonId === 'day-6'
+                    ? '"You should stretch every hour for focus, and you don’t have to buy expensive equipment to stay active."'
+                    : '"I enjoy working on a creative hobby, and I would like to learn how to make handmade gifts."',
+      metrics,
+      completed: true,
+      closingNote: metrics.goalSatisfied
+        ? `Goal complete! ${praise}`
+        : `Session complete (${metrics.turnsCompleted}/${metrics.maxTurns} turns). ${praise}`,
+    };
+  }
+
+  if (isShortReply) {
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply:
+        params.lessonId === 'day-1'
+          ? 'Good start! Try answering in a full sentence with a word like "usually" or "sometimes" — what does your typical morning or evening look like?'
+          : params.lessonId === 'day-2'
+            ? 'Good start! Try sharing a full sentence in the past tense — what happened first when your plans changed?'
+            : params.lessonId === 'day-3'
+              ? 'Good start! Try sharing a full sentence using "I’m going to…" — what is one plan or goal you have for next month?'
+              : params.lessonId === 'day-4'
+                ? 'Good start! Try comparing two places in a full sentence using "-er than" or "more … than" — which one is quieter or more convenient?'
+                : params.lessonId === 'day-5'
+                  ? 'Good start! Try answering in a full sentence with "I have tried…" or "I have never…" — what is one memorable experience you have had?'
+                  : params.lessonId === 'day-6'
+                    ? 'Good start! Try answering in a full sentence with "You should…" or "You have to…" — what advice or rule helps you stay healthy and focused?'
+                    : 'Good start! Try answering in a full sentence with "I enjoy + -ing" or "I would like to…" — what creative hobby do you enjoy doing?',
+      corrections: [...params.localCorrections],
+      suggestion:
+        params.lessonId === 'day-1'
+          ? 'Try: "I usually wake up around seven, and I never skip breakfast."'
+          : params.lessonId === 'day-2'
+            ? 'Try: "Last year, I planned a weekend trip, but the weather changed everything."'
+            : params.lessonId === 'day-3'
+              ? 'Try: "Next month, I’m going to sign up for a class and save money."'
+              : params.lessonId === 'day-4'
+                ? 'Try: "My neighborhood is quieter and more affordable than downtown."'
+                : params.lessonId === 'day-5'
+                  ? 'Try: "I have tried a new dish from abroad, and it was an unforgettable experience."'
+                  : params.lessonId === 'day-6'
+                    ? 'Try: "You should stretch every hour, and you shouldn’t stare at a screen without breaks."'
+                    : 'Try: "I enjoy doing a relaxing hobby on weekends, and I hope to learn a new skill."',
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  const ack = hasCorrection ? 'Nice answer — check the quick tip below.' : 'Clear and natural answer!';
+
+  if (params.lessonId === 'day-1') {
+    let nextQuestion: string;
+    let suggestion: string;
+
+    if (!metrics.vocabMet && !metrics.vocabUsed.includes('sleepy') && !metrics.vocabUsed.includes('take a nap')) {
+      nextQuestion = 'Do you ever feel sleepy in the afternoon or take a nap, and what gives you energy again?';
+      suggestion = 'Try: "I sometimes feel sleepy after lunch, so I take a short nap for energy."';
+    } else if (metrics.turnsCompleted === 1) {
+      nextQuestion = interest
+        ? `How often do you stay up late for ${interest}, or are you usually in bed early?`
+        : 'How often do you stay up late on weeknights, and what do you usually do before bed?';
+      suggestion = 'Try: "I rarely stay up late on weeknights, and I’m usually in bed by eleven."';
+    } else if (!metrics.grammarMet) {
+      nextQuestion = 'Tell me one thing you always do in the morning and one thing you never do at night.';
+      suggestion = 'Try: "I always drink water right away, and I never drink coffee after dinner."';
+    } else {
+      nextQuestion = interest
+        ? `When during the day do you have the most energy for ${interest}?`
+        : 'When during the day do you feel the most energy, and how do you usually spend that time?';
+      suggestion = 'Try: "I’m always full of energy in the evening, so I often relax with a good show."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-2') {
+    // Day 2 deterministic follow-up guided by missing Past Simple metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (metrics.turnsCompleted === 1) {
+      nextQuestion = 'What went wrong or changed your plan — did a flight or event cancel, or did you miss a bus?';
+      suggestion = 'Try: "The airline canceled our flight, so I felt disappointed at the gate."';
+    } else if (!metrics.grammarExtraMet) {
+      nextQuestion = 'What did NOT go on schedule that day? Try a sentence with "didn’t" + a base verb.';
+      suggestion = 'Try: "We didn’t arrive on schedule, so we decided to rent a car."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = interest
+        ? `Did you meet any friendly passengers or share a fun moment around ${interest}? How did you make memories?`
+        : 'How did you feel when the plan changed — were you disappointed at first, and did you still make good memories?';
+      suggestion = 'Try: "I felt disappointed at first, but I met friendly people and made great memories."';
+    } else {
+      nextQuestion = 'How did the day turn out in the end, and would you take a trip like that again?';
+      suggestion = 'Try: "In the end, it turned into the best road trip of the year."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-3') {
+    // Day 3 deterministic follow-up guided by missing Future Plans & Arrangements metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Do you already have a fixed time on your calendar for ${interest} or with someone else? Try am / is / are + -ing.`
+        : 'Do you already have a fixed time on your calendar with someone this week or next weekend? Try am / is / are + -ing.';
+      suggestion = 'Try: "On Saturday evening, I’m meeting my friend and inviting two coworkers over."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'Are you going to save money, sign up for something new, or organize things in your home or neighborhood?';
+      suggestion = 'Try: "I’m going to save money and sign up for a new class in my neighborhood."';
+    } else {
+      nextQuestion = 'What are you looking forward to most once your plan starts?';
+      suggestion = 'Try: "I’m really looking forward to reaching my goal next month."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-4') {
+    // Day 4 deterministic follow-up guided by missing Comparatives & Superlatives metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Out of all the places you know for ${interest}, which one has the best atmosphere or the most peaceful scenery? Try a superlative with "the".`
+        : 'Out of all the places you know, which spot has the best atmosphere or the most peaceful scenery? Try a superlative with "the".';
+      suggestion = 'Try: "The small park by the river is the most peaceful spot and has the best scenery."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'How do the commute, prices, and local atmosphere compare — is one area more affordable or more crowded?';
+      suggestion = 'Try: "Downtown is more crowded, but my local neighborhood is more affordable and my commute is shorter."';
+    } else {
+      nextQuestion = 'Overall, which place feels better for your daily life right now, and what makes it livelier or easier?';
+      suggestion = 'Try: "My neighborhood feels much better right now because it is quieter and more convenient."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-5') {
+    // Day 5 deterministic follow-up guided by missing Present Perfect & ever/never metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Is there something connected to ${interest} that you have never tried yet, or a place abroad you have never visited? Try "I have never…".`
+        : 'Is there something exciting—like performing on a stage or traveling abroad—that you have never tried yet? Try "I have never…".';
+      suggestion = 'Try: "I have never performed on a stage, and I have never traveled abroad."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'Have you ever cooked a new dish from a recipe or done something brave that made you feel proud afterward?';
+      suggestion = 'Try: "I have cooked a spicy dish from a new recipe, and I felt really proud."';
+    } else {
+      nextQuestion = 'Tell me one quick detail about an unforgettable experience you have had—when did it happen, and how did you feel?';
+      suggestion = 'Try: "I have taken on a big challenge before—last year I tried it, and it was unforgettable."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-6') {
+    // Day 6 deterministic follow-up guided by missing Advice & Obligation modals metrics
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      const hasAdviceAlready = metrics.grammarUsed.some((g) => /\bshould/i.test(g));
+      if (hasAdviceAlready) {
+        nextQuestion = interest
+          ? `Now tell me one real rule (using "have to" or "mustn’t") and one optional thing (using "don’t have to") when someone starts ${interest} or a new hobby.`
+          : 'Now tell me one real safety rule (using "have to" or "mustn’t") and one optional thing (using "don’t have to") when starting a sport or riding a bike.';
+        suggestion = 'Try: "You have to wear a helmet for safety, and you don’t have to buy expensive equipment at first."';
+      } else {
+        nextQuestion = interest
+          ? `Now give one piece of friendly advice with "should" or "shouldn’t" for someone trying ${interest} or working at a desk.`
+          : 'Now give one piece of friendly advice with "should" or "shouldn’t" for someone who wants better focus and health.';
+        suggestion = 'Try: "You should stretch every hour, and you shouldn’t sit too close to your screen."';
+      }
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'What advice helps people stay active and keep clear focus—do you think they have to buy a club membership or warm up first?';
+      suggestion = 'Try: "You should warm up before exercise, and you don’t have to buy an expensive membership to stay active."';
+    } else {
+      nextQuestion = 'What is one rule you think everyone must follow for safety in busy places, and one thing people mustn’t do?';
+      suggestion = 'Try: "Everyone must look carefully in traffic, and you mustn’t wear headphones near cars."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  // Day 7 deterministic follow-up guided by missing Verb Patterns (-ing vs. to) metrics
+  let nextQuestion: string;
+  let suggestion: string;
+  if (!metrics.grammarExtraMet) {
+    nextQuestion = interest
+      ? `Tell me one thing you avoid doing or enjoy doing with ${interest}, and one new skill you hope to learn or plan to try this year.`
+      : 'Tell me one thing you enjoy doing or avoid doing in your free time, and one creative skill you hope to learn or decide to try this year.';
+    suggestion = 'Try: "I enjoy working on a creative hobby, and I hope to learn how to make handmade gifts."';
+  } else if (!metrics.vocabMet) {
+    nextQuestion = 'Would you like to join a local community garden or make something wooden and handmade with simple tools?';
+    suggestion = 'Try: "I would like to join a community garden because planting herbs feels really relaxing."';
+  } else {
+    nextQuestion = 'When you start learning a new skill, do you mind practicing slowly at first, and what project do you plan to finish next?';
+    suggestion = 'Try: "I don’t mind practicing slowly, and I plan to build a small wooden shelf next."';
+  }
+
+  return {
+    source: 'local',
+    offlineReason: params.offlineReason,
+    coachReply: `${ack} ${nextQuestion}`,
+    corrections: [...params.localCorrections],
+    suggestion,
+    metrics,
+    completed: false,
+    closingNote: null,
+  };
+}

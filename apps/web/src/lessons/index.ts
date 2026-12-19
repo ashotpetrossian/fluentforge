@@ -1,0 +1,29 @@
+import type { LessonId } from '@fluentforge/curriculum';
+import { DAY1 } from './day1';
+import { DAY2 } from './day2';
+import { DAY3 } from './day3';
+import { DAY4 } from './day4';
+import { DAY5 } from './day5';
+import { DAY6 } from './day6';
+import { DAY7 } from './day7';
+import type { LessonDefinition } from './types';
+
+export * from './types';
+export { DAY1 } from './day1';
+export { DAY2 } from './day2';
+export { DAY3 } from './day3';
+export { DAY4 } from './day4';
+export { DAY5 } from './day5';
+export { DAY6 } from './day6';
+export { DAY7 } from './day7';
+
+export const LESSONS: readonly LessonDefinition[] = [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7];
+export const SECTION_COUNT = 5;
+
+export function getLessonByDay(day: number): LessonDefinition | null {
+  return LESSONS.find((l) => l.day === day) ?? null;
+}
+
+export function getLessonById(id: LessonId): LessonDefinition | null {
+  return LESSONS.find((l) => l.id === id) ?? null;
+}
