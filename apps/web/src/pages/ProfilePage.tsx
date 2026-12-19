@@ -1,10 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import type { LessonStateResponse } from '@fluentforge/curriculum';
+import type { LessonStateResponse, QuizStateResponse } from '@fluentforge/curriculum';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { LESSONS, SECTION_COUNT } from '../lessons';
-import { computeProfileAnalytics, type LessonAnalytics, type SkillMetric } from '../lib/profileAnalytics';
+import {
+  computeProfileAnalytics,
+  computeQuizAnalytics,
+  type LessonAnalytics,
+  type QuizAnalytics,
+  type SkillMetric,
+} from '../lib/profileAnalytics';
+import { QUIZZES } from '../quizzes';
 import { IconArrowRight, IconBook, IconCheck, IconClock, IconSettings, IconSpark } from '../components/Icons';
 
 function initialsOf(name: string): string {
@@ -373,9 +380,11 @@ function LessonComparisonChart({ lessons }: { lessons: readonly LessonAnalytics[
 
 function LearningJourneyDiagram({
   lessons,
+  quizzes,
   onOpen,
 }: {
   lessons: readonly LessonAnalytics[];
+  quizzes: readonly QuizAnalytics[];
   onOpen: (path: string) => void;
 }) {
   const daySub = (day: number): string => {
@@ -389,6 +398,37 @@ function LearningJourneyDiagram({
     return `Day ${day}`;
   };
 
+  const quizByWeek = new Map(quizzes.map((q) => [q.week, q]));
+  const lessonAndQuizNodes: {
+    id: string;
+    label: string;
+    sub: string;
+    state: 'done' | 'active' | 'ready' | 'upcoming';
+    to?: string;
+  }[] = [];
+
+  for (const l of lessons) {
+    lessonAndQuizNodes.push({
+      id: l.lessonId,
+      label: `Day ${l.day}`,
+      sub: daySub(l.day),
+      state: l.finished ? 'done' : l.started ? 'active' : 'ready',
+      to: `/day/${l.day}`,
+    });
+    if (l.day % 7 === 0) {
+      const wq = quizByWeek.get(l.day / 7);
+      if (wq) {
+        lessonAndQuizNodes.push({
+          id: wq.quizId,
+          label: `Week ${wq.week} Quiz`,
+          sub: wq.bestPct !== null ? `Best ${wq.bestPct}%` : '24-Item Check',
+          state: wq.passed ? 'done' : wq.status !== 'not_started' || wq.attemptsCount > 0 ? 'active' : 'ready',
+          to: `/quiz/${wq.week}`,
+        });
+      }
+    }
+  }
+
   const rawNodes: {
     id: string;
     label: string;
@@ -397,19 +437,13 @@ function LearningJourneyDiagram({
     to?: string;
   }[] = [
     { id: 'start', label: 'Start · A2', sub: 'Profile Ready', state: 'done' },
-    ...lessons.map((l) => ({
-      id: l.lessonId,
-      label: `Day ${l.day}`,
-      sub: daySub(l.day),
-      state: (l.finished ? 'done' : l.started ? 'active' : 'ready') as 'done' | 'active' | 'ready',
-      to: `/day/${l.day}`,
-    })),
+    ...lessonAndQuizNodes,
     { id: 'a2plus', label: 'A2+ Core', sub: 'Coming next', state: 'upcoming' },
     { id: 'b1', label: 'B1 Goal', sub: 'Intermediate Fluency', state: 'upcoming' },
   ];
 
   const leftX = 56;
-  const rightX = 1064;
+  const rightX = 1144;
   const stepX = rawNodes.length > 1 ? (rightX - leftX) / (rawNodes.length - 1) : 0;
   const nodes = rawNodes.map((n, i) => ({ ...n, x: Math.round(leftX + i * stepX) }));
 
@@ -424,14 +458,14 @@ function LearningJourneyDiagram({
       <div className="ffp-viz-head">
         <div>
           <h3>CEFR A2 → B1 Learning Journey</h3>
-          <p className="ff-muted">Your coursebook milestones along the Pre-Intermediate to Intermediate path.</p>
+          <p className="ff-muted">Your coursebook lessons and weekly checkpoints along the Pre-Intermediate to Intermediate path.</p>
         </div>
       </div>
 
       <div style={{ overflowX: 'auto' }}>
-        <svg viewBox="0 0 1120 132" style={{ width: '100%', height: 'auto', minWidth: 780, display: 'block' }} role="img" aria-label="CEFR A2 to B1 learning journey roadmap">
+        <svg viewBox="0 0 1200 132" style={{ width: '100%', height: 'auto', minWidth: 860, display: 'block' }} role="img" aria-label="CEFR A2 to B1 learning journey roadmap">
           {/* Full track */}
-          <line x1="56" y1="50" x2="1064" y2="50" stroke="#D7DFEC" strokeWidth="4" strokeLinecap="round" strokeDasharray="6 6" />
+          <line x1="56" y1="50" x2="1144" y2="50" stroke="#D7DFEC" strokeWidth="4" strokeLinecap="round" strokeDasharray="6 6" />
           {/* Completed/Active track */}
           <line x1="56" y1="50" x2={activeX} y2="50" stroke="#183B7E" strokeWidth="4.5" strokeLinecap="round" />
 
@@ -503,17 +537,18 @@ export function ProfilePage() {
   const { profile, quota, vault } = useApp();
   const navigate = useNavigate();
   const [savedList, setSavedList] = useState<LessonStateResponse[]>([]);
+  const [savedQuizzes, setSavedQuizzes] = useState<QuizStateResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedSkill, setSelectedSkill] = useState<SkillMetric['key']>('grammar');
 
   useEffect(() => {
     let active = true;
-    api
-      .lessonStates()
-      .then((res) => {
-        if (active) setSavedList(res.lessons);
+    Promise.allSettled([api.lessonStates(), api.quizStates()])
+      .then(([lessonRes, quizRes]) => {
+        if (!active) return;
+        if (lessonRes.status === 'fulfilled') setSavedList(lessonRes.value.lessons);
+        if (quizRes.status === 'fulfilled') setSavedQuizzes(quizRes.value.quizzes);
       })
-      .catch(() => {})
       .finally(() => {
         if (active) setLoading(false);
       });
@@ -523,6 +558,7 @@ export function ProfilePage() {
   }, []);
 
   const analytics = useMemo(() => computeProfileAnalytics(LESSONS, savedList), [savedList]);
+  const quizAnalytics = useMemo(() => computeQuizAnalytics(QUIZZES, savedQuizzes), [savedQuizzes]);
   const words = vault?.cards ?? [];
   const topics = profile?.interests ?? [];
 
@@ -627,7 +663,73 @@ export function ProfilePage() {
 
           {/* Architectural CEFR Journey Diagram */}
           <section>
-            <LearningJourneyDiagram lessons={analytics.lessons} onOpen={(path) => navigate(path)} />
+            <LearningJourneyDiagram lessons={analytics.lessons} quizzes={quizAnalytics} onOpen={(path) => navigate(path)} />
+          </section>
+
+          {/* Weekly Checkpoint Quizzes Scorecard */}
+          <section className="ffp-section" data-testid="profile-weekly-quizzes">
+            <div className="ff-row-between" style={{ marginBottom: 14 }}>
+              <div>
+                <h2 style={{ fontSize: '1.25rem' }}>Weekly Checkpoint Quizzes</h2>
+                <p className="ff-muted" style={{ fontSize: '0.9rem' }}>
+                  Mixed 7-day progress checks. Pass bar is 70%, mastery is 85%, and missed items flow straight to Daily Recap.
+                </p>
+              </div>
+            </div>
+
+            <div className="ffp-lesson-list">
+              {quizAnalytics.map((q) => {
+                const bandLabel =
+                  q.band === 'mastered'
+                    ? 'Mastered'
+                    : q.band === 'passed'
+                      ? 'Passed'
+                      : q.band === 'review'
+                        ? 'Review Suggested'
+                        : q.status === 'in_progress'
+                          ? `In Progress (${q.answeredCount}/${q.totalQuestions})`
+                          : 'Not Started';
+                const btnLabel =
+                  q.status === 'in_progress'
+                    ? `Continue Week ${q.week} Quiz`
+                    : q.status === 'submitted'
+                      ? `View Results or Retake`
+                      : `Start Week ${q.week} Quiz`;
+                return (
+                  <div key={q.quizId} className="ffp-lesson-row" data-testid={`profile-quiz-${q.quizId}`}>
+                    <div className="ff-stack-sm" style={{ gap: 6, flex: 1, minWidth: 260 }}>
+                      <div className="ff-row" style={{ gap: 10 }}>
+                        <strong style={{ fontSize: '1.06rem' }}>{q.title}</strong>
+                        <span className="ff-muted" style={{ fontSize: '0.84rem' }}>
+                          Days {q.dayRange[0]}–{q.dayRange[1]}
+                        </span>
+                        {q.band && (
+                          <span className={`ffq-band-pill ${q.band}`}>{bandLabel}</span>
+                        )}
+                      </div>
+                      <div className="ff-row" style={{ gap: 14, fontSize: '0.84rem', color: 'var(--ff-muted)' }}>
+                        <span>
+                          Best score:{' '}
+                          <strong style={{ color: q.passed ? 'var(--ff-emerald)' : 'var(--ff-ink)' }}>
+                            {q.bestPct !== null ? `${q.bestPct}% (${q.bestScore}/${q.totalQuestions})` : '—'}
+                          </strong>
+                        </span>
+                        <span>
+                          Attempts: <strong style={{ color: 'var(--ff-ink)' }}>{q.attemptsCount}</strong>
+                        </span>
+                        <span className="ff-row" style={{ gap: 5 }}>
+                          <IconClock size={13} /> {formatDate(q.updatedAt)}
+                        </span>
+                      </div>
+                    </div>
+                    <Link to={`/quiz/${q.week}`} className={`ff-btn ${!q.passed ? 'ff-btn-primary' : ''} ff-btn-sm`}>
+                      <span>{btnLabel}</span>
+                      <IconArrowRight size={14} />
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
           </section>
 
           {/* Detailed Lesson-by-Lesson Progress */}

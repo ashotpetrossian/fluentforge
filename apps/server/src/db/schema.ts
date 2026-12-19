@@ -150,6 +150,22 @@ export function initializeSchema(db: SqliteDatabase): void {
     );
 
     CREATE INDEX IF NOT EXISTS idx_recap_items_profile_date ON recap_items(profile_id, missed_date);
+
+    -- Weekly Checkpoint Quizzes: autosaved drafts, graded attempt history, and best score per learner
+    CREATE TABLE IF NOT EXISTS quiz_state (
+      profile_id TEXT NOT NULL,
+      quiz_id TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'in_progress',
+      current_part INTEGER NOT NULL DEFAULT 1,
+      answers_json TEXT NOT NULL DEFAULT '{}',
+      attempts_json TEXT NOT NULL DEFAULT '[]',
+      best_score INTEGER,
+      best_pct INTEGER,
+      passed INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (profile_id, quiz_id),
+      FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE CASCADE
+    );
   `);
 
   // Safe idempotent migration for existing local fluentforge.db files created before new columns existed

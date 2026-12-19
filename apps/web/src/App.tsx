@@ -9,6 +9,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { DayPlayerPage } from './pages/DayPlayerPage';
 import { KeySetupPage } from './pages/KeySetupPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { QuizPlayerPage } from './pages/QuizPlayerPage';
 import { RecapPage } from './pages/RecapPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { ConnectionGuard } from './components/ConnectionGuard';
@@ -71,6 +72,7 @@ function AppRoutes() {
             <Routes>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/day/:day" element={<DayPlayerPage />} />
+              <Route path="/quiz/:week" element={<QuizPlayerPage />} />
               <Route path="/recap" element={<RecapPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/settings" element={<SettingsPage />} />

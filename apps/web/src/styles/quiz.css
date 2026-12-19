@@ -1,0 +1,391 @@
+/* ---------------------------------------------------------------------------
+   Clothbound Blue — Weekly Checkpoint Quizzes (Course Home + Quiz Player)
+   --------------------------------------------------------------------------- */
+
+.ffq-intro-band {
+  margin-top: 24px;
+  background: var(--ff-band);
+  border: 1px solid var(--ff-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.ffq-best-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ff-cloth);
+  background: var(--ff-band);
+  border: 1px solid var(--ff-border-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.ffq-q {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ff-border);
+}
+
+.ffq-q:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ffq-q-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ffq-q-num {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ff-cloth);
+  min-width: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ffq-q-prompt {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ff-ink);
+}
+
+.ffq-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ffq-options.stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 640px) {
+  .ffq-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ffq-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ffq-opt-letter {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--ff-band);
+  color: var(--ff-cloth);
+  border: 1px solid var(--ff-border);
+}
+
+.ffl-opt.picked .ffq-opt-letter {
+  background: var(--ff-cloth);
+  color: #ffffff;
+  border-color: var(--ff-cloth);
+}
+
+.ffq-tf-btn {
+  width: auto;
+  min-width: 112px;
+  text-align: center;
+  padding: 9px 20px;
+}
+
+.ffq-gap-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.ffq-gap-input {
+  width: 185px;
+  min-width: 140px;
+  padding: 7px 11px;
+  font-weight: 600;
+}
+
+.ffq-hint-tag {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ff-muted);
+}
+
+.ffq-passage-card {
+  background: var(--ff-card);
+  border: 1px solid var(--ff-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.ffq-passage-text {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--ff-ink);
+}
+
+.ffq-submit-bar {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: var(--ff-band);
+  border: 1.5px solid var(--ff-border-strong);
+}
+
+.ffq-incomplete-warn {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #fffbf5;
+  border: 1px solid #ead8b8;
+  color: #6b4106;
+}
+
+/* Results & Diagnostic Breakdown */
+
+.ffq-results {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 28px;
+}
+
+.ffq-score-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 26px;
+  border-radius: 14px;
+  background: var(--ff-card);
+  border: 1.5px solid var(--ff-border);
+}
+
+.ffq-score-hero.mastered {
+  border-color: var(--ff-emerald-border);
+  background: linear-gradient(180deg, #f5fbf8 0%, #ffffff 100%);
+}
+
+.ffq-score-hero.passed {
+  border-color: #c6d5ee;
+  background: linear-gradient(180deg, #f4f7fc 0%, #ffffff 100%);
+}
+
+.ffq-score-hero.review {
+  border-color: #ead8b8;
+  background: linear-gradient(180deg, #fffcf6 0%, #ffffff 100%);
+}
+
+.ffq-band-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ffq-band-pill.mastered {
+  background: var(--ff-emerald-soft);
+  color: var(--ff-emerald);
+  border: 1px solid var(--ff-emerald-border);
+}
+
+.ffq-band-pill.passed {
+  background: var(--ff-band);
+  color: var(--ff-cloth);
+  border: 1px solid #c6d5ee;
+}
+
+.ffq-band-pill.review {
+  background: #fff6e6;
+  color: #9a5b06;
+  border: 1px solid #ead8b8;
+}
+
+.ffq-recap-banner {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.ffq-recap-banner.has-misses {
+  background: #eef3fa;
+  border: 1px solid #c6d5ee;
+  color: var(--ff-ink);
+}
+
+.ffq-recap-banner.clean {
+  background: var(--ff-emerald-soft);
+  border: 1px solid var(--ff-emerald-border);
+  color: #0e5a37;
+}
+
+.ffq-block {
+  padding-top: 22px;
+  border-top: 1px solid var(--ff-border);
+}
+
+.ffq-day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 10px;
+}
+
+.ffq-day-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  background: var(--ff-card);
+  border: 1px solid var(--ff-border);
+  text-decoration: none;
+  color: var(--ff-ink);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.ffq-day-tile:hover {
+  border-color: var(--ff-cloth);
+  transform: translateY(-1px);
+}
+
+.ffq-day-tile.needs-review {
+  border-color: #ead8b8;
+  background: #fffdf9;
+}
+
+.ffq-day-score {
+  font-size: 0.86rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ffq-day-score.ok {
+  color: var(--ff-emerald);
+}
+
+.ffq-day-score.miss {
+  color: var(--ff-coral);
+}
+
+.ffq-day-topic {
+  font-size: 0.8rem;
+  color: var(--ff-muted);
+  line-height: 1.35;
+  min-height: 2.6em;
+}
+
+.ffq-day-cta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ff-cloth);
+}
+
+.ffq-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ffq-review-item {
+  padding: 15px 18px;
+  border-radius: 11px;
+  background: var(--ff-card);
+  border: 1px solid var(--ff-border);
+}
+
+.ffq-review-item.no {
+  border-color: #f3c0b9;
+  background: #fffafa;
+}
+
+.ffq-result-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.ffq-result-dot.ok {
+  background: var(--ff-emerald);
+}
+
+.ffq-result-dot.no {
+  background: var(--ff-coral);
+}
+
+.ffq-review-link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ff-cloth);
+  text-decoration: none;
+}
+
+.ffq-review-link:hover {
+  text-decoration: underline;
+}
+
+/* Course Home Week Header & Checkpoint Card */
+
+.ff-week-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ff-week-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--ff-border);
+}
+
+.ff-week-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ff-cloth);
+  letter-spacing: -0.01em;
+}
+
+.ff-quiz-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #eef3fa 0%, #f8fafd 100%);
+  border: 1.5px solid #c6d5ee;
+}
+
+.ff-quiz-card.passed {
+  background: linear-gradient(180deg, #ebf6f0 0%, #f8fcfa 100%);
+  border-color: var(--ff-emerald-border);
+}

@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import type { LessonId, RecapExerciseKind, RecapItemDTO } from '@fluentforge/curriculum';
 import { api, errorMessage } from '../api/client';
 import { IconArrowRight, IconCheck } from '../components/Icons';
+import { QuizAudioPlayer } from '../components/QuizAudioPlayer';
 import { useApp } from '../context/AppContext';
 import { getLessonById, LESSONS, type LessonDefinition } from '../lessons';
 import { localTodayIso } from '../lib/date';
 import { matchesAny } from '../lib/lessonCheck';
+import { findQuizQuestion } from '../quizzes';
 
 const KIND_LABELS: Record<RecapExerciseKind, string> = {
   match: 'Vocabulary · Match',
@@ -20,6 +22,7 @@ const KIND_LABELS: Record<RecapExerciseKind, string> = {
   e2: 'Exercises · Word Bank',
   order: 'Exercises · Word Order',
   interview: 'AI Coach · Natural English',
+  quiz: 'Weekly Quiz · Review',
 };
 
 function stableHash(str: string): number {
@@ -56,6 +59,7 @@ function RecapExerciseCard({ item, lesson, isDue, onCleared }: CardProps) {
   const [wrongIdx, setWrongIdx] = useState<number | string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [showQuizPassage, setShowQuizPassage] = useState(false);
   const [resolving, setResolving] = useState(false);
 
   const resolveNow = useCallback(async () => {
@@ -499,6 +503,174 @@ function RecapExerciseCard({ item, lesson, isDue, onCleared }: CardProps) {
       );
     }
 
+    if (item.kind === 'quiz') {
+      const found = findQuizQuestion(item.refId);
+      if (!found) return null;
+      const { quiz, question } = found;
+
+      const passageToggle =
+        question.skill === 'reading' ? (
+          <div className="ffl-stack">
+            <div>
+              <button
+                type="button"
+                className="ff-btn ff-btn-sm"
+                onClick={() => setShowQuizPassage((v) => !v)}
+                data-testid="recap-quiz-passage-toggle"
+              >
+                {showQuizPassage ? 'Hide story & audio' : `Open "${quiz.readingPassage.title}" story & audio`}
+              </button>
+            </div>
+            {showQuizPassage && (
+              <div className="ffl-stack">
+                <QuizAudioPlayer src={quiz.readingPassage.audio} label={quiz.readingPassage.title} testId="recap-quiz-audio" />
+                <div className="ffl-band" style={{ fontSize: '0.94rem', lineHeight: 1.65 }}>
+                  {quiz.readingPassage.text}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : null;
+
+      if (question.kind === 'mc') {
+        return (
+          <div className="ffl-stack">
+            <div className="ffl-meta" style={{ color: 'var(--ff-cloth)' }}>
+              Week {quiz.week} Quiz · {question.ruleLabel}
+            </div>
+            {passageToggle}
+            <div style={{ fontSize: '1.02rem', fontWeight: 600 }}>{question.prompt}</div>
+            {item.lastWrong && (
+              <div className="ffl-meta" style={{ fontWeight: 500 }}>
+                Previous answer: <span style={{ color: 'var(--ff-coral)' }}>{item.lastWrong}</span>
+              </div>
+            )}
+            <div className="ffl-stack">
+              {question.options.map((opt, oi) => (
+                <button
+                  key={opt}
+                  type="button"
+                  className={`ffl-opt${wrongIdx === oi ? ' wrong' : ''}`}
+                  disabled={resolving}
+                  onClick={() => {
+                    if (oi === question.answer) {
+                      void resolveNow();
+                    } else {
+                      setWrongIdx(oi);
+                      setFeedback(`Not quite. ${question.explanation}`);
+                    }
+                  }}
+                  data-testid={`recap-opt-${oi}`}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      }
+
+      if (question.kind === 'tf') {
+        return (
+          <div className="ffl-stack">
+            <div className="ffl-meta" style={{ color: 'var(--ff-cloth)' }}>
+              Week {quiz.week} Quiz · {question.ruleLabel}
+            </div>
+            {passageToggle}
+            <div style={{ fontSize: '1.02rem', fontWeight: 600 }}>{question.prompt}</div>
+            <div className="ffl-row">
+              {[true, false].map((val) => (
+                <button
+                  key={String(val)}
+                  type="button"
+                  className={`ffl-opt${wrongIdx === String(val) ? ' wrong' : ''}`}
+                  style={{ width: 'auto', padding: '7px 18px' }}
+                  disabled={resolving}
+                  onClick={() => {
+                    if (val === question.answer) {
+                      void resolveNow();
+                    } else {
+                      setWrongIdx(String(val));
+                      setFeedback(`Not quite. ${question.explanation}`);
+                    }
+                  }}
+                  data-testid={`recap-tf-${val ? 'true' : 'false'}`}
+                >
+                  {val ? 'True' : 'False'}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      }
+
+      const checkQuizGap = () => {
+        if (matchesAny(typed, question.answers)) {
+          void resolveNow();
+        } else {
+          setFeedback(`Not quite yet. ${question.explanation}`);
+        }
+      };
+
+      return (
+        <div className="ffl-stack">
+          <div className="ffl-meta" style={{ color: 'var(--ff-cloth)' }}>
+            Week {quiz.week} Quiz · {question.ruleLabel}
+          </div>
+          <div className="ffq-gap-line">
+            <span>{question.before}</span>
+            <input
+              type="text"
+              className={`ffl-inp ffq-gap-input${feedback ? ' wrong' : ''}`}
+              value={typed}
+              disabled={resolving}
+              onChange={(e) => {
+                setTyped(e.target.value);
+                if (feedback) setFeedback(null);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && typed.trim()) {
+                  e.preventDefault();
+                  checkQuizGap();
+                }
+              }}
+              placeholder={question.hint}
+              aria-label={`Recap quiz form: ${question.before} (${question.hint}) ${question.after}`}
+              autoComplete="off"
+              spellCheck={false}
+              data-testid="recap-input"
+            />
+            <span className="ffq-hint-tag">({question.hint})</span>
+            <span>{question.after}</span>
+          </div>
+          {item.lastWrong && (
+            <div className="ffl-meta" style={{ fontWeight: 500 }}>
+              Previous answer: <span style={{ color: 'var(--ff-coral)' }}>{item.lastWrong}</span>
+            </div>
+          )}
+          <div className="ffl-row">
+            <button
+              type="button"
+              className="ff-btn ff-btn-primary ff-btn-sm"
+              disabled={resolving || !typed.trim()}
+              onClick={checkQuizGap}
+              data-testid="recap-check"
+            >
+              Check Answer
+            </button>
+            <button type="button" className="ff-btn ff-btn-sm" onClick={() => setShowHint((v) => !v)}>
+              {showHint ? 'Hide answer' : 'Show answer'}
+            </button>
+          </div>
+          {showHint && (
+            <div className="ffl-meta" style={{ fontWeight: 500 }}>
+              Expected form: <strong style={{ color: 'var(--ff-emerald)' }}>{question.answers[0]}</strong>
+            </div>
+          )}
+        </div>
+      );
+    }
+
     return null;
   };
 
@@ -535,8 +707,10 @@ function RecapExerciseCard({ item, lesson, isDue, onCleared }: CardProps) {
 
 export function RecapPage() {
   const { recap, refreshRecap, dismissRecapPrompt } = useApp();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialFilter = searchParams.get('filter') === 'quiz' ? 'quiz' : 'all';
   const [loading, setLoading] = useState(recap === null);
-  const [dayFilter, setDayFilter] = useState<'all' | LessonId>('all');
+  const [dayFilter, setDayFilter] = useState<'all' | 'quiz' | LessonId>(initialFilter);
   const [clearedCount, setClearedCount] = useState(0);
   const [clearedNotice, setClearedNotice] = useState<string | null>(null);
   const today = useMemo(() => localTodayIso(), []);
@@ -559,15 +733,25 @@ export function RecapPage() {
   }, [recap?.shouldSuggestToday, dismissRecapPrompt]);
 
   const items = useMemo(() => recap?.items ?? [], [recap]);
+  const quizItemsCount = useMemo(() => items.filter((i) => i.kind === 'quiz').length, [items]);
   const lessonDaysPresent = useMemo(() => {
     const ids = new Set(items.map((i) => i.lessonId));
     return LESSONS.filter((l) => ids.has(l.id));
   }, [items]);
 
-  const filtered = useMemo(
-    () => (dayFilter === 'all' ? items : items.filter((i) => i.lessonId === dayFilter)),
-    [dayFilter, items],
-  );
+  // If the user cleared the last quiz item while on the Weekly Quiz filter, fall back cleanly to All
+  useEffect(() => {
+    if (dayFilter === 'quiz' && quizItemsCount === 0 && items.length > 0) {
+      setDayFilter('all');
+      if (searchParams.get('filter') === 'quiz') setSearchParams({}, { replace: true });
+    }
+  }, [dayFilter, items.length, quizItemsCount, searchParams, setSearchParams]);
+
+  const filtered = useMemo(() => {
+    if (dayFilter === 'all') return items;
+    if (dayFilter === 'quiz') return items.filter((i) => i.kind === 'quiz');
+    return items.filter((i) => i.lessonId === dayFilter);
+  }, [dayFilter, items]);
 
   const dueItems = useMemo(() => filtered.filter((i) => i.missedDate < today), [filtered, today]);
   const todayItems = useMemo(() => filtered.filter((i) => i.missedDate >= today), [filtered, today]);
@@ -634,22 +818,41 @@ export function RecapPage() {
         </div>
       )}
 
-      {lessonDaysPresent.length > 1 && (
-        <div className="ffl-row" role="group" aria-label="Filter recap by day" style={{ gap: 0 }}>
+      {(lessonDaysPresent.length > 1 || quizItemsCount > 0) && (
+        <div className="ffl-row" role="group" aria-label="Filter recap by day or quiz" style={{ gap: 0 }}>
           <button
             type="button"
             className={`ffl-speed${dayFilter === 'all' ? ' on' : ''}`}
-            onClick={() => setDayFilter('all')}
+            onClick={() => {
+              setDayFilter('all');
+              if (searchParams.get('filter')) setSearchParams({}, { replace: true });
+            }}
             data-testid="recap-filter-all"
           >
             All ({items.length})
           </button>
+          {quizItemsCount > 0 && (
+            <button
+              type="button"
+              className={`ffl-speed${dayFilter === 'quiz' ? ' on' : ''}`}
+              onClick={() => {
+                setDayFilter('quiz');
+                setSearchParams({ filter: 'quiz' }, { replace: true });
+              }}
+              data-testid="recap-filter-quiz"
+            >
+              Weekly Quiz ({quizItemsCount})
+            </button>
+          )}
           {lessonDaysPresent.map((l) => (
             <button
               key={l.id}
               type="button"
               className={`ffl-speed${dayFilter === l.id ? ' on' : ''}`}
-              onClick={() => setDayFilter(l.id)}
+              onClick={() => {
+                setDayFilter(l.id);
+                if (searchParams.get('filter')) setSearchParams({}, { replace: true });
+              }}
               data-testid={`recap-filter-${l.id}`}
             >
               Day {l.day}
@@ -666,7 +869,7 @@ export function RecapPage() {
           <p className="ff-muted" style={{ marginTop: 4 }}>
             {clearedCount > 0
               ? `You cleared ${clearedCount} exercise${clearedCount === 1 ? '' : 's'} in this session. You're ready for your next lesson.`
-              : 'When you miss an exercise in a lesson or get a grammar tip from your AI coach, it will show up here for tomorrow’s quick warm-up.'}
+              : 'When you miss an exercise in a lesson, weekly checkpoint quiz, or AI coach chat, it will show up here so you can practice and clear it.'}
           </p>
           <div style={{ marginTop: 14 }}>
             <Link to="/" className="ff-btn ff-btn-primary ff-btn-sm">

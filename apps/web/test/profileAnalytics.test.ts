@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { LessonStateResponse } from '@fluentforge/curriculum';
+import type { LessonStateResponse, QuizStateResponse } from '@fluentforge/curriculum';
 import { LESSONS } from '../src/lessons';
-import { computeProfileAnalytics } from '../src/lib/profileAnalytics';
+import { QUIZZES } from '../src/quizzes';
+import { computeProfileAnalytics, computeQuizAnalytics } from '../src/lib/profileAnalytics';
 
 describe('profile analytics engine', () => {
   it('returns clean empty metrics for a brand-new learner with no saved answers', () => {
@@ -105,5 +106,54 @@ describe('profile analytics engine', () => {
     expect(res.lessons[0]?.pillarPcts.writing).toBe(100);
     expect(res.lessons[1]?.pillarPcts.writing).toBe(0);
     expect(res.skills.find((s) => s.key === 'writing')?.pct).toBe(14);
+  });
+
+  it('computes Weekly Checkpoint Quiz analytics cleanly for new and completed quizzes', () => {
+    const empty = computeQuizAnalytics(QUIZZES, []);
+    expect(empty).toHaveLength(1);
+    expect(empty[0]).toMatchObject({
+      quizId: 'week-1',
+      week: 1,
+      status: 'not_started',
+      bestPct: null,
+      passed: false,
+      attemptsCount: 0,
+      totalQuestions: 24,
+    });
+
+    const saved: QuizStateResponse[] = [
+      {
+        quizId: 'week-1',
+        status: 'submitted',
+        currentPart: 4,
+        answers: { v1: '1' },
+        attempts: [
+          {
+            attemptNumber: 1,
+            submittedAt: '2026-12-19T14:00:00.000Z',
+            score: 21,
+            total: 24,
+            pct: 88,
+            passed: true,
+            perDay: [],
+            wrongIds: ['g2', 'f5', 'r4'],
+          },
+        ],
+        bestScore: 21,
+        bestPct: 88,
+        passed: true,
+        updatedAt: '2026-12-19T14:00:00.000Z',
+      },
+    ];
+    const done = computeQuizAnalytics(QUIZZES, saved);
+    expect(done[0]).toMatchObject({
+      quizId: 'week-1',
+      status: 'submitted',
+      bestScore: 21,
+      bestPct: 88,
+      passed: true,
+      attemptsCount: 1,
+      band: 'mastered',
+    });
   });
 });

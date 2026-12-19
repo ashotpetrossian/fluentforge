@@ -2850,4 +2850,172 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
 
     await guard.assertClean();
   });
+
+  test('13. Week 1 Checkpoint Quiz — audio, autosave across reload, 100% mistake transfer to Daily Recap, clearing in Recap, retake & Profile milestone', async ({
+    page,
+    request,
+  }) => {
+    const guard = await attachAuditGuards(page);
+
+    // Verify neural MP3 audio clip serves 200 OK with real MP3 bytes
+    const audioRes = await request.get('/audio/quiz-week1/story.mp3');
+    expect(audioRes.status()).toBe(200);
+    expect((await audioRes.body()).byteLength).toBeGreaterThan(100_000);
+
+    // Sign in as Alex (from earlier tests, already has API key ready)
+    await page.goto('/');
+    const alexCard = page.getByTestId('saved-profile-card').filter({ hasText: 'Alex' }).first();
+    await alexCard.getByTestId('select-saved-profile').click();
+    await expect(page.getByTestId('dashboard-page')).toBeVisible();
+
+    // Verify Week 1 grouping & Week 1 Checkpoint Quiz card on Course Home
+    await expect(page.getByTestId('week-1-group')).toBeVisible();
+    await expect(page.getByTestId('week-1-quiz-card')).toBeVisible();
+    await page.getByTestId('week-1-quiz-card').scrollIntoViewIfNeeded();
+    await maybeShot(page, '16a-dashboard-week1-quiz-card');
+
+    // Open Week 1 Quiz
+    await page.getByTestId('open-week-1-quiz').click();
+    await expect(page.getByTestId('quiz-player-page')).toBeVisible();
+    await expect(page.getByTestId('quiz-answered-counter')).toHaveText('0 / 24 answered');
+    await maybeShot(page, '16b-week1-quiz-player');
+
+    // Test Part 4 audio player controls & passage toggle
+    await page.getByTestId('quiz-audio-speed-1.5').click();
+    await expect(page.getByTestId('quiz-audio-speed-1.5')).toHaveClass(/on/);
+    await page.getByTestId('quiz-audio-play').click();
+    await page.waitForTimeout(200);
+    await page.getByTestId('quiz-audio-stop').click();
+    await page.getByTestId('quiz-toggle-passage').click();
+    await expect(page.getByTestId('quiz-passage-text')).toHaveCount(0);
+    await page.getByTestId('quiz-toggle-passage').click();
+    await expect(page.getByTestId('quiz-passage-text')).toBeVisible();
+
+    // Answer 3 items, wait for autosave, then reload to verify SQLite draft recovery
+    await page.getByTestId('quiz-v1-opt-0').click(); // intentional wrong (right is 1)
+    await page.getByTestId('quiz-g1-opt-1').click(); // right
+    await page.getByTestId('quiz-f1-input').fill("didn't missed"); // intentional wrong (right is "didn't miss")
+    await expect(page.getByTestId('quiz-answered-counter')).toHaveText('3 / 24 answered');
+    await expect(page.getByTestId('quiz-save-status')).toContainText('Saved on this laptop', { timeout: 6000 });
+
+    await page.reload();
+    const alexCard2 = page.getByTestId('saved-profile-card').filter({ hasText: 'Alex' }).first();
+    await alexCard2.getByTestId('select-saved-profile').click();
+    await expect(page.getByTestId('dashboard-page')).toBeVisible();
+    await expect(page.getByTestId('open-week-1-quiz')).toContainText('Continue Week 1 Quiz (3/24)');
+    await page.getByTestId('open-week-1-quiz').click();
+    await expect(page.getByTestId('quiz-player-page')).toBeVisible();
+    await expect(page.getByTestId('quiz-answered-counter')).toHaveText('3 / 24 answered');
+    await expect(page.getByTestId('quiz-v1-opt-0')).toHaveClass(/picked/);
+    await expect(page.getByTestId('quiz-f1-input')).toHaveValue("didn't missed");
+
+    // Fill the remaining 21 answers: 20 total right + 4 total real mistakes (v1, g3, f1, r1)
+    // Part 1 (v1=wrong already; v2..v7 right)
+    await page.getByTestId('quiz-v2-opt-2').click();
+    await page.getByTestId('quiz-v3-opt-2').click();
+    await page.getByTestId('quiz-v4-opt-1').click();
+    await page.getByTestId('quiz-v5-opt-0').click();
+    await page.getByTestId('quiz-v6-opt-2').click();
+    await page.getByTestId('quiz-v7-opt-1').click();
+
+    // Part 2 (g1=right already; g2, g4, g5, g6, g7 right; g3=wrong -> opt-0 instead of opt-1)
+    await page.getByTestId('quiz-g2-opt-0').click();
+    await page.getByTestId('quiz-g3-opt-0').click(); // intentional wrong
+    await page.getByTestId('quiz-g4-opt-2').click();
+    await page.getByTestId('quiz-g5-opt-1').click();
+    await page.getByTestId('quiz-g6-opt-0').click();
+    await page.getByTestId('quiz-g7-opt-2').click();
+
+    // Part 3 (f1=wrong already; f2..f6 right — test uppercase + punctuation leniency on f4!)
+    await page.getByTestId('quiz-f2-input').fill('is going to save');
+    await page.getByTestId('quiz-f3-input').fill('the best');
+    await page.getByTestId('quiz-f4-input').fill('HAS NEVER BEEN.');
+    await page.getByTestId('quiz-f5-input').fill('must not');
+    await page.getByTestId('quiz-f6-input').fill('to learn');
+
+    // Part 4 (r1=wrong -> true instead of false; r2, r3, r4 right)
+    await page.getByTestId('quiz-r1-true').click(); // intentional wrong
+    await page.getByTestId('quiz-r2-true').click();
+    await page.getByTestId('quiz-r3-opt-0').click();
+    await page.getByTestId('quiz-r4-opt-1').click();
+
+    await expect(page.getByTestId('quiz-answered-counter')).toHaveText('24 / 24 answered');
+
+    // Submit Week 1 Quiz
+    await page.getByTestId('quiz-submit-btn').click();
+    await expect(page.getByTestId('quiz-results')).toBeVisible({ timeout: 8000 });
+    await expect(page.getByTestId('quiz-band-badge')).toHaveText('Passed');
+    await expect(page.getByTestId('quiz-results')).toContainText('83%');
+    await expect(page.getByTestId('quiz-results')).toContainText('20 / 24');
+    await expect(page.getByTestId('quiz-recap-transfer-banner')).toContainText('4 missed questions');
+
+    // Verify all 7 day breakdown tiles rendered
+    for (let d = 1; d <= 7; d++) {
+      await expect(page.getByTestId(`quiz-breakdown-day-${d}`)).toBeVisible();
+    }
+    await maybeShot(page, '16c-week1-quiz-results');
+
+    // Verify Missed filter shows exactly the 4 missed items
+    await page.getByTestId('review-filter-missed').click();
+    await expect(page.locator('.ffq-review-item')).toHaveCount(4);
+    await expect(page.getByTestId('quiz-review-v1')).toBeVisible();
+    await expect(page.getByTestId('quiz-review-g3')).toBeVisible();
+    await expect(page.getByTestId('quiz-review-f1')).toBeVisible();
+    await expect(page.getByTestId('quiz-review-r1')).toBeVisible();
+
+    // Jump straight to Daily Recap -> ALL 4 quiz mistakes must be present and focused under the Weekly Quiz filter!
+    await page.getByTestId('quiz-open-recap-btn').click();
+    await expect(page.getByTestId('recap-page')).toBeVisible();
+    await expect(page.getByTestId('recap-filter-quiz')).toHaveClass(/on/);
+    await expect(page.getByTestId('recap-card')).toHaveCount(4);
+    const v1Card = page.locator('[data-testid="recap-card"][data-item-key="day-1:quiz:week-1:v1"]');
+    const g3Card = page.locator('[data-testid="recap-card"][data-item-key="day-6:quiz:week-1:g3"]');
+    const f1Card = page.locator('[data-testid="recap-card"][data-item-key="day-2:quiz:week-1:f1"]');
+    const r1Card = page.locator('[data-testid="recap-card"][data-item-key="day-1:quiz:week-1:r1"]');
+    await expect(v1Card).toBeVisible();
+    await expect(g3Card).toBeVisible();
+    await expect(f1Card).toBeVisible();
+    await expect(r1Card).toBeVisible();
+    await maybeShot(page, '16d-quiz-mistakes-in-recap');
+
+    // Clear all 4 quiz mistakes in Daily Recap (including toggling story/audio on Part 4 card!)
+    await v1Card.getByTestId('recap-opt-1').click();
+    await expect(v1Card).toHaveCount(0, { timeout: 5000 });
+
+    await g3Card.getByTestId('recap-opt-1').click();
+    await expect(g3Card).toHaveCount(0, { timeout: 5000 });
+
+    await f1Card.getByTestId('recap-input').fill('did not miss');
+    await f1Card.getByTestId('recap-check').click();
+    await expect(f1Card).toHaveCount(0, { timeout: 5000 });
+
+    await r1Card.getByTestId('recap-quiz-passage-toggle').click();
+    await expect(r1Card.getByTestId('recap-quiz-audio')).toBeVisible();
+    await r1Card.getByTestId('recap-tf-false').click();
+    await expect(r1Card).toHaveCount(0, { timeout: 5000 });
+
+    // Verify Day 7 completion banner links straight to Week 1 Checkpoint Quiz!
+    await page.getByTestId('nav-course').click();
+    await expect(page.getByTestId('week-1-quiz-best')).toContainText('Best: 83%');
+    await page.getByTestId('open-day-7').click();
+    await expect(page.getByTestId('day-complete-banner')).toBeVisible();
+    await page.getByTestId('open-week-1-quiz-banner').click();
+
+    // Return to Week 1 Quiz Results and Retake -> Best score (83%) is preserved while form resets cleanly!
+    await expect(page.getByTestId('quiz-results')).toBeVisible();
+    await page.getByTestId('quiz-retake-btn').click();
+    await expect(page.getByTestId('quiz-submit-btn')).toBeVisible();
+    await expect(page.getByTestId('quiz-best-pill')).toHaveText('Best: 83%');
+    await expect(page.getByTestId('quiz-answered-counter')).toHaveText('0 / 24 answered');
+
+    // Open Profile -> verify Weekly Checkpoints scorecard & Week 1 Quiz node on CEFR Journey diagram
+    await page.getByTestId('nav-profile').click();
+    await expect(page.getByTestId('profile-weekly-quizzes')).toBeVisible();
+    await expect(page.getByTestId('profile-quiz-week-1')).toContainText('83% (20/24)');
+    await expect(page.getByTestId('profile-journey-diagram')).toContainText('Week 1 Quiz');
+    await page.getByTestId('profile-journey-diagram').scrollIntoViewIfNeeded();
+    await maybeShot(page, '16e-profile-with-week1-quiz');
+
+    await guard.assertClean();
+  });
 });

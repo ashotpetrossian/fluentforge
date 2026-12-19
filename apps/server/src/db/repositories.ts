@@ -4,11 +4,16 @@
  */
 import { randomUUID } from 'node:crypto';
 import {
+  MAX_QUIZ_ATTEMPTS_STORED,
+  QUIZ_PASS_PCT,
   STEP_KEYS,
   type CardSource,
   type DayProgressDTO,
   type LessonId,
   type ProfileDTO,
+  type QuizAttemptRecord,
+  type QuizDayBreakdown,
+  type QuizId,
   type RecapExerciseKind,
   type RecapInterviewPayload,
   type StepKey,
@@ -50,6 +55,19 @@ export interface RecapItemRow {
   missedDate: string;
   missCount: number;
   createdAt: string;
+  updatedAt: string;
+}
+
+export interface QuizStateRow {
+  profileId: string;
+  quizId: QuizId;
+  status: 'in_progress' | 'submitted';
+  currentPart: number;
+  answers: Record<string, string>;
+  attempts: QuizAttemptRecord[];
+  bestScore: number | null;
+  bestPct: number | null;
+  passed: boolean;
   updatedAt: string;
 }
 
@@ -282,6 +300,29 @@ function mapLessonStateRow(row: Record<string, unknown>): LessonStateRow {
     currentSection: asNumber(row.current_section, 1),
     sectionsDone,
     state: parseJsonObject(row.state_json),
+    updatedAt: asString(row.updated_at),
+  };
+}
+
+function mapQuizStateRow(row: Record<string, unknown>): QuizStateRow {
+  const rawAnswers = parseJsonObject(row.answers_json);
+  const answers: Record<string, string> = {};
+  for (const [k, v] of Object.entries(rawAnswers)) {
+    if (typeof v === 'string') answers[k] = v;
+  }
+  const attempts = parseJsonArray<QuizAttemptRecord>(row.attempts_json, []);
+  const bestScore = typeof row.best_score === 'number' && Number.isFinite(row.best_score) ? row.best_score : null;
+  const bestPct = typeof row.best_pct === 'number' && Number.isFinite(row.best_pct) ? row.best_pct : null;
+  return {
+    profileId: asString(row.profile_id),
+    quizId: asString(row.quiz_id) as QuizId,
+    status: row.status === 'submitted' ? 'submitted' : 'in_progress',
+    currentPart: Math.max(1, Math.trunc(asNumber(row.current_part, 1))),
+    answers,
+    attempts,
+    bestScore,
+    bestPct,
+    passed: asNumber(row.passed) === 1,
     updatedAt: asString(row.updated_at),
   };
 }
@@ -992,6 +1033,215 @@ export class Repositories {
       .run(date, now.toISOString(), profileId);
   }
 
+  // ---- Weekly Checkpoint Quizzes ----
+
+  getQuizState(profileId: string, quizId: QuizId): QuizStateRow | null {
+    const row = this.db
+      .prepare('SELECT * FROM quiz_state WHERE profile_id = ? AND quiz_id = ?')
+      .get(profileId, quizId);
+    return row ? mapQuizStateRow(row) : null;
+  }
+
+  listQuizStates(profileId: string): QuizStateRow[] {
+    const rows = this.db
+      .prepare('SELECT * FROM quiz_state WHERE profile_id = ? ORDER BY quiz_id ASC')
+      .all(profileId);
+    return rows.map(mapQuizStateRow);
+  }
+
+  saveQuizDraft(
+    profileId: string,
+    quizId: QuizId,
+    currentPart: number,
+    answers: Record<string, string>,
+    now: Date,
+  ): QuizStateRow {
+    const iso = now.toISOString();
+    this.db
+      .prepare(
+        `INSERT INTO quiz_state (profile_id, quiz_id, status, current_part, answers_json, attempts_json, best_score, best_pct, passed, updated_at)
+         VALUES (?, ?, 'in_progress', ?, ?, '[]', NULL, NULL, 0, ?)
+         ON CONFLICT(profile_id, quiz_id) DO UPDATE SET
+           status = 'in_progress',
+           current_part = excluded.current_part,
+           answers_json = excluded.answers_json,
+           updated_at = excluded.updated_at`,
+      )
+      .run(profileId, quizId, currentPart, JSON.stringify(answers), iso);
+    return this.getQuizState(profileId, quizId)!;
+  }
+
+  submitQuizAttempt(
+    profileId: string,
+    input: {
+      quizId: QuizId;
+      answers: Record<string, string>;
+      score: number;
+      total: number;
+      perDay: QuizDayBreakdown[];
+      missedItems: Array<{ questionId: string; lessonId: LessonId; lastWrong: string }>;
+      correctItems: Array<{ questionId: string; lessonId: LessonId }>;
+      missedDate: string;
+    },
+    now: Date,
+  ): { quiz: QuizStateRow; recapAdded: number; recapResolved: number } {
+    return runInTransaction(this.db, () => {
+      const iso = now.toISOString();
+      const existing = this.getQuizState(profileId, input.quizId);
+      const priorAttempts = existing?.attempts ?? [];
+      const pct = Math.round((input.score / input.total) * 100);
+      const passedAttempt = pct >= QUIZ_PASS_PCT;
+      const attemptNumber = (priorAttempts[priorAttempts.length - 1]?.attemptNumber ?? 0) + 1;
+      const attempt: QuizAttemptRecord = {
+        attemptNumber,
+        submittedAt: iso,
+        score: input.score,
+        total: input.total,
+        pct,
+        passed: passedAttempt,
+        perDay: input.perDay,
+        wrongIds: input.missedItems.map((m) => m.questionId),
+      };
+      const nextAttempts = [...priorAttempts, attempt].slice(-MAX_QUIZ_ATTEMPTS_STORED);
+      const bestPct = existing?.bestPct !== null && existing?.bestPct !== undefined ? Math.max(existing.bestPct, pct) : pct;
+      const bestScore =
+        existing?.bestScore !== null && existing?.bestScore !== undefined ? Math.max(existing.bestScore, input.score) : input.score;
+      const passed = (existing?.passed ?? false) || passedAttempt;
+
+      this.db
+        .prepare(
+          `INSERT INTO quiz_state (profile_id, quiz_id, status, current_part, answers_json, attempts_json, best_score, best_pct, passed, updated_at)
+           VALUES (?, ?, 'submitted', 4, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(profile_id, quiz_id) DO UPDATE SET
+             status = 'submitted',
+             current_part = 4,
+             answers_json = excluded.answers_json,
+             attempts_json = excluded.attempts_json,
+             best_score = excluded.best_score,
+             best_pct = excluded.best_pct,
+             passed = excluded.passed,
+             updated_at = excluded.updated_at`,
+        )
+        .run(
+          profileId,
+          input.quizId,
+          JSON.stringify(input.answers),
+          JSON.stringify(nextAttempts),
+          bestScore,
+          bestPct,
+          passed ? 1 : 0,
+          iso,
+        );
+
+      this.insertAttemptLog({
+        profileId,
+        source: 'checkpoint',
+        correct: input.score,
+        total: input.total,
+        score: pct,
+        createdAt: iso,
+      });
+
+      // Atomically transfer EVERY missed quiz question to Daily Recap under its exact originating Day
+      let recapAdded = 0;
+      const seenMissed = new Set<string>();
+      for (const missed of input.missedItems) {
+        const refId = `${input.quizId}:${missed.questionId.trim()}`;
+        const itemKey = `${missed.lessonId}:quiz:${refId.toLowerCase()}`;
+        if (seenMissed.has(itemKey)) continue;
+        seenMissed.add(itemKey);
+        this.upsertRecapItem(
+          profileId,
+          {
+            itemKey,
+            lessonId: missed.lessonId,
+            kind: 'quiz',
+            refId,
+            payload: null,
+            lastWrong: missed.lastWrong || '(No answer)',
+            missedDate: input.missedDate,
+          },
+          now,
+        );
+        recapAdded++;
+      }
+
+      // If a learner retakes the quiz and masters a previously missed question, clear it from Daily Recap
+      let recapResolved = 0;
+      for (const okItem of input.correctItems) {
+        const refId = `${input.quizId}:${okItem.questionId.trim()}`;
+        const itemKey = `${okItem.lessonId}:quiz:${refId.toLowerCase()}`;
+        if (seenMissed.has(itemKey)) continue;
+        const res = this.resolveRecapItem(profileId, itemKey);
+        if (res.resolved) recapResolved++;
+      }
+
+      return {
+        quiz: this.getQuizState(profileId, input.quizId)!,
+        recapAdded,
+        recapResolved,
+      };
+    });
+  }
+
+  resetQuizDraftForRetake(profileId: string, quizId: QuizId, now: Date): QuizStateRow {
+    const iso = now.toISOString();
+    this.db
+      .prepare(
+        `INSERT INTO quiz_state (profile_id, quiz_id, status, current_part, answers_json, attempts_json, best_score, best_pct, passed, updated_at)
+         VALUES (?, ?, 'in_progress', 1, '{}', '[]', NULL, NULL, 0, ?)
+         ON CONFLICT(profile_id, quiz_id) DO UPDATE SET
+           status = 'in_progress',
+           current_part = 1,
+           answers_json = '{}',
+           updated_at = excluded.updated_at`,
+      )
+      .run(profileId, quizId, iso);
+    return this.getQuizState(profileId, quizId)!;
+  }
+
+  replaceQuizState(
+    profileId: string,
+    row: {
+      quizId: QuizId;
+      status: 'in_progress' | 'submitted';
+      currentPart: number;
+      answers: Record<string, string>;
+      attempts: QuizAttemptRecord[];
+      bestScore: number | null;
+      bestPct: number | null;
+      passed: boolean;
+      updatedAt: string;
+    },
+  ): void {
+    this.db
+      .prepare(
+        `INSERT INTO quiz_state (profile_id, quiz_id, status, current_part, answers_json, attempts_json, best_score, best_pct, passed, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(profile_id, quiz_id) DO UPDATE SET
+           status = excluded.status,
+           current_part = excluded.current_part,
+           answers_json = excluded.answers_json,
+           attempts_json = excluded.attempts_json,
+           best_score = excluded.best_score,
+           best_pct = excluded.best_pct,
+           passed = excluded.passed,
+           updated_at = excluded.updated_at`,
+      )
+      .run(
+        profileId,
+        row.quizId,
+        row.status,
+        row.currentPart,
+        JSON.stringify(row.answers),
+        JSON.stringify(row.attempts.slice(-MAX_QUIZ_ATTEMPTS_STORED)),
+        row.bestScore,
+        row.bestPct,
+        row.passed ? 1 : 0,
+        row.updatedAt,
+      );
+  }
+
   addLiveSecondsUsed(profileId: string, date: string, seconds: number, model: string): QuotaRow {
     this.db
       .prepare(
@@ -1043,9 +1293,20 @@ export class Repositories {
         missCount: number;
         updatedAt: string;
       }>;
+      quizStates?: Array<{
+        quizId: QuizId;
+        status: 'in_progress' | 'submitted';
+        currentPart: number;
+        answers: Record<string, string>;
+        attempts: QuizAttemptRecord[];
+        bestScore: number | null;
+        bestPct: number | null;
+        passed: boolean;
+        updatedAt: string;
+      }>;
     },
     now: Date,
-  ): { days: number; cards: number; attempts: number; lessons: number } {
+  ): { days: number; cards: number; attempts: number; lessons: number; quizzes: number } {
     return runInTransaction(this.db, () => {
       this.updateProfile(profileId, data.profile, now);
       this.db.prepare('DELETE FROM day_progress WHERE profile_id = ?').run(profileId);
@@ -1053,6 +1314,7 @@ export class Repositories {
       this.db.prepare('DELETE FROM attempt_logs WHERE profile_id = ?').run(profileId);
       this.db.prepare('DELETE FROM lesson_state WHERE profile_id = ?').run(profileId);
       this.db.prepare('DELETE FROM recap_items WHERE profile_id = ?').run(profileId);
+      this.db.prepare('DELETE FROM quiz_state WHERE profile_id = ?').run(profileId);
 
       for (const dp of data.dayProgress) {
         this.upsertDayProgress(profileId, dp);
@@ -1081,11 +1343,16 @@ export class Repositories {
         const ts = new Date(item.updatedAt);
         this.upsertRecapItem(profileId, item, Number.isNaN(ts.getTime()) ? now : ts);
       }
+      const quizList = data.quizStates ?? [];
+      for (const qs of quizList) {
+        this.replaceQuizState(profileId, qs);
+      }
       return {
         days: data.dayProgress.length,
         cards,
         attempts: data.attemptLogs.length,
         lessons: lessonList.length,
+        quizzes: quizList.length,
       };
     });
   }

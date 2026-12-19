@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import type { LessonStateResponse } from '@fluentforge/curriculum';
+import { QUIZ_MASTERY_PCT, type LessonStateResponse, type QuizStateResponse } from '@fluentforge/curriculum';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
-import { LESSONS, SECTION_COUNT } from '../lessons';
+import { LESSONS, SECTION_COUNT, type LessonDefinition } from '../lessons';
+import { countAnswered, getAllQuizQuestions } from '../lib/quizCheck';
+import { getQuizByWeek, type WeeklyQuizDefinition } from '../quizzes';
 import { IconArrowRight, IconCheck, IconClock, IconSettings, IconShield, IconSpark } from '../components/Icons';
 
 export function DashboardPage() {
@@ -12,6 +14,7 @@ export function DashboardPage() {
   const interests = profile?.interests ?? [];
   const aiOnline = quota?.aiMode === 'online';
   const [savedLessons, setSavedLessons] = useState<LessonStateResponse[]>([]);
+  const [savedQuizzes, setSavedQuizzes] = useState<QuizStateResponse[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -21,6 +24,12 @@ export function DashboardPage() {
         if (active) setSavedLessons(res.lessons);
       })
       .catch(() => {});
+    api
+      .quizStates()
+      .then((res) => {
+        if (active) setSavedQuizzes(res.quizzes);
+      })
+      .catch(() => {});
     void refreshRecap();
     return () => {
       active = false;
@@ -28,8 +37,19 @@ export function DashboardPage() {
   }, [refreshRecap]);
 
   const byId = new Map(savedLessons.map((l) => [l.lessonId, l]));
+  const quizById = new Map(savedQuizzes.map((q) => [q.quizId, q]));
   const totalDone = savedLessons.reduce((sum, l) => sum + l.sectionsDone.length, 0);
   const totalSections = LESSONS.length * SECTION_COUNT;
+
+  const weekGroups: { week: number; lessons: LessonDefinition[]; quiz: WeeklyQuizDefinition | null }[] = [];
+  for (let i = 0; i < LESSONS.length; i += 7) {
+    const week = Math.floor(i / 7) + 1;
+    weekGroups.push({
+      week,
+      lessons: LESSONS.slice(i, i + 7),
+      quiz: getQuizByWeek(week),
+    });
+  }
 
   return (
     <div className="ff-course-sheet" data-testid="dashboard-page">
@@ -149,78 +169,179 @@ export function DashboardPage() {
         )}
 
         <div className="ff-stack-lg">
-          {LESSONS.map((lesson) => {
-            const state = byId.get(lesson.id);
-            const done = new Set(state?.sectionsDone ?? []);
-            const started = Boolean(state?.updatedAt);
-            const finished = done.size === SECTION_COUNT;
-            const current = state?.currentSection ?? 1;
-            const buttonLabel = finished
-              ? `Review Day ${lesson.day}`
-              : started
-                ? `Continue Day ${lesson.day} · ${lesson.sections[current - 1]}`
-                : `Start Day ${lesson.day}`;
+          {weekGroups.map((group) => {
+            const weekDaysDone = group.lessons.filter(
+              (l) => (byId.get(l.id)?.sectionsDone.length ?? 0) === SECTION_COUNT,
+            ).length;
+            const firstDay = group.lessons[0]?.day ?? 1;
+            const lastDay = group.lessons[group.lessons.length - 1]?.day ?? firstDay;
+            const qDef = group.quiz;
+            const qState = qDef ? quizById.get(qDef.id) : undefined;
+            const qTotal = qDef ? getAllQuizQuestions(qDef).length : 0;
+            const qAnswered = qDef && qState ? countAnswered(qDef, qState.answers) : 0;
+            const qPassed = qState?.passed ?? false;
+            const qInProgress = qState?.status === 'in_progress' && qAnswered > 0;
+            const qSubmitted = qState?.status === 'submitted';
+            const weekReady = weekDaysDone === group.lessons.length;
+
+            const quizBtnLabel = qInProgress
+              ? `Continue Week ${group.week} Quiz (${qAnswered}/${qTotal})`
+              : qSubmitted
+                ? `View Results or Retake Week ${group.week} Quiz`
+                : `Start Week ${group.week} Quiz`;
 
             return (
-              <div key={lesson.id} className="ff-blank-band" data-testid={`day${lesson.day}-card`}>
-                <div className="ff-row-between" style={{ alignItems: 'flex-start' }}>
-                  <div>
-                    <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ff-cloth)' }}>Day {lesson.day}</div>
-                    <h2 style={{ fontSize: '1.3rem', letterSpacing: '-0.02em' }}>{lesson.title}</h2>
-                    <p className="ff-muted" style={{ fontSize: '0.92rem', marginTop: 2 }}>
-                      {lesson.cardSubtitle}
-                    </p>
-                  </div>
-                  <span className="ff-muted ff-row" style={{ gap: 6, fontSize: '0.86rem', fontWeight: 600 }}>
-                    <IconClock size={15} /> About {lesson.minutes} min
+              <div key={group.week} className="ff-week-group" data-testid={`week-${group.week}-group`}>
+                <div className="ff-week-head">
+                  <span className="ff-week-title">
+                    Week {group.week} · Days {firstDay}–{lastDay}
+                  </span>
+                  <span className="ff-muted" style={{ fontSize: '0.86rem', fontWeight: 600 }}>
+                    {weekDaysDone} of {group.lessons.length} lessons finished
                   </span>
                 </div>
 
-                <ol
-                  style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}
-                  data-testid={`day${lesson.day}-sections`}
-                >
-                  {lesson.sections.map((name, i) => {
-                    const n = i + 1;
-                    const isDone = done.has(n);
-                    return (
-                      <li
-                        key={name}
-                        className="ff-row"
-                        style={{
-                          gap: 7,
-                          padding: '6px 12px',
-                          borderRadius: 999,
-                          fontSize: '0.84rem',
-                          fontWeight: 600,
-                          background: isDone ? 'var(--ff-emerald-soft)' : 'var(--ff-card)',
-                          color: isDone ? 'var(--ff-emerald)' : 'var(--ff-ink)',
-                          border: `1px solid ${isDone ? 'var(--ff-emerald-border)' : 'var(--ff-border)'}`,
-                        }}
+                {group.lessons.map((lesson) => {
+                  const state = byId.get(lesson.id);
+                  const done = new Set(state?.sectionsDone ?? []);
+                  const started = Boolean(state?.updatedAt);
+                  const finished = done.size === SECTION_COUNT;
+                  const current = state?.currentSection ?? 1;
+                  const buttonLabel = finished
+                    ? `Review Day ${lesson.day}`
+                    : started
+                      ? `Continue Day ${lesson.day} · ${lesson.sections[current - 1]}`
+                      : `Start Day ${lesson.day}`;
+
+                  return (
+                    <div key={lesson.id} className="ff-blank-band" data-testid={`day${lesson.day}-card`}>
+                      <div className="ff-row-between" style={{ alignItems: 'flex-start' }}>
+                        <div>
+                          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ff-cloth)' }}>Day {lesson.day}</div>
+                          <h2 style={{ fontSize: '1.3rem', letterSpacing: '-0.02em' }}>{lesson.title}</h2>
+                          <p className="ff-muted" style={{ fontSize: '0.92rem', marginTop: 2 }}>
+                            {lesson.cardSubtitle}
+                          </p>
+                        </div>
+                        <span className="ff-muted ff-row" style={{ gap: 6, fontSize: '0.86rem', fontWeight: 600 }}>
+                          <IconClock size={15} /> About {lesson.minutes} min
+                        </span>
+                      </div>
+
+                      <ol
+                        style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}
+                        data-testid={`day${lesson.day}-sections`}
                       >
-                        {isDone ? <IconCheck size={13} /> : <span style={{ color: 'var(--ff-muted)' }}>{n}</span>}
-                        {name}
-                      </li>
-                    );
-                  })}
-                </ol>
+                        {lesson.sections.map((name, i) => {
+                          const n = i + 1;
+                          const isDone = done.has(n);
+                          return (
+                            <li
+                              key={name}
+                              className="ff-row"
+                              style={{
+                                gap: 7,
+                                padding: '6px 12px',
+                                borderRadius: 999,
+                                fontSize: '0.84rem',
+                                fontWeight: 600,
+                                background: isDone ? 'var(--ff-emerald-soft)' : 'var(--ff-card)',
+                                color: isDone ? 'var(--ff-emerald)' : 'var(--ff-ink)',
+                                border: `1px solid ${isDone ? 'var(--ff-emerald-border)' : 'var(--ff-border)'}`,
+                              }}
+                            >
+                              {isDone ? <IconCheck size={13} /> : <span style={{ color: 'var(--ff-muted)' }}>{n}</span>}
+                              {name}
+                            </li>
+                          );
+                        })}
+                      </ol>
 
-                <div className="ff-row" style={{ gap: 12, paddingTop: 4 }}>
-                  <Link
-                    to={`/day/${lesson.day}`}
-                    className={`ff-btn ${!finished ? 'ff-btn-primary' : ''} ff-btn-lg`}
-                    onClick={() => {
-                      if (recap?.shouldSuggestToday) void dismissRecapPrompt();
-                    }}
-                    data-testid={`open-day-${lesson.day}`}
+                      <div className="ff-row" style={{ gap: 12, paddingTop: 4 }}>
+                        <Link
+                          to={`/day/${lesson.day}`}
+                          className={`ff-btn ${!finished ? 'ff-btn-primary' : ''} ff-btn-lg`}
+                          onClick={() => {
+                            if (recap?.shouldSuggestToday) void dismissRecapPrompt();
+                          }}
+                          data-testid={`open-day-${lesson.day}`}
+                        >
+                          <span>{buttonLabel}</span>
+                          <IconArrowRight size={16} />
+                        </Link>
+                        <span className="ff-muted" style={{ fontSize: '0.86rem' }}>
+                          {done.size} of {SECTION_COUNT} sections done
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {qDef && (
+                  <div
+                    className={`ff-quiz-card${qPassed ? ' passed' : ''}`}
+                    data-testid={`week-${group.week}-quiz-card`}
                   >
-                    <span>{buttonLabel}</span>
-                    <IconArrowRight size={16} />
-                  </Link>
-                  <span className="ff-muted" style={{ fontSize: '0.86rem' }}>
-                    {done.size} of {SECTION_COUNT} sections done
-                  </span>
-                </div>
+                    <div className="ff-row-between" style={{ alignItems: 'flex-start', gap: 12 }}>
+                      <div>
+                        <div
+                          style={{
+                            fontSize: '0.82rem',
+                            fontWeight: 800,
+                            color: qPassed ? 'var(--ff-emerald)' : 'var(--ff-cloth)',
+                          }}
+                        >
+                          Week {group.week} Checkpoint · After Days {qDef.dayRange[0]}–{qDef.dayRange[1]}
+                        </div>
+                        <h2 style={{ fontSize: '1.3rem', letterSpacing: '-0.02em', marginTop: 2 }}>{qDef.title}</h2>
+                        <p className="ff-muted" style={{ fontSize: '0.92rem', marginTop: 3 }}>
+                          {qDef.subtitle}
+                        </p>
+                      </div>
+                      <span className="ff-muted ff-row" style={{ gap: 6, fontSize: '0.86rem', fontWeight: 600 }}>
+                        <IconClock size={15} /> About {qDef.minutes} min
+                      </span>
+                    </div>
+
+                    <div className="ff-row" style={{ gap: 8 }}>
+                      <span className="ff-topic-tag">
+                        {qTotal} mixed questions · 4 parts
+                      </span>
+                      <span className="ff-topic-tag">
+                        {weekReady
+                          ? `All ${group.lessons.length} days complete · Ready`
+                          : `Recommended after Days ${qDef.dayRange[0]}–${qDef.dayRange[1]} (${weekDaysDone}/${group.lessons.length} done) · Open anytime`}
+                      </span>
+                      {qState?.bestPct !== null && qState?.bestPct !== undefined && (
+                        <span
+                          className={`ffq-band-pill ${
+                            qState.bestPct >= QUIZ_MASTERY_PCT ? 'mastered' : qPassed ? 'passed' : 'review'
+                          }`}
+                          data-testid={`week-${group.week}-quiz-best`}
+                        >
+                          Best: {qState.bestPct}% ({qState.bestScore}/{qTotal})
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="ff-row" style={{ gap: 12, paddingTop: 2 }}>
+                      <Link
+                        to={`/quiz/${group.week}`}
+                        className={`ff-btn ${!qPassed ? 'ff-btn-primary' : ''} ff-btn-lg`}
+                        onClick={() => {
+                          if (recap?.shouldSuggestToday) void dismissRecapPrompt();
+                        }}
+                        data-testid={`open-week-${group.week}-quiz`}
+                      >
+                        <span>{quizBtnLabel}</span>
+                        <IconArrowRight size={16} />
+                      </Link>
+                      <span className="ff-muted" style={{ fontSize: '0.86rem' }}>
+                        All missed questions automatically transfer to Daily Recap.
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}

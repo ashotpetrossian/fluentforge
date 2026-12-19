@@ -24,6 +24,7 @@ import { registerCurriculumRoutes } from './routes/curriculum';
 import { registerLearningRoutes } from './routes/learning';
 import { registerLessonRoutes } from './routes/lesson';
 import { registerLiveRoutes } from './routes/live';
+import { registerQuizRoutes } from './routes/quiz';
 import { registerRecapRoutes } from './routes/recap';
 import { hasValidCsrf, readSessionFromRequest } from './security/auth';
 import { resolveEncryptionKey } from './security/crypto';
@@ -198,6 +199,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<BuiltApp>
   registerCurriculumRoutes(app, ctx);
   registerLearningRoutes(app, ctx);
   registerLessonRoutes(app, ctx);
+  registerQuizRoutes(app, ctx);
   registerRecapRoutes(app, ctx);
   registerAiRoutes(app, ctx);
   registerBackupRoutes(app, ctx);

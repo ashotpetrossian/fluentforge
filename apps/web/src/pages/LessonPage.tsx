@@ -4,6 +4,7 @@ import type { RecapExerciseKind } from '@fluentforge/curriculum';
 import { api, errorMessage } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { getLessonByDay, SECTION_COUNT, type GapItem, type LessonDefinition, type Rule } from '../lessons';
+import { getQuizForCompletedDay } from '../quizzes';
 import { announcePlay, useOnOtherAudio } from '../lib/audioBus';
 import { localTodayIso } from '../lib/date';
 import { matchesAny } from '../lib/lessonCheck';
@@ -1845,6 +1846,18 @@ export function LessonPage({ lesson }: { lesson: LessonDefinition }) {
               <Link to="/profile" className="ff-btn ff-btn-sm">
                 View Progress in Profile
               </Link>
+              {(() => {
+                const weekQuiz = getQuizForCompletedDay(lesson.day);
+                return weekQuiz ? (
+                  <Link
+                    to={`/quiz/${weekQuiz.week}`}
+                    className="ff-btn ff-btn-primary ff-btn-sm"
+                    data-testid={`open-week-${weekQuiz.week}-quiz-banner`}
+                  >
+                    Take Week {weekQuiz.week} Checkpoint Quiz
+                  </Link>
+                ) : null;
+              })()}
               {getLessonByDay(lesson.day + 1) && (
                 <Link to={`/day/${lesson.day + 1}`} className="ff-btn ff-btn-primary ff-btn-sm">
                   Continue to Day {lesson.day + 1}

@@ -457,6 +457,7 @@ export const RECAP_EXERCISE_KINDS = [
   'e2',
   'order',
   'interview',
+  'quiz',
 ] as const;
 export type RecapExerciseKind = (typeof RECAP_EXERCISE_KINDS)[number];
 
@@ -527,6 +528,110 @@ export interface RecapResolveResponse {
 export interface RecapPromptSeenResponse {
   ok: true;
   lastPromptDate: string;
+}
+
+// ---------------------------------------------------------------------------
+// Weekly Checkpoint Quizzes (triggered after every 7-day cycle)
+// ---------------------------------------------------------------------------
+
+export const QUIZ_IDS = ['week-1'] as const;
+export type QuizId = (typeof QUIZ_IDS)[number];
+export const QUIZ_PART_COUNT = 4;
+export const QUIZ_PASS_PCT = 70;
+export const QUIZ_MASTERY_PCT = 85;
+export const MAX_QUIZ_STATE_CHARS = 64_000;
+export const MAX_QUIZ_ATTEMPTS_STORED = 20;
+
+export type QuizStatus = 'not_started' | 'in_progress' | 'submitted';
+
+export const QuizDayBreakdownSchema = z.object({
+  day: z.number().int().min(1).max(90),
+  correct: z.number().int().min(0).max(100),
+  total: z.number().int().min(0).max(100),
+});
+export type QuizDayBreakdown = z.infer<typeof QuizDayBreakdownSchema>;
+
+export const QuizAttemptRecordSchema = z.object({
+  attemptNumber: z.number().int().min(1).max(10_000),
+  submittedAt: z.string(),
+  score: z.number().int().min(0).max(200),
+  total: z.number().int().min(1).max(200),
+  pct: z.number().int().min(0).max(100),
+  passed: z.boolean(),
+  perDay: z.array(QuizDayBreakdownSchema).max(14),
+  wrongIds: z.array(z.string().min(1).max(40)).max(200),
+});
+export type QuizAttemptRecord = z.infer<typeof QuizAttemptRecordSchema>;
+
+export const QuizAnswersSchema = z
+  .record(z.string().min(1).max(40), z.string().max(400))
+  .refine((v) => JSON.stringify(v).length <= MAX_QUIZ_STATE_CHARS, {
+    message: 'Quiz answers payload is too large.',
+  });
+
+export const QuizStateSaveSchema = z.object({
+  quizId: z.enum(QUIZ_IDS),
+  currentPart: z.number().int().min(1).max(QUIZ_PART_COUNT),
+  answers: QuizAnswersSchema,
+});
+export type QuizStateSave = z.infer<typeof QuizStateSaveSchema>;
+
+export const QuizMissedRecapItemSchema = z.object({
+  questionId: z.string().trim().min(1).max(40),
+  lessonId: z.enum(LESSON_IDS),
+  lastWrong: z.string().trim().max(240).default(''),
+});
+export type QuizMissedRecapItem = z.input<typeof QuizMissedRecapItemSchema>;
+
+export const QuizCorrectRecapItemSchema = z.object({
+  questionId: z.string().trim().min(1).max(40),
+  lessonId: z.enum(LESSON_IDS),
+});
+export type QuizCorrectRecapItem = z.infer<typeof QuizCorrectRecapItemSchema>;
+
+export const QuizSubmitSchema = z
+  .object({
+    quizId: z.enum(QUIZ_IDS),
+    answers: QuizAnswersSchema,
+    score: z.number().int().min(0).max(200),
+    total: z.number().int().min(1).max(200),
+    perDay: z.array(QuizDayBreakdownSchema).max(14).default([]),
+    missedItems: z.array(QuizMissedRecapItemSchema).max(200).default([]),
+    correctItems: z.array(QuizCorrectRecapItemSchema).max(200).default([]),
+    /** Learner's local calendar date (YYYY-MM-DD) for Daily Recap scheduling. */
+    date: z.string().regex(ISO_DATE_RE).optional(),
+  })
+  .refine((v) => v.score <= v.total, {
+    message: 'Score cannot exceed total.',
+    path: ['score'],
+  });
+export type QuizSubmitRequest = z.input<typeof QuizSubmitSchema>;
+
+export const QuizRetakeSchema = z.object({
+  quizId: z.enum(QUIZ_IDS),
+});
+export type QuizRetakeRequest = z.infer<typeof QuizRetakeSchema>;
+
+export interface QuizStateResponse {
+  quizId: QuizId;
+  status: QuizStatus;
+  currentPart: number;
+  answers: Record<string, string>;
+  attempts: QuizAttemptRecord[];
+  bestScore: number | null;
+  bestPct: number | null;
+  passed: boolean;
+  updatedAt: string | null;
+}
+
+export interface QuizStatesListResponse {
+  quizzes: QuizStateResponse[];
+}
+
+export interface QuizSubmitResponse {
+  quiz: QuizStateResponse;
+  recapAdded: number;
+  recapResolved: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -786,6 +891,22 @@ export const BackupFileSchema = z.object({
       }),
     )
     .max(2000)
+    .optional(),
+  quizStates: z
+    .array(
+      z.object({
+        quizId: z.enum(QUIZ_IDS),
+        status: z.enum(['in_progress', 'submitted']),
+        currentPart: z.number().int().min(1).max(QUIZ_PART_COUNT),
+        answers: QuizAnswersSchema,
+        attempts: z.array(QuizAttemptRecordSchema).max(MAX_QUIZ_ATTEMPTS_STORED),
+        bestScore: z.number().int().min(0).max(200).nullable(),
+        bestPct: z.number().int().min(0).max(100).nullable(),
+        passed: z.boolean(),
+        updatedAt: z.string(),
+      }),
+    )
+    .max(20)
     .optional(),
 });
 export type BackupFile = z.infer<typeof BackupFileSchema>;

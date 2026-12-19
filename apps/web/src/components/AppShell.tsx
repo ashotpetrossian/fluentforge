@@ -14,7 +14,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { profile, quota, recap, openLearnerChooser } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
-  const isFullSheet = location.pathname === '/' || location.pathname.startsWith('/day/');
+  const isFullSheet =
+    location.pathname === '/' || location.pathname.startsWith('/day/') || location.pathname.startsWith('/quiz/');
 
   const aiOnline = quota?.aiMode === 'online';
   const recapDue = recap?.dueCount ?? 0;

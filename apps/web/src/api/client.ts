@@ -42,6 +42,12 @@ import {
   type ProgressPositionRequest,
   type ProgressResponse,
   type ProgressStepRequest,
+  type QuizId,
+  type QuizStateResponse,
+  type QuizStateSave,
+  type QuizStatesListResponse,
+  type QuizSubmitRequest,
+  type QuizSubmitResponse,
   type QuotaResponse,
   type RecapListResponse,
   type RecapPromptSeenResponse,
@@ -69,7 +75,7 @@ export class ApiError extends Error {
 }
 
 export interface ImportResult {
-  imported: { days: number; cards: number; attempts: number; lessons?: number };
+  imported: { days: number; cards: number; attempts: number; lessons?: number; quizzes?: number };
 }
 
 type Method = 'GET' | 'POST';
@@ -296,6 +302,27 @@ export class ApiClient {
 
   saveLessonState(body: LessonStateSave, opts: { keepalive?: boolean } = {}): Promise<LessonStateResponse> {
     return this.post('/api/lesson-state', body, { keepalive: opts.keepalive });
+  }
+
+  // ---------------------------------------------------------------- weekly checkpoint quizzes
+  quizStates(): Promise<QuizStatesListResponse> {
+    return this.get('/api/quiz-states');
+  }
+
+  quizState(quizId: QuizId): Promise<QuizStateResponse> {
+    return this.get(`/api/quiz-state/${encodeURIComponent(quizId)}`);
+  }
+
+  saveQuizState(body: QuizStateSave, opts: { keepalive?: boolean } = {}): Promise<QuizStateResponse> {
+    return this.post('/api/quiz-state', body, { keepalive: opts.keepalive });
+  }
+
+  submitQuiz(body: QuizSubmitRequest): Promise<QuizSubmitResponse> {
+    return this.post('/api/quiz-submit', body);
+  }
+
+  retakeQuiz(quizId: QuizId): Promise<QuizStateResponse> {
+    return this.post('/api/quiz-retake', { quizId });
   }
 
   // ---------------------------------------------------------------- daily recap (missed exercises)

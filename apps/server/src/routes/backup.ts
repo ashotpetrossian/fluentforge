@@ -38,6 +38,7 @@ export function registerBackupRoutes(app: FastifyInstance, ctx: AppContext): voi
     const logs = ctx.repos.listAttemptLogs(session.profileId);
     const lessonStates = ctx.repos.listLessonStates(session.profileId);
     const recapItems = ctx.repos.listRecapItems(session.profileId);
+    const quizStates = ctx.repos.listQuizStates(session.profileId);
 
     const payload: BackupFile = {
       format: BACKUP_FORMAT,
@@ -113,6 +114,17 @@ export function registerBackupRoutes(app: FastifyInstance, ctx: AppContext): voi
         missedDate: ri.missedDate,
         missCount: ri.missCount,
         updatedAt: ri.updatedAt,
+      })),
+      quizStates: quizStates.map((qs) => ({
+        quizId: qs.quizId,
+        status: qs.status,
+        currentPart: qs.currentPart,
+        answers: qs.answers,
+        attempts: qs.attempts,
+        bestScore: qs.bestScore,
+        bestPct: qs.bestPct,
+        passed: qs.passed,
+        updatedAt: qs.updatedAt,
       })),
     };
 
@@ -205,6 +217,17 @@ export function registerBackupRoutes(app: FastifyInstance, ctx: AppContext): voi
           missedDate: ri.missedDate,
           missCount: ri.missCount,
           updatedAt: ri.updatedAt,
+        })),
+        quizStates: (data.quizStates ?? []).map((qs) => ({
+          quizId: qs.quizId,
+          status: qs.status,
+          currentPart: qs.currentPart,
+          answers: qs.answers,
+          attempts: qs.attempts,
+          bestScore: qs.bestScore,
+          bestPct: qs.bestPct,
+          passed: qs.passed,
+          updatedAt: qs.updatedAt,
         })),
       },
       now,

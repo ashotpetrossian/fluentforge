@@ -2,9 +2,19 @@
  * Pure analytics calculator for the Learner Profile & Progress diagrams.
  * Computes real per-lesson and 5-pillar competency metrics from saved SQLite lesson states.
  */
-import type { LessonId, LessonStateResponse } from '@fluentforge/curriculum';
+import {
+  QUIZ_MASTERY_PCT,
+  QUIZ_PASS_PCT,
+  type LessonId,
+  type LessonStateResponse,
+  type QuizId,
+  type QuizStateResponse,
+  type QuizStatus,
+} from '@fluentforge/curriculum';
 import type { LessonDefinition } from '../lessons';
+import type { WeeklyQuizDefinition } from '../quizzes';
 import { checkLessonWriting, matchesAny } from './lessonCheck';
+import { countAnswered, getAllQuizQuestions, type QuizBand } from './quizCheck';
 import type { LessonSavedState } from '../pages/LessonPage';
 
 export interface SkillMetric {
@@ -337,4 +347,53 @@ export function computeProfileAnalytics(
     skills,
     lessons: perLesson,
   };
+}
+
+export interface QuizAnalytics {
+  quizId: QuizId;
+  week: number;
+  dayRange: readonly [number, number];
+  title: string;
+  subtitle: string;
+  status: QuizStatus;
+  answeredCount: number;
+  totalQuestions: number;
+  bestScore: number | null;
+  bestPct: number | null;
+  passed: boolean;
+  band: QuizBand | null;
+  attemptsCount: number;
+  updatedAt: string | null;
+}
+
+export function computeQuizAnalytics(
+  quizzes: readonly WeeklyQuizDefinition[],
+  saved: readonly QuizStateResponse[],
+): QuizAnalytics[] {
+  const byId = new Map(saved.map((s) => [s.quizId, s]));
+  return quizzes.map((quiz) => {
+    const row = byId.get(quiz.id);
+    const totalQuestions = getAllQuizQuestions(quiz).length;
+    const answers = row?.answers ?? {};
+    const answeredCount = countAnswered(quiz, answers);
+    const bestPct = row?.bestPct ?? null;
+    const band: QuizBand | null =
+      bestPct === null ? null : bestPct >= QUIZ_MASTERY_PCT ? 'mastered' : bestPct >= QUIZ_PASS_PCT ? 'passed' : 'review';
+    return {
+      quizId: quiz.id,
+      week: quiz.week,
+      dayRange: quiz.dayRange,
+      title: quiz.title,
+      subtitle: quiz.subtitle,
+      status: row?.status ?? 'not_started',
+      answeredCount,
+      totalQuestions,
+      bestScore: row?.bestScore ?? null,
+      bestPct,
+      passed: row?.passed ?? false,
+      band,
+      attemptsCount: row?.attempts.length ?? 0,
+      updatedAt: row?.updatedAt ?? null,
+    };
+  });
 }
