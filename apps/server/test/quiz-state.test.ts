@@ -252,7 +252,14 @@ describe('Weekly Checkpoint Quiz routes (/api/quiz-*) & atomic Daily Recap mista
     // 6. GET /api/quiz-states lists all quiz IDs
     const listRes = await restarted.app.inject({ method: 'GET', url: '/api/quiz-states', headers: { cookie: alex.cookie } });
     expect(listRes.statusCode).toBe(200);
-    expect(listRes.json<{ quizzes: QuizStateShape[] }>().quizzes.map((q) => q.quizId)).toEqual(['week-1']);
+    expect(listRes.json<{ quizzes: QuizStateShape[] }>().quizzes.map((q) => q.quizId)).toEqual([
+      'week-1',
+      'week-2',
+      'week-3',
+      'week-4',
+      'week-5',
+      'week-6',
+    ]);
 
     // 7. Backup export & import preserves quizStates + quiz recap items
     const expRes = await restarted.app.inject({ method: 'GET', url: '/api/backup/export', headers: { cookie: alex.cookie } });

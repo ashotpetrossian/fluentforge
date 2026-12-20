@@ -389,3 +389,212 @@
   background: linear-gradient(180deg, #ebf6f0 0%, #f8fcfa 100%);
   border-color: var(--ff-emerald-border);
 }
+
+/* Course Home — Weeks-Only Overview Cards & Week Chapter View */
+
+.ff-week-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px 28px;
+  border-radius: 14px;
+  background: var(--ff-band);
+  border: 1px solid var(--ff-border);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ff-week-card:hover {
+  border-color: #b7cae8;
+  box-shadow: 0 4px 16px rgba(24, 59, 126, 0.06);
+}
+
+.ff-week-card.complete {
+  background: linear-gradient(180deg, #eff8f3 0%, #f8fcfa 100%);
+  border-color: var(--ff-emerald-border);
+}
+
+.ff-week-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ff-week-card-head > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .ff-week-card-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.ff-week-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ff-cloth);
+  letter-spacing: 0.01em;
+}
+
+.ff-week-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--ff-card);
+  color: var(--ff-cloth);
+  border: 1px solid #c6d5ee;
+}
+
+.ff-week-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ff-week-status-pill.ready {
+  background: var(--ff-card);
+  color: var(--ff-muted);
+  border: 1px solid var(--ff-border-strong);
+}
+
+.ff-week-status-pill.active {
+  background: #e4edf9;
+  color: var(--ff-cloth);
+  border: 1px solid #bfd1ee;
+}
+
+.ff-week-status-pill.complete {
+  background: var(--ff-emerald-soft);
+  color: var(--ff-emerald);
+  border: 1px solid var(--ff-emerald-border);
+}
+
+.ff-week-mini-strip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.ff-week-mini-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 6px;
+  border-radius: 8px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  background: var(--ff-card);
+  color: var(--ff-muted);
+  border: 1px solid var(--ff-border);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ff-week-mini-slot.started {
+  background: #e9f0fb;
+  color: var(--ff-cloth);
+  border-color: #b7cae8;
+}
+
+.ff-week-mini-slot.done {
+  background: var(--ff-emerald-soft);
+  color: var(--ff-emerald);
+  border-color: var(--ff-emerald-border);
+}
+
+.ff-week-mini-slot.quiz {
+  background: #f0f5fc;
+  color: var(--ff-cloth);
+  border-style: dashed;
+  border-color: #b7cae8;
+}
+
+.ff-week-mini-slot.quiz.started {
+  border-style: solid;
+  background: #e4edf9;
+}
+
+.ff-week-mini-slot.quiz.done {
+  border-style: solid;
+  background: var(--ff-emerald-soft);
+  color: var(--ff-emerald);
+  border-color: var(--ff-emerald-border);
+}
+
+@media (max-width: 780px) {
+  .ff-week-mini-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Week Chapter Page Header & Switcher */
+
+.ff-week-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ff-week-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ff-week-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--ff-card);
+  color: var(--ff-ink);
+  border: 1px solid var(--ff-border-strong);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.ff-week-switch-pill:hover {
+  border-color: var(--ff-cloth);
+  background: var(--ff-band);
+  text-decoration: none;
+}
+
+.ff-week-switch-pill.active {
+  background: var(--ff-cloth);
+  border-color: var(--ff-cloth);
+  color: #ffffff;
+}
+
+.ff-week-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1.5px solid var(--ff-border);
+}
+
+.ff-week-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ff-border);
+}

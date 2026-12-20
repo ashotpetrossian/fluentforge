@@ -75,12 +75,23 @@ test.describe.serial('FluentForge E2E — Profile Charts, Day 1 & Day 2', () => 
     await expect(page.getByTestId('key-setup-success')).toBeVisible();
     await page.getByTestId('key-setup-continue').click();
 
-    // Course Home shows Day 1, Day 2, and Day 3
+    // Course Home shows ONLY the Weeks (7 lessons + 1 quiz inside each Week)
     await expect(page.getByTestId('dashboard-page')).toBeVisible();
+    for (let w = 1; w <= 6; w++) {
+      await expect(page.getByTestId(`week-${w}-card`)).toContainText(`Week ${w}`);
+    }
+    await expect(page.getByTestId('day1-card')).toHaveCount(0);
+    await expect(page.getByTestId('week-1-quiz-card')).toHaveCount(0);
+    await maybeShot(page, '02-course-home');
+
+    // Opening Week 1 reveals only Days 1–7 + Week 1 Quiz
+    await page.getByTestId('open-week-1').click();
+    await expect(page.getByTestId('week-page')).toHaveAttribute('data-week', '1');
     await expect(page.getByTestId('day1-card')).toContainText('Early Bird or Night Owl?');
     await expect(page.getByTestId('day2-card')).toContainText('A Trip That Changed Plans');
     await expect(page.getByTestId('day3-card')).toContainText('A Fresh Start Next Month');
-    await maybeShot(page, '02-course-home');
+    await expect(page.getByTestId('week-1-quiz-card')).toBeVisible();
+    await expect(page.getByTestId('day8-card')).toHaveCount(0);
 
     await page.getByTestId('open-day-1').click();
     await expect(page.getByTestId('day-player-page')).toBeVisible();
@@ -161,6 +172,7 @@ test.describe.serial('FluentForge E2E — Profile Charts, Day 1 & Day 2', () => 
 
     await page.goto('/');
     await page.getByTestId('select-saved-profile').first().click();
+    await page.getByTestId('open-week-1').click();
     await expect(page.getByTestId('day2-card')).toBeVisible();
     await page.getByTestId('open-day-2').click();
 
@@ -218,6 +230,7 @@ test.describe.serial('FluentForge E2E — Profile Charts, Day 1 & Day 2', () => 
     await page.goto('/');
     await expect(page.getByTestId('saved-profile-progress')).toContainText('Day 2');
     await page.getByTestId('select-saved-profile').first().click();
+    await page.getByTestId('open-week-1').click();
     await page.getByTestId('open-day-2').click();
     await expect(page.getByTestId('typed-rw-0')).toHaveValue("Hannah didn't take a taxi to the town.");
     await expect(page.getByTestId('typed-vf-0')).toHaveValue('went');
@@ -239,39 +252,18 @@ test.describe.serial('FluentForge E2E — Profile Charts, Day 1 & Day 2', () => 
     await expect(page.getByTestId('profile-radar-chart')).toBeVisible();
     await expect(page.getByTestId('profile-bar-chart')).toBeVisible();
     await expect(page.getByTestId('profile-journey-diagram')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-1')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-2')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-3')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-4')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-5')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-6')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-7')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-8')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-9')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-10')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-11')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-12')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-13')).toBeVisible();
-    await expect(page.getByTestId('profile-lesson-day-14')).toBeVisible();
-    await expect(page.getByTestId('metric-sections')).toContainText('6 / 70');
+    for (let d = 1; d <= 42; d++) {
+      await expect(page.getByTestId(`profile-lesson-day-${d}`)).toBeVisible();
+    }
+    await expect(page.getByTestId('metric-sections')).toContainText('6 / 210');
     await expect(page.getByTestId('metric-words')).toHaveText('2');
     await expect(page.getByTestId('profile-word-notebook')).toContainText('night owl');
     await expect(page.getByTestId('profile-word-notebook')).toContainText('book a flight');
 
     // Interactive chart filter buttons work
-    await page.getByTestId('chart-filter-day-14').click();
-    await page.getByTestId('chart-filter-day-13').click();
-    await page.getByTestId('chart-filter-day-12').click();
-    await page.getByTestId('chart-filter-day-11').click();
-    await page.getByTestId('chart-filter-day-10').click();
-    await page.getByTestId('chart-filter-day-9').click();
-    await page.getByTestId('chart-filter-day-8').click();
-    await page.getByTestId('chart-filter-day-7').click();
-    await page.getByTestId('chart-filter-day-6').click();
-    await page.getByTestId('chart-filter-day-5').click();
-    await page.getByTestId('chart-filter-day-4').click();
-    await page.getByTestId('chart-filter-day-3').click();
-    await page.getByTestId('chart-filter-day-2').click();
+    for (const d of [42, 35, 28, 21, 14, 7, 2]) {
+      await page.getByTestId(`chart-filter-day-${d}`).click();
+    }
     await page.getByTestId('chart-filter-all').click();
     await maybeShot(page, '07-profile-charts');
 
@@ -281,6 +273,7 @@ test.describe.serial('FluentForge E2E — Profile Charts, Day 1 & Day 2', () => 
   test('4. If the server stops, a notice covers the lesson until it is running again', async ({ page }) => {
     await page.goto('/');
     await page.getByTestId('select-saved-profile').first().click();
+    await page.getByTestId('open-week-1').click();
     await page.getByTestId('open-day-1').click();
     await expect(page.getByTestId('section-1')).toBeVisible();
 

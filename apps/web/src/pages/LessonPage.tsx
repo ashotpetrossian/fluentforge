@@ -5,11 +5,13 @@ import { api, errorMessage } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { getLessonByDay, SECTION_COUNT, type GapItem, type LessonDefinition, type Rule } from '../lessons';
 import { getQuizForCompletedDay } from '../quizzes';
+import { getWeekForDay } from '../lib/weeks';
 import { announcePlay, useOnOtherAudio } from '../lib/audioBus';
 import { localTodayIso } from '../lib/date';
 import { matchesAny } from '../lib/lessonCheck';
 import { useLessonState, type SaveStatus } from '../lib/useLessonState';
 import { IconArrowLeft, IconCheck, IconPlus } from '../components/Icons';
+import { renderGrammarVisualW46 } from '../components/GrammarDiagramsW46';
 import { LessonInterviewSection, type LessonInterviewState } from '../components/LessonInterviewSection';
 
 export type { InterviewMessage, LessonInterviewState } from '../components/LessonInterviewSection';
@@ -533,6 +535,9 @@ function useWordAudio(lesson: LessonDefinition) {
 // ---------------------------------------------------------------------------
 
 function GrammarVisual({ visual }: { visual: LessonDefinition['grammar']['visual'] }) {
+  const w46Diagram = renderGrammarVisualW46(visual);
+  if (w46Diagram) return w46Diagram;
+
   if (visual.kind === 'frequency_scale') {
     return (
       <div>
@@ -1419,7 +1424,576 @@ function GrammarVisual({ visual }: { visual: LessonDefinition['grammar']['visual
     );
   }
 
+  if (visual.kind === 'state_action') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="state-action-diagram">
+        <svg
+          viewBox="0 0 700 286"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Present Simple versus Present Continuous diagram contrasting action verbs in routines and temporary situations against state verbs that never take -ing"
+        >
+          {/* Left card: Rule A Action Verbs */}
+          <rect x="8" y="8" width="334" height="184" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="18" width="310" height="24" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="175" y="34" textAnchor="middle" fill="#183B7E" fontSize="10.6" fontWeight="800">
+            Rule A · Action Verbs (Simple vs. -ing)
+          </text>
+
+          <rect x="20" y="52" width="310" height="58" rx="8" fill="#FAFBF9" stroke="#DCE5F2" strokeWidth="1" />
+          <text x="32" y="70" fill="#183B7E" fontSize="10.2" fontWeight="800">
+            Permanent Routine → Present Simple
+          </text>
+          <text x="32" y="92" fill="#141B29" fontSize="10.4" fontWeight="600">
+            &ldquo;{visual.routineExample}&rdquo;
+          </text>
+
+          <rect x="20" y="120" width="310" height="58" rx="8" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="32" y="138" fill="#157A4B" fontSize="10.2" fontWeight="800">
+            Right Now / Temporary → am / is / are + -ing
+          </text>
+          <text x="32" y="160" fill="#141B29" fontSize="10.4" fontWeight="600">
+            &ldquo;{visual.tempExample}&rdquo;
+          </text>
+
+          {/* Right card: Rule B State Verbs */}
+          <rect x="358" y="8" width="334" height="184" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="18" width="310" height="24" rx="6" fill="#FEF5E7" stroke="#F0D4A2" strokeWidth="1" />
+          <text x="525" y="34" textAnchor="middle" fill="#9A5B06" fontSize="10.6" fontWeight="800">
+            Rule B · State Verbs (NO -ing!)
+          </text>
+
+          {/* State verb pills (2 rows of 4) */}
+          {visual.stateVerbs.map((verb, i) => {
+            const col = i % 4;
+            const row = Math.floor(i / 4);
+            const px = 370 + col * 79;
+            const py = 52 + row * 28;
+            return (
+              <g key={verb}>
+                <rect x={px} y={py} width="73" height="22" rx="6" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1" />
+                <text x={px + 36.5} y={py + 14.5} textAnchor="middle" fill="#9A5B06" fontSize="9.8" fontWeight="700">
+                  {verb}
+                </text>
+              </g>
+            );
+          })}
+
+          <text x="372" y="124" fill="#141B29" fontSize="10.2" fontWeight="700">
+            &ldquo;{visual.stateExample}&rdquo;
+          </text>
+          <rect x="370" y="134" width="310" height="48" rx="7" fill="#FAFBF9" stroke="#DCE5F2" strokeWidth="1" />
+          <text x="380" y="152" fill="#4E5B70" fontSize="9.4" fontWeight="700">
+            Dual verbs: <tspan fill="#183B7E">{visual.dualPairs[0]?.state}</tspan>
+          </text>
+          <text x="380" y="170" fill="#4E5B70" fontSize="9.4" fontWeight="700">
+            vs. action: <tspan fill="#157A4B">{visual.dualPairs[0]?.action}</tspan>
+          </text>
+
+          {/* Bottom Watch Out bar (2x2) */}
+          <rect x="8" y="202" width="684" height="76" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="221" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Watch out — state verb &amp; temporary-action traps
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = col === 0 ? 22 : 358;
+            const y = row === 0 ? 242 : 264;
+            return (
+              <text key={pair.bad} x={x} y={y} fontSize="10.2" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'articles_map') {
+    const tonePalette = {
+      blue: { bg: '#EEF3FA', border: '#C6D5EE', fg: '#183B7E' },
+      green: { bg: '#EBF6F0', border: '#B7DFCA', fg: '#157A4B' },
+      amber: { bg: '#FEF5E7', border: '#F0D4A2', fg: '#9A5B06' },
+    } as const;
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="articles-map-diagram">
+        <svg
+          viewBox="0 0 700 264"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Articles diagram contrasting a and an for first mention and jobs, the for specific and unique items, and zero article for general nouns, meals, and single countries"
+        >
+          {visual.cards.map((card, idx) => {
+            const p = tonePalette[card.tone];
+            const x = 8 + idx * 232;
+            const cx = x + 110;
+            return (
+              <g key={card.tag}>
+                <rect x={x} y="8" width="220" height="114" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+                <rect x={x + 12} y="18" width="196" height="23" rx="6" fill={p.bg} stroke={p.border} strokeWidth="1" />
+                <text x={cx} y="33.5" textAnchor="middle" fill={p.fg} fontSize="10.5" fontWeight="800">
+                  {card.tag}
+                </text>
+                <text x={cx} y="60" textAnchor="middle" fill={p.fg} fontSize="12" fontWeight="800">
+                  {card.forms}
+                </text>
+                <text x={cx} y="84" textAnchor="middle" fill="#141B29" fontSize="10.4" fontWeight="600">
+                  &ldquo;{card.example}&rdquo;
+                </text>
+                <text x={cx} y="106" textAnchor="middle" fill="#4E5B70" fontSize="9.8" fontWeight="600">
+                  {card.note}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Middle Sound & Mention Shortcut */}
+          <rect x="8" y="132" width="684" height="40" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.1" />
+          <rect x="20" y="141" width="128" height="22" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="84" y="156" textAnchor="middle" fill="#183B7E" fontSize="10.2" fontWeight="800">
+            2-Step Test
+          </text>
+          <text x="162" y="156" fill="#141B29" fontSize="10.6" fontWeight="600">
+            General plural/uncountable? → Ø   ·   Specific or 2nd mention? → the   ·   One of many / job? → a / an
+          </text>
+
+          {/* Bottom Watch Out bar (2x2) */}
+          <rect x="8" y="182" width="684" height="74" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="201" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Watch out — common article mix-ups
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = col === 0 ? 22 : 358;
+            const y = row === 0 ? 222 : 244;
+            return (
+              <text key={pair.bad} x={x} y={y} fontSize="10.2" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'passive_voice') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="passive-voice-diagram">
+        <svg
+          viewBox="0 0 700 288"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Passive voice diagram showing active to passive transformation and contrasting Present Passive is or are plus V3 with Past Passive was or were plus V3"
+        >
+          {/* Top Active -> Passive Flip Banner */}
+          <rect x="8" y="8" width="684" height="58" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="18" width="84" height="19" rx="5" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="62" y="31" textAnchor="middle" fill="#183B7E" fontSize="9.6" fontWeight="800">
+            Active
+          </text>
+          <text x="114" y="31" fill="#4E5B70" fontSize="10.4" fontWeight="600">
+            &ldquo;{visual.activeExample}&rdquo;
+          </text>
+          <rect x="20" y="41" width="84" height="19" rx="5" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="62" y="54" textAnchor="middle" fill="#157A4B" fontSize="9.6" fontWeight="800">
+            Passive
+          </text>
+          <text x="114" y="54" fill="#141B29" fontSize="10.6" fontWeight="700">
+            &ldquo;{visual.passiveExample}&rdquo;
+          </text>
+
+          {/* Left Card: Rule A Present Passive */}
+          <rect x="8" y="76" width="334" height="114" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="86" width="310" height="23" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="175" y="101.5" textAnchor="middle" fill="#183B7E" fontSize="10.5" fontWeight="800">
+            Rule A · Present Passive (Processes &amp; Facts)
+          </text>
+          <text x="175" y="130" textAnchor="middle" fill="#183B7E" fontSize="12.2" fontWeight="800">
+            {visual.presentFormula}
+          </text>
+          <text x="175" y="156" textAnchor="middle" fill="#141B29" fontSize="10.2" fontWeight="600">
+            &ldquo;{visual.presentExample}&rdquo;
+          </text>
+          <text x="175" y="177" textAnchor="middle" fill="#4E5B70" fontSize="9.6" fontWeight="600">
+            Singular: is + V3 · Plural: are + V3
+          </text>
+
+          {/* Right Card: Rule B Past Passive */}
+          <rect x="358" y="76" width="334" height="114" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="86" width="310" height="23" rx="6" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="525" y="101.5" textAnchor="middle" fill="#157A4B" fontSize="10.5" fontWeight="800">
+            Rule B · Past Passive (History + by …)
+          </text>
+          <text x="525" y="130" textAnchor="middle" fill="#157A4B" fontSize="12.2" fontWeight="800">
+            {visual.pastFormula}
+          </text>
+          <text x="525" y="156" textAnchor="middle" fill="#141B29" fontSize="10.2" fontWeight="600">
+            &ldquo;{visual.pastExample}&rdquo;
+          </text>
+          <text x="525" y="177" textAnchor="middle" fill="#4E5B70" fontSize="9.6" fontWeight="600">
+            Singular: was + V3 · Plural: were + V3
+          </text>
+
+          {/* Bottom Watch Out bar (2x2) */}
+          <rect x="8" y="200" width="684" height="78" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="220" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Watch out — common passive voice mix-ups
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = col === 0 ? 22 : 358;
+            const y = row === 0 ? 242 : 264;
+            return (
+              <text key={pair.bad} x={x} y={y} fontSize="10.2" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'second_conditional') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="second-conditional-diagram">
+        <svg
+          viewBox="0 0 700 278"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Second Conditional diagram contrasting real First Conditional plans against imaginary If plus Past Simple with would plus base verb and If I were you advice"
+        >
+          {/* Left card: First Conditional recap */}
+          <rect x="8" y="8" width="334" height="114" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="18" width="310" height="23" rx="6" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="175" y="33.5" textAnchor="middle" fill="#157A4B" fontSize="10.4" fontWeight="800">
+            Compare · Real Plan (Day 9 First Cond.)
+          </text>
+          <text x="175" y="61" textAnchor="middle" fill="#157A4B" fontSize="11.6" fontWeight="800">
+            If + Present Simple, will + base
+          </text>
+          <text x="175" y="86" textAnchor="middle" fill="#141B29" fontSize="10.2" fontWeight="600">
+            &ldquo;{visual.firstExample}&rdquo;
+          </text>
+          <text x="175" y="108" textAnchor="middle" fill="#4E5B70" fontSize="9.6" fontWeight="600">
+            Realistic &amp; likely to happen
+          </text>
+
+          {/* Right card: Second Conditional */}
+          <rect x="358" y="8" width="334" height="114" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="18" width="310" height="23" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="525" y="33.5" textAnchor="middle" fill="#183B7E" fontSize="10.4" fontWeight="800">
+            Rule A · Imaginary / Dream (Today!)
+          </text>
+          <text x="525" y="61" textAnchor="middle" fill="#183B7E" fontSize="11.6" fontWeight="800">
+            If + Past Simple, would / wouldn’t + base
+          </text>
+          <text x="525" y="86" textAnchor="middle" fill="#141B29" fontSize="10.2" fontWeight="600">
+            &ldquo;{visual.secondExample}&rdquo;
+          </text>
+          <text x="525" y="108" textAnchor="middle" fill="#4E5B70" fontSize="9.6" fontWeight="600">
+            Unlikely or imaginary present/future (NO &ldquo;would&rdquo; after If!)
+          </text>
+
+          {/* Middle Rule B Advice Spotlight */}
+          <rect x="8" y="132" width="684" height="46" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.1" />
+          <rect x="20" y="143" width="150" height="24" rx="6" fill="#FEF5E7" stroke="#F0D4A2" strokeWidth="1" />
+          <text x="95" y="159" textAnchor="middle" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Rule B · If I were you
+          </text>
+          <text x="184" y="159" fill="#141B29" fontSize="10.8" fontWeight="700">
+            &ldquo;{visual.wereExample}&rdquo;
+          </text>
+
+          {/* Bottom Watch Out bar (2x2) */}
+          <rect x="8" y="188" width="684" height="80" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="208" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Watch out — common Second Conditional mix-ups
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = col === 0 ? 22 : 358;
+            const y = row === 0 ? 230 : 252;
+            return (
+              <text key={pair.bad} x={x} y={y} fontSize="10.2" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'connectors_flow') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="connectors-flow-diagram">
+        <svg
+          viewBox="0 0 700 288"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Connectors diagram contrasting although, even though, and however for contrast against because, because of, and so for reason and result"
+        >
+          {/* Left card: Rule A Contrast */}
+          <rect x="8" y="8" width="334" height="178" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="18" width="310" height="24" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="175" y="34" textAnchor="middle" fill="#183B7E" fontSize="10.6" fontWeight="800">
+            Rule A · Contrast (Surprising Turn)
+          </text>
+
+          <rect x="20" y="50" width="310" height="58" rx="8" fill="#FAFBF9" stroke="#DCE5F2" strokeWidth="1" />
+          <text x="32" y="68" fill="#183B7E" fontSize="10.4" fontWeight="800">
+            although / even though + subject + verb  (NO &ldquo;but&rdquo;!)
+          </text>
+          <text x="32" y="92" fill="#141B29" fontSize="10.2" fontWeight="600">
+            &ldquo;{visual.contrastExample}&rdquo;
+          </text>
+
+          <rect x="20" y="116" width="310" height="58" rx="8" fill="#FAFBF9" stroke="#DCE5F2" strokeWidth="1" />
+          <text x="32" y="134" fill="#183B7E" fontSize="10.4" fontWeight="800">
+            Sentence 1. However, Sentence 2.  (New sentence!)
+          </text>
+          <text x="32" y="158" fill="#141B29" fontSize="10.2" fontWeight="600">
+            &ldquo;{visual.howeverExample}&rdquo;
+          </text>
+
+          {/* Right card: Rule B Reason & Result */}
+          <rect x="358" y="8" width="334" height="178" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="18" width="310" height="24" rx="6" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="525" y="34" textAnchor="middle" fill="#157A4B" fontSize="10.6" fontWeight="800">
+            Rule B · Reason &amp; Result (Cause → Effect)
+          </text>
+
+          <rect x="370" y="50" width="310" height="58" rx="8" fill="#F6FBF8" stroke="#CDE5D7" strokeWidth="1" />
+          <text x="382" y="68" fill="#157A4B" fontSize="10.4" fontWeight="800">
+            because + clause   ·   because of + noun
+          </text>
+          <text x="382" y="92" fill="#141B29" fontSize="9.8" fontWeight="600">
+            &ldquo;{visual.reasonExample}&rdquo;
+          </text>
+
+          <rect x="370" y="116" width="310" height="58" rx="8" fill="#F6FBF8" stroke="#CDE5D7" strokeWidth="1" />
+          <text x="382" y="134" fill="#157A4B" fontSize="10.4" fontWeight="800">
+            cause, so + result   (NEVER &ldquo;because … so&rdquo;!)
+          </text>
+          <text x="382" y="158" fill="#141B29" fontSize="10.1" fontWeight="600">
+            &ldquo;{visual.resultExample}&rdquo;
+          </text>
+
+          {/* Bottom Watch Out bar (2x2) */}
+          <rect x="8" y="198" width="684" height="82" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="218" fill="#9A5B06" fontSize="10.2" fontWeight="800">
+            Watch out — never double-connect a sentence!
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = col === 0 ? 22 : 358;
+            const y = row === 0 ? 240 : 264;
+            return (
+              <text key={pair.bad} x={x} y={y} fontSize="10.2" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798"> → </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'indirect_questions') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="indirect-questions-diagram">
+        <svg
+          viewBox="0 0 700 336"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Polite indirect questions diagram contrasting direct inverted questions with polite statement word order for Wh- and Yes/No questions"
+        >
+          {/* Top Direct -> Indirect Transformation Banner */}
+          <rect x="8" y="8" width="684" height="62" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="18" width="90" height="20" rx="5" fill="#FDEEEB" stroke="#F3C0B9" strokeWidth="1" />
+          <text x="65" y="31.5" textAnchor="middle" fill="#C93B2B" fontSize="9.6" fontWeight="800">
+            Direct (Blunt)
+          </text>
+          <text x="120" y="31.5" fill="#4E5B70" fontSize="10.3" fontWeight="600">
+            &ldquo;{visual.directWh}&rdquo;
+          </text>
+          <rect x="20" y="43" width="90" height="20" rx="5" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="65" y="56.5" textAnchor="middle" fill="#157A4B" fontSize="9.6" fontWeight="800">
+            Polite Indirect
+          </text>
+          <text x="120" y="56.5" fill="#141B29" fontSize="10.2" fontWeight="700">
+            &ldquo;{visual.indirectWh}&rdquo;
+          </text>
+
+          {/* Left Card: Rule A Wh- Indirect Questions */}
+          <rect x="8" y="80" width="334" height="112" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="90" width="310" height="23" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="175" y="105.5" textAnchor="middle" fill="#183B7E" fontSize="10.5" fontWeight="800">
+            Rule A · Wh- Indirect (Statement Order)
+          </text>
+          <text x="175" y="133" textAnchor="middle" fill="#183B7E" fontSize="11.4" fontWeight="800">
+            {visual.whFormula}
+          </text>
+          <text x="175" y="157" textAnchor="middle" fill="#141B29" fontSize="10.2" fontWeight="600">
+            Could you tell me where the entrance is?
+          </text>
+          <text x="175" y="178" textAnchor="middle" fill="#4E5B70" fontSize="9.6" fontWeight="600">
+            Drop &ldquo;do / does / did&rdquo; — keep SUBJECT before VERB!
+          </text>
+
+          {/* Right Card: Rule B Yes/No Indirect Questions */}
+          <rect x="358" y="80" width="334" height="112" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="90" width="310" height="23" rx="6" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="525" y="105.5" textAnchor="middle" fill="#157A4B" fontSize="10.5" fontWeight="800">
+            Rule B · Yes / No Indirect (if / whether)
+          </text>
+          <text x="525" y="133" textAnchor="middle" fill="#157A4B" fontSize="11.4" fontWeight="800">
+            {visual.yesNoFormula}
+          </text>
+          <text x="525" y="157" textAnchor="middle" fill="#141B29" fontSize="10.1" fontWeight="600">
+            &ldquo;{visual.yesNoExample}&rdquo;
+          </text>
+          <text x="525" y="178" textAnchor="middle" fill="#4E5B70" fontSize="9.6" fontWeight="600">
+            Add &ldquo;if&rdquo; or &ldquo;whether&rdquo; — never invert &ldquo;is / are&rdquo;!
+          </text>
+
+          {/* Bottom Watch Out bar (4 full-width rows so polite questions never crowd) */}
+          <rect x="8" y="202" width="684" height="126" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="222" fill="#9A5B06" fontSize="10.4" fontWeight="800">
+            Watch out — word-order traps in polite questions
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const y = 244 + idx * 23;
+            return (
+              <text key={pair.bad} x={22} y={y} fontSize="10.4" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798">   →   </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (visual.kind === 'question_tags') {
+    return (
+      <div className="ffl-band" style={{ padding: '18px 20px' }} data-testid="question-tags-diagram">
+        <svg
+          viewBox="0 0 700 340"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Question Tags and Natural Agreement diagram comparing positive-negative tag flipping with So and Neither plus auxiliary agreement"
+        >
+          {/* Left card: Rule A Question Tags */}
+          <rect x="8" y="8" width="334" height="186" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="20" y="18" width="310" height="24" rx="6" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="175" y="34" textAnchor="middle" fill="#183B7E" fontSize="10.6" fontWeight="800">
+            Rule A · Question Tags (Flip + / −)
+          </text>
+
+          <rect x="20" y="50" width="310" height="44" rx="8" fill="#FAFBF9" stroke="#DCE5F2" strokeWidth="1" />
+          <text x="32" y="66" fill="#183B7E" fontSize="9.8" fontWeight="800">
+            + statement → − tag
+          </text>
+          <text x="32" y="84" fill="#141B29" fontSize="10.2" fontWeight="600">
+            &ldquo;{visual.posTagExample}&rdquo;
+          </text>
+
+          <rect x="20" y="100" width="310" height="44" rx="8" fill="#FAFBF9" stroke="#DCE5F2" strokeWidth="1" />
+          <text x="32" y="116" fill="#183B7E" fontSize="9.8" fontWeight="800">
+            − statement → + tag
+          </text>
+          <text x="32" y="134" fill="#141B29" fontSize="10.2" fontWeight="600">
+            &ldquo;{visual.negTagExample}&rdquo;
+          </text>
+
+          <rect x="20" y="150" width="310" height="34" rx="8" fill="#EEF3FA" stroke="#C6D5EE" strokeWidth="1" />
+          <text x="175" y="171" textAnchor="middle" fill="#183B7E" fontSize="9.8" fontWeight="700">
+            Specials: {visual.specialTags}
+          </text>
+
+          {/* Right card: Rule B Natural Agreement */}
+          <rect x="358" y="8" width="334" height="186" rx="10" fill="#FFFFFF" stroke="#D7DFEC" strokeWidth="1.2" />
+          <rect x="370" y="18" width="310" height="24" rx="6" fill="#EBF6F0" stroke="#B7DFCA" strokeWidth="1" />
+          <text x="525" y="34" textAnchor="middle" fill="#157A4B" fontSize="10.6" fontWeight="800">
+            Rule B · Natural Agreement (So / Neither)
+          </text>
+
+          <rect x="370" y="50" width="310" height="58" rx="8" fill="#F6FBF8" stroke="#CDE5D7" strokeWidth="1" />
+          <text x="382" y="68" fill="#157A4B" fontSize="10.2" fontWeight="800">
+            Agree with + : So + auxiliary + I
+          </text>
+          <text x="382" y="92" fill="#141B29" fontSize="9.6" fontWeight="600">
+            {visual.soExample}
+          </text>
+
+          <rect x="370" y="116" width="310" height="68" rx="8" fill="#F6FBF8" stroke="#CDE5D7" strokeWidth="1" />
+          <text x="382" y="134" fill="#157A4B" fontSize="10.2" fontWeight="800">
+            Agree with − : Neither + auxiliary + I  (NO &ldquo;not&rdquo;!)
+          </text>
+          <text x="382" y="156" fill="#141B29" fontSize="9.5" fontWeight="600">
+            {visual.neitherExample}
+          </text>
+          <text x="382" y="174" fill="#4E5B70" fontSize="9.2" fontWeight="600">
+            Match the exact auxiliary (am / do / did / have / can)
+          </text>
+
+          {/* Bottom Watch Out bar (4 full-width rows for clean breathing room) */}
+          <rect x="8" y="206" width="684" height="126" rx="10" fill="#FFFBF5" stroke="#EAD8B8" strokeWidth="1.1" />
+          <text x="22" y="226" fill="#9A5B06" fontSize="10.4" fontWeight="800">
+            Watch out — classic tag &amp; agreement mix-ups
+          </text>
+          {visual.watchOut.map((pair, idx) => {
+            const y = 248 + idx * 23;
+            return (
+              <text key={pair.bad} x={22} y={y} fontSize="10.4" fontWeight="600">
+                <tspan fill="#C93B2B">✗ {pair.bad}</tspan>
+                <tspan fill="#7B8798">   →   </tspan>
+                <tspan fill="#157A4B" fontWeight="700">
+                  ✓ {pair.good}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
   // Past Simple Timeline SVG + Compact Irregular Verbs Table
+  if (visual.kind !== 'past_timeline') return null;
   return (
     <div className="ffl-stack-lg" data-testid="past-timeline-diagram">
       <div className="ffl-band" style={{ padding: '18px 20px' }}>
@@ -1763,9 +2337,14 @@ export function LessonPage({ lesson }: { lesson: LessonDefinition }) {
           <div className="ffl-row" style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
             <div>
               <div className="ffl-meta">
-                <Link to="/" className="ffl-meta" style={{ textDecoration: 'none' }} data-testid="day-back-course">
+                <Link
+                  to={`/week/${getWeekForDay(lesson.day)}`}
+                  className="ffl-meta"
+                  style={{ textDecoration: 'none' }}
+                  data-testid="day-back-course"
+                >
                   <span className="ffl-row" style={{ display: 'inline-flex', gap: 4 }}>
-                    <IconArrowLeft size={13} /> Course
+                    <IconArrowLeft size={13} /> Week {getWeekForDay(lesson.day)}
                   </span>
                 </Link>{' '}
                 · Day {lesson.day} · Pre-Intermediate → Intermediate · About {lesson.minutes} minutes

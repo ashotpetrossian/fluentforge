@@ -1,51 +1,76 @@
+import { existsSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { LESSONS } from '../src/lessons';
-import { findQuizQuestion, getQuizById, getQuizByWeek, getQuizForCompletedDay, QUIZZES, WEEK1_QUIZ } from '../src/quizzes';
+import {
+  findQuizQuestion,
+  getQuizById,
+  getQuizByWeek,
+  getQuizForCompletedDay,
+  QUIZZES,
+  WEEK1_QUIZ,
+  WEEK2_QUIZ,
+  WEEK3_QUIZ,
+  WEEK4_QUIZ,
+  WEEK5_QUIZ,
+  WEEK6_QUIZ,
+} from '../src/quizzes';
 import { countAnswered, getAllQuizQuestions, gradeWeeklyQuiz, isQuizAnswerCorrect } from '../src/lib/quizCheck';
 
-describe('Week 1 Checkpoint Quiz definition & Cambridge coverage', () => {
-  it('registers Week 1 Quiz covering Days 1–7 with 24 items across 4 parts and 3+ items per day', () => {
-    expect(QUIZZES.map((q) => q.id)).toEqual(['week-1']);
-    expect(getQuizByWeek(1)?.id).toBe('week-1');
-    expect(getQuizById('week-1')?.week).toBe(1);
-    expect(getQuizForCompletedDay(7)?.id).toBe('week-1');
+describe('Weekly Checkpoint Quiz definitions & Cambridge coverage', () => {
+  it('registers Week 1–6 Quizzes (Days 1–42) with 24 items across 4 parts and 3+ items per day', () => {
+    expect(QUIZZES.map((q) => q.id)).toEqual(['week-1', 'week-2', 'week-3', 'week-4', 'week-5', 'week-6']);
+    for (let w = 1; w <= 6; w++) {
+      expect(getQuizByWeek(w)?.id).toBe(`week-${w}`);
+      expect(getQuizById(`week-${w}` as 'week-1')?.week).toBe(w);
+      expect(getQuizForCompletedDay(w * 7)?.id).toBe(`week-${w}`);
+    }
     expect(getQuizForCompletedDay(6)).toBeNull();
 
-    const questions = getAllQuizQuestions(WEEK1_QUIZ);
-    expect(WEEK1_QUIZ.parts).toHaveLength(4);
-    expect(questions).toHaveLength(24);
+    const publicDir = fileURLToPath(new URL('../public', import.meta.url));
+    for (const quiz of [WEEK1_QUIZ, WEEK2_QUIZ, WEEK3_QUIZ, WEEK4_QUIZ, WEEK5_QUIZ, WEEK6_QUIZ]) {
+      const questions = getAllQuizQuestions(quiz);
+      expect(quiz.parts).toHaveLength(4);
+      expect(questions).toHaveLength(24);
 
-    // Unique question IDs and findable via refId for Daily Recap
-    const ids = new Set(questions.map((q) => q.id));
-    expect(ids.size).toBe(24);
-    for (const q of questions) {
-      const found = findQuizQuestion(`week-1:${q.id}`);
-      expect(found?.question.id).toBe(q.id);
-      expect(found?.quiz.id).toBe('week-1');
-    }
+      const ids = new Set(questions.map((q) => q.id));
+      expect(ids.size).toBe(24);
+      for (const q of questions) {
+        const found = findQuizQuestion(`${quiz.id}:${q.id}`);
+        expect(found?.question.id).toBe(q.id);
+        expect(found?.quiz.id).toBe(quiz.id);
+      }
 
-    // Balanced coverage: every Day 1..7 appears at least 3 times
-    const countsByDay = new Map<number, number>();
-    for (const q of questions) {
-      countsByDay.set(q.sourceDay, (countsByDay.get(q.sourceDay) ?? 0) + 1);
-      expect(q.sourceLessonId).toBe(`day-${q.sourceDay}`);
-    }
-    for (let d = 1; d <= 7; d++) {
-      expect(countsByDay.get(d) ?? 0).toBeGreaterThanOrEqual(3);
+      const [startDay, endDay] = quiz.dayRange;
+      const countsByDay = new Map<number, number>();
+      for (const q of questions) {
+        countsByDay.set(q.sourceDay, (countsByDay.get(q.sourceDay) ?? 0) + 1);
+        expect(q.sourceLessonId).toBe(`day-${q.sourceDay}`);
+      }
+      for (let d = startDay; d <= endDay; d++) {
+        expect(countsByDay.get(d) ?? 0, `${quiz.id} day ${d} under-covered`).toBeGreaterThanOrEqual(3);
+      }
+
+      const audioAbs = join(publicDir, quiz.readingPassage.audio.replace(/^\//, ''));
+      expect(existsSync(audioAbs), `Missing quiz audio: ${audioAbs}`).toBe(true);
+      expect(statSync(audioAbs).size).toBeGreaterThan(1000);
     }
   });
 
-  it('uses fresh sentences with zero verbatim overlap against Days 1–7 exercises', () => {
+  it('uses fresh sentences with zero verbatim overlap against Days 1–42 exercises', () => {
     const lessonPrompts = new Set<string>();
     for (const lesson of LESSONS) {
       for (const tf of lesson.trueFalse) lessonPrompts.add(tf.statement.trim().toLowerCase());
       for (const mc of lesson.choice) lessonPrompts.add(mc.question.trim().toLowerCase());
       for (const rw of lesson.exercises.rewrite) lessonPrompts.add(rw.sentence.trim().toLowerCase());
     }
-    for (const q of getAllQuizQuestions(WEEK1_QUIZ)) {
-      const text =
-        q.kind === 'gap' ? `${q.before} ${q.after}`.trim().toLowerCase() : q.prompt.trim().toLowerCase();
-      expect(lessonPrompts.has(text)).toBe(false);
+    for (const quiz of QUIZZES) {
+      for (const q of getAllQuizQuestions(quiz)) {
+        const text =
+          q.kind === 'gap' ? `${q.before} ${q.after}`.trim().toLowerCase() : q.prompt.trim().toLowerCase();
+        expect(lessonPrompts.has(text)).toBe(false);
+      }
     }
   });
 });

@@ -105,36 +105,12 @@ describe('Lesson state autosave (REQ-03: progress is never lost)', () => {
     const allRes = await restarted.app.inject({ method: 'GET', url: '/api/lesson-states', headers: { cookie: alex.cookie } });
     expect(allRes.statusCode).toBe(200);
     const all = allRes.json<LessonStatesListResponse>();
-    expect(all.lessons.map((l) => l.lessonId)).toEqual([
-      'day-1',
-      'day-2',
-      'day-3',
-      'day-4',
-      'day-5',
-      'day-6',
-      'day-7',
-      'day-8',
-      'day-9',
-      'day-10',
-      'day-11',
-      'day-12',
-      'day-13',
-      'day-14',
-    ]);
+    expect(all.lessons.map((l) => l.lessonId)).toEqual(Array.from({ length: 42 }, (_, i) => `day-${i + 1}`));
     expect(all.lessons[0]?.sectionsDone).toEqual([1, 2]);
     expect(all.lessons[1]?.sectionsDone).toEqual([1]);
-    expect(all.lessons[2]?.sectionsDone).toEqual([]);
-    expect(all.lessons[3]?.sectionsDone).toEqual([]);
-    expect(all.lessons[4]?.sectionsDone).toEqual([]);
-    expect(all.lessons[5]?.sectionsDone).toEqual([]);
-    expect(all.lessons[6]?.sectionsDone).toEqual([]);
-    expect(all.lessons[7]?.sectionsDone).toEqual([]);
-    expect(all.lessons[8]?.sectionsDone).toEqual([]);
-    expect(all.lessons[9]?.sectionsDone).toEqual([]);
-    expect(all.lessons[10]?.sectionsDone).toEqual([]);
-    expect(all.lessons[11]?.sectionsDone).toEqual([]);
-    expect(all.lessons[12]?.sectionsDone).toEqual([]);
-    expect(all.lessons[13]?.sectionsDone).toEqual([]);
+    for (let i = 2; i < 42; i++) {
+      expect(all.lessons[i]?.sectionsDone).toEqual([]);
+    }
 
     // Backup export + import preserves every saved coursebook lesson state (Defect #3)
     const expRes = await restarted.app.inject({ method: 'GET', url: '/api/backup/export', headers: { cookie: alex.cookie } });

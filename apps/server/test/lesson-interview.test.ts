@@ -6,6 +6,7 @@ import {
   CSRF_HEADER,
   SESSION_COOKIE,
   type BootstrapResponse,
+  type LessonId,
   type LessonInterviewResponse,
   type LessonInterviewTurn,
 } from '@fluentforge/curriculum';
@@ -1100,6 +1101,591 @@ describe('Section 5 Goal-Driven Spoken AI Coach Interview (/api/ai/lesson-interv
     const d14b3 = d14Off3.json<LessonInterviewResponse>();
     expect(d14b3.metrics.goalSatisfied).toBe(true);
     expect(d14b3.completed).toBe(true);
-    expect(d14b3.coachReply).toContain('See you next lesson!');
+    expect(d14b3.coachReply).toContain('See you in Day 15!');
+
+    // Day 15 offline interview: catches state-verb -ing, requires BOTH -ing & state verb, closes with "See you in Day 16!"
+    const day15History: LessonInterviewTurn[] = [
+      { role: 'coach', text: 'What do you normally do on weekdays, and is there any temporary project you are working on this week?' },
+    ];
+    const d15Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-15',
+        history: day15History,
+        learnerReply: "Currently I'm working on a temporary project, and I am understanding the deadline now.",
+      },
+    });
+    const d15b1 = d15Off1.json<LessonInterviewResponse>();
+    expect(d15b1.corrections.some((c) => c.natural.toLowerCase() === 'i understand')).toBe(true);
+    expect(d15b1.metrics.grammarExtraMet).toBe(false);
+
+    day15History.push({ role: 'learner', text: "Currently I'm working on a temporary project toward a tight deadline." });
+    day15History.push({ role: 'coach', text: d15b1.coachReply });
+    const d15Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-15',
+        history: day15History,
+        learnerReply: 'I prefer quiet mornings with my laptop, and I believe clear communication helps everyone adapt.',
+      },
+    });
+    const d15b2 = d15Off2.json<LessonInterviewResponse>();
+    expect(d15b2.metrics.grammarExtraMet).toBe(true);
+    expect(d15b2.completed).toBe(false);
+
+    day15History.push({ role: 'learner', text: 'I prefer quiet mornings, and I believe communication helps everyone adapt.' });
+    day15History.push({ role: 'coach', text: d15b2.coachReply });
+    const d15Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-15',
+        history: day15History,
+        learnerReply: "This week I'm managing a new briefing while my colleague is visiting family.",
+      },
+    });
+    const d15b3 = d15Off3.json<LessonInterviewResponse>();
+    expect(d15b3.metrics.goalSatisfied).toBe(true);
+    expect(d15b3.completed).toBe(true);
+    expect(d15b3.coachReply).toContain('See you in Day 16!');
+
+    // Day 16 offline interview: catches missing job article & "after the dinner", requires BOTH Rule A & Rule B
+    const day16History: LessonInterviewTurn[] = [
+      { role: 'coach', text: 'Tell me about a cafe, library, or building you visited recently.' },
+    ];
+    const d16Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-16',
+        history: day16History,
+        learnerReply: 'I am architect, and yesterday I visited an independent cafe where the cafe served an espresso.',
+      },
+    });
+    const d16b1 = d16Off1.json<LessonInterviewResponse>();
+    expect(d16b1.corrections.some((c) => c.natural.toLowerCase() === 'i am an architect')).toBe(true);
+    expect(d16b1.metrics.grammarExtraMet).toBe(false);
+
+    day16History.push({ role: 'learner', text: 'I am an architect, and I visited an independent cafe where the cafe had a terrace.' });
+    day16History.push({ role: 'coach', text: d16b1.coachReply });
+    const d16Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-16',
+        history: day16History,
+        learnerReply: 'Every evening after the dinner I review good design and natural sunlight sketches in my journal.',
+      },
+    });
+    const d16b2 = d16Off2.json<LessonInterviewResponse>();
+    expect(d16b2.corrections.some((c) => c.natural.toLowerCase() === 'after dinner')).toBe(true);
+    expect(d16b2.metrics.grammarExtraMet).toBe(true);
+    expect(d16b2.completed).toBe(false);
+
+    day16History.push({ role: 'learner', text: 'Every evening after dinner I admire good design and warm sunlight in my journal.' });
+    day16History.push({ role: 'coach', text: d16b2.coachReply });
+    const d16Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-16',
+        history: day16History,
+        learnerReply: 'Coffee culture and shared knowledge give a public library a clear purpose.',
+      },
+    });
+    const d16b3 = d16Off3.json<LessonInterviewResponse>();
+    expect(d16b3.metrics.goalSatisfied).toBe(true);
+    expect(d16b3.completed).toBe(true);
+    expect(d16b3.coachReply).toContain('See you in Day 17!');
+
+    // Day 17 offline interview: catches "is bake", requires BOTH Present & Past Passive, closes with "See you in Day 18!"
+    const day17History: LessonInterviewTurn[] = [
+      { role: 'coach', text: 'Tell me about a favorite craft, dish, or landmark—how is it made or cared for today?' },
+    ];
+    const d17Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-17',
+        history: day17History,
+        learnerReply: 'Every ceramic mug is bake in a kiln, and clay scraps are recycled in our craft workshop.',
+      },
+    });
+    const d17b1 = d17Off1.json<LessonInterviewResponse>();
+    expect(d17b1.corrections.some((c) => c.natural.toLowerCase() === 'is baked')).toBe(true);
+    expect(d17b1.metrics.grammarExtraMet).toBe(false);
+
+    day17History.push({ role: 'learner', text: 'Every mug is shaped from local clay and scraps are recycled.' });
+    day17History.push({ role: 'coach', text: d17b1.coachReply });
+    const d17Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-17',
+        history: day17History,
+        learnerReply: 'Our local studio was founded in 1988, and many classic gears were invented years ago.',
+      },
+    });
+    const d17b2 = d17Off2.json<LessonInterviewResponse>();
+    expect(d17b2.metrics.grammarExtraMet).toBe(true);
+    expect(d17b2.completed).toBe(false);
+
+    day17History.push({ role: 'learner', text: 'Our studio was founded in 1988 and gears were invented years ago.' });
+    day17History.push({ role: 'coach', text: d17b2.coachReply });
+    const d17Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-17',
+        history: day17History,
+        learnerReply: 'Before wrapping, each rim is inspected and polished instead of rushed in a factory.',
+      },
+    });
+    const d17b3 = d17Off3.json<LessonInterviewResponse>();
+    expect(d17b3.metrics.goalSatisfied).toBe(true);
+    expect(d17b3.completed).toBe(true);
+    expect(d17b3.coachReply).toContain('See you in Day 18!');
+
+    // Day 18 offline interview: catches "if I would have" & "if I am you", requires BOTH would & If I were
+    const day18History: LessonInterviewTurn[] = [
+      { role: 'coach', text: 'If you had one extra day every week with total freedom, what would you do?' },
+    ];
+    const d18Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-18',
+        history: day18History,
+        learnerReply: 'If I would have total freedom, I would explore a remote island cabin.',
+      },
+    });
+    const d18b1 = d18Off1.json<LessonInterviewResponse>();
+    expect(d18b1.corrections.some((c) => c.natural.toLowerCase() === 'if i had')).toBe(true);
+    expect(d18b1.metrics.grammarExtraMet).toBe(false);
+
+    day18History.push({ role: 'learner', text: 'If I had total freedom, I would explore a remote island cabin.' });
+    day18History.push({ role: 'coach', text: d18b1.coachReply });
+    const d18Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-18',
+        history: day18History,
+        learnerReply: 'If I am you, I would donate to a charity, and if I were you, I would not hesitate.',
+      },
+    });
+    const d18b2 = d18Off2.json<LessonInterviewResponse>();
+    expect(d18b2.corrections.some((c) => c.natural.toLowerCase() === 'if i were you')).toBe(true);
+    expect(d18b2.metrics.grammarExtraMet).toBe(true);
+    expect(d18b2.completed).toBe(false);
+
+    day18History.push({ role: 'learner', text: 'If I were you, I would donate to a charity and never hesitate.' });
+    day18History.push({ role: 'coach', text: d18b2.coachReply });
+    const d18Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-18',
+        history: day18History,
+        learnerReply: 'I imagine I would invest in a great opportunity even if it is not realistic yet.',
+      },
+    });
+    const d18b3 = d18Off3.json<LessonInterviewResponse>();
+    expect(d18b3.metrics.goalSatisfied).toBe(true);
+    expect(d18b3.completed).toBe(true);
+    expect(d18b3.coachReply).toContain('See you in Day 19!');
+
+    // Day 19 offline interview: catches "although ... but" & "because of it was", requires BOTH contrast & cause/result
+    const day19History: LessonInterviewTurn[] = [
+      { role: 'coach', text: 'Tell me about a time an unexpected obstacle changed your day—what happened?' },
+    ];
+    const d19Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-19',
+        history: day19History,
+        learnerReply: 'Although it rained steadily, but our team stayed determined during the unexpected obstacle.',
+      },
+    });
+    const d19b1 = d19Off1.json<LessonInterviewResponse>();
+    expect(d19b1.corrections.some((c) => c.natural.toLowerCase() === 'although it rained steadily,')).toBe(true);
+    expect(d19b1.metrics.grammarExtraMet).toBe(false);
+
+    day19History.push({ role: 'learner', text: 'Even though it rained steadily, our team stayed determined during the unexpected obstacle.' });
+    day19History.push({ role: 'coach', text: d19b1.coachReply });
+    const d19Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-19',
+        history: day19History,
+        learnerReply: 'We had to switch routes because of it was slippery, so we found a quick solution.',
+      },
+    });
+    const d19b2 = d19Off2.json<LessonInterviewResponse>();
+    expect(d19b2.corrections.some((c) => c.natural.toLowerCase() === 'because it was')).toBe(true);
+    expect(d19b2.metrics.grammarExtraMet).toBe(true);
+    expect(d19b2.completed).toBe(false);
+
+    day19History.push({ role: 'learner', text: 'We switched routes because the road was slippery, so we found a quick solution.' });
+    day19History.push({ role: 'coach', text: d19b2.coachReply });
+    const d19Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-19',
+        history: day19History,
+        learnerReply: 'We felt exhausted at the end. However, the joyful outcome eventually felt completely worthwhile.',
+      },
+    });
+    const d19b3 = d19Off3.json<LessonInterviewResponse>();
+    expect(d19b3.metrics.goalSatisfied).toBe(true);
+    expect(d19b3.completed).toBe(true);
+    expect(d19b3.coachReply).toContain('See you in Day 20!');
+
+    // Day 20 offline interview: catches inverted wh-be & missing "if", requires BOTH Wh- and Yes/No indirect questions
+    const day20History: LessonInterviewTurn[] = [
+      { role: 'coach', text: 'Could you ask me politely where a platform is or what time the next departure leaves?' },
+    ];
+    const d20Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-20',
+        history: day20History,
+        learnerReply: 'Excuse me, could you tell me where is the entrance and which platform the Boston departure leaves from?',
+      },
+    });
+    const d20b1 = d20Off1.json<LessonInterviewResponse>();
+    expect(d20b1.corrections.some((c) => c.natural.toLowerCase() === 'could you tell me where the entrance is')).toBe(true);
+    expect(d20b1.metrics.grammarExtraMet).toBe(false);
+
+    day20History.push({
+      role: 'learner',
+      text: 'Excuse me, could you tell me where the entrance is and which platform the Boston departure leaves from?',
+    });
+    day20History.push({ role: 'coach', text: d20b1.coachReply });
+    const d20Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-20',
+        history: day20History,
+        learnerReply: 'Do you know is this seat available, and could you let me know if free audio assistance is available?',
+      },
+    });
+    const d20b2 = d20Off2.json<LessonInterviewResponse>();
+    expect(d20b2.corrections.some((c) => c.natural.toLowerCase() === 'do you know if this seat is')).toBe(true);
+    expect(d20b2.metrics.grammarExtraMet).toBe(true);
+    expect(d20b2.completed).toBe(false);
+
+    day20History.push({ role: 'learner', text: 'Could you let me know if free audio assistance is available near the exhibit?' });
+    day20History.push({ role: 'coach', text: d20b2.coachReply });
+    const d20Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-20',
+        history: day20History,
+        learnerReply: 'Thank you for the polite directions—do you know what time the museum exhibit closes tonight?',
+      },
+    });
+    const d20b3 = d20Off3.json<LessonInterviewResponse>();
+    expect(d20b3.metrics.goalSatisfied).toBe(true);
+    expect(d20b3.completed).toBe(true);
+    expect(d20b3.coachReply).toContain('See you in Day 21!');
+
+    // Day 21 offline interview: catches "amn't I" & "Neither don't I", requires BOTH tags & agreement, closes with Week 3 Quiz sign-off
+    const day21History: LessonInterviewTurn[] = [
+      { role: 'coach', text: 'How would you agree with me using So or Neither—and ask me back with a friendly question tag?' },
+    ];
+    const d21Off1 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-21',
+        history: day21History,
+        learnerReply: "I'm early for our friendly conversation, amn't I? And peaceful parks make a charming impression, don't they?",
+      },
+    });
+    const d21b1 = d21Off1.json<LessonInterviewResponse>();
+    expect(d21b1.corrections.some((c) => c.natural.toLowerCase() === "aren't i")).toBe(true);
+    expect(d21b1.metrics.grammarExtraMet).toBe(false);
+
+    day21History.push({ role: 'learner', text: "Peaceful parks make a charming impression, don't they?" });
+    day21History.push({ role: 'coach', text: d21b1.coachReply });
+    const d21Off2 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-21',
+        history: day21History,
+        learnerReply: "Neither don't I! Wait—neither do I, and so do I when people connect over music!",
+      },
+    });
+    const d21b2 = d21Off2.json<LessonInterviewResponse>();
+    expect(d21b2.corrections.some((c) => c.natural.toLowerCase() === 'neither do i')).toBe(true);
+    expect(d21b2.metrics.grammarExtraMet).toBe(true);
+    expect(d21b2.completed).toBe(false);
+
+    day21History.push({ role: 'learner', text: 'Neither do I, and so do I when enthusiastic people connect!' });
+    day21History.push({ role: 'coach', text: d21b2.coachReply });
+    const d21Off3 = await built.app.inject({
+      method: 'POST',
+      url: '/api/ai/lesson-interview',
+      headers: { cookie, [CSRF_HEADER]: csrfToken },
+      payload: {
+        lessonId: 'day-21',
+        history: day21History,
+        learnerReply: "Finding hobbies in common stops a chat from feeling awkward, doesn't it?",
+      },
+    });
+    const d21b3 = d21Off3.json<LessonInterviewResponse>();
+    expect(d21b3.metrics.goalSatisfied).toBe(true);
+    expect(d21b3.completed).toBe(true);
+    expect(d21b3.coachReply).toContain('Week 3 Checkpoint Quiz');
+
+    // Weeks 4–6 (Days 22–42): verify every single day's config, mistake detection, Rule A + Rule B extra goal, and closing sign-off
+    const w46Cases: {
+      lessonId: LessonId;
+      badTurn1: string;
+      expectedFix: string;
+      turn2: string;
+      turn3: string;
+      closing: string;
+    }[] = [
+      {
+        lessonId: 'day-22',
+        badTurn1: 'By the time we hurried to the boarding gate, the previous train had went without our luggage.',
+        expectedFix: 'had gone',
+        turn2: 'I panicked when I realized my suitcase had vanished before we checked in.',
+        turn3: 'What a relief when the clerk had already found it before I called!',
+        closing: 'See you in Day 23!',
+      },
+      {
+        lessonId: 'day-23',
+        badTurn1: 'She said me the announcement was early and told that everyone waited.',
+        expectedFix: 'told me',
+        turn2: 'Then he asked me if I had heard the rumor and told me to clarify the message.',
+        turn3: 'My colleague promised that she would repeat the reply clearly.',
+        closing: 'See you in Day 24!',
+      },
+      {
+        lessonId: 'day-24',
+        badTurn1: 'I have been knowing my steady progress all week and sketching nonstop.',
+        expectedFix: 'have known',
+        turn2: 'Actually, I have been painting every morning and making visible progress.',
+        turn3: 'I have already finished three sketches and I have accomplished a real achievement.',
+        closing: 'See you in Day 25!',
+      },
+      {
+        lessonId: 'day-25',
+        badTurn1: 'I never put off it—I always pick up it and figure out it quickly.',
+        expectedFix: 'put it off',
+        turn2: 'When we run out of coffee, I pick it up and come up with a plan.',
+        turn3: 'I ran into a friend who looks after my plants so I can carry on.',
+        closing: 'See you in Day 26!',
+      },
+      {
+        lessonId: 'day-26',
+        badTurn1: 'The glacier wind was very freezing, yet I felt amazed by the thrilling view.',
+        expectedFix: 'absolutely freezing',
+        turn2: 'At first the plot was pretty confusing, so I felt frustrated.',
+        turn3: 'By the finale I was absolutely delighted by that fascinating story.',
+        closing: 'See you in Day 27!',
+      },
+      {
+        lessonId: 'day-27',
+        badTurn1: 'Last summer I could to swim slowly, and next year I will can dive.',
+        expectedFix: 'could swim',
+        turn2: 'After several attempts I finally managed to overcome the challenge.',
+        turn3: 'Soon I will be able to reach a confident milestone and I will be allowed to solo.',
+        closing: 'See you in Day 28!',
+      },
+      {
+        lessonId: 'day-28',
+        badTurn1: 'He said me we had prepared well for that memorable episode.',
+        expectedFix: 'told me',
+        turn2: 'While we were setting up, a host told me to trust the turning point.',
+        turn3: 'We managed to figure it out and truly appreciate the new perspective.',
+        closing: 'Week 4 Checkpoint Quiz',
+      },
+      {
+        lessonId: 'day-29',
+        badTurn1: "She mustn't have left the briefcase, and I should of checked.",
+        expectedFix: "can't have",
+        turn2: 'I must have misplaced my key and might have dropped it in the lobby.',
+        turn3: 'In hindsight, I admit I should have double-checked before assuming.',
+        closing: 'See you in Day 30!',
+      },
+      {
+        lessonId: 'day-30',
+        badTurn1: 'If I would have known earlier, I would have rebooked without feeling upset.',
+        expectedFix: 'if I had known',
+        turn2: 'If I had checked the consequence, we would have altered our route wisely.',
+        turn3: 'I am thankful we got a fortunate refund; otherwise we would have missed it.',
+        closing: 'See you in Day 31!',
+      },
+      {
+        lessonId: 'day-31',
+        badTurn1: 'I wish I have more flexibility in my daily schedule right now.',
+        expectedFix: 'wish I had',
+        turn2: 'I wish I could be more spontaneous, and I wish I had committed sooner.',
+        turn3: 'If only I had practiced quietly with discipline to build my ambition.',
+        closing: 'See you in Day 32!',
+      },
+      {
+        lessonId: 'day-32',
+        badTurn1: 'Old Hall, that opened a century ago, honors fine local heritage.',
+        expectedFix: ', which opened',
+        turn2: 'Our guide, who knows every resident, showed a founder whose craftsmanship lasts.',
+        turn3: 'The stone monument, which they renovated carefully, preserves our origin.',
+        closing: 'See you in Day 33!',
+      },
+      {
+        lessonId: 'day-33',
+        badTurn1: 'We had fixed our roof by a specialist after comparing each estimate.',
+        expectedFix: 'had our roof fixed',
+        turn2: 'We had the appliance installed by a plumber and got my coat altered by a tailor.',
+        turn3: 'However, I still maintain small shelves independently by myself.',
+        closing: 'See you in Day 34!',
+      },
+      {
+        lessonId: 'day-34',
+        badTurn1: "Don't forget packing your checklist before you pause distractions.",
+        expectedFix: "don't forget to pack",
+        turn2: 'I stopped checking alerts at night and tried drinking herbal tea as an experiment.',
+        turn3: 'I always remember to keep that effective ritual and try to focus.',
+        closing: 'See you in Day 35!',
+      },
+      {
+        lessonId: 'day-35',
+        badTurn1: 'Tomorrow at noon I will be work on our solar target.',
+        expectedFix: 'will be working',
+        turn2: 'This time next month I will be launching the new phase on our horizon.',
+        turn3: 'By next year we will have completed every projection and will have achieved our goal.',
+        closing: 'Week 5 Checkpoint Quiz',
+      },
+      {
+        lessonId: 'day-36',
+        badTurn1: 'Despite of the muddy tide, we packed compact essentials as a precaution.',
+        expectedFix: 'despite',
+        turn2: 'Despite the heavy drizzle, we will proceed unless a gale arrives.',
+        turn3: 'We always carry a spare poncho in case the path turns muddy.',
+        closing: 'See you in Day 37!',
+      },
+      {
+        lessonId: 'day-37',
+        badTurn1: 'I am used to wake early while adjusting to an unfamiliar climate.',
+        expectedFix: 'am used to waking',
+        turn2: 'I used to live in a warm town, so I am getting used to cycling in winter.',
+        turn3: 'After a gradual shift, I am used to the brisk pace and local custom feels like the norm.',
+        closing: 'See you in Day 38!',
+      },
+      {
+        lessonId: 'day-38',
+        badTurn1: 'It was so a vivid show with remarkable talent and hearty applause.',
+        expectedFix: 'such a vivid show',
+        turn2: 'The crowd was so intense that the hall felt too packed to move.',
+        turn3: 'It was such a captivating night, and the café was close enough to walk to.',
+        closing: 'See you in Day 39!',
+      },
+      {
+        lessonId: 'day-39',
+        badTurn1: 'My fluency feels very easier when I practice with patience.',
+        expectedFix: 'much easier',
+        turn2: 'The more consistent my rhythm is, the smoother my technique becomes.',
+        turn3: 'Stamina is just as important as balance, and practice is far better than rushing.',
+        closing: 'See you in Day 40!',
+      },
+      {
+        lessonId: 'day-40',
+        badTurn1: 'You had better to check the urgent caution before taking a shortcut.',
+        expectedFix: 'had better check',
+        turn2: 'We had better not risk the dark trail—I would rather pick a scenic option.',
+        turn3: 'I prefer keeping a flexible itinerary to rushing, which feels sensible and wise.',
+        closing: 'See you in Day 41!',
+      },
+      {
+        lessonId: 'day-41',
+        badTurn1: 'Our central tram station is being build and must approved soon.',
+        expectedFix: 'is being built',
+        turn2: 'The facility is being modernized now, and new funding has been approved.',
+        turn3: 'Every accessible ramp should be sustained so the impact lasts.',
+        closing: 'See you in Day 42',
+      },
+      {
+        lessonId: 'day-42',
+        badTurn1: 'What I love most it is genuine clarity and a fulfilling bond.',
+        expectedFix: 'What I love most is',
+        turn2: 'What really matters is steady focus, and it was our choir that gave me a spark.',
+        turn3: 'What stands out at its core is how fulfilling genuine emphasis feels.',
+        closing: 'Week 6 Checkpoint Quiz',
+      },
+    ];
+
+    for (const tc of w46Cases) {
+      const hist: LessonInterviewTurn[] = [];
+      const r1 = (
+        await built.app.inject({
+          method: 'POST',
+          url: '/api/ai/lesson-interview',
+          headers: { cookie, [CSRF_HEADER]: csrfToken },
+          payload: { lessonId: tc.lessonId, history: hist, learnerReply: tc.badTurn1 },
+        })
+      ).json<LessonInterviewResponse>();
+      expect(
+        r1.corrections.some((c) => c.natural.toLowerCase().includes(tc.expectedFix.toLowerCase())),
+        `${tc.lessonId} turn 1 missed expected fix "${tc.expectedFix}"; got ${JSON.stringify(r1.corrections)}`,
+      ).toBe(true);
+      expect(r1.completed).toBe(false);
+
+      hist.push({ role: 'learner', text: tc.badTurn1 }, { role: 'coach', text: r1.coachReply });
+      const r2 = (
+        await built.app.inject({
+          method: 'POST',
+          url: '/api/ai/lesson-interview',
+          headers: { cookie, [CSRF_HEADER]: csrfToken },
+          payload: { lessonId: tc.lessonId, history: hist, learnerReply: tc.turn2 },
+        })
+      ).json<LessonInterviewResponse>();
+      expect(r2.completed).toBe(false);
+
+      hist.push({ role: 'learner', text: tc.turn2 }, { role: 'coach', text: r2.coachReply });
+      const r3 = (
+        await built.app.inject({
+          method: 'POST',
+          url: '/api/ai/lesson-interview',
+          headers: { cookie, [CSRF_HEADER]: csrfToken },
+          payload: { lessonId: tc.lessonId, history: hist, learnerReply: tc.turn3 },
+        })
+      ).json<LessonInterviewResponse>();
+      expect(r3.metrics.goalSatisfied, `${tc.lessonId} turn 3 metrics not satisfied: ${JSON.stringify(r3.metrics)}`).toBe(true);
+      expect(r3.completed).toBe(true);
+      expect(r3.coachReply).toContain(tc.closing);
+    }
   });
 });

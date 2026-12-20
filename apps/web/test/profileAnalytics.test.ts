@@ -6,26 +6,17 @@ import { computeProfileAnalytics, computeQuizAnalytics } from '../src/lib/profil
 
 describe('profile analytics engine', () => {
   it('returns clean empty metrics for a brand-new learner with no saved answers', () => {
-    const empty: LessonStateResponse[] = [
-      { lessonId: 'day-1', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-2', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-3', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-4', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-5', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-6', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-7', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-8', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-9', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-10', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-11', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-12', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-13', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-      { lessonId: 'day-14', currentSection: 1, sectionsDone: [], state: null, updatedAt: null },
-    ];
+    const empty: LessonStateResponse[] = LESSONS.map((l) => ({
+      lessonId: l.id,
+      currentSection: 1,
+      sectionsDone: [],
+      state: null,
+      updatedAt: null,
+    }));
     const res = computeProfileAnalytics(LESSONS, empty);
     expect(res.overallCompletionPct).toBe(0);
     expect(res.totalSectionsDone).toBe(0);
-    expect(res.totalSectionsAvailable).toBe(70);
+    expect(res.totalSectionsAvailable).toBe(210);
     expect(res.overallAccuracyPct).toBeNull();
     expect(res.skills).toHaveLength(5);
     expect(res.skills.every((s) => s.pct === 0)).toBe(true);
@@ -64,7 +55,7 @@ describe('profile analytics engine', () => {
     ];
     const res = computeProfileAnalytics(LESSONS, saved);
     expect(res.totalSectionsDone).toBe(6);
-    expect(res.overallCompletionPct).toBe(9);
+    expect(res.overallCompletionPct).toBe(3);
     expect(res.lessonsCompleted).toBe(1);
     expect(res.overallAccuracyPct).toBeGreaterThan(90);
     expect(res.lessons[0]?.finished).toBe(true);
@@ -72,7 +63,7 @@ describe('profile analytics engine', () => {
     expect(res.lessons[0]?.pillarPcts.writing).toBe(100);
     expect(res.lessons[1]?.started).toBe(true);
     expect(res.lessons[1]?.finished).toBe(false);
-    expect(res.skills.find((s) => s.key === 'reading')?.pct).toBeGreaterThanOrEqual(8);
+    expect(res.skills.find((s) => s.key === 'reading')?.pct).toBeGreaterThanOrEqual(2);
   });
 
   it('scores Section 5 AI Coach interview metrics accurately on the 5-skill radar', () => {
@@ -112,12 +103,12 @@ describe('profile analytics engine', () => {
     const res = computeProfileAnalytics(LESSONS, saved);
     expect(res.lessons[0]?.pillarPcts.writing).toBe(100);
     expect(res.lessons[1]?.pillarPcts.writing).toBe(0);
-    expect(res.skills.find((s) => s.key === 'writing')?.pct).toBe(7);
+    expect(res.skills.find((s) => s.key === 'writing')?.pct).toBe(2);
   });
 
   it('computes Weekly Checkpoint Quiz analytics cleanly for new and completed quizzes', () => {
     const empty = computeQuizAnalytics(QUIZZES, []);
-    expect(empty).toHaveLength(1);
+    expect(empty).toHaveLength(6);
     expect(empty[0]).toMatchObject({
       quizId: 'week-1',
       week: 1,

@@ -13,11 +13,11 @@ import { getQuizByWeek, type QuizQuestion, type WeeklyQuizDefinition } from '../
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
-function bandMeta(band: QuizBand): { label: string; headline: string; note: string; toneClass: string } {
+function bandMeta(band: QuizBand, week: number): { label: string; headline: string; note: string; toneClass: string } {
   if (band === 'mastered') {
     return {
       label: 'Mastered',
-      headline: 'Strong grasp of Week 1!',
+      headline: `Strong grasp of Week ${week}!`,
       note: 'You handled mixed grammar, vocabulary, and listening across all seven days with confidence.',
       toneClass: 'mastered',
     };
@@ -25,8 +25,8 @@ function bandMeta(band: QuizBand): { label: string; headline: string; note: stri
   if (band === 'passed') {
     return {
       label: 'Passed',
-      headline: 'Solid Week 1 checkpoint!',
-      note: 'You passed the Week 1 bar. Take a quick look at any missed items below or in Daily Recap to lock them in.',
+      headline: `Solid Week ${week} checkpoint!`,
+      note: `You passed the Week ${week} bar. Take a quick look at any missed items below or in Daily Recap to lock them in.`,
       toneClass: 'passed',
     };
   }
@@ -182,7 +182,7 @@ function QuizResultsView({
   retaking: boolean;
 }) {
   const [filter, setFilter] = useState<'all' | 'missed'>('all');
-  const meta = bandMeta(graded.band);
+  const meta = bandMeta(graded.band, quiz.week);
   const missedCount = graded.missedForRecap.length;
   const visibleResults = filter === 'missed' ? graded.results.filter((r) => !r.correct) : graded.results;
   const numberById = useMemo(() => {
@@ -253,9 +253,13 @@ function QuizResultsView({
             <Link to="/profile" className="ff-btn">
               <span>View Profile Charts</span>
             </Link>
+            <Link to={`/week/${quiz.week}`} className="ff-btn" data-testid="quiz-results-back-week">
+              <IconArrowLeft size={14} />
+              <span>Week {quiz.week}</span>
+            </Link>
             <Link to="/" className="ff-btn">
               <IconBook size={14} />
-              <span>Course Home</span>
+              <span>All Weeks</span>
             </Link>
           </div>
         </div>
@@ -523,9 +527,9 @@ function QuizRunner({ quiz }: { quiz: WeeklyQuizDefinition }) {
         <div className="ffl-head-inner">
           <div className="ff-row-between" style={{ gap: 12 }}>
             <div className="ffl-row" style={{ gap: 12 }}>
-              <Link to="/" className="ff-btn ff-btn-sm" data-testid="quiz-back-home">
+              <Link to={`/week/${quiz.week}`} className="ff-btn ff-btn-sm" data-testid="quiz-back-home">
                 <IconArrowLeft size={14} />
-                <span>Course Home</span>
+                <span>Week {quiz.week}</span>
               </Link>
               <span className="ffl-meta">
                 Week {quiz.week} · Days {quiz.dayRange[0]}–{quiz.dayRange[1]} · About {quiz.minutes} min
@@ -597,7 +601,7 @@ function QuizRunner({ quiz }: { quiz: WeeklyQuizDefinition }) {
               </div>
               <p className="ff-muted" style={{ fontSize: '0.92rem', marginTop: 4, lineHeight: 1.55 }}>
                 Answer all four parts at your own pace. Your answers save automatically on this laptop. When you submit, you’ll get
-                your score (pass bar: {QUIZ_PASS_PCT}%), a Day 1–7 diagnostic, and any mistakes will be sent straight to{' '}
+                your score (pass bar: {QUIZ_PASS_PCT}%), a Day {quiz.dayRange[0]}–{quiz.dayRange[1]} diagnostic, and any mistakes will be sent straight to{' '}
                 <strong>Daily Recap</strong> so you can clear them later.
               </p>
             </div>

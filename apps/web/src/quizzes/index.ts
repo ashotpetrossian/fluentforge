@@ -1,11 +1,28 @@
 import type { QuizId } from '@fluentforge/curriculum';
 import type { QuizQuestion, WeeklyQuizDefinition } from './types';
 import { WEEK1_QUIZ } from './week1';
+import { WEEK2_QUIZ } from './week2';
+import { WEEK3_QUIZ } from './week3';
+import { WEEK4_QUIZ } from './week4';
+import { WEEK5_QUIZ } from './week5';
+import { WEEK6_QUIZ } from './week6';
 
 export * from './types';
 export { WEEK1_QUIZ } from './week1';
+export { WEEK2_QUIZ } from './week2';
+export { WEEK3_QUIZ } from './week3';
+export { WEEK4_QUIZ } from './week4';
+export { WEEK5_QUIZ } from './week5';
+export { WEEK6_QUIZ } from './week6';
 
-export const QUIZZES: readonly WeeklyQuizDefinition[] = [WEEK1_QUIZ];
+export const QUIZZES: readonly WeeklyQuizDefinition[] = [
+  WEEK1_QUIZ,
+  WEEK2_QUIZ,
+  WEEK3_QUIZ,
+  WEEK4_QUIZ,
+  WEEK5_QUIZ,
+  WEEK6_QUIZ,
+];
 
 export function getQuizByWeek(week: number): WeeklyQuizDefinition | null {
   return QUIZZES.find((q) => q.week === week) ?? null;
@@ -15,7 +32,7 @@ export function getQuizById(id: QuizId): WeeklyQuizDefinition | null {
   return QUIZZES.find((q) => q.id === id) ?? null;
 }
 
-/** Returns the checkpoint quiz triggered right after completing day 7, 14, 21, etc. */
+/** Returns the checkpoint quiz triggered right after completing day 7, 14, 21, 28, 35, 42, etc. */
 export function getQuizForCompletedDay(day: number): WeeklyQuizDefinition | null {
   if (day <= 0 || day % 7 !== 0) return null;
   return getQuizByWeek(day / 7);

@@ -15,7 +15,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const location = useLocation();
   const isFullSheet =
-    location.pathname === '/' || location.pathname.startsWith('/day/') || location.pathname.startsWith('/quiz/');
+    location.pathname === '/' ||
+    location.pathname.startsWith('/week/') ||
+    location.pathname.startsWith('/day/') ||
+    location.pathname.startsWith('/quiz/');
+  const isCourseRoute = location.pathname === '/' || location.pathname.startsWith('/week/');
 
   const aiOnline = quota?.aiMode === 'online';
   const recapDue = recap?.dueCount ?? 0;
@@ -45,7 +49,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <NavLink
                 to="/"
                 end
-                className={({ isActive }) => `ff-cloth-nav-link${isActive ? ' active' : ''}`}
+                className={({ isActive }) => `ff-cloth-nav-link${isActive || isCourseRoute ? ' active' : ''}`}
                 data-testid="nav-course"
               >
                 <IconBook size={15} />

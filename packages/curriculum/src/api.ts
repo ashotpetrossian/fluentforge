@@ -419,6 +419,34 @@ export const LESSON_IDS = [
   'day-12',
   'day-13',
   'day-14',
+  'day-15',
+  'day-16',
+  'day-17',
+  'day-18',
+  'day-19',
+  'day-20',
+  'day-21',
+  'day-22',
+  'day-23',
+  'day-24',
+  'day-25',
+  'day-26',
+  'day-27',
+  'day-28',
+  'day-29',
+  'day-30',
+  'day-31',
+  'day-32',
+  'day-33',
+  'day-34',
+  'day-35',
+  'day-36',
+  'day-37',
+  'day-38',
+  'day-39',
+  'day-40',
+  'day-41',
+  'day-42',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 export const LESSON_SECTION_COUNT = 5;
@@ -552,7 +580,7 @@ export interface RecapPromptSeenResponse {
 // Weekly Checkpoint Quizzes (triggered after every 7-day cycle)
 // ---------------------------------------------------------------------------
 
-export const QUIZ_IDS = ['week-1'] as const;
+export const QUIZ_IDS = ['week-1', 'week-2', 'week-3', 'week-4', 'week-5', 'week-6'] as const;
 export type QuizId = (typeof QUIZ_IDS)[number];
 export const QUIZ_PART_COUNT = 4;
 export const QUIZ_PASS_PCT = 70;

@@ -20,6 +20,13 @@ import {
   type LessonInterviewResponse,
   type LessonInterviewTurn,
 } from '@fluentforge/curriculum';
+import {
+  buildW46OfflineInterviewResponse,
+  detectW46LocalMistakes,
+  evaluateW46InterviewMetrics,
+  isW46LessonId,
+  W46_INTERVIEW_CONFIGS,
+} from './lessonInterviewW46';
 
 export interface LessonInterviewConfig {
   lessonId: LessonId;
@@ -219,6 +226,97 @@ const DAY14_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
   { label: 'confirm', rx: /\bconfirm(?:s|ed|ing)?\b/i },
 ];
 
+const DAY15_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'temporary', rx: /\btemporary\b/i },
+  { label: 'permanent', rx: /\bpermanent(?:ly)?\b/i },
+  { label: 'project', rx: /\bprojects?\b/i },
+  { label: 'prefer', rx: /\bprefer(?:s|red|ring)?\b/i },
+  { label: 'understand', rx: /\bunderstand(?:s|ing)?\b/i },
+  { label: 'believe', rx: /\bbeliev(?:e|es|ed|ing)\b/i },
+  { label: 'deadline', rx: /\bdeadlines?\b/i },
+  { label: 'adapt', rx: /\badapt(?:s|ed|ing)?\b/i },
+  { label: 'manage', rx: /\bmanag(?:e|es|ed|ing)\b/i },
+  { label: 'currently', rx: /\bcurrently\b/i },
+];
+
+const DAY16_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'architect', rx: /\barchitects?\b/i },
+  { label: 'design', rx: /\bdesign(?:s|ed|ing)?\b/i },
+  { label: 'material', rx: /\bmaterials?\b/i },
+  { label: 'culture', rx: /\bcultures?\b/i },
+  { label: 'knowledge', rx: /\bknowledge\b/i },
+  { label: 'sunlight', rx: /\bsunlight\b/i },
+  { label: 'roast', rx: /\broast(?:s|ed|ing)?\b/i },
+  { label: 'journal', rx: /\bjournals?\b/i },
+  { label: 'quality', rx: /\bqualit(?:y|ies)\b/i },
+  { label: 'purpose', rx: /\bpurposes?\b/i },
+];
+
+const DAY17_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'craft', rx: /\bcrafts?\b/i },
+  { label: 'clay', rx: /\bclay\b/i },
+  { label: 'bake', rx: /\bbak(?:e|es|ed|ing)\b/i },
+  { label: 'polish', rx: /\bpolish(?:es|ed|ing)?\b/i },
+  { label: 'recycle', rx: /\brecycl(?:e|es|ed|ing)\b/i },
+  { label: 'inspect', rx: /\binspect(?:s|ed|ing)?\b/i },
+  { label: 'restore', rx: /\brestor(?:e|es|ed|ing)\b/i },
+  { label: 'frame', rx: /\bframes?\b/i },
+  { label: 'factory', rx: /\bfactor(?:y|ies)\b/i },
+  { label: 'invent', rx: /\binvent(?:s|ed|ing)?\b/i },
+];
+
+const DAY18_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'imagine', rx: /\bimagin(?:e|es|ed|ing)\b/i },
+  { label: 'opportunity', rx: /\bopportunit(?:y|ies)\b/i },
+  { label: 'freedom', rx: /\bfreedom\b/i },
+  { label: 'explore', rx: /\bexplor(?:e|es|ed|ing)\b/i },
+  { label: 'hesitate', rx: /\bhesitat(?:e|es|ed|ing)\b/i },
+  { label: 'invest', rx: /\binvest(?:s|ed|ing)?\b/i },
+  { label: 'donate', rx: /\bdonat(?:e|es|ed|ing)\b/i },
+  { label: 'charity', rx: /\bcharit(?:y|ies)\b/i },
+  { label: 'remote', rx: /\bremote\b/i },
+  { label: 'realistic', rx: /\brealistic\b/i },
+];
+
+const DAY19_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'obstacle', rx: /\bobstacles?\b/i },
+  { label: 'persist', rx: /\bpersist(?:s|ed|ing)?\b/i },
+  { label: 'unexpected', rx: /\bunexpected\b/i },
+  { label: 'switch', rx: /\bswitch(?:es|ed|ing)?\b/i },
+  { label: 'outcome', rx: /\boutcomes?\b/i },
+  { label: 'exhausted', rx: /\bexhausted\b/i },
+  { label: 'determined', rx: /\bdetermined\b/i },
+  { label: 'solution', rx: /\bsolutions?\b/i },
+  { label: 'worthwhile', rx: /\bworthwhile\b/i },
+  { label: 'eventually', rx: /\beventually\b/i },
+];
+
+const DAY20_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'polite', rx: /\bpolite(?:ly)?\b/i },
+  { label: 'direct', rx: /\bdirect(?:ly)?\b/i },
+  { label: 'direction', rx: /\bdirections?\b/i },
+  { label: 'inquire', rx: /\binquir(?:e|es|ed|ing)\b/i },
+  { label: 'assistance', rx: /\bassistance\b/i },
+  { label: 'entrance', rx: /\bentrances?\b/i },
+  { label: 'exhibit', rx: /\bexhibits?\b/i },
+  { label: 'platform', rx: /\bplatforms?\b/i },
+  { label: 'departure', rx: /\bdepartures?\b/i },
+  { label: 'available', rx: /\bavailable\b/i },
+];
+
+const DAY21_VOCAB_RULES: readonly { label: string; rx: RegExp }[] = [
+  { label: 'friendly', rx: /\bfriendly\b/i },
+  { label: 'agree', rx: /\bagree(?:s|d|ing)?\b/i },
+  { label: 'conversation', rx: /\bconversations?\b/i },
+  { label: 'impression', rx: /\bimpressions?\b/i },
+  { label: 'charming', rx: /\bcharming\b/i },
+  { label: 'awkward', rx: /\bawkward\b/i },
+  { label: 'enthusiastic', rx: /\benthusiastic\b/i },
+  { label: 'opinion', rx: /\bopinions?\b/i },
+  { label: 'common', rx: /\bcommon\b/i },
+  { label: 'connect', rx: /\bconnect(?:s|ed|ing)?\b/i },
+];
+
 const NON_GERUND_ING =
   '(?:something|nothing|everything|anything|morning|evening|spring|thing|things|ring|king|wing|string|ceiling|wedding|building|clothing|feeling|meaning|beijing)';
 const NON_FUTURE_ING_ADJ =
@@ -398,6 +496,122 @@ const DAY14_DEDUCTION_RX = new RegExp(
   'gi',
 );
 const DAY14_ALL_RX = new RegExp(`(?:${DAY14_POSSIBILITY_RX.source}|${DAY14_DEDUCTION_RX.source})`, 'gi');
+
+const DAY15_BAD_STATE_ING = '(?:understanding|knowing|believing|preferring|wanting|needing|belonging|owning|remembering|seeming)';
+const DAY15_ING_TO_BASE: Record<string, string> = {
+  understanding: 'understand',
+  knowing: 'know',
+  believing: 'believe',
+  preferring: 'prefer',
+  wanting: 'want',
+  needing: 'need',
+  belonging: 'belong',
+  owning: 'own',
+  remembering: 'remember',
+  seeming: 'seem',
+};
+const DAY15_PRES_CONT_RX = new RegExp(
+  `\\b(?:(?:i['’]m|you['’]re|we['’]re|they['’]re|he['’]s|she['’]s|it['’]s|(?:am|is|are))\\s+(?:currently\\s+|still\\s+|just\\s+|also\\s+|not\\s+)?(?!going\\s+to\\b|${DAY15_BAD_STATE_ING}\\b|${NON_GERUND_ING}\\b|${NON_FUTURE_ING_ADJ}\\b)[a-z]{2,}ing)\\b`,
+  'gi',
+);
+const DAY15_STATE_SIMPLE_RX =
+  /\b(?:i|you|we|they)\s+(?:really\s+|also\s+|still\s+|always\s+)?(?:know|believe|understand|prefer|want|need|own|remember|love|like)\b|\b(?:he|she|it|[a-z]+)\s+(?:really\s+|also\s+|still\s+|always\s+)?(?:knows|believes|understands|prefers|wants|needs|owns|remembers|loves|likes)\b/gi;
+const DAY15_ALL_RX = new RegExp(`(?:${DAY15_PRES_CONT_RX.source}|${DAY15_STATE_SIMPLE_RX.source})`, 'gi');
+
+const DAY16_VOWEL_SOUND_NOUNS = '(?:architect|espresso|hour|independent|interesting|office|artist|engineer|umbrella|apple|evening|afternoon|island|idea|open)';
+const DAY16_CONSONANT_SOUND_NOUNS = '(?:university|useful|unit|european|unique|uniform|journal|library|caf[eé]|building|counter|terrace|museum|park|purpose|material|cup|city|book)';
+const DAY16_JOBS = '(?:architect|engineer|teacher|doctor|student|manager|barista|writer|painter|designer|nurse|librarian|chef|developer)';
+const DAY16_ZERO_COUNTRIES_MEALS = '(?:canada|japan|colombia|ethiopia|brazil|france|spain|italy|germany|breakfast|lunch|dinner)';
+const DAY16_ZERO_GENERALS = '(?:coffee|coffee\\s+culture|good\\s+design|design|natural\\s+sunlight|sunlight|good\\s+materials|fresh\\s+materials|shared\\s+knowledge|knowledge|architecture|music|tea|water|quality|warmth|conversation)';
+const DAY16_RULE_A_RX = new RegExp(
+  `\\b(?:an\\s+${DAY16_VOWEL_SOUND_NOUNS}\\b|a\\s+${DAY16_CONSONANT_SOUND_NOUNS}\\b|the\\s+(?:united\\s+states|rocky\\s+mountains|pacific\\s+ocean|world|sun|best\\s+[a-z]+|library|caf[eé]|espresso|reading\\s+hall|water|counter|terrace|job|real\\s+secret|building|park|room|city|morning|afternoon|evening))`,
+  'gi',
+);
+const DAY16_RULE_B_RX = new RegExp(
+  `(?<!\\bthe\\s+)\\b(?:(?:after|before|during|for)\\s+(?:breakfast|lunch|dinner)|in\\s+(?:canada|japan|colombia|ethiopia|brazil|france|spain|italy|germany)|${DAY16_ZERO_GENERALS})\\b`,
+  'gi',
+);
+const DAY16_ALL_RX = new RegExp(`(?:${DAY16_RULE_A_RX.source}|${DAY16_RULE_B_RX.source})`, 'gi');
+
+const DAY17_V3 =
+  '(?:shaped|baked|dried|brushed|fired|founded|used|recycled|wrapped|inspected|polished|built|rebuilt|cared|restored|brought|stripped|cleaned|repainted|painted|tightened|invented|admired|tested|returned|made|grown|sold|written|designed|created|repaired|delivered|prepared|cooked|roasted|served|woven|carved|printed|drawn|known|chosen|kept|opened|closed)';
+const DAY17_BASE_TO_V3: Record<string, string> = {
+  shape: 'shaped',
+  bake: 'baked',
+  build: 'built',
+  make: 'made',
+  bring: 'brought',
+  inspect: 'inspected',
+  polish: 'polished',
+  restore: 'restored',
+  recycle: 'recycled',
+  invent: 'invented',
+  paint: 'painted',
+  write: 'written',
+  grow: 'grown',
+  sell: 'sold',
+};
+const DAY17_PLURAL_NOUNS = '(?:bicycles|bikes|mugs|bowls|cups|scraps|gears|wheels|frames|bridges|buildings|pieces|books)';
+const DAY17_PRES_PASSIVE_RX = new RegExp(
+  `(?:(?<!\\b${DAY17_PLURAL_NOUNS}\\s+)\\b(?:is|isn['’]t)|\\b(?:are|aren['’]t))\\s+(?:still\\s+|usually\\s+|always\\s+|often\\s+|carefully\\s+|slowly\\s+|completely\\s+)?${DAY17_V3}\\b`,
+  'gi',
+);
+const DAY17_PAST_PASSIVE_RX = new RegExp(
+  `(?:(?<!\\b${DAY17_PLURAL_NOUNS}\\s+)\\b(?:was|wasn['’]t)|\\b(?:were|weren['’]t))\\s+(?:first\\s+|originally\\s+|carefully\\s+|completely\\s+|also\\s+)?${DAY17_V3}\\b`,
+  'gi',
+);
+const DAY17_ALL_RX = new RegExp(`(?:${DAY17_PRES_PASSIVE_RX.source}|${DAY17_PAST_PASSIVE_RX.source})`, 'gi');
+
+const DAY18_WOULD_RX =
+  /(?<!\bif\s+(?:i|you|we|they|he|she|it|[a-z]+)\s+)(?:\b(?:wouldn['’]t|would\s+not|would)\b|['’]d)\s+(?!to\b)(?:also\s+|still\s+|never\s+|definitely\s+|probably\s+|happily\s+)?[a-z]{2,}\b/gi;
+const DAY18_IF_WERE_RX = /\bif\s+(?:i|he|she|it|music|work|time|the\s+[a-z]+|my\s+[a-z]+)\s+were\b/gi;
+const DAY18_ALL_RX = new RegExp(`(?:${DAY18_WOULD_RX.source}|${DAY18_IF_WERE_RX.source})`, 'gi');
+
+const DAY19_CONTRAST_RX =
+  /(?:\b(?:although|even\s+though)\b(?![^.!?\n]{1,80},\s*but\b)|(?:^|[.!?;]\s*)however\s*,)/gim;
+const DAY19_CAUSE_RESULT_RX =
+  /(?:\bbecause\s+of\b(?!\s+(?:i|you|we|they|he|she|it)\s+(?:was|were|is|are|am|had|have|rained|flooded|failed|broke|felt|needed|wanted|couldn['’]t|didn['’]t)\b)|(?<=[a-z,]\s+)\bbecause\b(?!\s+of\b)|\bbecause\b(?!\s+of\b)(?![^.!?\n]{1,80},\s*so\b)|(?<!(?:^|[.!?\n]\s*)because\s+(?!of\b)[^.!?\n]{1,80}),\s*so\b(?=\s+[a-z]{2,}\b))/gim;
+const DAY19_ALL_RX = new RegExp(`(?:${DAY19_CONTRAST_RX.source}|${DAY19_CAUSE_RESULT_RX.source})`, 'gim');
+
+const DAY20_OPENER =
+  "(?:could\\s+you\\s+(?:tell\\s+me|let\\s+me\\s+know)|can\\s+you\\s+tell\\s+me|do\\s+you\\s+know|would\\s+you\\s+mind\\s+telling\\s+me|i(?:'d|\\u2019d|\\s+would)\\s+like\\s+to\\s+know|i\\s+was\\s+wondering)";
+const DAY20_WH_INDIRECT_RX = new RegExp(
+  `\\b${DAY20_OPENER}\\s+(?:what\\s+time|which\\s+(?!(?:is|are|was|were|do|does|did|can|will)\\b)[a-z]+|how\\s+(?:far|long|much|many)|where|when|what(?!\\s+time\\b)|who|why)\\s+(?!(?:is|are|was|were|do|does|did|can|will)\\b)(?:the\\s+[a-z0-9]+(?:\\s+[a-z0-9]+)?|this\\s+[a-z]+|that\\s+[a-z]+|my\\s+[a-z]+|our\\s+[a-z]+|platform\\s+\\d+|[a-z]{2,})\\b`,
+  'gi',
+);
+const DAY20_YESNO_INDIRECT_RX = new RegExp(
+  `\\b(?:${DAY20_OPENER}|ask(?:ed|ing)?)\\s+(?:if|whether)\\s+(?!(?:is|are|was|were|do|does|did)\\b)[a-z]{2,}\\b`,
+  'gi',
+);
+const DAY20_ALL_RX = new RegExp(`(?:${DAY20_WH_INDIRECT_RX.source}|${DAY20_YESNO_INDIRECT_RX.source})`, 'gi');
+const DAY20_BASE_TO_PAST: Record<string, string> = {
+  leave: 'left',
+  go: 'went',
+  open: 'opened',
+  close: 'closed',
+  start: 'started',
+  change: 'changed',
+  arrive: 'arrived',
+  stop: 'stopped',
+};
+
+const DAY21_NEG_TO_POS_AUX: Record<string, string> = {
+  "don't": 'do',
+  "doesn't": 'does',
+  "didn't": 'did',
+  "haven't": 'have',
+  "hasn't": 'has',
+  "aren't": 'am',
+  "isn't": 'is',
+  "can't": 'can',
+  "won't": 'will',
+  "wouldn't": 'would',
+};
+const DAY21_TAG_RX =
+  /(?<=,\s*)(?:(?<!\b(?:love|like|enjoy|prefer|smells|feels|visit)\b[^,!?\n]{0,45},\s*)isn['’]t\s+it|(?:aren['’]t|wasn['’]t|weren['’]t|don['’]t|doesn['’]t|didn['’]t|haven['’]t|hasn['’]t|can['’]t|won['’]t|wouldn['’]t|shouldn['’]t|is|are|was|were|do|does|did|have|has|can|will|would|shall)\s+(?:it|you|he|she|they|we|i|there))\b(?=\s*[?!.]|\s*$)/gi;
+const DAY21_AGREE_RX =
+  /\b(?:so|neither)\s+(?:am|is|are|was|were|do|does|did|have|has|can|will|would)\s+(?:i|we|you|he|she|they)\b/gi;
+const DAY21_ALL_RX = new RegExp(`(?:${DAY21_TAG_RX.source}|${DAY21_AGREE_RX.source})`, 'gi');
 
 function thirdPersonPresent(base: string): string {
   const b = base.toLowerCase();
@@ -759,8 +973,128 @@ export const INTERVIEW_CONFIGS: Record<LessonId, LessonInterviewConfig> = {
     vocabHints: ['clue', 'uncertain', 'delay', 'notice', 'empty', 'locked', 'probably', 'guess', 'explain', 'confirm'],
     turnsTarget: 3,
     maxTurns: 5,
-    closingSignOff: 'Fantastic work finishing Week 2! See you next lesson!',
+    closingSignOff: 'Fantastic work finishing Week 2! See you in Day 15!',
   },
+  'day-15': {
+    lessonId: 'day-15',
+    day: 15,
+    topicTitle: 'Your Normal Routine vs. What Is Happening This Week',
+    goalDescription:
+      'Have a natural 3–5 turn conversation comparing the learner’s normal routine with a temporary project or change happening right now, guiding them to use at least 3 contrasting forms — including BOTH Rule A (Present Continuous: am/is/are + -ing) AND Rule B (a State Verb in Present Simple: know, believe, understand, prefer, want, need) — plus at least 2 Day 15 vocabulary words.',
+    grammarLabel: 'Present Simple vs. Present Continuous & State Verbs',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint:
+      'Use BOTH Rule A (a temporary Present Continuous action: "I’m working / learning / staying…") AND Rule B (a State Verb in Present Simple: "I prefer / believe / understand / know").',
+    vocabTarget: 2,
+    vocabHints: ['temporary', 'permanent', 'project', 'prefer', 'understand', 'believe', 'deadline', 'adapt', 'manage', 'currently'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Great work starting Week 3! See you in Day 16!',
+  },
+  'day-16': {
+    lessonId: 'day-16',
+    day: 16,
+    topicTitle: 'A Memorable Place & Everyday Things You Love',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about a memorable building, café, or library the learner visited and general things (like coffee, design, sunlight, or music) they enjoy, guiding them to use at least 3 accurate article structures — including BOTH Rule A (a/an + specific the) AND Rule B (zero article for general nouns, meals, or single countries) — plus at least 2 Day 16 vocabulary words.',
+    grammarLabel: 'Articles (a / an, the & zero article Ø)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint:
+      'Use BOTH Rule A ("a / an" or specific "the") AND Rule B (a general zero-article noun like "good design", "coffee culture", "knowledge", or "after dinner").',
+    vocabTarget: 2,
+    vocabHints: ['architect', 'design', 'material', 'culture', 'knowledge', 'sunlight', 'roast', 'journal', 'quality', 'purpose'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Great work today! See you in Day 17!',
+  },
+  'day-17': {
+    lessonId: 'day-17',
+    day: 17,
+    topicTitle: 'How Something You Love Is Made or Was Built',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about a handmade craft, local food, or historic landmark—describing how it is made/cared for today AND when/how it was built or invented, guiding the learner to use at least 3 Passive Voice forms — including BOTH Rule A (Present Passive: is/are + V3) AND Rule B (Past Passive: was/were + V3) — plus at least 2 Day 17 vocabulary words.',
+    grammarLabel: 'Present & Past Passive (is/are + V3 & was/were + V3)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint:
+      'Use BOTH Rule A (Present Passive: "is/are + V3", e.g., "is shaped / are recycled") AND Rule B (Past Passive: "was/were + V3", e.g., "was built / were invented").',
+    vocabTarget: 2,
+    vocabHints: ['craft', 'clay', 'bake', 'polish', 'recycle', 'inspect', 'restore', 'frame', 'factory', 'invent'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Great work today! See you in Day 18!',
+  },
+  'day-18': {
+    lessonId: 'day-18',
+    day: 18,
+    topicTitle: 'If You Had One Extra Day Every Week',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about imaginary "what if" scenarios and warm advice, guiding the learner to use at least 3 Second Conditional forms — including BOTH Rule A (If + Past Simple, would/wouldn’t + verb) AND Rule B (unreal "If I were you / If … were") — plus at least 2 Day 18 vocabulary words.',
+    grammarLabel: 'Second Conditional (If + Past Simple, would & If I were)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint:
+      'Use BOTH Rule A ("would / wouldn’t + verb" for an imaginary result) AND Rule B ("If I were you…" or "if … were").',
+    vocabTarget: 2,
+    vocabHints: ['imagine', 'opportunity', 'freedom', 'explore', 'hesitate', 'invest', 'donate', 'charity', 'remote', 'realistic'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Great work today! See you in Day 19!',
+  },
+  'day-19': {
+    lessonId: 'day-19',
+    day: 19,
+    topicTitle: 'Overcoming an Unexpected Obstacle',
+    goalDescription:
+      'Have a natural 3–5 turn conversation about a time an unexpected obstacle changed plans and how the learner stayed determined to find a solution, guiding them to use at least 3 Day 19 connectors — including BOTH Rule A (Contrast: although / even though / However,) AND Rule B (Reason/Result: because / because of / so) — plus at least 2 Day 19 vocabulary words.',
+    grammarLabel: 'Connectors (although / even though / however & because / because of / so)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint:
+      'Use BOTH Rule A (contrast: "although / even though / However,") AND Rule B (reason/result: "because / because of / so").',
+    vocabTarget: 2,
+    vocabHints: ['obstacle', 'persist', 'unexpected', 'switch', 'outcome', 'exhausted', 'determined', 'solution', 'worthwhile', 'eventually'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Great work today! See you in Day 20!',
+  },
+  'day-20': {
+    lessonId: 'day-20',
+    day: 20,
+    topicTitle: 'Asking Politely at a Museum or Train Station',
+    goalDescription:
+      'Have a natural 3–5 turn role-play at a busy museum or rail station, guiding the learner to use at least 3 Polite Indirect Questions — including BOTH Rule A (Wh- indirect: "Could you tell me where / what time + subject + verb?") AND Rule B (Yes/No indirect: "Do you know if / whether + subject + verb?") — plus at least 2 Day 20 vocabulary words.',
+    grammarLabel: 'Polite Indirect Questions (wh- statement order & if / whether)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint:
+      'Use BOTH Rule A (Wh- indirect question: "Could you tell me where / what time + subject + verb?") AND Rule B (Yes/No indirect question: "Do you know if / whether + subject + verb?").',
+    vocabTarget: 2,
+    vocabHints: ['polite', 'direct', 'direction', 'inquire', 'assistance', 'entrance', 'exhibit', 'platform', 'departure', 'available'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Great work today! See you in Day 21!',
+  },
+  'day-21': {
+    lessonId: 'day-21',
+    day: 21,
+    topicTitle: 'Warm Small Talk & Finding Common Ground',
+    goalDescription:
+      'Have a lively 3–5 turn friendly chat finding common interests and sharing opinions, guiding the learner to use at least 3 Day 21 forms — including BOTH Rule A (Question Tags: isn’t it? / don’t you? / haven’t you? / aren’t I?) AND Rule B (Natural Agreement: So do I / So am I / Neither do I / Neither have I) — plus at least 2 Day 21 vocabulary words.',
+    grammarLabel: 'Question Tags & Natural Agreement (So / Neither + aux + I)',
+    grammarTarget: 3,
+    grammarExtraRequired: true,
+    grammarExtraHint:
+      'Use BOTH Rule A (a Question Tag like "doesn’t it?", "haven’t you?", or "aren’t I?") AND Rule B (Natural Agreement like "So do I", "So am I", or "Neither do I").',
+    vocabTarget: 2,
+    vocabHints: ['friendly', 'agree', 'conversation', 'impression', 'charming', 'awkward', 'enthusiastic', 'opinion', 'common', 'connect'],
+    turnsTarget: 3,
+    maxTurns: 5,
+    closingSignOff: 'Amazing job finishing Week 3! See you in the Week 3 Checkpoint Quiz!',
+  },
+  ...W46_INTERVIEW_CONFIGS,
 };
 
 export interface EvaluatedProgress {
@@ -869,13 +1203,73 @@ export function evaluateInterviewProgress(
       new RegExp(DAY13_NEG_Q_USE_TO_RX.source, 'i').test(combined) || new RegExp(DAY13_USUALLY_RX.source, 'i').test(combined);
     grammarExtraMet = hasUsedTo && hasContrast;
     vocabUsed = DAY13_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
-  } else {
+  } else if (lessonId === 'day-14') {
     const found = (combined.match(DAY14_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
     grammarUsed = [...new Set(found)];
     const hasPossibility = new RegExp(DAY14_POSSIBILITY_RX.source, 'i').test(combined);
     const hasDeduction = new RegExp(DAY14_DEDUCTION_RX.source, 'i').test(combined);
     grammarExtraMet = hasPossibility && hasDeduction;
     vocabUsed = DAY14_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-15') {
+    const found = (combined.match(DAY15_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
+    grammarUsed = [...new Set(found)];
+    const hasCont = new RegExp(DAY15_PRES_CONT_RX.source, 'i').test(combined);
+    const hasState = new RegExp(DAY15_STATE_SIMPLE_RX.source, 'i').test(combined);
+    grammarExtraMet = hasCont && hasState;
+    vocabUsed = DAY15_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-16') {
+    const found = (combined.match(DAY16_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\s+/g, ' ').trim());
+    grammarUsed = [...new Set(found)];
+    const hasA = new RegExp(DAY16_RULE_A_RX.source, 'i').test(combined);
+    const hasB = new RegExp(DAY16_RULE_B_RX.source, 'i').test(combined);
+    grammarExtraMet = hasA && hasB;
+    vocabUsed = DAY16_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-17') {
+    const found = (combined.match(DAY17_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
+    grammarUsed = [...new Set(found)];
+    const hasPres = new RegExp(DAY17_PRES_PASSIVE_RX.source, 'i').test(combined);
+    const hasPast = new RegExp(DAY17_PAST_PASSIVE_RX.source, 'i').test(combined);
+    grammarExtraMet = hasPres && hasPast;
+    vocabUsed = DAY17_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-18') {
+    const found = (combined.match(DAY18_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
+    grammarUsed = [...new Set(found)];
+    const hasWould = new RegExp(DAY18_WOULD_RX.source, 'i').test(combined);
+    const hasWere = new RegExp(DAY18_IF_WERE_RX.source, 'i').test(combined);
+    grammarExtraMet = hasWould && hasWere;
+    vocabUsed = DAY18_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-19') {
+    const found = (combined.match(DAY19_ALL_RX) ?? [])
+      .map((w) => w.toLowerCase().replace(/^[.!?;,\s]+/, '').replace(/[,]+$/, '').replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+    grammarUsed = [...new Set(found)];
+    const hasContrast = new RegExp(DAY19_CONTRAST_RX.source, 'im').test(combined);
+    const hasCauseResult = new RegExp(DAY19_CAUSE_RESULT_RX.source, 'i').test(combined);
+    grammarExtraMet = hasContrast && hasCauseResult;
+    vocabUsed = DAY19_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (lessonId === 'day-20') {
+    const found = (combined.match(DAY20_ALL_RX) ?? [])
+      .map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+    grammarUsed = [...new Set(found)];
+    const hasWh = new RegExp(DAY20_WH_INDIRECT_RX.source, 'i').test(combined);
+    const hasYesNo = new RegExp(DAY20_YESNO_INDIRECT_RX.source, 'i').test(combined);
+    grammarExtraMet = hasWh && hasYesNo;
+    vocabUsed = DAY20_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
+  } else if (isW46LessonId(lessonId)) {
+    const w46 = evaluateW46InterviewMetrics(lessonId, combined);
+    grammarUsed = w46.grammarUsed;
+    grammarExtraMet = w46.grammarExtraMet;
+    vocabUsed = w46.vocabUsed;
+  } else {
+    const found = (combined.match(DAY21_ALL_RX) ?? [])
+      .map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+    grammarUsed = [...new Set(found)];
+    const hasTag = new RegExp(DAY21_TAG_RX.source, 'i').test(combined);
+    const hasAgree = new RegExp(DAY21_AGREE_RX.source, 'i').test(combined);
+    grammarExtraMet = hasTag && hasAgree;
+    vocabUsed = DAY21_VOCAB_RULES.filter((v) => v.rx.test(combined)).map((v) => v.label);
   }
 
   const grammarMet = grammarUsed.length >= cfg.grammarTarget && (!cfg.grammarExtraRequired || grammarExtraMet);
@@ -1307,7 +1701,7 @@ export function detectLessonMistakes(
       const base = DAY13_PAST_TO_BASE[m[1]!.toLowerCase()] ?? m[1]!;
       push(m[0], `used to ${base}`, `After "used to", always use the base verb "${base}" (Rule A).`);
     }
-  } else {
+  } else if (lessonId === 'day-14') {
     const mustntBe = /\b(mustn['’]t|must\s+not)\s+be\b/gi;
     for (const m of latestReply.matchAll(mustntBe)) {
       push(m[0], "can't be", 'For logical impossibility, use "can’t be" — never "mustn’t be" (Rule B).');
@@ -1340,6 +1734,168 @@ export function detectLessonMistakes(
         `After "${m[1]}", always use the bare base verb "${base}" without "-s" (Rule A).`,
       );
     }
+  } else if (lessonId === 'day-15') {
+    const badStateIng = new RegExp(
+      `\\b(i['’]m|i\\s+am|you['’]re|you\\s+are|we['’]re|we\\s+are|they['’]re|they\\s+are|he['’]s|he\\s+is|she['’]s|she\\s+is)\\s+(${DAY15_BAD_STATE_ING})\\b`,
+      'gi',
+    );
+    for (const m of latestReply.matchAll(badStateIng)) {
+      const subjRaw = m[1]!.split(/['’\s]/)[0]!;
+      const lowerSubj = subjRaw.toLowerCase();
+      const base = DAY15_ING_TO_BASE[m[2]!.toLowerCase()] ?? m[2]!;
+      const conj = lowerSubj === 'he' || lowerSubj === 'she' ? thirdPersonPresent(base) : base;
+      push(m[0], `${subjRaw} ${conj}`, `"${base}" is a state verb — keep it in Present Simple ("${subjRaw} ${conj}"), never "-ing" (Rule B).`);
+    }
+    const missingBe = /\b(I|you|we|they|he|she)\s+(currently\s+)?(working|staying|covering|testing|learning|racing|adapting|visiting)\b/gi;
+    for (const m of latestReply.matchAll(missingBe)) {
+      const subj = m[1]!;
+      const lower = subj.toLowerCase();
+      const be = lower === 'i' ? 'am' : lower === 'he' || lower === 'she' ? 'is' : 'are';
+      push(
+        m[0],
+        `${subj} ${be} ${m[2] ?? ''}${m[3]}`.replace(/\s+/g, ' ').trim(),
+        `Include "${be}" before "-ing" in Present Continuous (Rule A).`,
+      );
+    }
+  } else if (lessonId === 'day-16') {
+    const missingJobArt = new RegExp(`\\b(I\\s+am|I['’]m|he\\s+is|he['’]s|she\\s+is|she['’]s)\\s+(${DAY16_JOBS})\\b`, 'gi');
+    for (const m of latestReply.matchAll(missingJobArt)) {
+      const job = m[2]!;
+      const art = /^[aeiou]/i.test(job) ? 'an' : 'a';
+      push(m[0], `${m[1]} ${art} ${job}`, `Use "${art}" before singular jobs like "${job}" (Rule A).`);
+    }
+    const wrongA = new RegExp(`\\ba\\s+(${DAY16_VOWEL_SOUND_NOUNS})\\b`, 'gi');
+    for (const m of latestReply.matchAll(wrongA)) {
+      push(m[0], `an ${m[1]}`, `Use "an" before a vowel sound like "${m[1]}" (Rule A).`);
+    }
+    const wrongAn = /\ban\s+(university|useful|unique|uniform|european)\b/gi;
+    for (const m of latestReply.matchAll(wrongAn)) {
+      push(m[0], `a ${m[1]}`, `"${m[1]}" starts with a consonant "y" sound, so use "a ${m[1]}" (Rule A).`);
+    }
+    const theBeforeMealOrCountry = new RegExp(`\\b(after|before|during|in)\\s+the\\s+(${DAY16_ZERO_COUNTRIES_MEALS})\\b`, 'gi');
+    for (const m of latestReply.matchAll(theBeforeMealOrCountry)) {
+      push(m[0], `${m[1]} ${m[2]}`, `Do not use "the" before meals or single countries like "${m[2]}" (Rule B).`);
+    }
+    const bareUS = /(?<!\bthe\s+)\bUnited\s+States\b/g;
+    for (const m of latestReply.matchAll(bareUS)) {
+      push(m[0], 'the United States', 'Use "the" with plural country names like "the United States" (Rule A).');
+    }
+  } else if (lessonId === 'day-17') {
+    const baseKeys = Object.keys(DAY17_BASE_TO_V3).join('|');
+    const beBase = new RegExp(`\\b(is|are|was|were)\\s+(${baseKeys})\\b`, 'gi');
+    for (const m of latestReply.matchAll(beBase)) {
+      const v3 = DAY17_BASE_TO_V3[m[2]!.toLowerCase()] ?? m[2]!;
+      const isPast = /^w/i.test(m[1]!);
+      push(m[0], `${m[1]} ${v3}`, `In Passive Voice, follow "${m[1]}" with the V3 past participle "${v3}", not "${m[2]}" (Rule ${isPast ? 'B' : 'A'}).`);
+    }
+    const pluralWrongBe =
+      /\b(bicycles|bikes|mugs|bowls|cups|scraps|gears|wheels|frames|bridges|buildings|pieces|books)\s+(is|was)\s+([a-z]{3,})\b/gi;
+    for (const m of latestReply.matchAll(pluralWrongBe)) {
+      const fixedBe = m[2]!.toLowerCase() === 'is' ? 'are' : 'were';
+      push(m[0], `${m[1]} ${fixedBe} ${m[3]}`, `"${m[1]}" is plural, so use "${fixedBe} ${m[3]}" (Rule ${fixedBe === 'were' ? 'B' : 'A'}).`);
+    }
+  } else if (lessonId === 'day-18') {
+    const ifWould = /\bif\s+(I|you|we|they|he|she|it)\s+would\s+(have|be|own|win|know|go|live|get|find|see)\b/gi;
+    const pastMap: Record<string, string> = {
+      have: 'had',
+      be: 'were',
+      own: 'owned',
+      win: 'won',
+      know: 'knew',
+      go: 'went',
+      live: 'lived',
+      get: 'got',
+      find: 'found',
+      see: 'saw',
+    };
+    for (const m of latestReply.matchAll(ifWould)) {
+      const past = pastMap[m[2]!.toLowerCase()] ?? m[2]!;
+      push(m[0], `if ${m[1]} ${past}`, `Never put "would" inside an if-clause — use Past Simple ("if ${m[1]} ${past}") (Rule A).`);
+    }
+    const ifIAmYou = /\bif\s+I\s+am\s+you\b/gi;
+    for (const m of latestReply.matchAll(ifIAmYou)) {
+      push(m[0], 'if I were you', 'For imaginary advice, always say "If I were you" (not "If I am you") (Rule B).');
+    }
+    const wouldTo = /\b(would|wouldn['’]t)\s+to\s+([a-z]{2,})\b/gi;
+    for (const m of latestReply.matchAll(wouldTo)) {
+      push(m[0], `${m[1]} ${m[2]}`, `Follow "${m[1]}" directly with the bare base verb "${m[2]}", never "to" (Rule A).`);
+    }
+  } else if (lessonId === 'day-19') {
+    const althoughBut = /\b(although|even\s+though)\s+([^.!?\n]{3,80}?),\s*but\b/gi;
+    for (const m of latestReply.matchAll(althoughBut)) {
+      push(m[0], `${m[1]} ${m[2]},`, `Never combine "${m[1]}" and "but" in the same sentence — remove "but" (Rule A).`);
+    }
+    const becauseSo = /(?:^|[.!?\n]\s*)(because)\s+(?!of\b)([^.!?\n]{3,80}?),\s*so\b/gim;
+    for (const m of latestReply.matchAll(becauseSo)) {
+      push(`${m[1]} ${m[2]}, so`, `because ${m[2]},`, 'Never combine "because" and "so" in one sentence — keep only one connector (Rule B).');
+    }
+    const becauseOfClause =
+      /\bbecause\s+of\s+(I|you|we|they|he|she|it)\s+(was|were|is|are|am|had|have|rained|flooded|failed|broke|felt|needed|wanted|couldn['’]t|didn['’]t)\b/gi;
+    for (const m of latestReply.matchAll(becauseOfClause)) {
+      push(m[0], `because ${m[1]} ${m[2]}`, 'Use "because" (without "of") before a full clause with subject + verb (Rule B).');
+    }
+    const commaHowever = /,\s*however(?:\s*,|\s+)(?=[a-z])/gi;
+    for (const m of latestReply.matchAll(commaHowever)) {
+      push(m[0].trim(), '. However,', 'Start a new sentence (or use a semicolon) before "However," — not a comma (Rule A).');
+    }
+  } else if (lessonId === 'day-20') {
+    const invertedWhBe =
+      /\b(could\s+you\s+(?:tell\s+me|let\s+me\s+know)|can\s+you\s+tell\s+me|do\s+you\s+know)\s+(where|when|what\s+time)\s+(is|are|was|were)\s+(the\s+[a-z0-9]+(?:\s+(?!and\b|or\b|but\b|if\b|whether\b|for\b|at\b|in\b|on\b|near\b|from\b|to\b|with\b)[a-z0-9]+)?|this\s+[a-z]+|it|they)\b/gi;
+    for (const m of latestReply.matchAll(invertedWhBe)) {
+      push(
+        m[0],
+        `${m[1]} ${m[2]} ${m[4]} ${m[3]}`,
+        `In indirect questions, keep statement word order (subject BEFORE verb): "${m[2]} ${m[4]} ${m[3]}" (Rule A).`,
+      );
+    }
+    const strayDoAux =
+      /\b(could\s+you\s+(?:tell\s+me|let\s+me\s+know)|can\s+you\s+tell\s+me|do\s+you\s+know)\s+(what\s+time|where|when|which\s+[a-z]+|if|whether)\s+(do|does|did)\s+(the\s+[a-z]+(?:\s+[a-z]+)?|it|they|you|we|he|she)\s+([a-z]{2,})\b/gi;
+    for (const m of latestReply.matchAll(strayDoAux)) {
+      const aux = m[3]!.toLowerCase();
+      const base = m[5]!.toLowerCase();
+      const verb = aux === 'does' ? thirdPersonPresent(base) : aux === 'did' ? (DAY20_BASE_TO_PAST[base] ?? `${base}ed`) : base;
+      const isYesNo = /^(?:if|whether)$/i.test(m[2]!);
+      push(
+        m[0],
+        `${m[1]} ${m[2]} ${m[4]} ${verb}`,
+        `Drop "${m[3]}" inside an indirect question and use normal statement order ("${m[4]} ${verb}") (Rule ${isYesNo ? 'B' : 'A'}).`,
+      );
+    }
+    const missingIf =
+      /\b(do\s+you\s+know|could\s+you\s+(?:tell\s+me|let\s+me\s+know))\s+(is|are)\s+(this\s+[a-z]+|the\s+[a-z]+|quiet\s+seats|free\s+[a-z]+|audio\s+assistance|assistance|lockers|it|they)\b/gi;
+    for (const m of latestReply.matchAll(missingIf)) {
+      push(
+        m[0],
+        `${m[1]} if ${m[3]} ${m[2]}`,
+        `For Yes/No indirect questions, add "if" or "whether" and put the subject before "${m[2]}" (Rule B).`,
+      );
+    }
+  } else if (lessonId === 'day-21') {
+    const wrongIsntIt = /\b(you|we|they)\s+(love|like|enjoy|prefer|visit|want)\b([^,!?\n]{0,45}),\s*isn['’]t\s+it\b/gi;
+    for (const m of latestReply.matchAll(wrongIsntIt)) {
+      const subj = m[1]!.toLowerCase();
+      push(
+        m[0],
+        `${m[1]} ${m[2]}${m[3]}, don't ${subj}`,
+        `Match the main verb "${m[2]}" with "don't ${subj}?" instead of "isn't it?" (Rule A).`,
+      );
+    }
+    const amntI = /\bamn['’]t\s+I\b/gi;
+    for (const m of latestReply.matchAll(amntI)) {
+      push(m[0], "aren't I", 'For "I’m …", always use the special question tag "aren’t I?" (Rule A).');
+    }
+    const neitherNeg =
+      /\bneither\s+(don['’]t|doesn['’]t|didn['’]t|haven['’]t|hasn['’]t|aren['’]t|isn['’]t|can['’]t|won['’]t|wouldn['’]t)\s+(I|we|he|she|they)\b/gi;
+    for (const m of latestReply.matchAll(neitherNeg)) {
+      const pos = DAY21_NEG_TO_POS_AUX[m[1]!.toLowerCase().replace(/\u2019/g, "'")] ?? 'do';
+      push(m[0], `Neither ${pos} ${m[2]}`, `"Neither" is already negative — follow it with a positive auxiliary: "Neither ${pos} ${m[2]}" (Rule B).`);
+    }
+    const neitherAuxNot = /\bneither\s+(am|is|are|do|does|did|have|has|can|will|would)\s+not\s+(I|we|he|she|they)\b/gi;
+    for (const m of latestReply.matchAll(neitherAuxNot)) {
+      push(m[0], `Neither ${m[1]} ${m[2]}`, `Never add "not" after "Neither" — say "Neither ${m[1]} ${m[2]}" (Rule B).`);
+    }
+  } else if (isW46LessonId(lessonId)) {
+    detectW46LocalMistakes(lessonId, latestReply, push);
   }
 
   // Merge high-signal grammar & known misspelling checks from LocalDeterministicCoach
@@ -1460,6 +2016,15 @@ export function buildOfflineInterviewResponse(params: {
   localCorrections: readonly LessonInterviewCorrection[];
   offlineReason: EvaluationResult['offlineReason'];
 }): LessonInterviewResponse {
+  if (isW46LessonId(params.lessonId)) {
+    return buildW46OfflineInterviewResponse({
+      lessonId: params.lessonId,
+      learnerInterests: params.learnerInterests,
+      progress: params.progress,
+      localCorrections: params.localCorrections,
+      offlineReason: params.offlineReason,
+    });
+  }
   const cfg = INTERVIEW_CONFIGS[params.lessonId];
   const { metrics, shouldComplete, isShortReply } = params.progress;
   const interest = params.learnerInterests[0] ?? null;
@@ -1495,7 +2060,21 @@ export function buildOfflineInterviewResponse(params: {
                                 ? `used ${metrics.grammarUsed.length} relative clause${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
                                 : params.lessonId === 'day-13'
                                   ? `used ${metrics.grammarUsed.length} past-habit form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
-                                  : `used ${metrics.grammarUsed.length} possibility/deduction modal${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`,
+                                  : params.lessonId === 'day-14'
+                                    ? `used ${metrics.grammarUsed.length} possibility/deduction modal${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                                    : params.lessonId === 'day-15'
+                                      ? `used ${metrics.grammarUsed.length} present-tense / state form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                                      : params.lessonId === 'day-16'
+                                        ? `used ${metrics.grammarUsed.length} article structure${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                                        : params.lessonId === 'day-17'
+                                          ? `used ${metrics.grammarUsed.length} passive voice form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                                          : params.lessonId === 'day-18'
+                                            ? `used ${metrics.grammarUsed.length} Second Conditional form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 3).join(', ')})`
+                                            : params.lessonId === 'day-19'
+                                              ? `used ${metrics.grammarUsed.length} connector${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 4).join(', ')})`
+                                              : params.lessonId === 'day-20'
+                                                ? `used ${metrics.grammarUsed.length} polite indirect question${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 2).join(', ')})`
+                                                : `used ${metrics.grammarUsed.length} tag/agreement form${metrics.grammarUsed.length === 1 ? '' : 's'} (${metrics.grammarUsed.slice(0, 4).join(', ')})`,
       );
     }
     if (metrics.vocabUsed.length > 0) {
@@ -1535,7 +2114,21 @@ export function buildOfflineInterviewResponse(params: {
                                 ? '"I have a generous mentor who encourages me, and we meet at a sunny park where everyone feels they belong."'
                                 : params.lessonId === 'day-13'
                                   ? '"During my childhood, we didn’t use to stream songs, so I used to listen to the radio—now I usually use digital playlists."'
-                                  : '"The gate is locked, so the boat can’t be boarding yet—there must be a fog delay and we might leave in ten minutes."',
+                                  : params.lessonId === 'day-14'
+                                    ? '"The gate is locked, so the boat can’t be boarding yet—there must be a fog delay and we might leave in ten minutes."'
+                                    : params.lessonId === 'day-15'
+                                      ? '"Normally I manage regular tasks, but currently I’m working on a temporary project, and I prefer quiet mornings."'
+                                      : params.lessonId === 'day-16'
+                                        ? '"I visited an independent café near a park—the café has great quality, and good design makes sunlight feel magical."'
+                                        : params.lessonId === 'day-17'
+                                          ? '"Every ceramic cup is shaped from local clay, and our neighborhood hall was built in 1912 by local craftspeople."'
+                                          : params.lessonId === 'day-18'
+                                            ? '"If I had an extra day of freedom, I would explore a remote island, and if I were you, I wouldn’t hesitate to rest."'
+                                            : params.lessonId === 'day-19'
+                                              ? '"Even though the unexpected rain caused an obstacle, we switched plans because we stayed determined, so the outcome was worthwhile."'
+                                              : params.lessonId === 'day-20'
+                                                ? '"Excuse me, could you tell me where the north entrance is and do you know if audio assistance is available?"'
+                                                : '"So do I! Peaceful neighborhood parks make a charming first impression, don’t they? And neither do I—I never enjoy loud malls!"',
       metrics,
       completed: true,
       closingNote: metrics.goalSatisfied
@@ -1575,7 +2168,21 @@ export function buildOfflineInterviewResponse(params: {
                                 ? 'Good start! Try answering in a full sentence with "who", "which", or "where" — who is a person who really supports you?'
                                 : params.lessonId === 'day-13'
                                   ? 'Good start! Try answering in a full sentence with "I used to…" or "We didn’t use to…" — what did you use to do during your childhood?'
-                                  : 'Good start! Try answering in a full sentence with "might / could" or "must be / can’t be" — what do you think is happening when a café is dark and locked?',
+                                  : params.lessonId === 'day-14'
+                                    ? 'Good start! Try answering in a full sentence with "might / could" or "must be / can’t be" — what do you think is happening when a café is dark and locked?'
+                                    : params.lessonId === 'day-15'
+                                      ? 'Good start! Try answering in a full sentence contrasting your normal routine with what you’re working on this week — plus a state verb like "prefer" or "believe"!'
+                                      : params.lessonId === 'day-16'
+                                        ? 'Good start! Try describing a café or library in a full sentence using "a / an", "the", and a general zero-article word like "design" or "coffee"!'
+                                        : params.lessonId === 'day-17'
+                                          ? 'Good start! Try answering in a full sentence with Passive Voice ("is made / are recycled" or "was built / were invented")!'
+                                          : params.lessonId === 'day-18'
+                                            ? 'Good start! Try answering in a full Second Conditional sentence ("If I had… I would…" or "If I were you…")!'
+                                            : params.lessonId === 'day-19'
+                                              ? 'Good start! Try answering in a full sentence with a connector ("Although / Even though…", "because / because of…", or "…, so…")!'
+                                              : params.lessonId === 'day-20'
+                                                ? 'Good start! Try asking a polite indirect question ("Could you tell me where … is?" or "Do you know if … is available?")!'
+                                                : 'Good start! Try answering with a short agreement ("So do I!" / "Neither do I!") and a friendly question tag ("isn’t it?" / "don’t you?")!',
       corrections: [...params.localCorrections],
       suggestion:
         params.lessonId === 'day-1'
@@ -1604,7 +2211,21 @@ export function buildOfflineInterviewResponse(params: {
                                 ? 'Try: "My older sister is a reliable mentor who always encourages me and gives meaningful advice."'
                                 : params.lessonId === 'day-13'
                                   ? 'Try: "During my childhood, I used to borrow books from the library, and now I usually read digital ones."'
-                                  : 'Try: "The lights are off and the door is locked, so it can’t be open yet—they might be on a short break."',
+                                  : params.lessonId === 'day-14'
+                                    ? 'Try: "The lights are off and the door is locked, so it can’t be open yet—they might be on a short break."'
+                                    : params.lessonId === 'day-15'
+                                      ? 'Try: "Currently I’m working on a temporary project toward a deadline, and I prefer quiet mornings."'
+                                      : params.lessonId === 'day-16'
+                                        ? 'Try: "Last week I visited an independent café—the café had warm sunlight and wonderful coffee culture."'
+                                        : params.lessonId === 'day-17'
+                                          ? 'Try: "Traditional cups are shaped from clay and baked in a kiln, and our old bridge was built in 1924."'
+                                          : params.lessonId === 'day-18'
+                                            ? 'Try: "If I had an extra day of freedom, I would explore a remote mountain trail and rest."'
+                                            : params.lessonId === 'day-19'
+                                              ? 'Try: "Even though it rained heavily, we stayed determined and switched to an indoor solution."'
+                                              : params.lessonId === 'day-20'
+                                                ? 'Try: "Excuse me, could you tell me which platform the express leaves from and whether quiet seats are available?"'
+                                                : 'Try: "So do I! Peaceful gardens make a charming impression, don’t they?"',
       metrics,
       completed: false,
       closingNote: null,
@@ -2006,20 +2627,223 @@ export function buildOfflineInterviewResponse(params: {
     };
   }
 
-  // Day 14 deterministic follow-up guided by missing Modals of Possibility & Deduction (might / may / could vs. must be / can't be)
+  if (params.lessonId === 'day-14') {
+    // Day 14 deterministic follow-up guided by missing Modals of Possibility & Deduction (might / may / could vs. must be / can't be)
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Think about a moment connected to ${interest} when a clue made you 95% sure—what did you realize must be true or can’t be true?`
+        : 'Now look at the clues: if a train station is suddenly crowded and silent, what must be happening—and what can’t be true?';
+      suggestion = 'Try: "There must be a sudden weather delay, so our train can’t be at the platform yet."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'When a schedule feels uncertain and you notice an unexpected delay, how do you guess what happened and confirm the new time?';
+      suggestion = 'Try: "When I notice a delay, I check for a clue, guess we may not arrive early, and confirm updates online."';
+    } else {
+      nextQuestion = 'If a friend forgets a warm coat in an empty room, where might they be right now—and could they return soon?';
+      suggestion = 'Try: "They must be nearby in the building—they might be downstairs and could probably return in five minutes."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-15') {
+    // Day 15 deterministic follow-up guided by Present Simple vs. Present Continuous & State Verbs
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `What do you prefer or believe about ${interest}, and what temporary thing are you currently learning or working on this month?`
+        : 'How do you feel about temporary changes at work or home—do you prefer a steady permanent routine, and what are you currently adapting to?';
+      suggestion = 'Try: "I prefer a calm permanent routine, but currently I’m working on an exciting project and I believe it helps me adapt."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'When a big project deadline approaches, how do you manage your time and help your team adapt smoothly?';
+      suggestion = 'Try: "When a tight deadline arrives, I manage my tasks early and understand why clear communication matters."';
+    } else {
+      nextQuestion = 'Right now, what is one skill or habit you are building this month that you want to keep permanently?';
+      suggestion = 'Try: "Currently I’m practicing English every day because I believe steady habits build permanent confidence."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-16') {
+    // Day 16 deterministic follow-up guided by Articles (a/an, the & zero article Ø)
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `In general, what kind of music, coffee culture, or design connected to ${interest} do you love—especially after dinner or on weekends?`
+        : 'Speaking in general (no "the"!), what do you love most about good design, natural sunlight, or café culture after dinner?';
+      suggestion = 'Try: "Good design and natural sunlight matter a lot to me, and after dinner I love quiet music and tea."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'When you visit a museum or independent café, do you notice the materials, the quality, or carry a small journal for ideas?';
+      suggestion = 'Try: "I carry a paper journal and admire warm materials, great quality, and a clear purpose in every building."';
+    } else {
+      nextQuestion = 'Is there a famous place in the United States, Canada, or another country where you would love to explore local architecture?';
+      suggestion = 'Try: "I would love to visit a quiet library in Canada or an independent café in the United States."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-17') {
+    // Day 17 deterministic follow-up guided by Present & Past Passive
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Think of an iconic invention or historic place linked to ${interest}—when was it built or invented, and how is it still restored or cared for today?`
+        : 'Now tell me about a historic building, bridge, or invention—when was it built or invented, and who was it created by?';
+      suggestion = 'Try: "Our city’s stone bridge was built in 1924 by local workers, and the steel frame is inspected every spring."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'Do you prefer traditional handmade craft—like clay pottery or restored bikes—over things made in a big factory?';
+      suggestion = 'Try: "I admire handmade craft where clay bowls are baked and polished by hand instead of rushed in a factory."';
+    } else {
+      nextQuestion = 'What everyday materials are recycled best in your city so old things are restored rather than thrown away?';
+      suggestion = 'Try: "Glass bottles and steel frames are recycled and restored every week in local workshops."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-18') {
+    // Day 18 deterministic follow-up guided by Second Conditional (would & If I were)
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Imagine a busy friend wants to explore ${interest} but keeps waiting—starting with "If I were you…", what warm advice would you give them?`
+        : 'Now imagine a friend works too hard and keeps postponing a dream—starting with "If I were you…", what would you tell them?';
+      suggestion = 'Try: "If I were you, I wouldn’t hesitate to protect twenty calm minutes every evening for that opportunity."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'If you suddenly won a huge prize—even if it isn’t realistic—would you invest in learning, donate to a charity, or explore a remote place?';
+      suggestion = 'Try: "If I won a prize, I would invest in a scholarship, donate to a charity, and explore a remote island."';
+    } else {
+      nextQuestion = 'If you could live anywhere for six months with total freedom, where would you go and what new skill would you practice?';
+      suggestion = 'Try: "If I had six months of freedom, I would rent a quiet mountain cabin and learn acoustic guitar."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-19') {
+    // Day 19 deterministic follow-up guided by Contrast (although/even though/however) & Reason/Result (because/because of/so)
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Think of a surprising hurdle connected to ${interest}—using "although / even though" or "because / so", how did you switch to a new solution?`
+        : 'Tell me why your plans had to shift—using "because / because of" or "although / even though", how did you switch to a creative solution?';
+      suggestion = 'Try: "Because of the unexpected weather, we switched indoors; however, the outcome eventually felt worthwhile."';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'Even when you felt exhausted after facing an obstacle, what helped you persist and make the final outcome worthwhile?';
+      suggestion = 'Try: "Although I felt exhausted, I persisted with a clear solution, and the outcome was completely worthwhile."';
+    } else {
+      nextQuestion = 'Looking back now, what lesson did you eventually learn from handling that unexpected turn calmly?';
+      suggestion = 'Try: "Even though setbacks feel stressful at first, staying determined helps you find a better solution."';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  if (params.lessonId === 'day-20') {
+    // Day 20 deterministic follow-up guided by Polite Indirect Questions (Wh- statement order & if/whether)
+    let nextQuestion: string;
+    let suggestion: string;
+    if (!metrics.grammarExtraMet) {
+      nextQuestion = interest
+        ? `Great! Now ask me a polite Yes/No question using "Do you know if…" or "Could you let me know whether…" about a tour or ticket connected to ${interest}!`
+        : 'Great! Now try a polite Yes/No indirect question using "Do you know if…" or "Could you let me know whether…" about audio assistance or quiet seats!';
+      suggestion = 'Try: "Do you know if free audio assistance is available, or whether quiet seats are still open?"';
+    } else if (!metrics.vocabMet) {
+      nextQuestion = 'Suppose you just walked into a large museum—how would you inquire politely about the north entrance, an exhibit schedule, or friendly directions?';
+      suggestion = 'Try: "Excuse me, I’d like to inquire politely—could you tell me where the main exhibit entrance is?"';
+    } else {
+      nextQuestion = 'One last station check: ask me politely what time the next express departure leaves or which platform it boards from!';
+      suggestion = 'Try: "Could you tell me what time the next departure leaves and which platform it boards from?"';
+    }
+
+    return {
+      source: 'local',
+      offlineReason: params.offlineReason,
+      coachReply: `${ack} ${nextQuestion}`,
+      corrections: [...params.localCorrections],
+      suggestion,
+      metrics,
+      completed: false,
+      closingNote: null,
+    };
+  }
+
+  // Day 21 deterministic follow-up guided by Question Tags & Natural Agreement (So / Neither)
   let nextQuestion: string;
   let suggestion: string;
   if (!metrics.grammarExtraMet) {
     nextQuestion = interest
-      ? `Think about a moment connected to ${interest} when a clue made you 95% sure—what did you realize must be true or can’t be true?`
-      : 'Now look at the clues: if a train station is suddenly crowded and silent, what must be happening—and what can’t be true?';
-    suggestion = 'Try: "There must be a sudden weather delay, so our train can’t be at the platform yet."';
+      ? `I’m super enthusiastic about ${interest}, and I’ve never met anyone who dislikes a warm conversation! How would you agree using "So…" or "Neither…"—or add a friendly question tag like "doesn’t it?" or "haven’t you?"`
+      : 'I’m super enthusiastic about live neighborhood music, and I’ve never been to a jazz show in New Orleans! Agree with "So am I" or "Neither have I"—and add a friendly question tag!';
+    suggestion = 'Try: "So am I, and neither have I! Live music helps strangers connect quickly, doesn’t it?"';
   } else if (!metrics.vocabMet) {
-    nextQuestion = 'When a schedule feels uncertain and you notice an unexpected delay, how do you guess what happened and confirm the new time?';
-    suggestion = 'Try: "When I notice a delay, I check for a clue, guess we may not arrive early, and confirm updates online."';
+    nextQuestion = 'What makes a great first impression so a friendly conversation never feels awkward—is finding something in common the secret?';
+    suggestion = 'Try: "Yes, a friendly smile makes a charming impression and helps people connect without feeling awkward, doesn’t it?"';
   } else {
-    nextQuestion = 'If a friend forgets a warm coat in an empty room, where might they be right now—and could they return soon?';
-    suggestion = 'Try: "They must be nearby in the building—they might be downstairs and could probably return in five minutes."';
+    nextQuestion = 'One last thought: sharing an honest opinion about charming local spots is the best icebreaker, isn’t it?';
+    suggestion = 'Try: "It really is—and I love enthusiastic conversations about local cafés, don’t you?"';
   }
 
   return {

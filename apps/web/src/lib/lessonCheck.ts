@@ -2,6 +2,7 @@
  * Pure answer-checking helpers for coursebook lessons (unit-tested in test/lessonCheck.test.ts).
  */
 import type { LessonId } from '@fluentforge/curriculum';
+import { checkW46LessonWriting, isW46LessonId } from './lessonCheckW46';
 
 /** Lowercase, fold diacritics, drop punctuation and apostrophes, collapse spaces. */
 export function normalize(text: string): string {
@@ -40,7 +41,18 @@ export function expandContractions(text: string): string {
     .replace(/\bdon't\b/gi, 'do not')
     .replace(/\bdoesn't\b/gi, 'does not')
     .replace(/\bshouldn't\b/gi, 'should not')
-    .replace(/\bmustn't\b/gi, 'must not');
+    .replace(/\bmustn't\b/gi, 'must not')
+    .replace(/\bhadn't\b/gi, 'had not')
+    .replace(/\bwouldn't\b/gi, 'would not')
+    .replace(/\bcouldn't\b/gi, 'could not')
+    .replace(/\bcan't\b/gi, 'cannot')
+    .replace(/\bcan not\b/gi, 'cannot')
+    .replace(/\b(i|you|we|they|he|she|it|that|there)'ll\b/gi, '$1 will')
+    .replace(
+      /\b(i|you|we|they|he|she|it)'d(?=\s+(?:better|never|already|just|been|known|left|gone|seen|eaten|taken|written|made|done|found|given|packed|checked|arrived|finished|started|studied|visited|tried|booked|missed|called|forgotten|remembered|[a-z]{3,}ed)\b)/gi,
+      '$1 had',
+    )
+    .replace(/\b(i|you|we|they|he|she|it)'d\b/gi, '$1 would');
 }
 
 export function matchesAny(value: string, answers: readonly string[]): boolean {
@@ -233,6 +245,97 @@ const DAY14_VOCAB_PATTERNS: RegExp[] = [
   /\bconfirm(?:s|ed|ing)?\b/i,
 ];
 
+const DAY15_VOCAB_PATTERNS: RegExp[] = [
+  /\btemporary\b/i,
+  /\bpermanent(?:ly)?\b/i,
+  /\bprojects?\b/i,
+  /\bprefer(?:s|red|ring)?\b/i,
+  /\bunderstand(?:s|ing)?\b/i,
+  /\bbeliev(?:e|es|ed|ing)\b/i,
+  /\bdeadlines?\b/i,
+  /\badapt(?:s|ed|ing)?\b/i,
+  /\bmanag(?:e|es|ed|ing)\b/i,
+  /\bcurrently\b/i,
+];
+
+const DAY16_VOCAB_PATTERNS: RegExp[] = [
+  /\barchitects?\b/i,
+  /\bdesign(?:s|ed|ing)?\b/i,
+  /\bmaterials?\b/i,
+  /\bcultures?\b/i,
+  /\bknowledge\b/i,
+  /\bsunlight\b/i,
+  /\broast(?:s|ed|ing)?\b/i,
+  /\bjournals?\b/i,
+  /\bqualit(?:y|ies)\b/i,
+  /\bpurposes?\b/i,
+];
+
+const DAY17_VOCAB_PATTERNS: RegExp[] = [
+  /\bcrafts?\b/i,
+  /\bclay\b/i,
+  /\bbak(?:e|es|ed|ing)\b/i,
+  /\bpolish(?:es|ed|ing)?\b/i,
+  /\brecycl(?:e|es|ed|ing)\b/i,
+  /\binspect(?:s|ed|ing)?\b/i,
+  /\brestor(?:e|es|ed|ing)\b/i,
+  /\bframes?\b/i,
+  /\bfactor(?:y|ies)\b/i,
+  /\binvent(?:s|ed|ing)?\b/i,
+];
+
+const DAY18_VOCAB_PATTERNS: RegExp[] = [
+  /\bimagin(?:e|es|ed|ing)\b/i,
+  /\bopportunit(?:y|ies)\b/i,
+  /\bfreedom\b/i,
+  /\bexplor(?:e|es|ed|ing)\b/i,
+  /\bhesitat(?:e|es|ed|ing)\b/i,
+  /\binvest(?:s|ed|ing)?\b/i,
+  /\bdonat(?:e|es|ed|ing)\b/i,
+  /\bcharit(?:y|ies)\b/i,
+  /\bremote\b/i,
+  /\brealistic\b/i,
+];
+
+const DAY19_VOCAB_PATTERNS: RegExp[] = [
+  /\bobstacles?\b/i,
+  /\bpersist(?:s|ed|ing)?\b/i,
+  /\bunexpected\b/i,
+  /\bswitch(?:es|ed|ing)?\b/i,
+  /\boutcomes?\b/i,
+  /\bexhausted\b/i,
+  /\bdetermined\b/i,
+  /\bsolutions?\b/i,
+  /\bworthwhile\b/i,
+  /\beventually\b/i,
+];
+
+const DAY20_VOCAB_PATTERNS: RegExp[] = [
+  /\bpolite(?:ly)?\b/i,
+  /\bdirect(?:ly)?\b/i,
+  /\bdirections?\b/i,
+  /\binquir(?:e|es|ed|ing)\b/i,
+  /\bassistance\b/i,
+  /\bentrances?\b/i,
+  /\bexhibits?\b/i,
+  /\bplatforms?\b/i,
+  /\bdepartures?\b/i,
+  /\bavailable\b/i,
+];
+
+const DAY21_VOCAB_PATTERNS: RegExp[] = [
+  /\bfriendly\b/i,
+  /\bagree(?:s|d|ing)?\b/i,
+  /\bconversations?\b/i,
+  /\bimpressions?\b/i,
+  /\bcharming\b/i,
+  /\bawkward\b/i,
+  /\benthusiastic\b/i,
+  /\bopinions?\b/i,
+  /\bcommon\b/i,
+  /\bconnect(?:s|ed|ing)?\b/i,
+];
+
 const NON_GERUND_ING =
   '(?:something|nothing|everything|anything|morning|evening|spring|thing|things|ring|king|wing|string|ceiling|wedding|building|clothing|feeling|meaning|beijing)';
 const NON_FUTURE_ING_ADJ =
@@ -363,6 +466,122 @@ const DAY14_DEDUCTION_RX = new RegExp(
   'gi',
 );
 const DAY14_ALL_RX = new RegExp(`(?:${DAY14_POSSIBILITY_RX.source}|${DAY14_DEDUCTION_RX.source})`, 'gi');
+
+const DAY15_BAD_STATE_ING = '(?:understanding|knowing|believing|preferring|wanting|needing|belonging|owning|remembering|seeming)';
+const DAY15_ING_TO_BASE: Record<string, string> = {
+  understanding: 'understand',
+  knowing: 'know',
+  believing: 'believe',
+  preferring: 'prefer',
+  wanting: 'want',
+  needing: 'need',
+  belonging: 'belong',
+  owning: 'own',
+  remembering: 'remember',
+  seeming: 'seem',
+};
+const DAY15_PRES_CONT_RX = new RegExp(
+  `\\b(?:(?:i['’]m|you['’]re|we['’]re|they['’]re|he['’]s|she['’]s|it['’]s|(?:am|is|are))\\s+(?:currently\\s+|still\\s+|just\\s+|also\\s+|not\\s+)?(?!going\\s+to\\b|${DAY15_BAD_STATE_ING}\\b|${NON_GERUND_ING}\\b|${NON_FUTURE_ING_ADJ}\\b)[a-z]{2,}ing)\\b`,
+  'gi',
+);
+const DAY15_STATE_SIMPLE_RX =
+  /\b(?:i|you|we|they)\s+(?:really\s+|also\s+|still\s+|always\s+)?(?:know|believe|understand|prefer|want|need|own|remember|love|like)\b|\b(?:he|she|it|[a-z]+)\s+(?:really\s+|also\s+|still\s+|always\s+)?(?:knows|believes|understands|prefers|wants|needs|owns|remembers|loves|likes)\b/gi;
+const DAY15_ALL_RX = new RegExp(`(?:${DAY15_PRES_CONT_RX.source}|${DAY15_STATE_SIMPLE_RX.source})`, 'gi');
+
+const DAY16_VOWEL_SOUND_NOUNS = '(?:architect|espresso|hour|independent|interesting|office|artist|engineer|umbrella|apple|evening|afternoon|island|idea|open)';
+const DAY16_CONSONANT_SOUND_NOUNS = '(?:university|useful|unit|european|unique|uniform|journal|library|caf[eé]|building|counter|terrace|museum|park|purpose|material|cup|city|book)';
+const DAY16_JOBS = '(?:architect|engineer|teacher|doctor|student|manager|barista|writer|painter|designer|nurse|librarian|chef|developer)';
+const DAY16_ZERO_COUNTRIES_MEALS = '(?:canada|japan|colombia|ethiopia|brazil|france|spain|italy|germany|breakfast|lunch|dinner)';
+const DAY16_ZERO_GENERALS = '(?:coffee|coffee\\s+culture|good\\s+design|design|natural\\s+sunlight|sunlight|good\\s+materials|fresh\\s+materials|shared\\s+knowledge|knowledge|architecture|music|tea|water|quality|warmth|conversation)';
+const DAY16_RULE_A_RX = new RegExp(
+  `\\b(?:an\\s+${DAY16_VOWEL_SOUND_NOUNS}\\b|a\\s+${DAY16_CONSONANT_SOUND_NOUNS}\\b|the\\s+(?:united\\s+states|rocky\\s+mountains|pacific\\s+ocean|world|sun|best\\s+[a-z]+|library|caf[eé]|espresso|reading\\s+hall|water|counter|terrace|job|real\\s+secret|building|park|room|city|morning|afternoon|evening))`,
+  'gi',
+);
+const DAY16_RULE_B_RX = new RegExp(
+  `(?<!\\bthe\\s+)\\b(?:(?:after|before|during|for)\\s+(?:breakfast|lunch|dinner)|in\\s+(?:canada|japan|colombia|ethiopia|brazil|france|spain|italy|germany)|${DAY16_ZERO_GENERALS})\\b`,
+  'gi',
+);
+const DAY16_ALL_RX = new RegExp(`(?:${DAY16_RULE_A_RX.source}|${DAY16_RULE_B_RX.source})`, 'gi');
+
+const DAY17_V3 =
+  '(?:shaped|baked|dried|brushed|fired|founded|used|recycled|wrapped|inspected|polished|built|rebuilt|cared|restored|brought|stripped|cleaned|repainted|painted|tightened|invented|admired|tested|returned|made|grown|sold|written|designed|created|repaired|delivered|prepared|cooked|roasted|served|woven|carved|printed|drawn|known|chosen|kept|opened|closed)';
+const DAY17_BASE_TO_V3: Record<string, string> = {
+  shape: 'shaped',
+  bake: 'baked',
+  build: 'built',
+  make: 'made',
+  bring: 'brought',
+  inspect: 'inspected',
+  polish: 'polished',
+  restore: 'restored',
+  recycle: 'recycled',
+  invent: 'invented',
+  paint: 'painted',
+  write: 'written',
+  grow: 'grown',
+  sell: 'sold',
+};
+const DAY17_PLURAL_NOUNS = '(?:bicycles|bikes|mugs|bowls|cups|scraps|gears|wheels|frames|bridges|buildings|pieces|books)';
+const DAY17_PRES_PASSIVE_RX = new RegExp(
+  `(?:(?<!\\b${DAY17_PLURAL_NOUNS}\\s+)\\b(?:is|isn['’]t)|\\b(?:are|aren['’]t))\\s+(?:still\\s+|usually\\s+|always\\s+|often\\s+|carefully\\s+|slowly\\s+|completely\\s+)?${DAY17_V3}\\b`,
+  'gi',
+);
+const DAY17_PAST_PASSIVE_RX = new RegExp(
+  `(?:(?<!\\b${DAY17_PLURAL_NOUNS}\\s+)\\b(?:was|wasn['’]t)|\\b(?:were|weren['’]t))\\s+(?:first\\s+|originally\\s+|carefully\\s+|completely\\s+|also\\s+)?${DAY17_V3}\\b`,
+  'gi',
+);
+const DAY17_ALL_RX = new RegExp(`(?:${DAY17_PRES_PASSIVE_RX.source}|${DAY17_PAST_PASSIVE_RX.source})`, 'gi');
+
+const DAY18_WOULD_RX =
+  /(?<!\bif\s+(?:i|you|we|they|he|she|it|[a-z]+)\s+)(?:\b(?:wouldn['’]t|would\s+not|would)\b|['’]d)\s+(?!to\b)(?:also\s+|still\s+|never\s+|definitely\s+|probably\s+|happily\s+)?[a-z]{2,}\b/gi;
+const DAY18_IF_WERE_RX = /\bif\s+(?:i|he|she|it|music|work|time|the\s+[a-z]+|my\s+[a-z]+)\s+were\b/gi;
+const DAY18_ALL_RX = new RegExp(`(?:${DAY18_WOULD_RX.source}|${DAY18_IF_WERE_RX.source})`, 'gi');
+
+const DAY19_CONTRAST_RX =
+  /(?:\b(?:although|even\s+though)\b(?![^.!?\n]{1,80},\s*but\b)|(?:^|[.!?;]\s*)however\s*,)/gim;
+const DAY19_CAUSE_RESULT_RX =
+  /(?:\bbecause\s+of\b(?!\s+(?:i|you|we|they|he|she|it)\s+(?:was|were|is|are|am|had|have|rained|flooded|failed|broke|felt|needed|wanted|couldn['’]t|didn['’]t)\b)|(?<=[a-z,]\s+)\bbecause\b(?!\s+of\b)|\bbecause\b(?!\s+of\b)(?![^.!?\n]{1,80},\s*so\b)|(?<!(?:^|[.!?\n]\s*)because\s+(?!of\b)[^.!?\n]{1,80}),\s*so\b(?=\s+[a-z]{2,}\b))/gim;
+const DAY19_ALL_RX = new RegExp(`(?:${DAY19_CONTRAST_RX.source}|${DAY19_CAUSE_RESULT_RX.source})`, 'gim');
+
+const DAY20_OPENER =
+  "(?:could\\s+you\\s+(?:tell\\s+me|let\\s+me\\s+know)|can\\s+you\\s+tell\\s+me|do\\s+you\\s+know|would\\s+you\\s+mind\\s+telling\\s+me|i(?:'d|\\u2019d|\\s+would)\\s+like\\s+to\\s+know|i\\s+was\\s+wondering)";
+const DAY20_WH_INDIRECT_RX = new RegExp(
+  `\\b${DAY20_OPENER}\\s+(?:what\\s+time|which\\s+(?!(?:is|are|was|were|do|does|did|can|will)\\b)[a-z]+|how\\s+(?:far|long|much|many)|where|when|what(?!\\s+time\\b)|who|why)\\s+(?!(?:is|are|was|were|do|does|did|can|will)\\b)(?:the\\s+[a-z0-9]+(?:\\s+[a-z0-9]+)?|this\\s+[a-z]+|that\\s+[a-z]+|my\\s+[a-z]+|our\\s+[a-z]+|platform\\s+\\d+|[a-z]{2,})\\b`,
+  'gi',
+);
+const DAY20_YESNO_INDIRECT_RX = new RegExp(
+  `\\b(?:${DAY20_OPENER}|ask(?:ed|ing)?)\\s+(?:if|whether)\\s+(?!(?:is|are|was|were|do|does|did)\\b)[a-z]{2,}\\b`,
+  'gi',
+);
+const DAY20_ALL_RX = new RegExp(`(?:${DAY20_WH_INDIRECT_RX.source}|${DAY20_YESNO_INDIRECT_RX.source})`, 'gi');
+const DAY20_BASE_TO_PAST: Record<string, string> = {
+  leave: 'left',
+  go: 'went',
+  open: 'opened',
+  close: 'closed',
+  start: 'started',
+  change: 'changed',
+  arrive: 'arrived',
+  stop: 'stopped',
+};
+
+const DAY21_NEG_TO_POS_AUX: Record<string, string> = {
+  "don't": 'do',
+  "doesn't": 'does',
+  "didn't": 'did',
+  "haven't": 'have',
+  "hasn't": 'has',
+  "aren't": 'am',
+  "isn't": 'is',
+  "can't": 'can',
+  "won't": 'will',
+  "wouldn't": 'would',
+};
+const DAY21_TAG_RX =
+  /(?<=,\s*)(?:(?<!\b(?:love|like|enjoy|prefer|smells|feels|visit)\b[^,!?\n]{0,45},\s*)isn['’]t\s+it|(?:aren['’]t|wasn['’]t|weren['’]t|don['’]t|doesn['’]t|didn['’]t|haven['’]t|hasn['’]t|can['’]t|won['’]t|wouldn['’]t|shouldn['’]t|is|are|was|were|do|does|did|have|has|can|will|would|shall)\s+(?:it|you|he|she|they|we|i|there))\b(?=\s*[?!.]|\s*$)/gi;
+const DAY21_AGREE_RX =
+  /\b(?:so|neither)\s+(?:am|is|are|was|were|do|does|did|have|has|can|will|would)\s+(?:i|we|you|he|she|they)\b/gi;
+const DAY21_ALL_RX = new RegExp(`(?:${DAY21_TAG_RX.source}|${DAY21_AGREE_RX.source})`, 'gi');
 
 function thirdPersonPresent(base: string): string {
   const b = base.toLowerCase();
@@ -1438,6 +1657,345 @@ export function checkPossibilityModalsWriting(text: string): WritingCheck {
   return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
 }
 
+/** Offline checker for Day 15 AI Work: checks Present Simple vs. Present Continuous & State Verbs. */
+export function checkStateActionWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY15_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY15_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const badStateIng = new RegExp(
+    `\\b(i['’]m|i\\s+am|you['’]re|you\\s+are|we['’]re|we\\s+are|they['’]re|they\\s+are|he['’]s|he\\s+is|she['’]s|she\\s+is)\\s+(${DAY15_BAD_STATE_ING})\\b`,
+    'gi',
+  );
+  for (const m of text.matchAll(badStateIng)) {
+    const subjRaw = m[1]!.split(/['’\s]/)[0]!;
+    const lowerSubj = subjRaw.toLowerCase();
+    const base = DAY15_ING_TO_BASE[m[2]!.toLowerCase()] ?? m[2]!;
+    const conj = lowerSubj === 'he' || lowerSubj === 'she' ? thirdPersonPresent(base) : base;
+    fixes.push({
+      from: m[0],
+      to: `${subjRaw} ${conj}`,
+      why: `"${base}" is a state verb — keep it in Present Simple ("${subjRaw} ${conj}"), never "-ing" (Rule B).`,
+      rule: 'B',
+    });
+  }
+  const missingBe = /\b(I|you|we|they|he|she)\s+(currently\s+)?(working|staying|covering|testing|learning|racing|adapting|visiting)\b/gi;
+  for (const m of text.matchAll(missingBe)) {
+    const subj = m[1]!;
+    const lower = subj.toLowerCase();
+    const be = lower === 'i' ? 'am' : lower === 'he' || lower === 'she' ? 'is' : 'are';
+    fixes.push({
+      from: m[0],
+      to: `${subj} ${be} ${m[2] ?? ''}${m[3]}`.replace(/\s+/g, ' ').trim(),
+      why: `Include "${be}" before "-ing" in Present Continuous (Rule A).`,
+      rule: 'A',
+    });
+  }
+
+  const hasCont = new RegExp(DAY15_PRES_CONT_RX.source, 'i').test(text);
+  const hasState = new RegExp(DAY15_STATE_SIMPLE_RX.source, 'i').test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Contrast what you normally do with temporary actions ("I’m working on…") and state verbs ("I prefer / understand / believe…").';
+  else if (!hasCont || !hasState) nextTip = 'Include BOTH a Present Continuous temporary action (am/is/are + -ing) AND a Present Simple state verb (prefer, believe, understand, know, want).';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "temporary", "permanent", "project", "deadline", "adapt", or "currently".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} explaining how you adapt this week.`;
+  else nextTip = 'Great contrast! Remember: Present Continuous for temporary/right-now actions, and Present Simple for state verbs (no -ing).';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
+/** Offline checker for Day 16 AI Work: checks Articles (a / an vs. the vs. zero article). */
+export function checkArticlesWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY16_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\s+/g, ' ').trim());
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY16_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const missingJobArt = new RegExp(`\\b(I\\s+am|I['’]m|he\\s+is|he['’]s|she\\s+is|she['’]s)\\s+(${DAY16_JOBS})\\b`, 'gi');
+  for (const m of text.matchAll(missingJobArt)) {
+    const job = m[2]!;
+    const art = /^[aeiou]/i.test(job) ? 'an' : 'a';
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${art} ${job}`,
+      why: `Use "${art}" before singular jobs like "${job}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const wrongA = new RegExp(`\\ba\\s+(${DAY16_VOWEL_SOUND_NOUNS})\\b`, 'gi');
+  for (const m of text.matchAll(wrongA)) {
+    fixes.push({
+      from: m[0],
+      to: `an ${m[1]}`,
+      why: `Use "an" before a vowel sound like "${m[1]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const wrongAn = /\ban\s+(university|useful|unique|uniform|european)\b/gi;
+  for (const m of text.matchAll(wrongAn)) {
+    fixes.push({
+      from: m[0],
+      to: `a ${m[1]}`,
+      why: `"${m[1]}" starts with a consonant "y" sound, so use "a ${m[1]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const theBeforeMealOrCountry = new RegExp(`\\b(after|before|during|in)\\s+the\\s+(${DAY16_ZERO_COUNTRIES_MEALS})\\b`, 'gi');
+  for (const m of text.matchAll(theBeforeMealOrCountry)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${m[2]}`,
+      why: `Do not use "the" before meals or single countries like "${m[2]}" (Rule B).`,
+      rule: 'B',
+    });
+  }
+  const bareUS = /(?<!\bthe\s+)\bUnited\s+States\b/g;
+  for (const m of text.matchAll(bareUS)) {
+    fixes.push({
+      from: m[0],
+      to: 'the United States',
+      why: 'Use "the" with plural country names like "the United States" (Rule A).',
+      rule: 'A',
+    });
+  }
+
+  const hasA = new RegExp(DAY16_RULE_A_RX.source, 'i').test(text);
+  const hasB = new RegExp(DAY16_RULE_B_RX.source, 'i').test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Use a mix of "a / an" (first mention or job), "the" (specific/2nd mention), and zero article for general nouns or meals.';
+  else if (!hasA || !hasB) nextTip = 'Include BOTH a specific article ("a / an / the") AND a general zero-article phrase (like "good design", "coffee culture", or "after dinner").';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "architect", "design", "material", "culture", "sunlight", "journal", or "quality".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} describing the place or everyday culture you love.`;
+  else nextTip = 'Great article control! Remember: a/an by sound, the for specific/2nd mentions, and zero article for general ideas & meals.';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
+/** Offline checker for Day 17 AI Work: checks Present & Past Passive (is/are + V3 vs. was/were + V3). */
+export function checkPassiveWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY17_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY17_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const baseKeys = Object.keys(DAY17_BASE_TO_V3).join('|');
+  const beBase = new RegExp(`\\b(is|are|was|were)\\s+(${baseKeys})\\b`, 'gi');
+  for (const m of text.matchAll(beBase)) {
+    const v3 = DAY17_BASE_TO_V3[m[2]!.toLowerCase()] ?? m[2]!;
+    const isPast = /^w/i.test(m[1]!);
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${v3}`,
+      why: `In Passive Voice, follow "${m[1]}" with the V3 past participle "${v3}", not "${m[2]}" (Rule ${isPast ? 'B' : 'A'}).`,
+      rule: isPast ? 'B' : 'A',
+    });
+  }
+  const pluralWrongBe =
+    /\b(bicycles|bikes|mugs|bowls|cups|scraps|gears|wheels|frames|bridges|buildings|pieces|books)\s+(is|was)\s+([a-z]{3,})\b/gi;
+  for (const m of text.matchAll(pluralWrongBe)) {
+    const fixedBe = m[2]!.toLowerCase() === 'is' ? 'are' : 'were';
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${fixedBe} ${m[3]}`,
+      why: `"${m[1]}" is plural, so use "${fixedBe} ${m[3]}" (Rule ${fixedBe === 'were' ? 'B' : 'A'}).`,
+      rule: fixedBe === 'were' ? 'B' : 'A',
+    });
+  }
+
+  const hasPres = new RegExp(DAY17_PRES_PASSIVE_RX.source, 'i').test(text);
+  const hasPast = new RegExp(DAY17_PAST_PASSIVE_RX.source, 'i').test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Add more passive voice forms like "is shaped", "are recycled", "was built", or "were invented".';
+  else if (!hasPres || !hasPast) nextTip = 'Include BOTH Present Passive (is/are + V3) AND Past Passive (was/were + V3).';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "craft", "clay", "bake", "recycle", "inspect", "restore", or "invent".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} explaining how the object is cared for or was built.`;
+  else nextTip = 'Great passive voice! Remember: is/are + V3 for regular processes and was/were + V3 for finished history.';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
+/** Offline checker for Day 18 AI Work: checks Second Conditional (If + Past Simple, would + base & If I were you). */
+export function checkSecondConditionalWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY18_ALL_RX) ?? []).map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim());
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY18_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const ifWould = /\bif\s+(I|you|we|they|he|she|it)\s+would\s+(have|be|own|win|know|go|live|get|find|see)\b/gi;
+  const pastMap: Record<string, string> = {
+    have: 'had',
+    be: 'were',
+    own: 'owned',
+    win: 'won',
+    know: 'knew',
+    go: 'went',
+    live: 'lived',
+    get: 'got',
+    find: 'found',
+    see: 'saw',
+  };
+  for (const m of text.matchAll(ifWould)) {
+    const past = pastMap[m[2]!.toLowerCase()] ?? m[2]!;
+    fixes.push({
+      from: m[0],
+      to: `if ${m[1]} ${past}`,
+      why: `Never put "would" inside an if-clause — use Past Simple ("if ${m[1]} ${past}") (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const ifIAmYou = /\bif\s+I\s+am\s+you\b/gi;
+  for (const m of text.matchAll(ifIAmYou)) {
+    fixes.push({
+      from: m[0],
+      to: 'if I were you',
+      why: 'For imaginary advice, always say "If I were you" (not "If I am you") (Rule B).',
+      rule: 'B',
+    });
+  }
+  const wouldTo = /\b(would|wouldn['’]t)\s+to\s+([a-z]{2,})\b/gi;
+  for (const m of text.matchAll(wouldTo)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${m[2]}`,
+      why: `Follow "${m[1]}" directly with the bare base verb "${m[2]}", never "to" (Rule A).`,
+      rule: 'A',
+    });
+  }
+
+  const hasWould = new RegExp(DAY18_WOULD_RX.source, 'i').test(text);
+  const hasWere = new RegExp(DAY18_IF_WERE_RX.source, 'i').test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Add more Second Conditional clauses ("If I had… I would…", "I wouldn’t…", "If I were you…").';
+  else if (!hasWould || !hasWere) nextTip = 'Include BOTH a "would / wouldn’t + verb" dream result AND an unreal "If I were you / If … were" clause.';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "imagine", "opportunity", "freedom", "explore", "hesitate", "donate", or "remote".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} explaining your ideal extra day.`;
+  else nextTip = 'Great Second Conditional! Remember: If + Past Simple (no "would" after If), would + bare verb, and "If I were you" for advice.';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
+/** Offline checker for Day 19 AI Work: checks Contrast & Reason/Result connectors without double-connecting. */
+export function checkConnectorsWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY19_ALL_RX) ?? [])
+    .map((w) => w.toLowerCase().replace(/^[.!?;,\s]+/, '').replace(/[,]+$/, '').replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY19_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const althoughBut = /\b(although|even\s+though)\s+([^.!?\n]{3,80}?),\s*but\b/gi;
+  for (const m of text.matchAll(althoughBut)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${m[2]},`,
+      why: `Never combine "${m[1]}" and "but" in the same sentence — remove "but" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const becauseSo = /(?:^|[.!?\n]\s*)(because)\s+(?!of\b)([^.!?\n]{3,80}?),\s*so\b/gim;
+  for (const m of text.matchAll(becauseSo)) {
+    fixes.push({
+      from: `${m[1]} ${m[2]}, so`,
+      to: `because ${m[2]},`,
+      why: 'Never combine "because" and "so" in one sentence — keep only one connector (Rule B).',
+      rule: 'B',
+    });
+  }
+  const becauseOfClause =
+    /\bbecause\s+of\s+(I|you|we|they|he|she|it)\s+(was|were|is|are|am|had|have|rained|flooded|failed|broke|felt|needed|wanted|couldn['’]t|didn['’]t)\b/gi;
+  for (const m of text.matchAll(becauseOfClause)) {
+    fixes.push({
+      from: m[0],
+      to: `because ${m[1]} ${m[2]}`,
+      why: 'Use "because" (without "of") before a full clause with subject + verb (Rule B).',
+      rule: 'B',
+    });
+  }
+  const commaHowever = /,\s*however(?:\s*,|\s+)(?=[a-z])/gi;
+  for (const m of text.matchAll(commaHowever)) {
+    fixes.push({
+      from: m[0].trim(),
+      to: '. However,',
+      why: 'Start a new sentence (or use a semicolon) before "However," — not a comma (Rule A).',
+      rule: 'A',
+    });
+  }
+
+  const hasContrast = new RegExp(DAY19_CONTRAST_RX.source, 'im').test(text);
+  const hasCauseResult = new RegExp(DAY19_CAUSE_RESULT_RX.source, 'i').test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Connect more ideas using "although / even though / However," and "because / because of / so".';
+  else if (!hasContrast || !hasCauseResult) nextTip = 'Include BOTH a contrast connector (although / even though / However,) AND a reason/result connector (because / because of / so).';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "obstacle", "persist", "unexpected", "switch", "outcome", "determined", or "worthwhile".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} describing the final outcome.`;
+  else nextTip = 'Great connector flow! Remember: one connector per clause pair (never "although…but" or "because…so").';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
+/** Offline checker for Day 20 AI Work: checks Polite Indirect Questions (Wh- statement order & if/whether). */
+export function checkIndirectQuestionsWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY20_ALL_RX) ?? [])
+    .map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY20_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const invertedWhBe =
+    /\b(could\s+you\s+(?:tell\s+me|let\s+me\s+know)|can\s+you\s+tell\s+me|do\s+you\s+know)\s+(where|when|what\s+time)\s+(is|are|was|were)\s+(the\s+[a-z0-9]+(?:\s+(?!and\b|or\b|but\b|if\b|whether\b|for\b|at\b|in\b|on\b|near\b|from\b|to\b|with\b)[a-z0-9]+)?|this\s+[a-z]+|it|they)\b/gi;
+  for (const m of text.matchAll(invertedWhBe)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${m[2]} ${m[4]} ${m[3]}`,
+      why: `In indirect questions, keep statement word order (subject BEFORE verb): "${m[2]} ${m[4]} ${m[3]}" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const strayDoAux =
+    /\b(could\s+you\s+(?:tell\s+me|let\s+me\s+know)|can\s+you\s+tell\s+me|do\s+you\s+know)\s+(what\s+time|where|when|which\s+[a-z]+|if|whether)\s+(do|does|did)\s+(the\s+[a-z]+(?:\s+[a-z]+)?|it|they|you|we|he|she)\s+([a-z]{2,})\b/gi;
+  for (const m of text.matchAll(strayDoAux)) {
+    const aux = m[3]!.toLowerCase();
+    const base = m[5]!.toLowerCase();
+    const verb = aux === 'does' ? thirdPersonPresent(base) : aux === 'did' ? (DAY20_BASE_TO_PAST[base] ?? `${base}ed`) : base;
+    const isYesNo = /^(?:if|whether)$/i.test(m[2]!);
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} ${m[2]} ${m[4]} ${verb}`,
+      why: `Drop "${m[3]}" inside an indirect question and use normal statement order ("${m[4]} ${verb}") (Rule ${isYesNo ? 'B' : 'A'}).`,
+      rule: isYesNo ? 'B' : 'A',
+    });
+  }
+  const missingIf =
+    /\b(do\s+you\s+know|could\s+you\s+(?:tell\s+me|let\s+me\s+know))\s+(is|are)\s+(this\s+[a-z]+|the\s+[a-z]+|quiet\s+seats|free\s+[a-z]+|audio\s+assistance|assistance|lockers|it|they)\b/gi;
+  for (const m of text.matchAll(missingIf)) {
+    fixes.push({
+      from: m[0],
+      to: `${m[1]} if ${m[3]} ${m[2]}`,
+      why: `For Yes/No indirect questions, add "if" or "whether" and put the subject before "${m[2]}" (Rule B).`,
+      rule: 'B',
+    });
+  }
+
+  const hasWh = new RegExp(DAY20_WH_INDIRECT_RX.source, 'i').test(text);
+  const hasYesNo = new RegExp(DAY20_YESNO_INDIRECT_RX.source, 'i').test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Ask more polite indirect questions using "Could you tell me where / what time…" and "Do you know if / whether…".';
+  else if (!hasWh || !hasYesNo) nextTip = 'Include BOTH a Wh- indirect question ("where / what time + subject + verb") AND a Yes/No indirect question ("if / whether + subject + verb").';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "polite", "inquire", "assistance", "entrance", "exhibit", "platform", "departure", or "available".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} asking politely at the help desk.`;
+  else nextTip = 'Warm, polite phrasing! Remember: only ONE inversion per sentence — keep SUBJECT before VERB after the opener.';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
+}
+
 export function checkLessonWriting(lessonId: LessonId, text: string): WritingCheck {
   if (lessonId === 'day-2') return checkPastStoryWriting(text);
   if (lessonId === 'day-3') return checkFuturePlansWriting(text);
@@ -1452,5 +2010,74 @@ export function checkLessonWriting(lessonId: LessonId, text: string): WritingChe
   if (lessonId === 'day-12') return checkRelativeClausesWriting(text);
   if (lessonId === 'day-13') return checkPastHabitsWriting(text);
   if (lessonId === 'day-14') return checkPossibilityModalsWriting(text);
+  if (lessonId === 'day-15') return checkStateActionWriting(text);
+  if (lessonId === 'day-16') return checkArticlesWriting(text);
+  if (lessonId === 'day-17') return checkPassiveWriting(text);
+  if (lessonId === 'day-18') return checkSecondConditionalWriting(text);
+  if (lessonId === 'day-19') return checkConnectorsWriting(text);
+  if (lessonId === 'day-20') return checkIndirectQuestionsWriting(text);
+  if (lessonId === 'day-21') return checkQuestionTagsWriting(text);
+  if (isW46LessonId(lessonId)) return checkW46LessonWriting(lessonId, text);
   return checkRoutineWriting(text);
+}
+
+/** Offline checker for Day 21 AI Work: checks Question Tags & Natural Agreement (So / Neither + aux + I). */
+export function checkQuestionTagsWriting(text: string): WritingCheck {
+  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+  const found = (text.match(DAY21_ALL_RX) ?? [])
+    .map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const forms = [...new Set(found)];
+  const vocabularyCount = DAY21_VOCAB_PATTERNS.filter((rx) => rx.test(text)).length;
+
+  const fixes: WordOrderFix[] = [];
+  const wrongIsntIt = /\b(you|we|they)\s+(love|like|enjoy|prefer|visit|want)\b([^,!?\n]{0,45}),\s*isn['’]t\s+it\b/gi;
+  for (const m of text.matchAll(wrongIsntIt)) {
+    const subj = m[1]!.toLowerCase();
+    fixes.push({
+      from: `${m[0]}`,
+      to: `${m[1]} ${m[2]}${m[3]}, don't ${subj}`,
+      why: `Match the main verb "${m[2]}" with "don't ${subj}?" instead of "isn't it?" (Rule A).`,
+      rule: 'A',
+    });
+  }
+  const amntI = /\bamn['’]t\s+I\b/gi;
+  for (const m of text.matchAll(amntI)) {
+    fixes.push({
+      from: m[0],
+      to: "aren't I",
+      why: 'For "I’m …", always use the special question tag "aren’t I?" (Rule A).',
+      rule: 'A',
+    });
+  }
+  const neitherNeg = /\bneither\s+(don['’]t|doesn['’]t|didn['’]t|haven['’]t|hasn['’]t|aren['’]t|isn['’]t|can['’]t|won['’]t|wouldn['’]t)\s+(I|we|he|she|they)\b/gi;
+  for (const m of text.matchAll(neitherNeg)) {
+    const pos = DAY21_NEG_TO_POS_AUX[m[1]!.toLowerCase().replace(/\u2019/g, "'")] ?? 'do';
+    fixes.push({
+      from: m[0],
+      to: `Neither ${pos} ${m[2]}`,
+      why: `"Neither" is already negative — follow it with a positive auxiliary: "Neither ${pos} ${m[2]}" (Rule B).`,
+      rule: 'B',
+    });
+  }
+  const neitherAuxNot = /\bneither\s+(am|is|are|do|does|did|have|has|can|will|would)\s+not\s+(I|we|he|she|they)\b/gi;
+  for (const m of text.matchAll(neitherAuxNot)) {
+    fixes.push({
+      from: m[0],
+      to: `Neither ${m[1]} ${m[2]}`,
+      why: `Never add "not" after "Neither" — say "Neither ${m[1]} ${m[2]}" (Rule B).`,
+      rule: 'B',
+    });
+  }
+
+  const hasTag = new RegExp(DAY21_TAG_RX.source, 'i').test(text);
+  const hasAgree = new RegExp(DAY21_AGREE_RX.source, 'i').test(text);
+  let nextTip: string;
+  if (forms.length < 3) nextTip = 'Add more question tags ("isn’t it?", "don’t you?", "haven’t you?") and short replies ("So do I!", "Neither have I!").';
+  else if (!hasTag || !hasAgree) nextTip = 'Include BOTH a Question Tag ("doesn’t it? / haven’t you? / aren’t I?") AND Natural Agreement ("So do I / Neither do I / So am I").';
+  else if (vocabularyCount < 2) nextTip = 'Use two words from Vocabulary, like "friendly", "impression", "charming", "awkward", "enthusiastic", "common", or "connect".';
+  else if (sentences < 5) nextTip = `Add ${5 - sentences} more sentence${5 - sentences > 1 ? 's' : ''} to keep the conversation flowing.`;
+  else nextTip = 'Warm, natural small talk! Remember: flip +/− in tags and match the exact auxiliary after So / Neither.';
+
+  return { sentences, grammarMatches: forms, frequencyWords: forms, vocabularyCount, fixes, nextTip };
 }

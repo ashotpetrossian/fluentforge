@@ -150,31 +150,33 @@ function SkillRadarDiagram({
 
       <svg viewBox="0 0 340 296" style={{ width: '100%', height: 'auto', maxWidth: 360, margin: '0 auto', display: 'block' }} role="img" aria-label="Five-pillar English skill radar chart">
         {/* Concentric pentagon grid */}
-        {rings.map((r) => (
-          <polygon
-            key={r}
-            points={ringPath(r)}
-            fill={r === 100 ? '#FAFBF9' : 'none'}
-            stroke="#D7DFEC"
-            strokeWidth={r === 100 ? '1.4' : '1'}
-            strokeDasharray={r === 100 ? undefined : '3 3'}
-          />
-        ))}
-        {/* Percentage scale ticks along top vertical axis */}
-        {[50, 100].map((r) => (
-          <text key={r} x={cx + 6} y={cy - (r / 100) * maxR + 4} fill="#7B8798" fontSize="9.5" fontWeight="600">
-            {r}%
-          </text>
-        ))}
+        <g pointerEvents="none">
+          {rings.map((r) => (
+            <polygon
+              key={r}
+              points={ringPath(r)}
+              fill={r === 100 ? '#FAFBF9' : 'none'}
+              stroke="#D7DFEC"
+              strokeWidth={r === 100 ? '1.4' : '1'}
+              strokeDasharray={r === 100 ? undefined : '3 3'}
+            />
+          ))}
+          {/* Percentage scale ticks along top vertical axis */}
+          {[50, 100].map((r) => (
+            <text key={r} x={cx + 6} y={cy - (r / 100) * maxR + 4} fill="#7B8798" fontSize="9.5" fontWeight="600">
+              {r}%
+            </text>
+          ))}
 
-        {/* Axis spokes */}
-        {skills.map((s, i) => {
-          const [x, y] = point(i, 100);
-          return <line key={s.key} x1={cx} y1={cy} x2={x} y2={y} stroke="#D7DFEC" strokeWidth="1" />;
-        })}
+          {/* Axis spokes */}
+          {skills.map((s, i) => {
+            const [x, y] = point(i, 100);
+            return <line key={s.key} x1={cx} y1={cy} x2={x} y2={y} stroke="#D7DFEC" strokeWidth="1" />;
+          })}
 
-        {/* Learner data polygon */}
-        <polygon points={dataPath} fill="rgba(24, 59, 126, 0.16)" stroke="#183B7E" strokeWidth="2.5" strokeLinejoin="round" />
+          {/* Learner data polygon */}
+          <polygon points={dataPath} fill="rgba(24, 59, 126, 0.16)" stroke="#183B7E" strokeWidth="2.5" strokeLinejoin="round" />
+        </g>
 
         {/* Interactive skill vertices + labels */}
         {skills.map((s, i) => {
@@ -182,8 +184,13 @@ function SkillRadarDiagram({
           const [lx, ly] = point(i, 124);
           const isSel = s.key === selected;
           const anchor = Math.abs(lx - cx) < 12 ? 'middle' : lx < cx ? 'end' : 'start';
+          const rx1 = Math.min(vx - 10, anchor === 'middle' ? lx - 28 : anchor === 'end' ? lx - 56 : lx - 4);
+          const rx2 = Math.max(vx + 10, anchor === 'middle' ? lx + 28 : anchor === 'end' ? lx + 4 : lx + 56);
+          const ry1 = Math.min(vy - 10, ly - 14);
+          const ry2 = Math.max(vy + 10, ly + 16);
           return (
             <g key={s.key} style={{ cursor: 'pointer' }} onClick={() => onSelect(s.key)} onMouseEnter={() => onSelect(s.key)}>
+              <rect x={rx1} y={ry1} width={rx2 - rx1} height={ry2 - ry1} rx="8" fill="transparent" />
               <circle cx={vx} cy={vy} r={isSel ? 13 : 9} fill={isSel ? 'rgba(201, 59, 43, 0.14)' : 'transparent'} />
               <circle
                 cx={vx}
@@ -249,7 +256,11 @@ function LessonComparisonChart({ lessons }: { lessons: readonly LessonAnalytics[
   ];
 
   const visible = filter === 'all' ? lessons : lessons.filter((l) => l.lessonId === filter);
-  const colors = ['#183B7E', '#157A4B', '#C93B2B', '#9A5B06', '#0E7490', '#6D28D9', '#BE185D', '#0F766E', '#4F46E5', '#0284C7', '#D97706', '#65A30D', '#9333EA', '#0369A1'];
+  const colors = [
+    '#183B7E', '#157A4B', '#C93B2B', '#9A5B06', '#0E7490', '#6D28D9', '#BE185D',
+    '#0F766E', '#4F46E5', '#0284C7', '#D97706', '#65A30D', '#9333EA', '#0369A1',
+    '#1D4ED8', '#047857', '#B91C1C', '#B45309', '#0891B2', '#7C3AED', '#DB2777',
+  ];
 
   const chartH = 166;
   const topPad = 20;
@@ -263,7 +274,12 @@ function LessonComparisonChart({ lessons }: { lessons: readonly LessonAnalytics[
           <h3>Lesson Skill Breakdown</h3>
           <p className="ff-muted">Compare your scores across all 5 Cambridge sections.</p>
         </div>
-        <div className="ffl-row" role="group" aria-label="Filter chart by day" style={{ gap: 0 }}>
+        <div
+          className="ffl-row"
+          role="group"
+          aria-label="Filter chart by day"
+          style={{ gap: 2, maxHeight: 92, overflowY: 'auto', paddingRight: 4 }}
+        >
           {(
             [
               ['all', 'All'],
@@ -300,7 +316,20 @@ function LessonComparisonChart({ lessons }: { lessons: readonly LessonAnalytics[
         {/* Pillar groups */}
         {pillars.map((p, gi) => {
           const gx = leftPad + 16 + gi * groupW;
-          const gap = visible.length >= 8 ? 1.2 : visible.length >= 6 ? 1.5 : visible.length === 5 ? 2 : visible.length === 4 ? 3 : visible.length === 3 ? 4 : 6;
+          const gap =
+            visible.length >= 22
+              ? 0.4
+              : visible.length >= 8
+                ? 1.2
+                : visible.length >= 6
+                  ? 1.5
+                  : visible.length === 5
+                    ? 2
+                    : visible.length === 4
+                      ? 3
+                      : visible.length === 3
+                        ? 4
+                        : 6;
           const barW =
             visible.length === 1
               ? 34
@@ -316,7 +345,7 @@ function LessonComparisonChart({ lessons }: { lessons: readonly LessonAnalytics[
                         ? 7.5
                         : visible.length === 7
                           ? 6.5
-                          : Math.max(3.5, Number(((58 - (visible.length - 1) * gap) / visible.length).toFixed(2)));
+                          : Math.max(1.1, Number(((62 - (visible.length - 1) * gap) / visible.length).toFixed(2)));
           const groupSpan = visible.length * barW + Math.max(0, visible.length - 1) * gap;
           const startX = gx + (52 - groupSpan) / 2;
           return (
@@ -364,8 +393,11 @@ function LessonComparisonChart({ lessons }: { lessons: readonly LessonAnalytics[
         })}
       </svg>
 
-      <div className="ff-row" style={{ gap: 16, fontSize: '0.82rem', paddingTop: 4 }}>
-        {lessons.map((l) => (
+      <div
+        className="ff-row"
+        style={{ gap: '8px 14px', fontSize: '0.82rem', paddingTop: 6, maxHeight: 112, overflowY: 'auto', paddingRight: 6 }}
+      >
+        {visible.map((l) => (
           <span key={l.lessonId} className="ff-row" style={{ gap: 7, color: 'var(--ff-muted)', fontWeight: 600 }}>
             <span className="ffp-swatch" style={{ background: colors[(l.day - 1) % colors.length] }} />
             Day {l.day}: {l.title}
@@ -390,146 +422,268 @@ function LearningJourneyDiagram({
   onOpen: (path: string) => void;
 }) {
   const daySub = (day: number): string => {
-    if (day === 1) return 'Routines';
-    if (day === 2) return 'Past Stories';
-    if (day === 3) return 'Future Plans';
-    if (day === 4) return 'Comparisons';
-    if (day === 5) return 'Experiences';
-    if (day === 6) return 'Advice & Rules';
-    if (day === 7) return 'Verb Patterns';
-    if (day === 8) return 'Past Cont.';
-    if (day === 9) return '1st Cond.';
-    if (day === 10) return 'For/Since';
-    if (day === 11) return 'Quantifiers';
-    if (day === 12) return 'Rel. Clauses';
-    if (day === 13) return 'Past Habits';
-    if (day === 14) return 'Possibility';
-    return `Day ${day}`;
+    const map: Record<number, string> = {
+      1: 'Routines',
+      2: 'Past Stories',
+      3: 'Future Plans',
+      4: 'Comparisons',
+      5: 'Experiences',
+      6: 'Advice & Rules',
+      7: 'Verb Patterns',
+      8: 'Past Cont.',
+      9: '1st Cond.',
+      10: 'For/Since',
+      11: 'Quantifiers',
+      12: 'Rel. Clauses',
+      13: 'Past Habits',
+      14: 'Possibility',
+      15: 'State/Action',
+      16: 'Articles',
+      17: 'Passive',
+      18: '2nd Cond.',
+      19: 'Connectors',
+      20: 'Polite Qs',
+      21: 'Q Tags',
+      22: 'Past Perf.',
+      23: 'Reported',
+      24: 'P.P. Cont.',
+      25: 'Phrasals',
+      26: '-ed / -ing',
+      27: 'Ability',
+      28: 'B1 Story',
+      29: 'Past Modals',
+      30: '3rd Cond.',
+      31: 'Wishes',
+      32: 'Whose / ,',
+      33: 'Causative',
+      34: 'Stop -ing/to',
+      35: 'Fut. Perf.',
+      36: 'Despite',
+      37: 'Be Used To',
+      38: 'So / Such',
+      39: 'The More…',
+      40: 'Had Better',
+      41: 'Ext. Pass.',
+      42: 'Clefts',
+    };
+    return map[day] ?? `Day ${day}`;
   };
 
-  const quizByWeek = new Map(quizzes.map((q) => [q.week, q]));
-  const lessonAndQuizNodes: {
+  const weekMeta = (week: number): { title: string; sub: string } => {
+    if (week === 1) return { title: 'Week 1', sub: 'A2 Core' };
+    if (week === 2) return { title: 'Week 2', sub: 'A2+ Bridge' };
+    if (week === 3) return { title: 'Week 3', sub: 'B1 Core' };
+    if (week === 4) return { title: 'Week 4', sub: 'B1 Fluency' };
+    if (week === 5) return { title: 'Week 5', sub: 'B1 Precision' };
+    if (week === 6) return { title: 'Week 6', sub: 'B1 Upper' };
+    return { title: `Week ${week}`, sub: 'B1 Mastery' };
+  };
+
+  type JourneyNode = {
     id: string;
     label: string;
     sub: string;
     state: 'done' | 'active' | 'ready' | 'upcoming';
     to?: string;
-  }[] = [];
+    isQuiz?: boolean;
+  };
 
-  for (const l of lessons) {
-    lessonAndQuizNodes.push({
+  const quizByWeek = new Map(quizzes.map((q) => [q.week, q]));
+  const maxDay = lessons.reduce((m, l) => Math.max(m, l.day), 1);
+  const weekCount = Math.max(1, Math.ceil(maxDay / 7));
+
+  const rows: { week: number; title: string; sub: string; nodes: JourneyNode[] }[] = [];
+  for (let w = 1; w <= weekCount; w++) {
+    const startDay = (w - 1) * 7 + 1;
+    const endDay = w * 7;
+    const weekLessons = lessons.filter((l) => l.day >= startDay && l.day <= endDay);
+    const nodes: JourneyNode[] = weekLessons.map((l) => ({
       id: l.lessonId,
       label: `Day ${l.day}`,
       sub: daySub(l.day),
       state: l.finished ? 'done' : l.started ? 'active' : 'ready',
       to: `/day/${l.day}`,
-    });
-    if (l.day % 7 === 0) {
-      const wq = quizByWeek.get(l.day / 7);
-      if (wq) {
-        lessonAndQuizNodes.push({
-          id: wq.quizId,
-          label: `Week ${wq.week} Quiz`,
-          sub: wq.bestPct !== null ? `Best ${wq.bestPct}%` : '24-Item Check',
-          state: wq.passed ? 'done' : wq.status !== 'not_started' || wq.attemptsCount > 0 ? 'active' : 'ready',
-          to: `/quiz/${wq.week}`,
-        });
-      }
+    }));
+
+    const wq = quizByWeek.get(w);
+    if (wq) {
+      nodes.push({
+        id: wq.quizId,
+        label: `Week ${wq.week} Quiz`,
+        sub: wq.bestPct !== null ? `Best ${wq.bestPct}%` : '24-Item Check',
+        state: wq.passed ? 'done' : wq.status !== 'not_started' || wq.attemptsCount > 0 ? 'active' : 'ready',
+        to: `/quiz/${wq.week}`,
+        isQuiz: true,
+      });
+    } else if (w === weekCount) {
+      nodes.push({
+        id: `upcoming-w${w}`,
+        label: 'B1 Goal',
+        sub: 'Coming next',
+        state: 'upcoming',
+      });
     }
+
+    const meta = weekMeta(w);
+    rows.push({ week: w, title: meta.title, sub: meta.sub, nodes });
   }
 
-  const rawNodes: {
-    id: string;
-    label: string;
-    sub: string;
-    state: 'done' | 'active' | 'ready' | 'upcoming';
-    to?: string;
-  }[] = [
-    { id: 'start', label: 'Start · A2', sub: 'Profile Ready', state: 'done' },
-    ...lessonAndQuizNodes,
-    { id: 'a2plus', label: 'A2+ Core', sub: 'Coming next', state: 'upcoming' },
-    { id: 'b1', label: 'B1 Goal', sub: 'Intermediate Fluency', state: 'upcoming' },
-  ];
-
-  const leftX = 56;
-  const rightX = 1704;
-  const stepX = rawNodes.length > 1 ? (rightX - leftX) / (rawNodes.length - 1) : 0;
-  const nodes = rawNodes.map((n, i) => ({ ...n, x: Math.round(leftX + i * stepX) }));
-
-  // Progress track length reaches the furthest started/completed node
-  let activeX = nodes[0]!.x;
-  for (const n of nodes) {
-    if (n.state === 'done' || n.state === 'active') activeX = n.x;
-  }
+  const rowH = 104;
+  const topPad = 14;
+  const svgH = topPad + rows.length * rowH + 8;
+  const firstNodeX = 158;
+  const stepX = 104; // 8 slots cleanly across 960px viewBox (last x = 158 + 7*104 = 886)
 
   return (
     <div className="ffp-viz-card" data-testid="profile-journey-diagram">
       <div className="ffp-viz-head">
         <div>
           <h3>CEFR A2 → B1 Learning Journey</h3>
-          <p className="ff-muted">Your coursebook lessons and weekly checkpoints along the Pre-Intermediate to Intermediate path.</p>
+          <p className="ff-muted">Your coursebook lessons and weekly checkpoints organized by week along the Pre-Intermediate to Intermediate path.</p>
         </div>
       </div>
 
       <div style={{ overflowX: 'auto' }}>
-        <svg viewBox="0 0 1760 134" style={{ width: '100%', height: 'auto', minWidth: 920, display: 'block' }} role="img" aria-label="CEFR A2 to B1 learning journey roadmap">
-          {/* Full track */}
-          <line x1="56" y1="50" x2="1704" y2="50" stroke="#D7DFEC" strokeWidth="4" strokeLinecap="round" strokeDasharray="6 6" />
-          {/* Completed/Active track */}
-          <line x1="56" y1="50" x2={activeX} y2="50" stroke="#183B7E" strokeWidth="4.5" strokeLinecap="round" />
+        <svg
+          viewBox={`0 0 960 ${svgH}`}
+          style={{ width: '100%', height: 'auto', minWidth: 720, display: 'block' }}
+          role="img"
+          aria-label="CEFR A2 to B1 multi-week learning journey roadmap"
+        >
+          {rows.map((row, ri) => {
+            const cy = topPad + ri * rowH + 38;
+            const positioned = row.nodes.map((n, ni) => ({ ...n, x: firstNodeX + ni * stepX }));
+            const trackStartX = positioned[0]?.x ?? firstNodeX;
+            const trackEndX = positioned[positioned.length - 1]?.x ?? firstNodeX;
+            let activeX = trackStartX;
+            let anyStarted = false;
+            for (const n of positioned) {
+              if (n.state === 'done' || n.state === 'active') {
+                activeX = n.x;
+                anyStarted = true;
+              }
+            }
+            const allDone = positioned.length > 0 && positioned.every((n) => n.state === 'done');
 
-          {nodes.map((n) => {
-            const fill =
-              n.state === 'done'
-                ? '#157A4B'
-                : n.state === 'active'
-                  ? '#183B7E'
-                  : n.state === 'ready'
-                    ? '#FFFFFF'
-                    : '#EEF3FA';
-            const stroke =
-              n.state === 'done'
-                ? '#157A4B'
-                : n.state === 'active' || n.state === 'ready'
-                  ? '#183B7E'
-                  : '#B5C4DC';
-            const inner = (
-              <g>
-                {n.state === 'active' && <circle cx={n.x} cy="50" r="21" fill="none" stroke="#183B7E" strokeOpacity="0.24" strokeWidth="3" />}
-                <circle cx={n.x} cy="50" r="14" fill={fill} stroke={stroke} strokeWidth="2.5" />
-                {n.state === 'done' && (
-                  <polyline points={`${n.x - 5},50 ${n.x - 1},54 ${n.x + 6},46`} fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            return (
+              <g key={row.week}>
+                {/* Subtle row divider */}
+                {ri > 0 && <line x1="12" y1={topPad + ri * rowH - 2} x2="948" y2={topPad + ri * rowH - 2} stroke="#EDF2F8" strokeWidth="1" />}
+
+                {/* Week badge on the left */}
+                <rect
+                  x="12"
+                  y={cy - 22}
+                  width="92"
+                  height="44"
+                  rx="10"
+                  fill={allDone ? '#EBF6F0' : '#EEF3FA'}
+                  stroke={allDone ? '#B7DFCA' : '#C6D5EE'}
+                  strokeWidth="1.2"
+                />
+                <text x="58" y={cy - 4} textAnchor="middle" fill={allDone ? '#157A4B' : '#183B7E'} fontSize="12" fontWeight="800">
+                  {row.title}
+                </text>
+                <text x="58" y={cy + 13} textAnchor="middle" fill="#4E5B70" fontSize="10" fontWeight="600">
+                  {row.sub}
+                </text>
+
+                {/* Row track */}
+                {positioned.length > 1 && (
+                  <>
+                    <line x1={trackStartX} y1={cy} x2={trackEndX} y2={cy} stroke="#D7DFEC" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="5 5" />
+                    {anyStarted && (
+                      <line x1={trackStartX} y1={cy} x2={activeX} y2={cy} stroke="#183B7E" strokeWidth="4" strokeLinecap="round" />
+                    )}
+                  </>
                 )}
-                {n.state === 'active' && <circle cx={n.x} cy="50" r="5" fill="#FFFFFF" />}
-                {n.state === 'ready' && <circle cx={n.x} cy="50" r="4.5" fill="#183B7E" />}
-                <text x={n.x} y="86" textAnchor="middle" fill={n.state === 'upcoming' ? '#7B8798' : '#141B29'} fontSize="13" fontWeight="700">
-                  {n.label}
-                </text>
-                <text x={n.x} y="105" textAnchor="middle" fill="#4E5B70" fontSize="11" fontWeight="500">
-                  {n.sub}
-                </text>
+
+                {positioned.map((n) => {
+                  const fill =
+                    n.state === 'done'
+                      ? '#157A4B'
+                      : n.state === 'active'
+                        ? '#183B7E'
+                        : n.state === 'ready'
+                          ? '#FFFFFF'
+                          : '#EEF3FA';
+                  const stroke =
+                    n.state === 'done'
+                      ? '#157A4B'
+                      : n.state === 'active' || n.state === 'ready'
+                        ? n.isQuiz
+                          ? '#9A5B06'
+                          : '#183B7E'
+                        : '#B5C4DC';
+                  const inner = (
+                    <g>
+                      {n.state === 'active' && (
+                        <circle cx={n.x} cy={cy} r="19" fill="none" stroke="#183B7E" strokeOpacity="0.24" strokeWidth="3" />
+                      )}
+                      {n.isQuiz ? (
+                        <rect
+                          x={n.x - 13}
+                          y={cy - 13}
+                          width="26"
+                          height="26"
+                          rx="7"
+                          fill={fill}
+                          stroke={stroke}
+                          strokeWidth="2.4"
+                        />
+                      ) : (
+                        <circle cx={n.x} cy={cy} r="13" fill={fill} stroke={stroke} strokeWidth="2.4" />
+                      )}
+                      {n.state === 'done' && (
+                        <polyline
+                          points={`${n.x - 5},${cy} ${n.x - 1},${cy + 4} ${n.x + 6},${cy - 4}`}
+                          fill="none"
+                          stroke="#FFFFFF"
+                          strokeWidth="2.3"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      )}
+                      {n.state === 'active' && <circle cx={n.x} cy={cy} r="4.5" fill="#FFFFFF" />}
+                      {n.state === 'ready' && <circle cx={n.x} cy={cy} r="4" fill={n.isQuiz ? '#9A5B06' : '#183B7E'} />}
+                      <text
+                        x={n.x}
+                        y={cy + 31}
+                        textAnchor="middle"
+                        fill={n.state === 'upcoming' ? '#7B8798' : '#141B29'}
+                        fontSize="12"
+                        fontWeight="700"
+                      >
+                        {n.label}
+                      </text>
+                      <text x={n.x} y={cy + 47} textAnchor="middle" fill="#4E5B70" fontSize="10.4" fontWeight="500">
+                        {n.sub}
+                      </text>
+                    </g>
+                  );
+                  return n.to ? (
+                    <g
+                      key={n.id}
+                      role="link"
+                      tabIndex={0}
+                      style={{ cursor: 'pointer' }}
+                      aria-label={`Open ${n.label}`}
+                      onClick={() => onOpen(n.to!)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onOpen(n.to!);
+                        }
+                      }}
+                    >
+                      <rect x={n.x - 46} y={cy - 22} width="92" height="78" fill="transparent" pointerEvents="all" />
+                      {inner}
+                    </g>
+                  ) : (
+                    <g key={n.id}>{inner}</g>
+                  );
+                })}
               </g>
-            );
-            return n.to ? (
-              <g
-                key={n.id}
-                role="link"
-                tabIndex={0}
-                style={{ cursor: 'pointer' }}
-                aria-label={`Open ${n.label}`}
-                onClick={() => onOpen(n.to!)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onOpen(n.to!);
-                  }
-                }}
-              >
-                <rect x={n.x - 48} y="22" width="96" height="96" fill="transparent" pointerEvents="all" />
-                {inner}
-              </g>
-            ) : (
-              <g key={n.id}>{inner}</g>
             );
           })}
         </svg>

@@ -180,6 +180,219 @@ export interface LessonGrammar {
           tone: 'red' | 'blue' | 'green';
         }[];
         watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'state_action';
+        routineExample: string;
+        tempExample: string;
+        stateVerbs: readonly string[];
+        stateExample: string;
+        dualPairs: readonly { state: string; action: string }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'articles_map';
+        cards: readonly {
+          tag: string;
+          forms: string;
+          example: string;
+          note: string;
+          tone: 'blue' | 'green' | 'amber';
+        }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'passive_voice';
+        activeExample: string;
+        passiveExample: string;
+        presentFormula: string;
+        presentExample: string;
+        pastFormula: string;
+        pastExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'second_conditional';
+        firstExample: string;
+        secondExample: string;
+        wereExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'connectors_flow';
+        contrastExample: string;
+        howeverExample: string;
+        reasonExample: string;
+        resultExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'indirect_questions';
+        directWh: string;
+        indirectWh: string;
+        whFormula: string;
+        yesNoFormula: string;
+        yesNoExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'question_tags';
+        posTagExample: string;
+        negTagExample: string;
+        specialTags: string;
+        soExample: string;
+        neitherExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'past_perfect_timeline';
+        earlierLabel: string;
+        earlierExample: string;
+        laterLabel: string;
+        laterExample: string;
+        markers: readonly string[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'reported_speech_shift';
+        shifts: readonly { direct: string; reported: string }[];
+        questionExample: string;
+        requestExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'perf_cont_vs_simple';
+        contLabel: string;
+        contFormula: string;
+        contExample: string;
+        simpleLabel: string;
+        simpleFormula: string;
+        simpleExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'phrasal_verbs_split';
+        separableExamples: readonly string[];
+        inseparableExamples: readonly string[];
+        pronounRule: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'ed_ing_modifiers';
+        pairs: readonly [string, string][];
+        gradableNote: string;
+        extremeNote: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'ability_time_matrix';
+        rows: readonly { time: string; general: string; specific: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'b1_narrative_layers';
+        layers: readonly { step: string; tense: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'past_modals_scale';
+        deductionRows: readonly { pct: string; form: string; example: string; tone: 'green' | 'blue' | 'red' }[];
+        regretExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'third_conditional_bridge';
+        ifPart: string;
+        resultPart: string;
+        fullExample: string;
+        contrastSecond: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'wish_timeline_map';
+        presentWish: string;
+        couldWish: string;
+        pastWish: string;
+        pastNegWish: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'non_defining_relatives';
+        commaWhoExample: string;
+        commaWhichExample: string;
+        whoseExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'causative_vs_reflexive';
+        proFormula: string;
+        proExample: string;
+        diyFormula: string;
+        diyExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'verb_meaning_split';
+        rows: readonly { verb: string; ingMeaning: string; toMeaning: string }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'future_cont_vs_perf';
+        contTime: string;
+        contExample: string;
+        perfTime: string;
+        perfExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'despite_unless_incase';
+        despiteExample: string;
+        althoughExample: string;
+        unlessExample: string;
+        inCaseExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'used_to_trio';
+        cards: readonly { tag: string; formula: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'so_such_result';
+        soFormula: string;
+        soExample: string;
+        suchFormula: string;
+        suchExample: string;
+        tooEnoughExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'double_comparatives';
+        doubleExample: string;
+        asAsExample: string;
+        modifierExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'had_better_would_rather';
+        betterExample: string;
+        betterNegExample: string;
+        ratherExample: string;
+        preferExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'extended_passive_map';
+        rows: readonly { label: string; formula: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'cleft_emphasis_map';
+        whatFormula: string;
+        whatExample: string;
+        itFormula: string;
+        itExample: string;
+        watchOut: readonly { bad: string; good: string }[];
       };
   rules: Record<Rule, GrammarRuleBox>;
   notes: readonly { lead: string; body: string }[];

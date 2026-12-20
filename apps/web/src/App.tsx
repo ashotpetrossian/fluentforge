@@ -6,6 +6,7 @@ import { AppShell } from './components/AppShell';
 import { UnlockPage } from './pages/UnlockPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { WeekPage } from './pages/WeekPage';
 import { DayPlayerPage } from './pages/DayPlayerPage';
 import { KeySetupPage } from './pages/KeySetupPage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -71,6 +72,7 @@ function AppRoutes() {
           <AppShell>
             <Routes>
               <Route path="/" element={<DashboardPage />} />
+              <Route path="/week/:week" element={<WeekPage />} />
               <Route path="/day/:day" element={<DayPlayerPage />} />
               <Route path="/quiz/:week" element={<QuizPlayerPage />} />
               <Route path="/recap" element={<RecapPage />} />

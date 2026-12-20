@@ -3,24 +3,32 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
+  checkArticlesWriting,
   checkComparisonWriting,
+  checkConnectorsWriting,
   checkExperienceWriting,
   checkFirstConditionalWriting,
   checkFuturePlansWriting,
+  checkIndirectQuestionsWriting,
+  checkLessonWriting,
   checkModalsWriting,
   checkPastContinuousWriting,
   checkPastHabitsWriting,
   checkPastStoryWriting,
+  checkPassiveWriting,
   checkPossibilityModalsWriting,
   checkPresentPerfectTimeWriting,
   checkQuantifiersWriting,
+  checkQuestionTagsWriting,
   checkRelativeClausesWriting,
   checkRoutineWriting,
+  checkSecondConditionalWriting,
+  checkStateActionWriting,
   checkVerbPatternsWriting,
   matchesAny,
   normalize,
 } from '../src/lib/lessonCheck';
-import { DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, DAY12, DAY13, DAY14, LESSONS } from '../src/lessons';
+import { LESSONS } from '../src/lessons';
 
 describe('lesson answer checking', () => {
   it('ignores case, punctuation and extra spaces', () => {
@@ -196,26 +204,141 @@ describe('lesson answer checking', () => {
     expect(r.fixes.map((f) => f.to)).toEqual(["can't be", 'might leave', 'must be', 'could open']);
   });
 
-  it('Day 1 through Day 14 answer keys are self-consistent and have zero grammar or vocabulary overlap across days', () => {
-    expect(LESSONS.map((l) => l.id)).toEqual([
-      'day-1',
-      'day-2',
-      'day-3',
-      'day-4',
-      'day-5',
-      'day-6',
-      'day-7',
-      'day-8',
-      'day-9',
-      'day-10',
-      'day-11',
-      'day-12',
-      'day-13',
-      'day-14',
+  it('finds State Verb & Present Continuous mistakes in Day 15 free writing without counting malformed forms', () => {
+    const r = checkStateActionWriting(
+      "I am understanding the project now, and she is preferring quiet mornings. I currently working on a deadline. Normally I manage a team, this week I'm covering reception, I'm learning new phrases, and I believe communication helps us adapt.",
+    );
+    expect(r.grammarMatches).toEqual(["i'm covering", "i'm learning", 'i believe']);
+    expect(r.grammarMatches).not.toContain('am understanding');
+    expect(r.grammarMatches).not.toContain('is preferring');
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(5);
+    expect(r.fixes.map((f) => f.to)).toEqual(['I understand', 'she prefers', 'I am currently working']);
+  });
+
+  it('finds Article mistakes in Day 16 free writing', () => {
+    const r = checkArticlesWriting(
+      'I am architect who waited a hour outside an university after the dinner in United States. Yesterday I visited an independent café, the café had warm sunlight, and good design improves coffee culture.',
+    );
+    expect(r.grammarMatches).toContain('an independent');
+    expect(r.grammarMatches).toContain('the café');
+    expect(r.grammarMatches).toContain('good design');
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(4);
+    expect(r.fixes.map((f) => f.to)).toEqual(['I am an architect', 'an hour', 'a university', 'after dinner', 'the United States']);
+  });
+
+  it('finds Passive Voice mistakes in Day 17 free writing', () => {
+    const r = checkPassiveWriting(
+      'Every mug is bake inside a kiln, and old bikes is restored here. The bridge was build in 1924. In our craft workshop, clay cups are shaped by hand, scraps are recycled, and our studio was founded in 1988.',
+    );
+    expect(r.grammarMatches).toEqual(['are shaped', 'are recycled', 'was founded']);
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(4);
+    expect(r.fixes.map((f) => f.to)).toEqual(['is baked', 'was built', 'bikes are restored']);
+  });
+
+  it('finds Second Conditional mistakes in Day 18 free writing', () => {
+    const r = checkSecondConditionalWriting(
+      'If I would have freedom, I would to explore a remote island. If I am you, I would rest. If I had an extra day, I would donate to a charity, and if I were you, I would not hesitate.',
+    );
+    expect(r.grammarMatches).toContain('would rest');
+    expect(r.grammarMatches).toContain('would donate');
+    expect(r.grammarMatches).toContain('if i were');
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(5);
+    expect(r.fixes.map((f) => f.to)).toEqual(['if I had', 'if I were you', 'would explore']);
+  });
+
+  it('finds Connector mistakes in Day 19 free writing without counting malformed pairs', () => {
+    const r = checkConnectorsWriting(
+      'Although it rained steadily, but we ran. Because the wind was loud, so we moved inside. We stopped because of it was slippery. It felt chaotic, however we persisted. Even though we hit an unexpected obstacle, we switched plans because we stayed determined, so the outcome was worthwhile. However, everyone felt exhausted.',
+    );
+    expect(r.grammarMatches).toEqual(['even though', 'because', 'so', 'however']);
+    expect(r.grammarMatches).not.toContain('although');
+    expect(r.grammarMatches).not.toContain('because of');
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(6);
+    expect(r.fixes.map((f) => f.to)).toEqual([
+      'Although it rained steadily,',
+      'because the wind was loud,',
+      'because it was',
+      '. However,',
     ]);
+  });
+
+  it('finds Polite Indirect Question mistakes in Day 20 free writing without counting inverted forms', () => {
+    const r = checkIndirectQuestionsWriting(
+      'Could you tell me where is the entrance? Do you know what time does the exhibit open? Do you know is this seat available? Could you tell me which platform the Boston departure leaves from, and could you let me know whether audio assistance is available?',
+    );
+    expect(r.grammarMatches).toEqual([
+      'could you tell me which platform the boston departure',
+      'could you let me know whether audio',
+    ]);
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(5);
+    expect(r.fixes.map((f) => f.to)).toEqual([
+      'Could you tell me where the entrance is',
+      'Do you know what time the exhibit opens',
+      'Do you know if this seat is',
+    ]);
+  });
+
+  it('finds Question Tag & Natural Agreement mistakes in Day 21 free writing without counting malformed forms', () => {
+    const r = checkQuestionTagsWriting(
+      "You love live jazz, isn't it? I'm early tonight, amn't I? Neither don't I! So do I! Neither have I! The orchid room smells charming, doesn't it? Friendly conversations help people connect.",
+    );
+    expect(r.grammarMatches).toEqual(['so do i', 'neither have i', "doesn't it"]);
+    expect(r.grammarMatches).not.toContain("isn't it");
+    expect(r.grammarMatches).not.toContain("amn't i");
+    expect(r.vocabularyCount).toBeGreaterThanOrEqual(4);
+    expect(r.fixes.map((f) => f.to)).toEqual(["You love live jazz, don't you", "aren't I", 'Neither do I']);
+  });
+
+  it('checks Weeks 4–6 (Days 22–42) offline writing checkers, mistake detection, and contractions', () => {
+    expect(matchesAny("I'd already packed.", ['I had already packed.'])).toBe(true);
+    expect(matchesAny("You'd better check first.", ['You had better check first.'])).toBe(true);
+    expect(matchesAny("I'd rather walk than drive.", ['I would rather walk than drive.'])).toBe(true);
+    expect(matchesAny("We'll have finished by May.", ['We will have finished by May.'])).toBe(true);
+    expect(matchesAny("She hadn't left yet.", ['She had not left yet.'])).toBe(true);
+    expect(matchesAny("They couldn't come.", ['They could not come.'])).toBe(true);
+    expect(matchesAny("I can't wait.", ['I cannot wait.'])).toBe(true);
+
+    // Week 4 spot checks
+    expect(checkLessonWriting('day-22', 'By the time we arrived, the bus had went without our luggage.').fixes.map((f) => f.to)).toContain('had gone');
+    expect(checkLessonWriting('day-23', 'She said me the announcement was early and told that everyone waited.').fixes.map((f) => f.to)).toEqual(['told me', 'said that']);
+    expect(checkLessonWriting('day-24', 'I have been knowing my progress for months.').fixes.map((f) => f.to)).toContain('have known');
+    expect(checkLessonWriting('day-25', 'Do not put off it—pick up it and figure out it today!').fixes.map((f) => f.to)).toEqual(['put it off', 'pick it up', 'figure it out']);
+    expect(checkLessonWriting('day-26', 'The wind was very freezing and I felt boring during the talk.').fixes.map((f) => f.to)).toEqual(['absolutely freezing', 'I felt bored']);
+    expect(checkLessonWriting('day-27', 'Next year I will can swim, and I could to float easily.').fixes.map((f) => f.to)).toEqual(['could float', 'will be able to']);
+    expect(checkLessonWriting('day-28', 'He said me we had went through a turning point and picked up it.').fixes.length).toBeGreaterThanOrEqual(2);
+
+    // Week 5 spot checks
+    expect(checkLessonWriting('day-29', "She mustn't have left it, and I should of checked.").fixes.map((f) => f.to)).toEqual(["can't have", 'should have']);
+    expect(checkLessonWriting('day-30', 'If I would have known earlier, I would have went home.').fixes.map((f) => f.to)).toEqual(['if I had known', 'would have gone']);
+    expect(checkLessonWriting('day-31', 'I wish I have more flexibility and wish I would have started earlier.').fixes.map((f) => f.to)).toEqual(['wish I had', 'wish I had']);
+    expect(checkLessonWriting('day-32', "The shop, that opened a century ago, honors a founder who's craftsmanship lasts.").fixes.map((f) => f.to)).toEqual([', which opened', 'whose craftsmanship']);
+    expect(checkLessonWriting('day-33', 'We had fixed our roof, and I painted the shed by my own.').fixes.map((f) => f.to)).toEqual(['had our roof fixed', 'on my own']);
+    expect(checkLessonWriting('day-34', "Don't forget packing the checklist, and I'll never forget to visit that ridge.").fixes.length).toBeGreaterThanOrEqual(2);
+    expect(checkLessonWriting('day-35', 'At noon I will be work, and by May we will have went abroad.').fixes.map((f) => f.to)).toEqual(['will be working', 'will have gone']);
+
+    // Week 6 spot checks
+    expect(checkLessonWriting('day-36', "Despite of the muddy tide, we'll go unless you don't hurry in case it will rain.").fixes.map((f) => f.to)).toEqual(['despite', 'unless you hurry', 'in case it rains']);
+    expect(checkLessonWriting('day-37', 'I am used to wake early while getting used to live here.').fixes.map((f) => f.to)).toEqual(['am used to waking', 'getting used to living']);
+    expect(checkLessonWriting('day-38', 'It was so a vivid show and such remarkable that it felt enough warm to stay.').fixes.map((f) => f.to)).toEqual(['such a vivid show', 'so remarkable that', 'warm enough to']);
+    expect(checkLessonWriting('day-39', 'My rhythm is very easier and as smoother as before.').fixes.map((f) => f.to)).toEqual(['much easier', 'as smooth as']);
+    expect(checkLessonWriting('day-40', "You had better to check, hadn't better rush, and I'd rather to walk.").fixes.map((f) => f.to)).toEqual(['had better check', 'had better not', "'d rather walk"]);
+    expect(checkLessonWriting('day-41', 'The tram is being build and the plan must approved soon.').fixes.map((f) => f.to)).toEqual(['is being built', 'must be approved']);
+    expect(checkLessonWriting('day-42', 'What I love most it is clarity, and it was our bond what mattered.').fixes.map((f) => f.to)).toEqual(['What I love most is', 'It was our bond that']);
+
+    // Every single Days 22–42 model example passes its own checker with 0 mistakes and >=2 vocab
+    for (const lesson of LESSONS.filter((l) => l.day >= 22)) {
+      const r = checkLessonWriting(lesson.id, lesson.aiTask.example);
+      expect(r.fixes, `${lesson.id} model example triggered unexpected fixes: ${JSON.stringify(r.fixes)}`).toEqual([]);
+      expect(r.vocabularyCount, `${lesson.id} model example vocab count too low`).toBeGreaterThanOrEqual(2);
+      expect(r.grammarMatches.length, `${lesson.id} model example grammar match count too low`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('Day 1 through Day 42 answer keys are self-consistent and have zero grammar or vocabulary overlap across days', () => {
+    expect(LESSONS.map((l) => l.id)).toEqual(Array.from({ length: 42 }, (_, i) => `day-${i + 1}`));
     const seenGrammar = new Set<string>();
     const seenWords = new Set<string>();
-    for (const lesson of [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9, DAY10, DAY11, DAY12, DAY13, DAY14]) {
+    for (const lesson of LESSONS) {
       expect(seenGrammar.has(lesson.grammarTopic.toLowerCase()), `Duplicate grammar topic: ${lesson.grammarTopic}`).toBe(false);
       seenGrammar.add(lesson.grammarTopic.toLowerCase());
       for (const v of lesson.vocab) {

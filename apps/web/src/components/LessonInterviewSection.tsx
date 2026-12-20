@@ -108,18 +108,7 @@ const OFFLINE_REASONS: Record<string, string> = {
 };
 
 function defaultMetrics(lesson: LessonDefinition): LessonInterviewMetrics {
-  const needsExtra =
-    lesson.id === 'day-2' ||
-    lesson.id === 'day-3' ||
-    lesson.id === 'day-4' ||
-    lesson.id === 'day-5' ||
-    lesson.id === 'day-6' ||
-    lesson.id === 'day-7' ||
-    lesson.id === 'day-8' ||
-    lesson.id === 'day-9' ||
-    lesson.id === 'day-10' ||
-    lesson.id === 'day-11' ||
-    lesson.id === 'day-12';
+  const needsExtra = lesson.id !== 'day-1';
   return {
     turnsCompleted: 0,
     turnsTarget: lesson.aiTask.turnsTarget,
@@ -808,9 +797,37 @@ export function LessonInterviewSection({
                                       ? metrics.grammarExtraMet
                                         ? ' · used to & contrast ✓'
                                         : ' · add didn’t use to / usually'
-                                      : metrics.grammarExtraMet
-                                        ? ' · might & must/can’t ✓'
-                                        : ' · add must be / can’t be'
+                                      : lesson.id === 'day-14'
+                                        ? metrics.grammarExtraMet
+                                          ? ' · might & must/can’t ✓'
+                                          : ' · add must be / can’t be'
+                                        : lesson.id === 'day-15'
+                                          ? metrics.grammarExtraMet
+                                            ? ' · -ing & state verb ✓'
+                                            : ' · add -ing & state verb'
+                                          : lesson.id === 'day-16'
+                                            ? metrics.grammarExtraMet
+                                              ? ' · a/an, the & Ø ✓'
+                                              : ' · add a/an, the & general noun'
+                                            : lesson.id === 'day-17'
+                                              ? metrics.grammarExtraMet
+                                                ? ' · present & past passive ✓'
+                                                : ' · add is/are & was/were + V3'
+                                              : lesson.id === 'day-18'
+                                                ? metrics.grammarExtraMet
+                                                  ? ' · would & If I were ✓'
+                                                  : ' · add If I were / would'
+                                                : lesson.id === 'day-19'
+                                                  ? metrics.grammarExtraMet
+                                                    ? ' · contrast & cause ✓'
+                                                    : ' · add although & because/so'
+                                                  : lesson.id === 'day-20'
+                                                    ? metrics.grammarExtraMet
+                                                      ? ' · wh- & if/whether ✓'
+                                                      : ' · add wh- & if/whether'
+                                                    : metrics.grammarExtraMet
+                                                      ? ' · tags & So/Neither ✓'
+                                                      : ' · add tag & So/Neither'
               : ''}
           </span>
           <span className={`ffl-metric-pill${metrics.vocabMet ? ' met' : ''}`} data-testid="metric-vocab">
