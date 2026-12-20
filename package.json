@@ -17,6 +17,7 @@
     "dev": "concurrently -k -n server,web -c blue,magenta \"npm run dev -w apps/server\" \"npm run dev -w apps/web\"",
     "build": "npm run typecheck -w packages/curriculum && npm run build -w apps/server && npm run build -w apps/web",
     "start": "node --disable-warning=ExperimentalWarning apps/server/dist/index.js",
+    "update": "node scripts/update-app.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "npm run build && node scripts/clean-e2e.mjs && playwright test e2e/fluentforge.spec.ts",

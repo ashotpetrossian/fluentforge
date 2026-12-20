@@ -1,41 +1,57 @@
 # FluentForge — Local Cambridge-Style English Coursebook (CEFR A2 → B1)
 
-FluentForge is a privacy-first, self-hosted localhost (`127.0.0.1`) American English coursebook web application designed for adult learners progressing from **Pre-Intermediate (A2) to Intermediate (B1)**.
+FluentForge is a privacy-first, self-hosted localhost (`127.0.0.1`) American English coursebook web application designed for adult learners progressing from **Pre-Intermediate (A2) to Intermediate (B1)** across **10 structured weeks (70 daily lessons, 10 Weekly Checkpoint Quizzes, and a 50-question Final 10-Week B1 Graduation Exam)**.
 
-Every learner profile, exact paused lesson step, personal Word Notebook, Daily Recap queue, and encrypted Gemini API key stays **100% private on your own computer** in local SQLite (`node:sqlite`, zero external database or cloud accounts).
+Every learner profile, exact paused lesson step, personal Word Notebook, Daily Recap queue, quiz history, and encrypted Gemini API key stays **100% private on your own computer** in local SQLite (`node:sqlite`, zero external database or cloud accounts).
 
 ---
 
-## Coursebook Curriculum (Week 1 · Days 1–7)
+## Complete 10-Week A2 → B1 Curriculum
 
-Each lesson follows a calm, textbook-inspired 5-section Cambridge flow (**Vocabulary → Listen & Read → Visual Grammar → Exercises A–F → Spoken AI Coach Interview**), taking ~38–39 minutes with **zero grammar or vocabulary overlap** across days (96 unique taught & glossed words, 98 pre-recorded American English neural audio clips):
+Each lesson follows a calm, textbook-inspired 5-section Cambridge flow (**Vocabulary → Listen & Read → Visual Grammar → Exercises A–F → Spoken AI Coach Interview**), taking ~38 minutes with **zero grammar or vocabulary overlap** across all 70 days (see [docs/grammar-syllabus.md](docs/grammar-syllabus.md) for the complete day-by-day map):
 
-| Day | Title & Topic | Grammar Focus | Time Frame / Function |
-| :---: | :--- | :--- | :--- |
-| **1** | *Early Bird or Night Owl?* (Daily routines & sleep) | **Present Simple & Frequency Adverbs** (`always…never`) | Habitual present |
-| **2** | *A Trip That Changed Plans* (Travel mishaps) | **Past Simple** (regular `-ed`, irregular `V2`, `did / didn't`) | Completed past |
-| **3** | *A Fresh Start Next Month* (Moving & goals) | **`be going to` vs. Present Continuous** | Upcoming future plans & arrangements |
-| **4** | *City Buzz or Quiet Coast?* (Comparing places) | **Comparatives & Superlatives** (`-er / more…than`, `the -est / the most`) | Present-day comparisons |
-| **5** | *Have You Ever Tried That?* (Trying new things) | **Present Perfect (`have / has + V3`, `ever / never`) vs. Past Simple** | Life-to-now experiences |
-| **6** | *Good Advice or Strict Rules?* (Desk health & bike safety) | **Modals of Advice & Obligation** (`should` vs. `have to / don't have to / must`) | Advice, rules & choice |
-| **7** | *Hobbies That Stick* (Creative hobbies & skills) | **Verb Patterns** (`verb + -ing` vs. `verb + to`-infinitive) | Preferences, plans & learning |
+| Week | Days | Level Stage | Focus | Checkpoint |
+| :---: | :---: | :---: | :--- | :--- |
+| **1** | 1–7 | `A2 Core` | Present Simple, Past Simple, Future Plans, Comparatives, Present Perfect, Modals, Verb Patterns | Week 1 Quiz (24 items) |
+| **2** | 8–14 | `A2+ Bridge` | Past Continuous, First Conditional, `for/since/yet`, Quantifiers, Defining Relative Clauses, `used to`, Deduction | Week 2 Quiz (24 items) |
+| **3** | 15–21 | `B1 Core` | State vs. Action Verbs, Articles, Passive Voice, Second Conditional, Connectors, Polite Questions, Question Tags | Week 3 Quiz (24 items) |
+| **4** | 22–28 | `B1 Fluency` | Past Perfect, Reported Speech, Present Perfect Continuous, Phrasal Verbs, `-ed/-ing`, Ability Across Time, Narrative Lab | Week 4 Quiz (24 items) |
+| **5** | 29–35 | `B1 Precision` | Past Modals & Regrets, Third Conditional, Wishes, Non-Defining Relatives, Causative, Meaning-Changing Verbs, Future Continuous/Perfect | Week 5 Quiz (24 items) |
+| **6** | 36–42 | `B1 Upper` | `despite/unless/in case`, `be/get used to`, `so/such`, Double Comparatives, `had better/would rather`, Extended Passive, Clefts | Week 6 Quiz (24 items) |
+| **7** | 43–49 | `B1 Essentials` | Future Time Clauses, Indefinite Pronouns, `both/either/neither`, Time Prepositions, Adverbs, Zero Conditional, Reference Words | Week 7 Quiz (24 items) |
+| **8** | 50–56 | `B1 Natural` | `make` vs. `do`, Adjective/Verb/Place/Movement Prepositions, Tricky Verb Objects, Whole-Group Determiners, Polite Requests | Week 8 Quiz (24 items) |
+| **9** | 57–63 | `B1 Discourse` | Purpose/Result Linkers, Softened Opinions, Weighing Options, Numbers & Trends, Clarifying Problems, Social Phrasals, Discourse Markers | Week 9 Quiz (24 items) |
+| **10** | 64–70 | `B1 Graduation` | Tense Mixing Lab, Travel/Work/Health/Culture Scenarios, Top-12 Fossil-Error Detox Clinic, B1 Graduation Capstone | Week 10 Quiz (24 items) |
+| **FINAL** | 1–70 | `A2 → B1 Capstone` | **Final 10-Week B1 Graduation Exam** — 50 fresh questions (**5 per week across Weeks 1–10**) + 10-Week Diagnostic Breakdown | `/exam` (50 items) |
 
 ### Highlights
-- **Studio-Quality American English Audio:** 98 pre-recorded neural MP3/WAV clips with **5 playback speeds (`0.5×`, `0.85×`, `1×`, `1.2×`, `1.5×`)**, click-to-seek scrubber, paragraph highlighting, and hidden/toggleable transcript.
-- **Custom Visual Grammar Diagrams:** Frequency Scale (Day 1), Past Simple Timeline + Irregulars (Day 2), Future Plans Comparison (Day 3), Comparison Ladder (Day 4), Experience Bridge + V3 Grid (Day 5), Modal Strength Scale (Day 6), and Two-Column Verb Patterns Organizer (Day 7).
-- **Goal-Driven Spoken AI Coach Interview (Section 5):** Focused 3–5 turn spoken or typed conversations personalized with each learner's saved interests, real-time grammar & vocabulary goal metrics, high-accuracy **Gemini speech transcription (`gemini-3.5-transcribe`)**, gentle meaning-focused corrections (ignoring capitalization/punctuation nitpicks), and clean closing wrap-up.
-- **Daily Recap (`/recap`):** Automatically collects real exercise and interview mistakes per learner (ignoring case/punctuation-only slips), suggests a quick review once per next calendar day, and clears each item immediately when answered correctly.
-- **Learner Profile & Analytics (`/profile`):** Live mastery ring, 5-Skill Competency Radar, grouped 7-Day Lesson Skill Breakdown chart, clickable CEFR A2 → B1 Learning Journey roadmap, and a clean **Personal Word Notebook** (starts empty for every new learner).
-- **Multi-Learner Profiles & Autosave:** Supports multiple learners on one laptop with instant autosave, optional per-profile passphrase lock, and portable JSON Backup/Restore (excluding API keys and sessions).
+- **991 Pure American English Neural Recordings:** Every vocabulary word, story track, coach opening, weekly quiz story, and the final exam graduation story is pre-recorded with pure `en-US` neural voices, **5 playback speeds (`0.5×`, `0.85×`, `1×`, `1.2×`, `1.5×`)**, click-to-seek scrubber, paragraph highlighting, and toggleable transcript.
+- **70 Bespoke Visual Grammar Diagrams:** Dedicated Clothbound Blue SVG charts, timelines, scales, and contrast cards tailored to every single day's grammar topic.
+- **Goal-Driven Spoken AI Coach Interview (Section 5):** Focused 3–5 turn spoken or typed conversations personalized with each learner's saved interests, auto-send after voice stop, high-accuracy **Gemini speech transcription (`gemini-3.5-transcribe`)**, meaning-focused corrections (ignoring capitalization/punctuation nitpicks), and clear goal completion.
+- **Daily Recap (`/recap`):** Automatically collects real mistakes from lessons, weekly quizzes, the Final 10-Week Exam, and AI Coach chats per learner, suggests a quick review once per next calendar day, and clears each item immediately when answered correctly.
+- **Learner Profile & Analytics (`/profile`):** Live mastery ring, 5-Skill Competency Radar, grouped Lesson Skill Breakdown chart, clickable 10-Week CEFR A2 → B1 Learning Journey roadmap, Weekly Quiz & Final Exam scorecards, and a personal **Word Notebook**.
 
 ---
 
-## Quick Start
+## Quick Start (Windows — 1-Click, No Git or `winget` Needed)
 
-### Prerequisite (One-Time Setup)
+### 1. Prerequisite (One-Time Setup)
 Install **[Node.js 22 LTS or newer](https://nodejs.org/)** (`node -v` >= `22.0.0`). SQLite (`node:sqlite`) and `scrypt` password hashing are built directly into Node 22 — zero native C++ compilation required.
 
-### Run in Production Mode (Recommended for Daily Study)
+### 2. Daily Study (Double-Click!)
+Double-click **`Start-FluentForge.bat`** in your FluentForge folder.
+- On first run, it automatically installs packages and builds the app.
+- It starts the local server on **http://127.0.0.1:4321** and opens your browser automatically.
+- Keep the black terminal window open while studying; close it (or press `Ctrl + C`) when you finish.
+
+### 3. Updating to New Versions (Double-Click — No Git or `winget` Needed!)
+1. Close any open FluentForge terminal window first.
+2. Double-click **`Update-FluentForge.bat`** (or run `npm.cmd run update`).
+3. It automatically backs up `apps/server/.data/`, downloads the latest release from GitHub, updates all lessons/quizzes/audio **without touching your saved profiles, progress, or Gemini API key**, installs packages, and rebuilds the app.
+
+---
+
+## Terminal Start (macOS / Linux / PowerShell)
 
 ```bash
 npm install
@@ -43,11 +59,11 @@ npm run build
 npm start
 ```
 
-*(Windows PowerShell tip: if PowerShell execution policy blocks `npm.ps1`, use `npm.cmd` — e.g., `npm.cmd install`, `npm.cmd run build`, `npm.cmd start`.)*
+*(Windows PowerShell tip: if PowerShell execution policy blocks `npm.ps1`, use `npm.cmd` — e.g., `npm.cmd install`, `npm.cmd run build`, `npm.cmd start`, `npm.cmd run update`.)*
 
 Open **http://127.0.0.1:4321** in your browser. Press **`Ctrl + C`** in the terminal to stop the server cleanly.
 
-### Run in Development Mode (Hot Reload)
+### Development Mode (Hot Reload)
 
 ```bash
 npm install
@@ -80,7 +96,7 @@ npm run build            # Typecheck + build curriculum, server, and web client
 npm test                 # Unit & integration tests (Vitest)
 npm run security:check   # Security tests + ESLint (--max-warnings=0) + client secret/storage scan
 npm run test:e2e         # Core Playwright Chromium E2E suite
-npm run test:qa          # Exhaustive Playwright QA suite across all 7 days & 98 audio clips
+npm run test:qa          # Exhaustive Playwright QA suite
 ```
 
 ---
