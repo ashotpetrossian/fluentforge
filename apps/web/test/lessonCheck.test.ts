@@ -326,7 +326,7 @@ describe('lesson answer checking', () => {
     expect(checkLessonWriting('day-42', 'What I love most it is clarity, and it was our bond what mattered.').fixes.map((f) => f.to)).toEqual(['What I love most is', 'It was our bond that']);
 
     // Every single Days 22–42 model example passes its own checker with 0 mistakes and >=2 vocab
-    for (const lesson of LESSONS.filter((l) => l.day >= 22)) {
+    for (const lesson of LESSONS.filter((l) => l.day >= 22 && l.day <= 42)) {
       const r = checkLessonWriting(lesson.id, lesson.aiTask.example);
       expect(r.fixes, `${lesson.id} model example triggered unexpected fixes: ${JSON.stringify(r.fixes)}`).toEqual([]);
       expect(r.vocabularyCount, `${lesson.id} model example vocab count too low`).toBeGreaterThanOrEqual(2);
@@ -334,8 +334,112 @@ describe('lesson answer checking', () => {
     }
   });
 
-  it('Day 1 through Day 42 answer keys are self-consistent and have zero grammar or vocabulary overlap across days', () => {
-    expect(LESSONS.map((l) => l.id)).toEqual(Array.from({ length: 42 }, (_, i) => `day-${i + 1}`));
+  it('checks Weeks 7–10 (Days 43–70) offline writing checkers, mistake detection, and model examples', () => {
+    // Week 7 spot checks
+    expect(checkLessonWriting('day-43', 'As soon as my flight will land at the terminal, I going to claim my bag.').fixes.map((f) => f.to)).toEqual([
+      'As soon as my flight lands',
+      'I am going to claim',
+    ]);
+    expect(
+      checkLessonWriting('day-44', "I didn't buy nothing warm, everyone are resting, and I want warm something.").fixes.map((f) => f.to),
+    ).toEqual(["didn't buy anything", 'everyone is', 'something warm']);
+    expect(
+      checkLessonWriting('day-45', 'Neither oak or beige worked, both rugs is cozy, and neither of us are worried.').fixes.map((f) => f.to),
+    ).toEqual(['Neither oak nor', 'both rugs are', 'neither of us is']);
+    expect(
+      checkLessonWriting('day-46', 'Submit the form until Friday, stay open by six, and we spoke during forty minutes.').fixes.map((f) => f.to),
+    ).toEqual(['Submit the form by Friday', 'stay open until six', 'for forty minutes']);
+    expect(
+      checkLessonWriting('day-47', 'He sprints fastly, slices evenly the apples, cooks very good, and trained hardly.').fixes.map((f) => f.to),
+    ).toEqual(['fast', 'slices the apples evenly', 'cooks very well', 'trained hard']);
+    expect(
+      checkLessonWriting('day-48', 'If water will freeze, it expands; when it rains tomorrow, we stay inside.').fixes.map((f) => f.to),
+    ).toEqual(['If water freezes', 'if it rains tomorrow']);
+    expect(
+      checkLessonWriting('day-49', 'These metal one are sturdy, show me another straps, and others customers agree.').fixes.map((f) => f.to),
+    ).toEqual(['These metal ones', 'other straps', 'other customers']);
+
+    // Week 8 spot checks
+    expect(
+      checkLessonWriting('day-50', 'She did a mistake, made research online, and made a short break.').fixes.map((f) => f.to),
+    ).toEqual(['made a mistake', 'did research', 'took a short break']);
+    expect(
+      checkLessonWriting('day-51', 'She is good in soccer, proud for her team, interested to code, and different of us.').fixes.map((f) => f.to),
+    ).toEqual(['good at soccer', 'proud of', 'interested in coding', 'different from']);
+    expect(
+      checkLessonWriting('day-52', 'It depends of traffic, we discussed about timing, and she called to the clinic.').fixes.map((f) => f.to),
+    ).toEqual(['depends on', 'discussed', 'called the']);
+    expect(
+      checkLessonWriting('day-53', 'Meet me on the fountain, walk across the dark tunnel, and step in the warm greenhouse.').fixes.map((f) => f.to),
+    ).toEqual(['Meet me at the fountain', 'walk through the dark tunnel', 'step into the warm greenhouse']);
+    expect(
+      checkLessonWriting('day-54', 'Explain me this worksheet, she suggested me to study, and can you borrow me a clamp?').fixes.map((f) => f.to),
+    ).toEqual(['Explain this worksheet to me', 'suggested studying', 'lend me a clamp']);
+    expect(
+      checkLessonWriting('day-55', 'Every stalls open at nine, we worked whole the day, and most of people love fairs.').fixes.map((f) => f.to),
+    ).toEqual(['the whole day', 'Every stall', 'most people']);
+    expect(
+      checkLessonWriting('day-56', 'Would you mind to wait, I was wondering if could we sit, and would you like sitting outside?').fixes.map((f) => f.to),
+    ).toEqual(['Would you mind waiting', 'I was wondering if we could', 'Would you like to sit']);
+
+    // Week 9 spot checks
+    expect(
+      checkLessonWriting('day-57', 'We arrived early for to test audio, and besides check clamps we set up chairs.').fixes.map((f) => f.to),
+    ).toEqual(['in order to test', 'besides checking']);
+    expect(
+      checkLessonWriting('day-58', "In my view, I think it is slow, I'm disagree with you, and readers tend preferring novels.").fixes.map((f) => f.to),
+    ).toEqual(['In my view,', 'I disagree', 'tend to prefer']);
+    expect(
+      checkLessonWriting('day-59', 'In one hand the lodge is worth to book, and instead of drive we walked.').fixes.map((f) => f.to),
+    ).toEqual(['On the one hand', 'worth booking', 'instead of driving']);
+    expect(
+      checkLessonWriting('day-60', 'It runs two times faster as before, costs nearly around $40, and I ride every other days.').fixes.map((f) => f.to),
+    ).toEqual(['twice as fast as', 'roughly', 'every other day']);
+    expect(
+      checkLessonWriting('day-61', "It suppose to arrive Tuesday, turned out be cracked, and I didn't meant to rush.").fixes.map((f) => f.to),
+    ).toEqual(['It was supposed to', 'turned out to be', "didn't mean to"]);
+    expect(
+      checkLessonWriting('day-62', 'We ended up to stay late, she gets along everyone, and let us check out it!').fixes.map((f) => f.to),
+    ).toEqual(['ended up staying', 'gets along with everyone', 'check it out']);
+    expect(
+      checkLessonWriting('day-63', 'To be honest with, you kidding! What relief, that make sense!').fixes.map((f) => f.to),
+    ).toEqual(['To be honest', "You're kidding", 'What a relief', 'That makes sense']);
+
+    // Week 10 spot checks
+    expect(
+      checkLessonWriting('day-64', 'He had went early, since January I scanned photos, and when the reunion will start we share.').fixes.map((f) => f.to),
+    ).toEqual(['when the reunion starts', 'had gone', 'I have scanned']);
+    expect(
+      checkLessonWriting('day-65', 'Could you tell me where is the south pier, would you mind to check, and if the ferry will cancel we bus.').fixes.map((f) => f.to),
+    ).toEqual(['Could you tell me where the south pier is', 'would you mind checking', 'if the ferry cancels']);
+    expect(
+      checkLessonWriting('day-66', 'The chart is painting now, they made careful research, and submit the draft until Friday.').fixes.map((f) => f.to),
+    ).toEqual(['The chart is being painted', 'did careful research', 'submit the draft by Friday']);
+    expect(
+      checkLessonWriting('day-67', "You'd better to hydrate, I am used to unplug early, and I avoid to sit all day.").fixes.map((f) => f.to),
+    ).toEqual(["'d better hydrate", 'am used to unplugging', 'avoid sitting']);
+    expect(
+      checkLessonWriting('day-68', 'It had so a gripping plotline, I felt gripping by it, and the film, that won awards, shone.').fixes.map((f) => f.to),
+    ).toEqual(['such a gripping plotline', 'felt gripped by', ', which won']);
+    expect(
+      checkLessonWriting('day-69', 'Explain me this phrase, it depends of practice, despite of rain I live here since three years.').fixes.map((f) => f.to),
+    ).toEqual(['Explain this phrase to me', 'depends on', 'despite', 'I have lived here for three years']);
+    expect(
+      checkLessonWriting('day-70', 'I used to dreading calls, now I am used to speak aloud, and once the ceremony will finish we celebrate.').fixes.map((f) => f.to),
+    ).toEqual(['used to dread', 'am used to speaking', 'once the ceremony finishes']);
+
+    // Every single Days 43–70 model example passes its own checker with 0 fixes, >=2 vocab, >=2 grammar matches, and both rules covered
+    for (const lesson of LESSONS.filter((l) => l.day >= 43 && l.day <= 70)) {
+      const r = checkLessonWriting(lesson.id, lesson.aiTask.example);
+      expect(r.fixes, `${lesson.id} model example triggered unexpected fixes: ${JSON.stringify(r.fixes)}`).toEqual([]);
+      expect(r.vocabularyCount, `${lesson.id} model example vocab count too low`).toBeGreaterThanOrEqual(2);
+      expect(r.grammarMatches.length, `${lesson.id} model example grammar match count too low`).toBeGreaterThanOrEqual(2);
+      expect(r.nextTip, `${lesson.id} model example missed Rule A or Rule B`).not.toContain('BOTH');
+    }
+  });
+
+  it('Day 1 through Day 70 answer keys are self-consistent and have zero grammar or vocabulary overlap across days', () => {
+    expect(LESSONS.map((l) => l.id)).toEqual(Array.from({ length: 70 }, (_, i) => `day-${i + 1}`));
     const seenGrammar = new Set<string>();
     const seenWords = new Set<string>();
     for (const lesson of LESSONS) {
@@ -354,7 +458,8 @@ describe('lesson answer checking', () => {
       for (const item of lesson.exercises.order) expect([...item.answer].sort()).toEqual([...item.words].sort());
       for (const w of lesson.match) expect(lesson.vocab.some((v) => v.word === w)).toBe(true);
       expect([...lesson.matchMeaningOrder].sort()).toEqual([...lesson.match].sort());
-      for (const g of lesson.exercises.vocabGaps) expect(lesson.exercises.wordBank).toContain(g.answers[0]);
+      const lowerBank = lesson.exercises.wordBank.map((w) => w.toLowerCase());
+      for (const g of lesson.exercises.vocabGaps) expect(lowerBank).toContain(g.answers[0]!.toLowerCase());
       expect(lesson.sectionMinutes.reduce((a, b) => a + b, 0)).toBe(lesson.minutes);
     }
   });

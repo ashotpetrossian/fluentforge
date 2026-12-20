@@ -507,6 +507,7 @@ function RecapExerciseCard({ item, lesson, isDue, onCleared }: CardProps) {
       const found = findQuizQuestion(item.refId);
       if (!found) return null;
       const { quiz, question } = found;
+      const quizLabel = quiz.isFinalExam ? 'Final 10-Week Exam' : `Week ${quiz.week} Quiz`;
 
       const passageToggle =
         question.skill === 'reading' ? (
@@ -536,7 +537,7 @@ function RecapExerciseCard({ item, lesson, isDue, onCleared }: CardProps) {
         return (
           <div className="ffl-stack">
             <div className="ffl-meta" style={{ color: 'var(--ff-cloth)' }}>
-              Week {quiz.week} Quiz · {question.ruleLabel}
+              {quizLabel} · {question.ruleLabel}
             </div>
             {passageToggle}
             <div style={{ fontSize: '1.02rem', fontWeight: 600 }}>{question.prompt}</div>
@@ -574,7 +575,7 @@ function RecapExerciseCard({ item, lesson, isDue, onCleared }: CardProps) {
         return (
           <div className="ffl-stack">
             <div className="ffl-meta" style={{ color: 'var(--ff-cloth)' }}>
-              Week {quiz.week} Quiz · {question.ruleLabel}
+              {quizLabel} · {question.ruleLabel}
             </div>
             {passageToggle}
             <div style={{ fontSize: '1.02rem', fontWeight: 600 }}>{question.prompt}</div>
@@ -615,7 +616,7 @@ function RecapExerciseCard({ item, lesson, isDue, onCleared }: CardProps) {
       return (
         <div className="ffl-stack">
           <div className="ffl-meta" style={{ color: 'var(--ff-cloth)' }}>
-            Week {quiz.week} Quiz · {question.ruleLabel}
+            {quizLabel} · {question.ruleLabel}
           </div>
           <div className="ffq-gap-line">
             <span>{question.before}</span>
@@ -682,7 +683,9 @@ function RecapExerciseCard({ item, lesson, isDue, onCleared }: CardProps) {
       <div className="ffr-card-head">
         <div className="ffl-row" style={{ gap: 8 }}>
           <span className="ff-badge ff-badge-indigo">Day {lesson.day}</span>
-          <span className="ffl-meta">{KIND_LABELS[item.kind]}</span>
+          <span className="ffl-meta">
+            {item.kind === 'quiz' && item.refId.startsWith('final-exam:') ? 'Final Exam · Review' : KIND_LABELS[item.kind]}
+          </span>
           {isDue ? (
             <span className="ff-vermilion-tag">Ready to recap</span>
           ) : (
@@ -841,7 +844,7 @@ export function RecapPage() {
               }}
               data-testid="recap-filter-quiz"
             >
-              Weekly Quiz ({quizItemsCount})
+              Quizzes &amp; Exam ({quizItemsCount})
             </button>
           )}
           {lessonDaysPresent.map((l) => (
@@ -869,7 +872,7 @@ export function RecapPage() {
           <p className="ff-muted" style={{ marginTop: 4 }}>
             {clearedCount > 0
               ? `You cleared ${clearedCount} exercise${clearedCount === 1 ? '' : 's'} in this session. You're ready for your next lesson.`
-              : 'When you miss an exercise in a lesson, weekly checkpoint quiz, or AI coach chat, it will show up here so you can practice and clear it.'}
+              : 'When you miss an exercise in a lesson, weekly checkpoint quiz, final exam, or AI coach chat, it will show up here so you can practice and clear it.'}
           </p>
           <div style={{ marginTop: 14 }}>
             <Link to="/" className="ff-btn ff-btn-primary ff-btn-sm">

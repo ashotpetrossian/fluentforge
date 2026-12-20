@@ -249,7 +249,7 @@ describe('Weekly Checkpoint Quiz routes (/api/quiz-*) & atomic Daily Recap mista
     expect(f5Item?.missCount).toBe(2);
     expect(f5Item?.missedDate).toBe('2026-12-19');
 
-    // 6. GET /api/quiz-states lists all quiz IDs
+    // 6. GET /api/quiz-states lists all 11 assessment IDs (Weeks 1–10 + final-exam)
     const listRes = await restarted.app.inject({ method: 'GET', url: '/api/quiz-states', headers: { cookie: alex.cookie } });
     expect(listRes.statusCode).toBe(200);
     expect(listRes.json<{ quizzes: QuizStateShape[] }>().quizzes.map((q) => q.quizId)).toEqual([
@@ -259,6 +259,11 @@ describe('Weekly Checkpoint Quiz routes (/api/quiz-*) & atomic Daily Recap mista
       'week-4',
       'week-5',
       'week-6',
+      'week-7',
+      'week-8',
+      'week-9',
+      'week-10',
+      'final-exam',
     ]);
 
     // 7. Backup export & import preserves quizStates + quiz recap items
@@ -332,5 +337,151 @@ describe('Weekly Checkpoint Quiz routes (/api/quiz-*) & atomic Daily Recap mista
         .statusCode,
     ).toBe(403);
     expect((await built.app.inject({ method: 'GET', url: '/api/quiz-states' })).statusCode).toBe(401);
+  });
+
+  it('supports Weeks 7–10 checkpoint quizzes (week-7..week-10) including Day 43–70 recap transfer', async () => {
+    const { built } = await start();
+    const alex = await onboard(built, 'Alex', false);
+    const headers = { cookie: alex.cookie, [CSRF_HEADER]: alex.csrf };
+
+    const w710: { quizId: string; lessonId: string; day: number }[] = [
+      { quizId: 'week-7', lessonId: 'day-43', day: 43 },
+      { quizId: 'week-8', lessonId: 'day-52', day: 52 },
+      { quizId: 'week-9', lessonId: 'day-61', day: 61 },
+      { quizId: 'week-10', lessonId: 'day-70', day: 70 },
+    ];
+
+    for (const q of w710) {
+      const init = await built.app.inject({ method: 'GET', url: `/api/quiz-state/${q.quizId}`, headers: { cookie: alex.cookie } });
+      expect(init.statusCode).toBe(200);
+      expect(init.json<QuizStateShape>()).toMatchObject({ quizId: q.quizId, status: 'not_started' });
+
+      const draft = await built.app.inject({
+        method: 'POST',
+        url: '/api/quiz-state',
+        headers,
+        payload: { quizId: q.quizId, currentPart: 2, answers: { v1: '0' } },
+      });
+      expect(draft.statusCode).toBe(200);
+      expect(draft.json<QuizStateShape>().status).toBe('in_progress');
+
+      const submit = await built.app.inject({
+        method: 'POST',
+        url: '/api/quiz-submit',
+        headers,
+        payload: {
+          quizId: q.quizId,
+          answers: { v1: '0', g1: '2' },
+          score: 22,
+          total: 24,
+          perDay: [{ day: q.day, correct: 3, total: 4 }],
+          missedItems: [{ questionId: 'g1', lessonId: q.lessonId, lastWrong: 'sample wrong answer' }],
+          correctItems: [{ questionId: 'v1', lessonId: q.lessonId }],
+          date: '2026-12-20',
+        },
+      });
+      expect(submit.statusCode).toBe(200);
+      const body = submit.json<{ quiz: QuizStateShape; recapAdded: number }>();
+      expect(body.quiz).toMatchObject({ quizId: q.quizId, status: 'submitted', bestScore: 22, passed: true });
+      expect(body.recapAdded).toBe(1);
+    }
+
+    const recap = (
+      await built.app.inject({
+        method: 'GET',
+        url: '/api/recap?today=2026-12-21',
+        headers: { cookie: alex.cookie },
+      })
+    ).json<RecapListResponse>();
+    expect(recap.totalCount).toBe(4);
+    expect(recap.items.map((i) => i.itemKey)).toEqual(
+      expect.arrayContaining([
+        'day-43:quiz:week-7:g1',
+        'day-52:quiz:week-8:g1',
+        'day-61:quiz:week-9:g1',
+        'day-70:quiz:week-10:g1',
+      ]),
+    );
+  });
+
+  it('supports Final 10-Week B1 Graduation Exam (final-exam) with 50-question perDay payload, Recap transfer, retake, and backup round-trip', async () => {
+    const { built } = await start();
+    const alex = await onboard(built, 'Alex', false);
+    const headers = { cookie: alex.cookie, [CSRF_HEADER]: alex.csrf };
+
+    const init = await built.app.inject({ method: 'GET', url: '/api/quiz-state/final-exam', headers: { cookie: alex.cookie } });
+    expect(init.statusCode).toBe(200);
+    expect(init.json<QuizStateShape>()).toMatchObject({ quizId: 'final-exam', status: 'not_started' });
+
+    const draft = await built.app.inject({
+      method: 'POST',
+      url: '/api/quiz-state',
+      headers,
+      payload: { quizId: 'final-exam', currentPart: 2, answers: { v1: '0', g1: '1' } },
+    });
+    expect(draft.statusCode).toBe(200);
+    expect(draft.json<QuizStateShape>()).toMatchObject({ quizId: 'final-exam', status: 'in_progress', currentPart: 2 });
+
+    // Submit 50-question exam with 45 unique perDay entries (>14) spanning Days 1–70
+    const perDay = Array.from({ length: 45 }, (_, i) => ({ day: i + 1, correct: i < 42 ? 1 : 0, total: 1 }));
+    const submit = await built.app.inject({
+      method: 'POST',
+      url: '/api/quiz-submit',
+      headers,
+      payload: {
+        quizId: 'final-exam',
+        answers: { v1: '0', v3: '0', f9: 'wrong', r1: 'true' },
+        score: 47,
+        total: 50,
+        perDay,
+        missedItems: [
+          { questionId: 'r1', lessonId: 'day-6', lastWrong: 'True' },
+          { questionId: 'v3', lessonId: 'day-19', lastWrong: 'exhausted' },
+          { questionId: 'f9', lessonId: 'day-52', lastWrong: 'wrong' },
+        ],
+        correctItems: [{ questionId: 'v1', lessonId: 'day-5' }],
+        date: '2026-12-20',
+      },
+    });
+    expect(submit.statusCode).toBe(200);
+    const sBody = submit.json<{ quiz: QuizStateShape; recapAdded: number }>();
+    expect(sBody.quiz).toMatchObject({
+      quizId: 'final-exam',
+      status: 'submitted',
+      bestScore: 47,
+      bestPct: 94,
+      passed: true,
+    });
+    expect(sBody.recapAdded).toBe(3);
+
+    const recap = (
+      await built.app.inject({ method: 'GET', url: '/api/recap?today=2026-12-21', headers: { cookie: alex.cookie } })
+    ).json<RecapListResponse>();
+    expect(recap.items.map((i) => i.itemKey)).toEqual(
+      expect.arrayContaining([
+        'day-6:quiz:final-exam:r1',
+        'day-19:quiz:final-exam:v3',
+        'day-52:quiz:final-exam:f9',
+      ]),
+    );
+
+    const retake = await built.app.inject({
+      method: 'POST',
+      url: '/api/quiz-retake',
+      headers,
+      payload: { quizId: 'final-exam' },
+    });
+    expect(retake.statusCode).toBe(200);
+    expect(retake.json<QuizStateShape>()).toMatchObject({
+      status: 'in_progress',
+      bestScore: 47,
+      bestPct: 94,
+      passed: true,
+    });
+
+    const exp = await built.app.inject({ method: 'GET', url: '/api/backup/export', headers: { cookie: alex.cookie } });
+    expect(exp.statusCode).toBe(200);
+    const imp = await built.app.inject({ method: 'POST', url: '/api/backup/import', headers, payload: exp.json() });
+    expect(imp.statusCode).toBe(200);
   });
 });

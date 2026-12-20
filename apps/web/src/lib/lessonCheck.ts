@@ -3,6 +3,7 @@
  */
 import type { LessonId } from '@fluentforge/curriculum';
 import { checkW46LessonWriting, isW46LessonId } from './lessonCheckW46';
+import { checkW710LessonWriting, isW710LessonId } from './lessonCheckW710';
 
 /** Lowercase, fold diacritics, drop punctuation and apostrophes, collapse spaces. */
 export function normalize(text: string): string {
@@ -2018,6 +2019,7 @@ export function checkLessonWriting(lessonId: LessonId, text: string): WritingChe
   if (lessonId === 'day-20') return checkIndirectQuestionsWriting(text);
   if (lessonId === 'day-21') return checkQuestionTagsWriting(text);
   if (isW46LessonId(lessonId)) return checkW46LessonWriting(lessonId, text);
+  if (isW710LessonId(lessonId)) return checkW710LessonWriting(lessonId, text);
   return checkRoutineWriting(text);
 }
 

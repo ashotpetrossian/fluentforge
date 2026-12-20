@@ -9,15 +9,40 @@ import { getLessonByDay } from '../lessons';
 import { localTodayIso } from '../lib/date';
 import { countAnswered, getAllQuizQuestions, gradeWeeklyQuiz, type GradedWeeklyQuiz, type QuizBand } from '../lib/quizCheck';
 import { useQuizState } from '../lib/useQuizState';
-import { getQuizByWeek, type QuizQuestion, type WeeklyQuizDefinition } from '../quizzes';
+import { getCourseWeek } from '../lib/weeks';
+import { FINAL_EXAM, getQuizByWeek, type QuizQuestion, type WeeklyQuizDefinition } from '../quizzes';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
-function bandMeta(band: QuizBand, week: number): { label: string; headline: string; note: string; toneClass: string } {
+function bandMeta(band: QuizBand, quiz: WeeklyQuizDefinition): { label: string; headline: string; note: string; toneClass: string } {
+  if (quiz.isFinalExam) {
+    if (band === 'mastered') {
+      return {
+        label: 'Mastered',
+        headline: 'You graduated the 10-week A2 → B1 course!',
+        note: 'Outstanding command across all 10 weeks (Days 1–70) — mixed vocabulary, cumulative grammar, active production, and listening.',
+        toneClass: 'mastered',
+      };
+    }
+    if (band === 'passed') {
+      return {
+        label: 'Passed',
+        headline: 'Solid 10-Week Graduation Exam!',
+        note: 'You passed the full A2 → B1 graduation bar. Review any weaker weeks below or clear missed items in Daily Recap to lock in every rule.',
+        toneClass: 'passed',
+      };
+    }
+    return {
+      label: 'Review Suggested',
+      headline: 'Valuable 10-week diagnostic check-in',
+      note: 'Your 10-Week Diagnostic below pinpoints exactly which weeks need a quick refresh. Every mistake was sent to Daily Recap under its exact Day, and you can retake anytime.',
+      toneClass: 'review',
+    };
+  }
   if (band === 'mastered') {
     return {
       label: 'Mastered',
-      headline: `Strong grasp of Week ${week}!`,
+      headline: `Strong grasp of Week ${quiz.week}!`,
       note: 'You handled mixed grammar, vocabulary, and listening across all seven days with confidence.',
       toneClass: 'mastered',
     };
@@ -25,8 +50,8 @@ function bandMeta(band: QuizBand, week: number): { label: string; headline: stri
   if (band === 'passed') {
     return {
       label: 'Passed',
-      headline: `Solid Week ${week} checkpoint!`,
-      note: `You passed the Week ${week} bar. Take a quick look at any missed items below or in Daily Recap to lock them in.`,
+      headline: `Solid Week ${quiz.week} checkpoint!`,
+      note: `You passed the Week ${quiz.week} bar. Take a quick look at any missed items below or in Daily Recap to lock them in.`,
       toneClass: 'passed',
     };
   }
@@ -182,7 +207,8 @@ function QuizResultsView({
   retaking: boolean;
 }) {
   const [filter, setFilter] = useState<'all' | 'missed'>('all');
-  const meta = bandMeta(graded.band, quiz.week);
+  const isFinal = Boolean(quiz.isFinalExam);
+  const meta = bandMeta(graded.band, quiz);
   const missedCount = graded.missedForRecap.length;
   const visibleResults = filter === 'missed' ? graded.results.filter((r) => !r.correct) : graded.results;
   const numberById = useMemo(() => {
@@ -241,22 +267,34 @@ function QuizResultsView({
                 <IconArrowRight size={15} />
               </Link>
             )}
+            {quiz.week === 10 && (
+              <Link
+                to="/exam"
+                className={`ff-btn${missedCount === 0 ? ' ff-btn-primary' : ''}`}
+                data-testid="open-final-exam-from-w10"
+              >
+                <span>Take Final 10-Week Exam</span>
+                <IconArrowRight size={15} />
+              </Link>
+            )}
             <button
               type="button"
-              className={`ff-btn${missedCount === 0 ? ' ff-btn-primary' : ''}`}
+              className={`ff-btn${missedCount === 0 && quiz.week !== 10 ? ' ff-btn-primary' : ''}`}
               onClick={onRetake}
               disabled={retaking}
               data-testid="quiz-retake-btn"
             >
-              <span>{retaking ? 'Starting fresh attempt…' : `Retake Week ${quiz.week} Quiz`}</span>
+              <span>{retaking ? 'Starting fresh attempt…' : isFinal ? 'Retake Final 10-Week Exam' : `Retake Week ${quiz.week} Quiz`}</span>
             </button>
             <Link to="/profile" className="ff-btn">
               <span>View Profile Charts</span>
             </Link>
-            <Link to={`/week/${quiz.week}`} className="ff-btn" data-testid="quiz-results-back-week">
-              <IconArrowLeft size={14} />
-              <span>Week {quiz.week}</span>
-            </Link>
+            {!isFinal && (
+              <Link to={`/week/${quiz.week}`} className="ff-btn" data-testid="quiz-results-back-week">
+                <IconArrowLeft size={14} />
+                <span>Week {quiz.week}</span>
+              </Link>
+            )}
             <Link to="/" className="ff-btn">
               <IconBook size={14} />
               <span>All Weeks</span>
@@ -265,47 +303,95 @@ function QuizResultsView({
         </div>
       </section>
 
-      {/* 7-Day Diagnostic Breakdown */}
+      {/* Diagnostic Breakdown (10-Week Breakdown for Final Exam, 7-Day Breakdown for Weekly Quiz) */}
       <section className="ffq-block" data-testid="quiz-day-breakdown">
-        <div className="ff-stack-sm" style={{ gap: 4, marginBottom: 14 }}>
-          <h3 style={{ fontSize: '1.18rem' }}>Day-by-Day Diagnostic</h3>
-          <p className="ff-muted" style={{ fontSize: '0.88rem' }}>
-            See how each lesson held up when mixed together. Click any day to review its rules or vocabulary.
-          </p>
-        </div>
-        <div className="ffq-day-grid">
-          {graded.perDay.map((d) => {
-            const lesson = getLessonByDay(d.day);
-            const allRight = d.total > 0 && d.correct === d.total;
-            const pct = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
-            return (
-              <Link
-                key={d.day}
-                to={`/day/${d.day}`}
-                className={`ffq-day-tile${allRight ? ' ok' : ' needs-review'}`}
-                data-testid={`quiz-breakdown-day-${d.day}`}
-              >
-                <div className="ff-row-between">
-                  <span style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--ff-cloth)' }}>Day {d.day}</span>
-                  <span className={`ffq-day-score${allRight ? ' ok' : ' miss'}`}>
-                    {d.correct}/{d.total}
-                  </span>
-                </div>
-                <div className="ffq-day-topic">{lesson?.grammarTopic ?? `Day ${d.day}`}</div>
-                <div className="ff-bar-track" style={{ height: 5 }}>
-                  <div
-                    className="ff-bar-fill"
-                    style={{
-                      width: `${pct}%`,
-                      background: allRight ? 'var(--ff-emerald)' : pct >= 50 ? 'var(--ff-cloth)' : 'var(--ff-coral)',
-                    }}
-                  />
-                </div>
-                <div className="ffq-day-cta">{allRight ? 'Solid' : 'Review Day →'}</div>
-              </Link>
-            );
-          })}
-        </div>
+        {isFinal ? (
+          <>
+            <div className="ff-stack-sm" style={{ gap: 4, marginBottom: 14 }}>
+              <h3 style={{ fontSize: '1.18rem' }}>10-Week Diagnostic Breakdown</h3>
+              <p className="ff-muted" style={{ fontSize: '0.88rem' }}>
+                See how each week (Weeks 1–10) held up across all 50 mixed questions. Click any week to revisit its lessons or checkpoint quiz.
+              </p>
+            </div>
+            <div className="ffq-week-grid" data-testid="exam-week-breakdown">
+              {graded.perWeek.map((w) => {
+                const weekInfo = getCourseWeek(w.week);
+                const allRight = w.total > 0 && w.correct === w.total;
+                const pct = w.total > 0 ? Math.round((w.correct / w.total) * 100) : 0;
+                return (
+                  <Link
+                    key={w.week}
+                    to={`/week/${w.week}`}
+                    className={`ffq-day-tile${allRight ? ' ok' : ' needs-review'}`}
+                    data-testid={`exam-breakdown-week-${w.week}`}
+                  >
+                    <div className="ff-row-between">
+                      <span style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--ff-cloth)' }}>Week {w.week}</span>
+                      <span className={`ffq-day-score${allRight ? ' ok' : ' miss'}`}>
+                        {w.correct}/{w.total}
+                      </span>
+                    </div>
+                    <div className="ffq-day-topic">
+                      {weekInfo ? `${weekInfo.stage} · ${weekInfo.title}` : `Week ${w.week}`}
+                    </div>
+                    <div className="ff-bar-track" style={{ height: 5 }}>
+                      <div
+                        className="ff-bar-fill"
+                        style={{
+                          width: `${pct}%`,
+                          background: allRight ? 'var(--ff-emerald)' : pct >= 60 ? 'var(--ff-cloth)' : 'var(--ff-coral)',
+                        }}
+                      />
+                    </div>
+                    <div className="ffq-day-cta">{allRight ? 'Solid' : `Review Week ${w.week} →`}</div>
+                  </Link>
+                );
+              })}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="ff-stack-sm" style={{ gap: 4, marginBottom: 14 }}>
+              <h3 style={{ fontSize: '1.18rem' }}>Day-by-Day Diagnostic</h3>
+              <p className="ff-muted" style={{ fontSize: '0.88rem' }}>
+                See how each lesson held up when mixed together. Click any day to review its rules or vocabulary.
+              </p>
+            </div>
+            <div className="ffq-day-grid">
+              {graded.perDay.map((d) => {
+                const lesson = getLessonByDay(d.day);
+                const allRight = d.total > 0 && d.correct === d.total;
+                const pct = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+                return (
+                  <Link
+                    key={d.day}
+                    to={`/day/${d.day}`}
+                    className={`ffq-day-tile${allRight ? ' ok' : ' needs-review'}`}
+                    data-testid={`quiz-breakdown-day-${d.day}`}
+                  >
+                    <div className="ff-row-between">
+                      <span style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--ff-cloth)' }}>Day {d.day}</span>
+                      <span className={`ffq-day-score${allRight ? ' ok' : ' miss'}`}>
+                        {d.correct}/{d.total}
+                      </span>
+                    </div>
+                    <div className="ffq-day-topic">{lesson?.grammarTopic ?? `Day ${d.day}`}</div>
+                    <div className="ff-bar-track" style={{ height: 5 }}>
+                      <div
+                        className="ff-bar-fill"
+                        style={{
+                          width: `${pct}%`,
+                          background: allRight ? 'var(--ff-emerald)' : pct >= 50 ? 'var(--ff-cloth)' : 'var(--ff-coral)',
+                        }}
+                      />
+                    </div>
+                    <div className="ffq-day-cta">{allRight ? 'Solid' : 'Review Day →'}</div>
+                  </Link>
+                );
+              })}
+            </div>
+          </>
+        )}
       </section>
 
       {/* Full Answer Review */}
@@ -421,11 +507,13 @@ function QuizRunner({ quiz }: { quiz: WeeklyQuizDefinition }) {
     return offsets;
   }, [quiz]);
 
+  const isFinal = Boolean(quiz.isFinalExam);
+
   if (loadError) {
     return (
       <div className="ffl" style={{ paddingTop: 32 }}>
         <div className="ffl-band">
-          <h2>Could not open Week {quiz.week} Quiz</h2>
+          <h2>Could not open {isFinal ? 'Final 10-Week Exam' : `Week ${quiz.week} Quiz`}</h2>
           <p className="ff-muted" style={{ marginTop: 6 }}>
             {loadError}
           </p>
@@ -442,7 +530,9 @@ function QuizRunner({ quiz }: { quiz: WeeklyQuizDefinition }) {
   if (!data) {
     return (
       <div className="ffl" style={{ paddingTop: 36 }}>
-        <div className="ff-muted">Loading Week {quiz.week} Checkpoint Quiz…</div>
+        <div className="ff-muted">
+          {isFinal ? 'Loading Final 10-Week B1 Graduation Exam…' : `Loading Week ${quiz.week} Checkpoint Quiz…`}
+        </div>
       </div>
     );
   }
@@ -527,12 +617,14 @@ function QuizRunner({ quiz }: { quiz: WeeklyQuizDefinition }) {
         <div className="ffl-head-inner">
           <div className="ff-row-between" style={{ gap: 12 }}>
             <div className="ffl-row" style={{ gap: 12 }}>
-              <Link to={`/week/${quiz.week}`} className="ff-btn ff-btn-sm" data-testid="quiz-back-home">
+              <Link to={isFinal ? '/' : `/week/${quiz.week}`} className="ff-btn ff-btn-sm" data-testid="quiz-back-home">
                 <IconArrowLeft size={14} />
-                <span>Week {quiz.week}</span>
+                <span>{isFinal ? 'All Weeks' : `Week ${quiz.week}`}</span>
               </Link>
               <span className="ffl-meta">
-                Week {quiz.week} · Days {quiz.dayRange[0]}–{quiz.dayRange[1]} · About {quiz.minutes} min
+                {isFinal
+                  ? `All 10 Weeks · Days ${quiz.dayRange[0]}–${quiz.dayRange[1]} · About ${quiz.minutes} min`
+                  : `Week ${quiz.week} · Days ${quiz.dayRange[0]}–${quiz.dayRange[1]} · About ${quiz.minutes} min`}
               </span>
             </div>
             <div className="ffl-row" style={{ gap: 14 }}>
@@ -597,12 +689,27 @@ function QuizRunner({ quiz }: { quiz: WeeklyQuizDefinition }) {
             <div className="ffq-intro-band">
               <div className="ffl-row" style={{ gap: 8, fontWeight: 700, color: 'var(--ff-cloth)' }}>
                 <IconClock size={15} />
-                <span>Calm Cambridge Progress Check · No countdown timer</span>
+                <span>
+                  {isFinal
+                    ? 'Cambridge A2 → B1 Graduation Capstone · No countdown timer'
+                    : 'Calm Cambridge Progress Check · No countdown timer'}
+                </span>
               </div>
               <p className="ff-muted" style={{ fontSize: '0.92rem', marginTop: 4, lineHeight: 1.55 }}>
-                Answer all four parts at your own pace. Your answers save automatically on this laptop. When you submit, you’ll get
-                your score (pass bar: {QUIZ_PASS_PCT}%), a Day {quiz.dayRange[0]}–{quiz.dayRange[1]} diagnostic, and any mistakes will be sent straight to{' '}
-                <strong>Daily Recap</strong> so you can clear them later.
+                {isFinal ? (
+                  <>
+                    Answer all {totalCount} questions across four parts at your own pace (5 fresh questions from every week, Weeks 1–10).
+                    Your answers save automatically on this laptop. When you submit, you’ll get your graduation score (pass bar:{' '}
+                    {QUIZ_PASS_PCT}%), a 10-Week Diagnostic Breakdown, and any mistakes will be sent straight to{' '}
+                    <strong>Daily Recap</strong> under their exact source Day.
+                  </>
+                ) : (
+                  <>
+                    Answer all four parts at your own pace. Your answers save automatically on this laptop. When you submit, you’ll get
+                    your score (pass bar: {QUIZ_PASS_PCT}%), a Day {quiz.dayRange[0]}–{quiz.dayRange[1]} diagnostic, and any mistakes will
+                    be sent straight to <strong>Daily Recap</strong> so you can clear them later.
+                  </>
+                )}
               </p>
             </div>
 
@@ -675,10 +782,14 @@ function QuizRunner({ quiz }: { quiz: WeeklyQuizDefinition }) {
             <section className="ffq-submit-bar" data-testid="quiz-submit-bar">
               <div className="ff-row-between" style={{ gap: 14, flexWrap: 'wrap' }}>
                 <div>
-                  <div style={{ fontWeight: 800, fontSize: '1.08rem' }}>Ready to check your Week {quiz.week} Quiz?</div>
+                  <div style={{ fontWeight: 800, fontSize: '1.08rem' }}>
+                    {isFinal ? 'Ready to check your Final 10-Week Exam?' : `Ready to check your Week ${quiz.week} Quiz?`}
+                  </div>
                   <div className="ff-muted" style={{ fontSize: '0.9rem', marginTop: 2 }}>
                     {unansweredNums.length === 0
-                      ? `All ${totalCount} questions answered. Submit to see your score and 7-day breakdown.`
+                      ? isFinal
+                        ? `All ${totalCount} questions answered. Submit to see your graduation score and 10-week breakdown.`
+                        : `All ${totalCount} questions answered. Submit to see your score and 7-day breakdown.`
                       : `${answeredCount} of ${totalCount} answered (${unansweredNums.length} left: Q${unansweredNums.slice(0, 6).join(', Q')}${unansweredNums.length > 6 ? '…' : ''}).`}
                   </div>
                 </div>
@@ -689,7 +800,9 @@ function QuizRunner({ quiz }: { quiz: WeeklyQuizDefinition }) {
                   disabled={submitting}
                   data-testid="quiz-submit-btn"
                 >
-                  <span>{submitting ? 'Grading…' : `Submit Week ${quiz.week} Quiz`}</span>
+                  <span>
+                    {submitting ? 'Grading…' : isFinal ? 'Submit Final 10-Week Exam' : `Submit Week ${quiz.week} Quiz`}
+                  </span>
                   <IconArrowRight size={16} />
                 </button>
               </div>
@@ -741,8 +854,9 @@ function QuizRunner({ quiz }: { quiz: WeeklyQuizDefinition }) {
   );
 }
 
-export function QuizPlayerPage() {
+export function QuizPlayerPage({ isFinalExam = false }: { isFinalExam?: boolean }) {
   const { week } = useParams();
+  if (isFinalExam) return <QuizRunner key={FINAL_EXAM.id} quiz={FINAL_EXAM} />;
   const num = Number.parseInt(week ?? '', 10);
   const quiz = Number.isInteger(num) ? getQuizByWeek(num) : null;
   if (quiz) return <QuizRunner key={quiz.id} quiz={quiz} />;

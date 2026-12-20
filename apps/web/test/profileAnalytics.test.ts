@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { LessonStateResponse, QuizStateResponse } from '@fluentforge/curriculum';
 import { LESSONS } from '../src/lessons';
-import { QUIZZES } from '../src/quizzes';
+import { ALL_ASSESSMENTS, QUIZZES } from '../src/quizzes';
 import { computeProfileAnalytics, computeQuizAnalytics } from '../src/lib/profileAnalytics';
 
 describe('profile analytics engine', () => {
@@ -16,7 +16,7 @@ describe('profile analytics engine', () => {
     const res = computeProfileAnalytics(LESSONS, empty);
     expect(res.overallCompletionPct).toBe(0);
     expect(res.totalSectionsDone).toBe(0);
-    expect(res.totalSectionsAvailable).toBe(210);
+    expect(res.totalSectionsAvailable).toBe(350);
     expect(res.overallAccuracyPct).toBeNull();
     expect(res.skills).toHaveLength(5);
     expect(res.skills.every((s) => s.pct === 0)).toBe(true);
@@ -55,7 +55,7 @@ describe('profile analytics engine', () => {
     ];
     const res = computeProfileAnalytics(LESSONS, saved);
     expect(res.totalSectionsDone).toBe(6);
-    expect(res.overallCompletionPct).toBe(3);
+    expect(res.overallCompletionPct).toBe(2);
     expect(res.lessonsCompleted).toBe(1);
     expect(res.overallAccuracyPct).toBeGreaterThan(90);
     expect(res.lessons[0]?.finished).toBe(true);
@@ -63,7 +63,7 @@ describe('profile analytics engine', () => {
     expect(res.lessons[0]?.pillarPcts.writing).toBe(100);
     expect(res.lessons[1]?.started).toBe(true);
     expect(res.lessons[1]?.finished).toBe(false);
-    expect(res.skills.find((s) => s.key === 'reading')?.pct).toBeGreaterThanOrEqual(2);
+    expect(res.skills.find((s) => s.key === 'reading')?.pct).toBeGreaterThanOrEqual(1);
   });
 
   it('scores Section 5 AI Coach interview metrics accurately on the 5-skill radar', () => {
@@ -103,12 +103,12 @@ describe('profile analytics engine', () => {
     const res = computeProfileAnalytics(LESSONS, saved);
     expect(res.lessons[0]?.pillarPcts.writing).toBe(100);
     expect(res.lessons[1]?.pillarPcts.writing).toBe(0);
-    expect(res.skills.find((s) => s.key === 'writing')?.pct).toBe(2);
+    expect(res.skills.find((s) => s.key === 'writing')?.pct).toBe(1);
   });
 
   it('computes Weekly Checkpoint Quiz analytics cleanly for new and completed quizzes', () => {
     const empty = computeQuizAnalytics(QUIZZES, []);
-    expect(empty).toHaveLength(6);
+    expect(empty).toHaveLength(10);
     expect(empty[0]).toMatchObject({
       quizId: 'week-1',
       week: 1,
@@ -151,6 +151,42 @@ describe('profile analytics engine', () => {
       bestPct: 88,
       passed: true,
       attemptsCount: 1,
+      band: 'mastered',
+    });
+
+    const allWithExam = computeQuizAnalytics(ALL_ASSESSMENTS, [
+      ...saved,
+      {
+        quizId: 'final-exam',
+        status: 'submitted',
+        currentPart: 4,
+        answers: {},
+        attempts: [
+          {
+            attemptNumber: 1,
+            submittedAt: '2026-12-20T15:00:00.000Z',
+            score: 45,
+            total: 50,
+            pct: 90,
+            passed: true,
+            perDay: [],
+            wrongIds: ['r1', 'v3', 'v5', 'f10', 'r6'],
+          },
+        ],
+        bestScore: 45,
+        bestPct: 90,
+        passed: true,
+        updatedAt: '2026-12-20T15:00:00.000Z',
+      },
+    ]);
+    expect(allWithExam).toHaveLength(11);
+    expect(allWithExam[10]).toMatchObject({
+      quizId: 'final-exam',
+      week: 0,
+      totalQuestions: 50,
+      bestScore: 45,
+      bestPct: 90,
+      passed: true,
       band: 'mastered',
     });
   });

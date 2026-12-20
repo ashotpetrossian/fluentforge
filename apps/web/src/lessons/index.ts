@@ -41,6 +41,34 @@ import { DAY39 } from './day39';
 import { DAY40 } from './day40';
 import { DAY41 } from './day41';
 import { DAY42 } from './day42';
+import { DAY_43 as DAY43 } from './day43';
+import { DAY_44 as DAY44 } from './day44';
+import { DAY_45 as DAY45 } from './day45';
+import { DAY_46 as DAY46 } from './day46';
+import { DAY_47 as DAY47 } from './day47';
+import { DAY_48 as DAY48 } from './day48';
+import { DAY_49 as DAY49 } from './day49';
+import { DAY_50 as DAY50 } from './day50';
+import { DAY_51 as DAY51 } from './day51';
+import { DAY_52 as DAY52 } from './day52';
+import { DAY_53 as DAY53 } from './day53';
+import { DAY_54 as DAY54 } from './day54';
+import { DAY_55 as DAY55 } from './day55';
+import { DAY_56 as DAY56 } from './day56';
+import { DAY_57 as DAY57 } from './day57';
+import { DAY_58 as DAY58 } from './day58';
+import { DAY_59 as DAY59 } from './day59';
+import { DAY_60 as DAY60 } from './day60';
+import { DAY_61 as DAY61 } from './day61';
+import { DAY_62 as DAY62 } from './day62';
+import { DAY_63 as DAY63 } from './day63';
+import { DAY_64 as DAY64 } from './day64';
+import { DAY_65 as DAY65 } from './day65';
+import { DAY_66 as DAY66 } from './day66';
+import { DAY_67 as DAY67 } from './day67';
+import { DAY_68 as DAY68 } from './day68';
+import { DAY_69 as DAY69 } from './day69';
+import { DAY_70 as DAY70 } from './day70';
 import type { LessonDefinition } from './types';
 
 export * from './types';
@@ -86,6 +114,34 @@ export { DAY39 } from './day39';
 export { DAY40 } from './day40';
 export { DAY41 } from './day41';
 export { DAY42 } from './day42';
+export { DAY_43 as DAY43 } from './day43';
+export { DAY_44 as DAY44 } from './day44';
+export { DAY_45 as DAY45 } from './day45';
+export { DAY_46 as DAY46 } from './day46';
+export { DAY_47 as DAY47 } from './day47';
+export { DAY_48 as DAY48 } from './day48';
+export { DAY_49 as DAY49 } from './day49';
+export { DAY_50 as DAY50 } from './day50';
+export { DAY_51 as DAY51 } from './day51';
+export { DAY_52 as DAY52 } from './day52';
+export { DAY_53 as DAY53 } from './day53';
+export { DAY_54 as DAY54 } from './day54';
+export { DAY_55 as DAY55 } from './day55';
+export { DAY_56 as DAY56 } from './day56';
+export { DAY_57 as DAY57 } from './day57';
+export { DAY_58 as DAY58 } from './day58';
+export { DAY_59 as DAY59 } from './day59';
+export { DAY_60 as DAY60 } from './day60';
+export { DAY_61 as DAY61 } from './day61';
+export { DAY_62 as DAY62 } from './day62';
+export { DAY_63 as DAY63 } from './day63';
+export { DAY_64 as DAY64 } from './day64';
+export { DAY_65 as DAY65 } from './day65';
+export { DAY_66 as DAY66 } from './day66';
+export { DAY_67 as DAY67 } from './day67';
+export { DAY_68 as DAY68 } from './day68';
+export { DAY_69 as DAY69 } from './day69';
+export { DAY_70 as DAY70 } from './day70';
 
 export const LESSONS: readonly LessonDefinition[] = [
   DAY1,
@@ -130,6 +186,34 @@ export const LESSONS: readonly LessonDefinition[] = [
   DAY40,
   DAY41,
   DAY42,
+  DAY43,
+  DAY44,
+  DAY45,
+  DAY46,
+  DAY47,
+  DAY48,
+  DAY49,
+  DAY50,
+  DAY51,
+  DAY52,
+  DAY53,
+  DAY54,
+  DAY55,
+  DAY56,
+  DAY57,
+  DAY58,
+  DAY59,
+  DAY60,
+  DAY61,
+  DAY62,
+  DAY63,
+  DAY64,
+  DAY65,
+  DAY66,
+  DAY67,
+  DAY68,
+  DAY69,
+  DAY70,
 ];
 export const SECTION_COUNT = 5;
 

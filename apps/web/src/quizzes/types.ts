@@ -54,6 +54,8 @@ export interface QuizReadingPassage {
 export interface WeeklyQuizDefinition {
   id: QuizId;
   week: number;
+  /** True for the cumulative 10-week B1 Graduation Exam spanning Days 1–70. */
+  isFinalExam?: boolean;
   dayRange: readonly [number, number];
   title: string;
   subtitle: string;

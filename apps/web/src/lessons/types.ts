@@ -393,6 +393,173 @@ export interface LessonGrammar {
         itFormula: string;
         itExample: string;
         watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'future_time_clauses';
+        markers: readonly string[];
+        timeClauseExample: string;
+        mainClauseExample: string;
+        fullExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'indefinite_pronouns_grid';
+        rows: readonly { prefix: string; person: string; thing: string; place: string; tone: 'blue' | 'green' | 'amber' }[];
+        singularNote: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'both_either_neither';
+        cards: readonly { pair: string; meaning: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'time_prepositions_map';
+        groups: readonly { label: string; forms: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'adverbs_tricky_pairs';
+        pairs: readonly { adj: string; adv: string; note: string }[];
+        positionExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'zero_vs_first_cond';
+        zeroFormula: string;
+        zeroExample: string;
+        firstFormula: string;
+        firstExample: string;
+        whenVsIfNote: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'reference_words_map';
+        oneExample: string;
+        onesExample: string;
+        anotherExample: string;
+        otherExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'make_vs_do_collocations';
+        makeItems: readonly string[];
+        doItems: readonly string[];
+        extraNote: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'adj_preposition_map';
+        groups: readonly { prep: string; examples: readonly string[]; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'verb_preposition_map';
+        pairs: readonly { verbPrep: string; example: string }[];
+        ingNote: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'place_movement_preps';
+        staticRows: readonly { prep: string; rule: string; example: string }[];
+        movementArrows: readonly { prep: string; cue: string }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'tricky_verb_objects';
+        toVerbsExample: string;
+        suggestExample: string;
+        pairContrasts: readonly { left: string; right: string }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'whole_group_determiners';
+        cards: readonly { tag: string; pattern: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'polite_requests_scale';
+        levels: readonly { toneLabel: string; frame: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'purpose_result_linkers';
+        rows: readonly { role: string; linkers: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'opinions_softening_map';
+        shareFrames: readonly string[];
+        disagreeFrames: readonly string[];
+        softenerNote: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'weighing_options_scale';
+        leftSide: string;
+        rightSide: string;
+        worthExample: string;
+        insteadExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'numbers_trends_chart';
+        multiplierExample: string;
+        approxExample: string;
+        trendExample: string;
+        freqExample: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'clarifying_problems_flow';
+        steps: readonly { label: string; frame: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'social_phrasal_verbs';
+        pairs: readonly { verb: string; meaning: string; example: string }[];
+        ingNote: string;
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'storytelling_discourse_markers';
+        markers: readonly { phrase: string; job: string; example: string }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'tense_mixing_lab';
+        lanes: readonly { time: string; tense: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'travel_scenario_toolkit';
+        cards: readonly { situation: string; grammar: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'work_study_toolkit';
+        cards: readonly { step: string; grammar: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'health_habits_toolkit';
+        cards: readonly { goal: string; grammar: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'culture_reviews_toolkit';
+        cards: readonly { angle: string; grammar: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'b1_detox_clinic';
+        clusters: readonly { area: string; traps: readonly string[]; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
+      }
+    | {
+        kind: 'b1_graduation_arc';
+        chapters: readonly { stage: string; tenses: string; example: string; tone: 'blue' | 'green' | 'amber' }[];
+        watchOut: readonly { bad: string; good: string }[];
       };
   rules: Record<Rule, GrammarRuleBox>;
   notes: readonly { lead: string; body: string }[];

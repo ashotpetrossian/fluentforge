@@ -8,6 +8,7 @@ import { useApp } from '../context/AppContext';
 import { LESSONS, SECTION_COUNT } from '../lessons';
 import { countAnswered, getAllQuizQuestions } from '../lib/quizCheck';
 import { COURSE_WEEKS } from '../lib/weeks';
+import { FINAL_EXAM } from '../quizzes';
 
 export function DashboardPage() {
   const { profile, recap, refreshRecap, dismissRecapPrompt } = useApp();
@@ -47,10 +48,10 @@ export function DashboardPage() {
           <h1 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.15rem)' }}>Good to see you, {profile?.displayName ?? 'Learner'}</h1>
           <p className="ff-muted" style={{ fontSize: '0.98rem', maxWidth: '60ch', lineHeight: 1.6 }}>
             {totalDone === totalSections
-              ? 'You finished every available week. Open any week to review its lessons and quiz, or open your Profile to see your charts.'
+              ? 'You finished every available week. Take the Final 10-Week B1 Graduation Exam below, revisit any week, or open your Profile to see your charts.'
               : totalDone > 0
-                ? 'Choose a week below to pick up where you stopped. Each week combines 7 lessons and 1 checkpoint quiz.'
-                : 'Choose a week below to begin. Each week combines 7 guided lessons and 1 Weekly Checkpoint Quiz.'}
+                ? 'Choose a week below to pick up where you stopped. Each week combines 7 lessons and 1 checkpoint quiz, leading to the Final 10-Week Exam.'
+                : 'Choose a week below to begin. Each week combines 7 guided lessons and 1 Weekly Checkpoint Quiz, ending with the Final 10-Week B1 Exam.'}
           </p>
         </div>
 
@@ -275,6 +276,126 @@ export function DashboardPage() {
               </article>
             );
           })}
+
+          {/* Final 10-Week B1 Graduation Exam Capstone Card */}
+          {(() => {
+            const examState = quizById.get(FINAL_EXAM.id);
+            const examTotal = getAllQuizQuestions(FINAL_EXAM).length;
+            const examAnswered = examState ? countAnswered(FINAL_EXAM, examState.answers) : 0;
+            const examBestPct = examState?.bestPct ?? null;
+            const examPassed = examState?.passed ?? false;
+            const examInProgress = examState?.status === 'in_progress' && examAnswered > 0;
+
+            const weekProgress = COURSE_WEEKS.map((w) => {
+              const daysDone = w.lessons.filter(
+                (l) => (byId.get(l.id)?.sectionsDone.length ?? 0) === SECTION_COUNT,
+              ).length;
+              const qPassed = w.quiz ? (quizById.get(w.quiz.id)?.passed ?? false) : true;
+              const complete = daysDone === w.lessons.length && qPassed;
+              const started =
+                daysDone > 0 ||
+                w.lessons.some((l) => (byId.get(l.id)?.sectionsDone.length ?? 0) > 0 || Boolean(byId.get(l.id)?.updatedAt)) ||
+                Boolean(w.quiz && quizById.get(w.quiz.id)?.updatedAt);
+              return { week: w.week, title: w.title, complete, started };
+            });
+            const completedWeeks = weekProgress.filter((w) => w.complete).length;
+
+            const statusLabel = examPassed
+              ? examBestPct !== null && examBestPct >= QUIZ_MASTERY_PCT
+                ? 'Graduated · Mastered'
+                : 'Graduated · Passed'
+              : examInProgress
+                ? `In Progress (${examAnswered}/${examTotal})`
+                : examBestPct !== null
+                  ? `Best: ${examBestPct}%`
+                  : completedWeeks === COURSE_WEEKS.length
+                    ? 'Ready for Exam'
+                    : 'Open Anytime';
+
+            const statusTone = examPassed ? 'complete' : examInProgress || examBestPct !== null ? 'active' : 'capstone';
+
+            const ctaLabel = examInProgress
+              ? `Continue Final Exam (${examAnswered}/${examTotal})`
+              : examState?.status === 'submitted'
+                ? 'View Results or Retake Exam'
+                : 'Start Final 10-Week Exam';
+
+            return (
+              <article
+                className={`ff-exam-card${examPassed ? ' passed' : ''}`}
+                data-testid="final-exam-card"
+              >
+                <div className="ff-week-card-head">
+                  <div className="ff-stack-sm" style={{ gap: 5 }}>
+                    <div className="ff-row" style={{ gap: 8 }}>
+                      <span className="ff-week-eyebrow">
+                        FINAL CAPSTONE · ALL 10 WEEKS (DAYS 1–70)
+                      </span>
+                      <span className="ff-week-stage-pill">A2 → B1 Graduation</span>
+                    </div>
+                    <h2 style={{ fontSize: '1.46rem', letterSpacing: '-0.02em' }}>{FINAL_EXAM.title}</h2>
+                    <p className="ff-muted" style={{ fontSize: '0.93rem', maxWidth: '64ch', lineHeight: 1.55 }}>
+                      Recap all 10 weeks in one calm 50-question Cambridge exam — 5 fresh questions from every week covering
+                      Vocabulary, Cumulative Grammar, Active Production, and a Capstone Listening &amp; Reading story.
+                    </p>
+                  </div>
+
+                  <span className={`ff-week-status-pill ${statusTone}`} data-testid="final-exam-status-pill">
+                    {statusLabel}
+                  </span>
+                </div>
+
+                {/* Compact 10-week readiness strip */}
+                <div className="ff-exam-week-strip" aria-label="10-week exam coverage">
+                  {weekProgress.map((wp) => (
+                    <span
+                      key={wp.week}
+                      className={`ff-week-mini-slot${wp.complete ? ' done' : wp.started ? ' started' : ''}`}
+                      title={`Week ${wp.week}: ${wp.title} (5 questions on exam)`}
+                    >
+                      {wp.complete && <IconCheck size={11} />}
+                      <span>W{wp.week}</span>
+                    </span>
+                  ))}
+                </div>
+
+                <div className="ff-row-between" style={{ fontSize: '0.85rem', gap: 10 }}>
+                  <span className="ff-muted" style={{ fontWeight: 600 }}>
+                    <strong style={{ color: 'var(--ff-ink)' }}>
+                      {completedWeeks} of {COURSE_WEEKS.length}
+                    </strong>{' '}
+                    weeks complete · {examTotal} mixed questions · 4 parts · About {FINAL_EXAM.minutes} min
+                  </span>
+                  {examBestPct !== null && (
+                    <span
+                      className={`ffq-band-pill ${
+                        examBestPct >= QUIZ_MASTERY_PCT ? 'mastered' : examPassed ? 'passed' : 'review'
+                      }`}
+                      data-testid="final-exam-best"
+                    >
+                      Best: {examBestPct}%
+                    </span>
+                  )}
+                </div>
+
+                <div className="ff-row" style={{ gap: 14, paddingTop: 2 }}>
+                  <Link
+                    to="/exam"
+                    className={`ff-btn ${!examPassed ? 'ff-btn-primary' : ''} ff-btn-lg`}
+                    data-testid="open-final-exam"
+                  >
+                    <span>{ctaLabel}</span>
+                    <IconArrowRight size={16} />
+                  </Link>
+                  <span className="ff-muted" style={{ fontSize: '0.86rem' }}>
+                    {examPassed
+                      ? `Passed (${examBestPct}%) · Retake anytime to beat your best score`
+                      : 'Every mistake transfers straight to Daily Recap under its exact source Day.'}
+                  </span>
+                </div>
+              </article>
+            );
+          })()}
         </div>
         )}
       </section>

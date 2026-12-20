@@ -11,7 +11,7 @@ import {
   type QuizAnalytics,
   type SkillMetric,
 } from '../lib/profileAnalytics';
-import { QUIZZES } from '../quizzes';
+import { ALL_ASSESSMENTS, QUIZZES } from '../quizzes';
 import { IconArrowRight, IconBook, IconCheck, IconClock, IconSettings, IconSpark } from '../components/Icons';
 
 function initialsOf(name: string): string {
@@ -317,19 +317,21 @@ function LessonComparisonChart({ lessons }: { lessons: readonly LessonAnalytics[
         {pillars.map((p, gi) => {
           const gx = leftPad + 16 + gi * groupW;
           const gap =
-            visible.length >= 22
-              ? 0.4
-              : visible.length >= 8
-                ? 1.2
-                : visible.length >= 6
-                  ? 1.5
-                  : visible.length === 5
-                    ? 2
-                    : visible.length === 4
-                      ? 3
-                      : visible.length === 3
-                        ? 4
-                        : 6;
+            visible.length >= 43
+              ? 0.2
+              : visible.length >= 22
+                ? 0.4
+                : visible.length >= 8
+                  ? 1.2
+                  : visible.length >= 6
+                    ? 1.5
+                    : visible.length === 5
+                      ? 2
+                      : visible.length === 4
+                        ? 3
+                        : visible.length === 3
+                          ? 4
+                          : 6;
           const barW =
             visible.length === 1
               ? 34
@@ -345,7 +347,7 @@ function LessonComparisonChart({ lessons }: { lessons: readonly LessonAnalytics[
                         ? 7.5
                         : visible.length === 7
                           ? 6.5
-                          : Math.max(1.1, Number(((62 - (visible.length - 1) * gap) / visible.length).toFixed(2)));
+                          : Math.max(0.7, Number(((64 - (visible.length - 1) * gap) / visible.length).toFixed(2)));
           const groupSpan = visible.length * barW + Math.max(0, visible.length - 1) * gap;
           const startX = gx + (52 - groupSpan) / 2;
           return (
@@ -465,6 +467,34 @@ function LearningJourneyDiagram({
       40: 'Had Better',
       41: 'Ext. Pass.',
       42: 'Clefts',
+      43: 'Time Cl.',
+      44: 'Indef. Pr.',
+      45: 'Both/Neith.',
+      46: 'By / Until',
+      47: 'Adverbs',
+      48: '0 vs. 1st',
+      49: 'One / Other',
+      50: 'Make / Do',
+      51: 'Adj + Prep',
+      52: 'Verb + Prep',
+      53: 'Place/Move',
+      54: 'Explain To',
+      55: 'All / Every',
+      56: 'Polite Req.',
+      57: 'So That',
+      58: 'Opinions',
+      59: 'Weighing',
+      60: 'Trends',
+      61: 'Clarifying',
+      62: 'Social Phr.',
+      63: 'Markers',
+      64: 'Tense Mix',
+      65: 'Travel Lab',
+      66: 'Work Lab',
+      67: 'Health Lab',
+      68: 'Reviews',
+      69: 'B1 Detox',
+      70: 'Capstone',
     };
     return map[day] ?? `Day ${day}`;
   };
@@ -476,6 +506,10 @@ function LearningJourneyDiagram({
     if (week === 4) return { title: 'Week 4', sub: 'B1 Fluency' };
     if (week === 5) return { title: 'Week 5', sub: 'B1 Precision' };
     if (week === 6) return { title: 'Week 6', sub: 'B1 Upper' };
+    if (week === 7) return { title: 'Week 7', sub: 'B1 Essentials' };
+    if (week === 8) return { title: 'Week 8', sub: 'B1 Natural' };
+    if (week === 9) return { title: 'Week 9', sub: 'B1 Discourse' };
+    if (week === 10) return { title: 'Week 10', sub: 'B1 Graduation' };
     return { title: `Week ${week}`, sub: 'B1 Mastery' };
   };
 
@@ -721,7 +755,8 @@ export function ProfilePage() {
   }, []);
 
   const analytics = useMemo(() => computeProfileAnalytics(LESSONS, savedList), [savedList]);
-  const quizAnalytics = useMemo(() => computeQuizAnalytics(QUIZZES, savedQuizzes), [savedQuizzes]);
+  const weeklyQuizAnalytics = useMemo(() => computeQuizAnalytics(QUIZZES, savedQuizzes), [savedQuizzes]);
+  const allAssessmentAnalytics = useMemo(() => computeQuizAnalytics(ALL_ASSESSMENTS, savedQuizzes), [savedQuizzes]);
   const words = vault?.cards ?? [];
   const topics = profile?.interests ?? [];
 
@@ -826,22 +861,24 @@ export function ProfilePage() {
 
           {/* Architectural CEFR Journey Diagram */}
           <section>
-            <LearningJourneyDiagram lessons={analytics.lessons} quizzes={quizAnalytics} onOpen={(path) => navigate(path)} />
+            <LearningJourneyDiagram lessons={analytics.lessons} quizzes={weeklyQuizAnalytics} onOpen={(path) => navigate(path)} />
           </section>
 
-          {/* Weekly Checkpoint Quizzes Scorecard */}
+          {/* Weekly Checkpoint Quizzes & Final 10-Week Exam Scorecard */}
           <section className="ffp-section" data-testid="profile-weekly-quizzes">
             <div className="ff-row-between" style={{ marginBottom: 14 }}>
               <div>
-                <h2 style={{ fontSize: '1.25rem' }}>Weekly Checkpoint Quizzes</h2>
+                <h2 style={{ fontSize: '1.25rem' }}>Weekly Quizzes &amp; Final 10-Week Exam</h2>
                 <p className="ff-muted" style={{ fontSize: '0.9rem' }}>
-                  Mixed 7-day progress checks. Pass bar is 70%, mastery is 85%, and missed items flow straight to Daily Recap.
+                  Mixed 7-day checkpoints plus the 50-question Final 10-Week B1 Graduation Exam. Pass bar is 70%, mastery is 85%, and missed items flow straight to Daily Recap.
                 </p>
               </div>
             </div>
 
             <div className="ffp-lesson-list">
-              {quizAnalytics.map((q) => {
+              {allAssessmentAnalytics.map((q) => {
+                const isFinal = q.quizId === 'final-exam';
+                const toPath = isFinal ? '/exam' : `/quiz/${q.week}`;
                 const bandLabel =
                   q.band === 'mastered'
                     ? 'Mastered'
@@ -854,17 +891,25 @@ export function ProfilePage() {
                           : 'Not Started';
                 const btnLabel =
                   q.status === 'in_progress'
-                    ? `Continue Week ${q.week} Quiz`
+                    ? isFinal
+                      ? 'Continue Final Exam'
+                      : `Continue Week ${q.week} Quiz`
                     : q.status === 'submitted'
-                      ? `View Results or Retake`
-                      : `Start Week ${q.week} Quiz`;
+                      ? 'View Results or Retake'
+                      : isFinal
+                        ? 'Start Final Exam'
+                        : `Start Week ${q.week} Quiz`;
                 return (
-                  <div key={q.quizId} className="ffp-lesson-row" data-testid={`profile-quiz-${q.quizId}`}>
+                  <div
+                    key={q.quizId}
+                    className={`ffp-lesson-row${isFinal ? ' ffp-exam-row' : ''}`}
+                    data-testid={`profile-quiz-${q.quizId}`}
+                  >
                     <div className="ff-stack-sm" style={{ gap: 6, flex: 1, minWidth: 260 }}>
                       <div className="ff-row" style={{ gap: 10 }}>
                         <strong style={{ fontSize: '1.06rem' }}>{q.title}</strong>
                         <span className="ff-muted" style={{ fontSize: '0.84rem' }}>
-                          Days {q.dayRange[0]}–{q.dayRange[1]}
+                          {isFinal ? `All 10 Weeks · Days ${q.dayRange[0]}–${q.dayRange[1]}` : `Days ${q.dayRange[0]}–${q.dayRange[1]}`}
                         </span>
                         {q.band && (
                           <span className={`ffq-band-pill ${q.band}`}>{bandLabel}</span>
@@ -885,7 +930,7 @@ export function ProfilePage() {
                         </span>
                       </div>
                     </div>
-                    <Link to={`/quiz/${q.week}`} className={`ff-btn ${!q.passed ? 'ff-btn-primary' : ''} ff-btn-sm`}>
+                    <Link to={toPath} className={`ff-btn ${!q.passed ? 'ff-btn-primary' : ''} ff-btn-sm`}>
                       <span>{btnLabel}</span>
                       <IconArrowRight size={14} />
                     </Link>

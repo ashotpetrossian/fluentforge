@@ -519,7 +519,7 @@ test.describe('FluentForge Weeks 4–6 Exhaustive QA Audit (Days 22–42 + Quizz
     await page.getByTestId('key-setup-continue').click();
 
     await expect(page.getByTestId('dashboard-page')).toBeVisible();
-    for (let w = 1; w <= 6; w++) {
+    for (let w = 1; w <= 10; w++) {
       await expect(page.getByTestId(`week-${w}-card`)).toContainText(`Week ${w}`);
     }
     await expect(page.getByTestId('day1-card')).toHaveCount(0);

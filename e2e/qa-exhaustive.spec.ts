@@ -1234,7 +1234,7 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
 
     // Course Home shows ONLY the Weeks (zero individual day or quiz cards on main page)
     await expect(page.getByTestId('dashboard-page')).toBeVisible();
-    for (let w = 1; w <= 6; w++) {
+    for (let w = 1; w <= 10; w++) {
       await expect(page.getByTestId(`week-${w}-card`)).toContainText(`Week ${w}`);
     }
     await expect(page.getByTestId('day1-card')).toHaveCount(0);
@@ -4825,8 +4825,8 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     // Open Profile via top-right user pill
     await page.getByTestId('active-learner-pill').click();
     await expect(page.getByTestId('profile-page')).toBeVisible();
-    await expect(page.getByTestId('profile-mastery-ring')).toContainText('50%');
-    await expect(page.getByTestId('metric-sections')).toContainText('105 / 210');
+    await expect(page.getByTestId('profile-mastery-ring')).toContainText('30%');
+    await expect(page.getByTestId('metric-sections')).toContainText('105 / 350');
     await expect(page.getByTestId('metric-accuracy')).toHaveText('100%');
     await expect(page.getByTestId('metric-words')).toHaveText('42');
 
@@ -4937,7 +4937,7 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
 
     await page.getByTestId('chart-filter-all').click();
     await expect(page.getByTestId('chart-filter-all')).toHaveClass(/on/);
-    expect(await barChart.locator('svg rect').count()).toBe(210);
+    expect(await barChart.locator('svg rect').count()).toBe(350);
 
     // Lesson breakdown rows + Word Notebook from Day 1 through Day 21
     await expect(page.getByTestId('profile-lesson-day-1')).toContainText('5/5');
@@ -5240,8 +5240,8 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     // Shared Gemini key means Sam opens Course Home directly without Key Setup
     await expect(page.getByTestId('dashboard-page')).toBeVisible();
     await expect(page.getByTestId('active-learner-pill')).toContainText('Sam');
-    await expect(page.getByTestId('dashboard-page')).toContainText('0 / 210');
-    for (let w = 1; w <= 6; w++) {
+    await expect(page.getByTestId('dashboard-page')).toContainText('0 / 350');
+    for (let w = 1; w <= 10; w++) {
       await expect(page.getByTestId(`week-${w}-card`)).toContainText('0 of 7 lessons finished');
     }
     await expect(page.getByTestId('day1-card')).toHaveCount(0);
@@ -5259,10 +5259,10 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
       await expect(page.getByTestId(`day${d}-card`)).toContainText('0 of 5 sections done');
     }
 
-    // Sam's Profile: 0/210 sections, 0 Word Notebook cards, zero leakage from Alex
+    // Sam's Profile: 0/350 sections, 0 Word Notebook cards, zero leakage from Alex
     await page.getByTestId('active-learner-pill').click();
     await expect(page.getByTestId('profile-page')).toBeVisible();
-    await expect(page.getByTestId('metric-sections')).toContainText('0 / 210');
+    await expect(page.getByTestId('metric-sections')).toContainText('0 / 350');
     await expect(page.getByTestId('metric-words')).toHaveText('0');
     await expect(page.getByTestId('metric-answered')).toHaveText('0');
     await expect(page.getByTestId('metric-accuracy')).toHaveText('—');
@@ -5321,7 +5321,7 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await alexCard.getByTestId('select-saved-profile').click();
     await expect(page.getByTestId('dashboard-page')).toBeVisible();
     await page.getByTestId('active-learner-pill').click();
-    await expect(page.getByTestId('metric-sections')).toContainText('105 / 210');
+    await expect(page.getByTestId('metric-sections')).toContainText('105 / 350');
     await expect(page.getByTestId('metric-words')).toHaveText('42');
 
     await guard.assertClean();

@@ -106,14 +106,14 @@
 
 | Day | Status | Title | Grammar Focus | Builds On |
 | :-: | :---: | :--- | :--- | :--- |
-| **43** | Planned | As Soon As I Land | Future Time Clauses (`when / as soon as / until / before / after` + Present Simple for future) | Days 3 & 9 |
-| **44** | Planned | Something Warm, Nowhere to Rush | Indefinite Pronouns (`someone / anyone / no one / something / nothing` + singular verb & post-adjective) | Day 11 |
-| **45** | Planned | Neither Option Worked | Pairing & Exclusion (`both … and`, `either … or`, `neither … nor`, `neither of us is…`) | Day 4 & Day 11 |
-| **46** | Planned | By Friday or Until Friday? | Prepositions of Time (`at / on / in` vs. `by / until` vs. `during / while / for`) | Days 8 & 10 |
-| **47** | Planned | Hard Work or Hardly Working? | Adverbs of Manner, Position & Tricky Pairs (`good / well`, `hard / hardly`, `late / lately`, `fast`) | Days 1 & 4 |
-| **48** | Planned | Whenever It Freezes | Zero Conditional (`If + Present Simple, Present Simple`) vs. First Conditional & `when` vs. `if` | Day 9 |
-| **49** | Planned | The Other One Works Better | Avoiding Repetition (`one / ones`, `another / other / the other / others`) | Day 16 |
-| **Q7** | Planned | **Week 7 Checkpoint Quiz** | Mixed 24-item review of Days 43–49 | Days 43–49 |
+| **43** | Done | As Soon As I Land | Future Time Clauses (`when / as soon as / until / before / after` + Present Simple for future) | Days 3 & 9 |
+| **44** | Done | Something Warm, Nowhere to Rush | Indefinite Pronouns (`someone / anyone / no one / something / nothing` + singular verb & post-adjective) | Day 11 |
+| **45** | Done | Neither Option Worked | Pairing & Exclusion (`both … and`, `either … or`, `neither … nor`, `neither of us is…`) | Day 4 & Day 11 |
+| **46** | Done | By Friday or Until Friday? | Prepositions of Time (`at / on / in` vs. `by / until` vs. `during / while / for`) | Days 8 & 10 |
+| **47** | Done | Hard Work or Hardly Working? | Adverbs of Manner, Position & Tricky Pairs (`good / well`, `hard / hardly`, `late / lately`, `fast`) | Days 1 & 4 |
+| **48** | Done | Whenever It Freezes | Zero Conditional (`If + Present Simple, Present Simple`) vs. First Conditional & `when` vs. `if` | Day 9 |
+| **49** | Done | The Other One Works Better | Avoiding Repetition (`one / ones`, `another / other / the other / others`) | Day 16 |
+| **Q7** | Done | **Week 7 Checkpoint Quiz** | Mixed 24-item review of Days 43–49 | Days 43–49 |
 
 ---
 
@@ -121,14 +121,14 @@
 
 | Day | Status | Title | Grammar Focus | Builds On |
 | :-: | :---: | :--- | :--- | :--- |
-| **50** | Planned | Make a Plan, Do a Favor | `make` vs. `do` & Core Verb Collocations (`make a decision / effort` vs. `do a favor / research`, `take / have`) | B1 fluency |
-| **51** | Planned | Proud of It, Ready for More | Adjective + Preposition Pairs (`good at`, `interested in`, `proud of`, `tired of`, `different from`, `responsible for`) | Day 26 |
-| **52** | Planned | It All Depends on Timing | Verb + Preposition Pairs (`depend on`, `wait for`, `apologize for`, `belong to`, `agree with`, `listen to`) | Days 7 & 25 |
-| **53** | Planned | Across the Bridge, Into the Park | Prepositions of Place & Movement (`in / on / at` locations; `into / out of / through / across / along`) | Day 46 |
-| **54** | Planned | Explain It to Me Again | Tricky Verb Objects (`explain it to me`, `suggest + -ing`, `borrow vs. lend`, `bring vs. take`) | Day 23 |
-| **55** | Planned | Every Single Detail Counts | Whole-Group Determiners (`all / every / whole / each`, `most / most of`, `none of`) | Day 11 |
-| **56** | Planned | Would You Mind Waiting? | Polite Requests, Offers & Invitations (`Would you mind + -ing?`, `I was wondering if…`, `Could I possibly…?`) | Day 20 |
-| **Q8** | Planned | **Week 8 Checkpoint Quiz** | Mixed 24-item review of Days 50–56 | Days 50–56 |
+| **50** | Done | Make a Plan, Do a Favor | `make` vs. `do` & Core Verb Collocations (`make a decision / effort` vs. `do a favor / research`, `take / have`) | B1 fluency |
+| **51** | Done | Proud of It, Ready for More | Adjective + Preposition Pairs (`good at`, `interested in`, `proud of`, `tired of`, `different from`, `responsible for`) | Day 26 |
+| **52** | Done | It All Depends on Timing | Verb + Preposition Pairs (`depend on`, `wait for`, `apologize for`, `belong to`, `agree with`, `listen to`) | Days 7 & 25 |
+| **53** | Done | Across the Bridge, Into the Park | Prepositions of Place & Movement (`in / on / at` locations; `into / out of / through / across / along`) | Day 46 |
+| **54** | Done | Explain It to Me Again | Tricky Verb Objects (`explain it to me`, `suggest + -ing`, `borrow vs. lend`, `bring vs. take`) | Day 23 |
+| **55** | Done | Every Single Detail Counts | Whole-Group Determiners (`all / every / whole / each`, `most / most of`, `none of`) | Day 11 |
+| **56** | Done | Would You Mind Waiting? | Polite Requests, Offers & Invitations (`Would you mind + -ing?`, `I was wondering if…`, `Could I possibly…?`) | Day 20 |
+| **Q8** | Done | **Week 8 Checkpoint Quiz** | Mixed 24-item review of Days 50–56 | Days 50–56 |
 
 ---
 
@@ -136,14 +136,14 @@
 
 | Day | Status | Title | Grammar Focus | Builds On |
 | :-: | :---: | :--- | :--- | :--- |
-| **57** | Planned | So That Everything Runs Smoothly | Purpose, Addition & Result Linkers (`so that / in order to`, `therefore / as a result`, `besides / as well as`) | Day 19 & Day 36 |
-| **58** | Planned | I See Your Point, Though… | Giving Opinions, Agreeing & Politely Disagreeing (`In my view`, `tend to`, softening language) | Day 21 |
-| **59** | Planned | Worth Thinking Twice | Weighing Options & Deciding Together (`on the one hand / on the other hand`, `worth + -ing`, `instead of + -ing`) | Days 7 & 40 |
-| **60** | Planned | Twice as Fast as Before | Numbers, Frequency & Trends (`twice as much`, `nearly / roughly`, `every other day`, `increase by / from…to`) | Days 4 & 39 |
-| **61** | Planned | That’s Not What I Meant | Handling Problems & Clarifying (`supposed to`, `turned out to be`, `What I meant was…`, `I didn’t mean to…`) | Days 23 & 29 |
-| **62** | Planned | How We Ended Up Here | Everyday Conversational Phrasal Verbs — Round 2 (`get along with`, `catch up with`, `end up + -ing`, `turn out`, `check out`) | Day 25 |
-| **63** | Planned | Actually, Here’s What Happened | Storytelling Flow & Natural Reactions (`actually`, `anyway`, `by the way`, `to be honest`, listener reactions) | Day 28 |
-| **Q9** | Planned | **Week 9 Checkpoint Quiz** | Mixed 24-item review of Days 57–63 | Days 57–63 |
+| **57** | Done | So That Everything Runs Smoothly | Purpose, Addition & Result Linkers (`so that / in order to`, `therefore / as a result`, `besides / as well as`) | Day 19 & Day 36 |
+| **58** | Done | I See Your Point, Though… | Giving Opinions, Agreeing & Politely Disagreeing (`In my view`, `tend to`, softening language) | Day 21 |
+| **59** | Done | Worth Thinking Twice | Weighing Options & Deciding Together (`on the one hand / on the other hand`, `worth + -ing`, `instead of + -ing`) | Days 7 & 40 |
+| **60** | Done | Twice as Fast as Before | Numbers, Frequency & Trends (`twice as much`, `nearly / roughly`, `every other day`, `increase by / from…to`) | Days 4 & 39 |
+| **61** | Done | That’s Not What I Meant | Handling Problems & Clarifying (`supposed to`, `turned out to be`, `What I meant was…`, `I didn’t mean to…`) | Days 23 & 29 |
+| **62** | Done | How We Ended Up Here | Everyday Conversational Phrasal Verbs — Round 2 (`get along with`, `catch up with`, `end up + -ing`, `turn out`, `check out`) | Day 25 |
+| **63** | Done | Actually, Here’s What Happened | Storytelling Flow & Natural Reactions (`actually`, `anyway`, `by the way`, `to be honest`, listener reactions) | Day 28 |
+| **Q9** | Done | **Week 9 Checkpoint Quiz** | Mixed 24-item review of Days 57–63 | Days 57–63 |
 
 ---
 
@@ -151,11 +151,19 @@
 
 | Day | Status | Title | Grammar Focus | Builds On |
 | :-: | :---: | :--- | :--- | :--- |
-| **64** | Planned | Past, Present & Future in One Story | Tense Mixing Lab (weaving Past, Present, Present Perfect & Future cleanly in one conversation) | Weeks 1–6 |
-| **65** | Planned | When Travel Plans Change | Real-World B1 Scenario: Travel & Unexpected Changes (requests, conditionals, deduction & collocations) | Weeks 1–9 |
-| **66** | Planned | Explaining a Project Clearly | Real-World B1 Scenario: Work & Study (Present Perfect Continuous, passive, `make/do`, `by/until`) | Weeks 1–9 |
-| **67** | Planned | Habits That Keep You Going | Real-World B1 Scenario: Health & Everyday Advice (modals, `be/get used to`, `had better`, verb patterns) | Weeks 1–9 |
-| **68** | Planned | A Review Worth Reading | Real-World B1 Scenario: Movies, Books & Culture (`-ed/-ing`, `so/such`, relative clauses, natural opinions) | Weeks 1–9 |
-| **69** | Planned | B1 Fossil-Error Detox Clinic | Targeted Mastery of Top 12 A2→B1 Traps (`explain to me`, `since/for`, `despite`, `depend on`, `when + present`) | Weeks 1–9 |
-| **70** | Planned | Looking Back, Looking Ahead | B1 Graduation Capstone — Past, Present & Next Chapter | All 70 Days |
-| **Q10** | Planned | **Week 10 Final B1 Checkpoint Quiz** | Comprehensive 24-item B1 graduation check (Days 64–70) | Days 64–70 |
+| **64** | Done | Past, Present & Future in One Story | Tense Mixing Lab (weaving Past, Present, Present Perfect & Future cleanly in one conversation) | Weeks 1–6 |
+| **65** | Done | When Travel Plans Change | Real-World B1 Scenario: Travel & Unexpected Changes (requests, conditionals, deduction & collocations) | Weeks 1–9 |
+| **66** | Done | Explaining a Project Clearly | Real-World B1 Scenario: Work & Study (Present Perfect Continuous, passive, `make/do`, `by/until`) | Weeks 1–9 |
+| **67** | Done | Habits That Keep You Going | Real-World B1 Scenario: Health & Everyday Advice (modals, `be/get used to`, `had better`, verb patterns) | Weeks 1–9 |
+| **68** | Done | A Review Worth Reading | Real-World B1 Scenario: Movies, Books & Culture (`-ed/-ing`, `so/such`, relative clauses, natural opinions) | Weeks 1–9 |
+| **69** | Done | B1 Fossil-Error Detox Clinic | Targeted Mastery of Top 12 A2→B1 Traps (`explain to me`, `since/for`, `despite`, `depend on`, `when + present`) | Weeks 1–9 |
+| **70** | Done | Looking Back, Looking Ahead | B1 Graduation Capstone — Past, Present & Next Chapter | All 70 Days |
+| **Q10** | Done | **Week 10 Final B1 Checkpoint Quiz** | Comprehensive 24-item B1 graduation check (Days 64–70) | Days 64–70 |
+
+---
+
+## Final 10-Week B1 Graduation Exam *(All 10 Weeks · Days 1–70)*
+
+| Assessment | Status | Title | Coverage & Structure | Scope |
+| :-: | :---: | :--- | :--- | :--- |
+| **FINAL** | Done | **Final 10-Week B1 Graduation Exam (`final-exam`)** | 50 fresh, zero-overlap Cambridge B1 items (**5 per week across Weeks 1–10**): Part 1 Cross-Course Vocabulary (12 MC), Part 2 Cumulative A2 → B1 Grammar (18 MC), Part 3 Active Grammar & Collocation Production (12 Gaps), Part 4 Capstone Listening & Reading Story (4 T/F + 4 MC + neural American English audio) | Days 1–70 (All 10 Weeks) |

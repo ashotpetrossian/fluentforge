@@ -3,8 +3,8 @@ import { LESSONS } from '../src/lessons';
 import { buildCourseWeeks, COURSE_WEEKS, getCourseWeek, getWeekForDay } from '../src/lib/weeks';
 
 describe('Course weeks grouping', () => {
-  it('groups all 42 lessons into 6 weeks of exactly 7 lessons + 1 checkpoint quiz each', () => {
-    expect(COURSE_WEEKS).toHaveLength(6);
+  it('groups all 70 lessons into 10 weeks of exactly 7 lessons + 1 checkpoint quiz each', () => {
+    expect(COURSE_WEEKS).toHaveLength(10);
 
     const seenDays: number[] = [];
     for (const [idx, week] of COURSE_WEEKS.entries()) {
@@ -37,8 +37,12 @@ describe('Course weeks grouping', () => {
     expect(getCourseWeek(4)?.dayStart).toBe(22);
     expect(getCourseWeek(5)?.dayStart).toBe(29);
     expect(getCourseWeek(6)?.dayStart).toBe(36);
+    expect(getCourseWeek(7)?.dayStart).toBe(43);
+    expect(getCourseWeek(8)?.dayStart).toBe(50);
+    expect(getCourseWeek(9)?.dayStart).toBe(57);
+    expect(getCourseWeek(10)?.dayStart).toBe(64);
     expect(getCourseWeek(0)).toBeNull();
-    expect(getCourseWeek(7)).toBeNull();
+    expect(getCourseWeek(11)).toBeNull();
     expect(getCourseWeek(-1)).toBeNull();
   });
 

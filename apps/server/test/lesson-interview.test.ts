@@ -1687,5 +1687,281 @@ describe('Section 5 Goal-Driven Spoken AI Coach Interview (/api/ai/lesson-interv
       expect(r3.completed).toBe(true);
       expect(r3.coachReply).toContain(tc.closing);
     }
+
+    // Weeks 7–10 (Days 43–70): verify every single day's config, mistake detection, Rule A + Rule B extra goal, and closing sign-off
+    const w710Cases: {
+      lessonId: LessonId;
+      badTurn1: string;
+      expectedFix: string;
+      turn2: string;
+      turn3: string;
+      closing: string;
+    }[] = [
+      {
+        lessonId: 'day-43',
+        badTurn1: 'As soon as my plane will land at the terminal, I will alert my brother curbside.',
+        expectedFix: 'As soon as my plane lands',
+        turn2: 'Before I walk off the jetway, I am going to check which carousel handles our bags.',
+        turn3: 'Once I pass the checkpoint and claim my bag, I will wait inside until my rideshare arrives.',
+        closing: 'See you in Day 44!',
+      },
+      {
+        lessonId: 'day-44',
+        badTurn1: "Everyone are relaxing by the fireplace, and I didn't order nothing yet.",
+        expectedFix: 'Everyone is',
+        turn2: 'Nobody rushes in my favorite reading nook, and I always order something warm like cocoa.',
+        turn3: 'Everything feels calm when I browse books somewhere quiet with a warm scone to unwind.',
+        closing: 'See you in Day 45!',
+      },
+      {
+        lessonId: 'day-45',
+        badTurn1: 'Neither oak or beige wallpaper matched our cozy living room floorplan.',
+        expectedFix: 'Neither oak nor',
+        turn2: 'We picked both a warm wool rug and a pale oak cabinet with a deep drawer.',
+        turn3: 'Neither dark wallpaper nor shiny fabric feels inviting, and neither of us is changing the lampshade.',
+        closing: 'See you in Day 46!',
+      },
+      {
+        lessonId: 'day-46',
+        badTurn1: 'Please submit my weekly agenda until Friday at five so nothing is overdue.',
+        expectedFix: 'submit my weekly agenda by Friday',
+        turn2: 'On Monday mornings I allocate quiet time for forty minutes so I can finalize every slot.',
+        turn3: 'During a busy quarter I review notes while coffee brews, and our desk stays open until six.',
+        closing: 'See you in Day 47!',
+      },
+      {
+        lessonId: 'day-47',
+        badTurn1: 'She cooks very good every weekend and sprints fastly across the court.',
+        expectedFix: 'cooks very well',
+        turn2: 'Lately I have worked hard to slice pears evenly and whisk the batter smoothly.',
+        turn3: 'I keep a nimble grip, sprint fast toward the net, and hardly ever miss a serve.',
+        closing: 'See you in Day 48!',
+      },
+      {
+        lessonId: 'day-48',
+        badTurn1: 'If water will freeze overnight, morning frost covers the patio.',
+        expectedFix: 'If water freezes',
+        turn2: 'Whenever bright sunlight hits the glass, overnight frost melts fast. If warm steam touches cold metal, tiny drops condense quickly.',
+        turn3: 'If a chilly breeze arrives tomorrow afternoon, I will cover the herbs before air turns humid and puddles evaporate.',
+        closing: 'See you in Day 49!',
+      },
+      {
+        lessonId: 'day-49',
+        badTurn1: 'Please show me another straps because these metal one feel loose.',
+        expectedFix: 'other straps',
+        turn2: 'I replaced my frayed cord under warranty with a durable steel one instead of another plastic charger.',
+        turn3: 'One buckle was worn and the other had a bent hinge, while others prefer sturdy aluminum ones.',
+        closing: 'Week 7 Checkpoint Quiz',
+      },
+      {
+        lessonId: 'day-50',
+        badTurn1: 'Yesterday she did a huge mistake on the pharmacy inventory and made me a favor.',
+        expectedFix: 'made a huge mistake',
+        turn2: 'Every Saturday I make a simple plan before I do my chores and fold the laundry.',
+        turn3: 'After I do quick research and tidy up any mess, I take a break and have a warm chat.',
+        closing: 'See you in Day 51!',
+      },
+      {
+        lessonId: 'day-51',
+        badTurn1: 'She is really good in coding and deeply proud for every rookie teammate.',
+        expectedFix: 'good at',
+        turn2: 'I am genuinely interested in robotics and proud of each rookie who becomes capable of troubleshooting.',
+        turn3: 'My role is different from last year because I am responsible for safety and eager for our next match.',
+        closing: 'See you in Day 52!',
+      },
+      {
+        lessonId: 'day-52',
+        badTurn1: 'Our prompt vanpool really depends of downtown traffic, so we discussed about timing.',
+        expectedFix: 'depends on',
+        turn2: 'My booking depends on morning traffic, so I rely on live updates and listen to alerts through my headset.',
+        turn3: 'Whenever delays happen, I call the office right away and apologize for arriving late to reconfirm.',
+        closing: 'See you in Day 53!',
+      },
+      {
+        lessonId: 'day-53',
+        badTurn1: 'Let us meet on the fountain and walk across the dark tunnel together.',
+        expectedFix: 'meet at the fountain',
+        turn2: 'We start at the stone fountain, stroll along the riverbank, and walk across the wooden footbridge.',
+        turn3: 'Next we pass through a short tunnel, step into the warm greenhouse, and rest in the shade by the pond.',
+        closing: 'See you in Day 54!',
+      },
+      {
+        lessonId: 'day-54',
+        badTurn1: 'Please explain me this worksheet because my tutor suggested me to practice early.',
+        expectedFix: 'explain this worksheet to me',
+        turn2: 'When I tutor a friend, I explain each outline to them and suggest making clean flashcards.',
+        turn3: 'Last weekend I borrowed a clamp and pliers from my neighbor, and he lent me fresh sandpaper to take home.',
+        closing: 'See you in Day 55!',
+      },
+      {
+        lessonId: 'day-55',
+        badTurn1: 'Every stalls opened early after volunteers decorated whole the block.',
+        expectedFix: 'Every stall',
+        turn2: 'Volunteers hung bunting across the whole street, and every vendor stall offered a free sample under a canopy.',
+        turn3: 'Most visitors loved the crisp crust, and none of the pie entries disappointed the judges.',
+        closing: 'See you in Day 56!',
+      },
+      {
+        lessonId: 'day-56',
+        badTurn1: 'Would you mind to wait on the patio while we check your reservation?',
+        expectedFix: 'Would you mind waiting',
+        turn2: 'I was wondering if we could request late checkout, and would you mind holding our bags?',
+        turn3: 'Would you like a complimentary beverage while I accommodate your suite seating, or shall I call a cab?',
+        closing: 'Week 8 Checkpoint Quiz',
+      },
+      {
+        lessonId: 'day-57',
+        badTurn1: 'We arrived early for to check the venue setup and label supplies.',
+        expectedFix: 'in order to check',
+        turn2: 'We arrive at the venue early in order to test the setup so that every attendee moves smoothly.',
+        turn3: 'Besides assigning two helpers to coordinate snacks, we check audio twice; as a result, the screening runs smoothly.',
+        closing: 'See you in Day 58!',
+      },
+      {
+        lessonId: 'day-58',
+        badTurn1: "In my view, I think that sequel is overrated, so I'm completely disagree with the hype.",
+        expectedFix: 'In my view,',
+        turn2: 'Personally, I tend to enjoy subtle stories that feel fairly convincing without loud plots.',
+        turn3: 'I see your point, though I agree up to a point—staying respectful helps every viewpoint reach a compromise.',
+        closing: 'See you in Day 59!',
+      },
+      {
+        lessonId: 'day-59',
+        badTurn1: 'That secluded pine lodge is definitely worth to book instead of drive five hours.',
+        expectedFix: 'worth booking',
+        turn2: 'On the one hand, secluded lodging offers calm mornings; on the other hand, coastal homes have big appeal.',
+        turn3: 'Splitting a practical house is worth considering instead of paying steep rates after weighing every tradeoff.',
+        closing: 'See you in Day 60!',
+      },
+      {
+        lessonId: 'day-60',
+        badTurn1: 'The bike lane is two times faster as driving, and I ride every second days.',
+        expectedFix: 'twice as fast as',
+        turn2: 'I started biking every other day, so my weekly mileage rose from 15 to 30 miles.',
+        turn3: 'My monthly fuel usage dropped by roughly 30 percent, and biking is twice as fast as peak traffic.',
+        closing: 'See you in Day 61!',
+      },
+      {
+        lessonId: 'day-61',
+        badTurn1: "My shipment suppose to arrive Tuesday, and I didn't meant to cause a mix-up.",
+        expectedFix: 'My shipment was supposed to arrive',
+        turn2: 'The parcel was supposed to hold blue bowls, yet it turned out to be mismatched plates.',
+        turn3: "I didn't mean to delay your invoice—what I meant was we will verify and send a replacement to resolve it.",
+        closing: 'See you in Day 62!',
+      },
+      {
+        lessonId: 'day-62',
+        badTurn1: 'We ended up to stay until midnight after I told everyone to check out it.',
+        expectedFix: 'ended up staying',
+        turn2: 'I reached out to old classmates to drop by our patio, and we got along with everyone immediately.',
+        turn3: 'While catching up with friends, we ended up laughing for hours, and the evening turned out wonderful!',
+        closing: 'See you in Day 63!',
+      },
+      {
+        lessonId: 'day-63',
+        badTurn1: 'To be honest with, I got sidetracked before the punchline—you kidding me?',
+        expectedFix: 'To be honest',
+        turn2: 'Actually, my camping anecdote sounded scary at first—anyway, it was just a raccoon unzipping my bag.',
+        turn3: "My friends shouted 'No way! Seriously? What a relief!'—and by the way, everyone still reacts with laughter.",
+        closing: 'Week 9 Checkpoint Quiz',
+      },
+      {
+        lessonId: 'day-64',
+        badTurn1: 'When our reunion will begin next month, we will share the faded photo album.',
+        expectedFix: 'When our reunion begins',
+        turn2: 'Last winter I was sorting boxes when I found an heirloom album my aunt had saved for decades.',
+        turn3: 'Since January I have scanned sixty photos for our archive, and next summer I am going to pass down keepsake copies.',
+        closing: 'See you in Day 65!',
+      },
+      {
+        lessonId: 'day-65',
+        badTurn1: 'Would you mind to check standby while I wait near the south pier?',
+        expectedFix: 'Would you mind checking',
+        turn2: 'Could you tell me where the replacement minibus stops, and do you know whether the crew will reroute our transfer?',
+        turn3: "I don't have to pay a new fare, and I will keep my voucher handy in case this fog disruption delays us.",
+        closing: 'See you in Day 66!',
+      },
+      {
+        lessonId: 'day-66',
+        badTurn1: 'Yesterday we made careful research and tried to submit the draft until Friday.',
+        expectedFix: 'did careful research',
+        turn2: 'Since Monday we have been assembling our prototype, and the flowchart has already been approved.',
+        turn3: 'We did a full safety test and made two small edits so the final handoff must be completed by Friday.',
+        closing: 'See you in Day 67!',
+      },
+      {
+        lessonId: 'day-67',
+        badTurn1: "You'd better to hydrate early, and I am used to unplug at nine.",
+        expectedFix: "'d better hydrate",
+        turn2: "You don't have to overhaul everything overnight, but you had better not skip breaks or burnout hits.",
+        turn3: 'Now I avoid sitting all afternoon, remember to hydrate, and am completely used to unplugging early to wind down.',
+        closing: 'See you in Day 68!',
+      },
+      {
+        lessonId: 'day-68',
+        badTurn1: 'It was so a gripping tale, and the soundtrack, that I loved, sounded crisp.',
+        expectedFix: 'such a gripping tale',
+        turn2: 'The indie drama had such a gripping plotline that I left deeply moved and intrigued by the protagonist.',
+        turn3: 'To be fair, one scene felt slow, yet the cinematography, which stayed understated, made the film thought-provoking.',
+        closing: 'See you in Day 69!',
+      },
+      {
+        lessonId: 'day-69',
+        badTurn1: 'Progress depends of daily practice, and despite of busy weeks I audit every slip-up.',
+        expectedFix: 'depends on',
+        turn2: 'My mentor explained that collocation to me, gave me some helpful advice, and suggested recording voice memos.',
+        turn3: 'Despite busy schedules, I have practiced for months and am used to self-correcting until clean English feels automatic.',
+        closing: 'See you in Day 70!',
+      },
+      {
+        lessonId: 'day-70',
+        badTurn1: 'Now I am used to speak aloud calmly, and once commencement will end we will celebrate.',
+        expectedFix: 'am used to speaking',
+        turn2: 'Ten weeks ago I used to hesitate before speaking, and since Day 1 I have built steady momentum and a real breakthrough.',
+        turn3: 'Once I frame my certificate, I am going to embrace weekly talks—if I keep my pledge, this stepping-stone will shine!',
+        closing: 'Week 10 Checkpoint Quiz',
+      },
+    ];
+
+    for (const tc of w710Cases) {
+      const hist: LessonInterviewTurn[] = [];
+      const r1 = (
+        await built.app.inject({
+          method: 'POST',
+          url: '/api/ai/lesson-interview',
+          headers: { cookie, [CSRF_HEADER]: csrfToken },
+          payload: { lessonId: tc.lessonId, history: hist, learnerReply: tc.badTurn1 },
+        })
+      ).json<LessonInterviewResponse>();
+      expect(
+        r1.corrections.some((c) => c.natural.toLowerCase().includes(tc.expectedFix.toLowerCase())),
+        `${tc.lessonId} turn 1 missed expected fix "${tc.expectedFix}"; got ${JSON.stringify(r1.corrections)}`,
+      ).toBe(true);
+      expect(r1.completed).toBe(false);
+
+      hist.push({ role: 'learner', text: tc.badTurn1 }, { role: 'coach', text: r1.coachReply });
+      const r2 = (
+        await built.app.inject({
+          method: 'POST',
+          url: '/api/ai/lesson-interview',
+          headers: { cookie, [CSRF_HEADER]: csrfToken },
+          payload: { lessonId: tc.lessonId, history: hist, learnerReply: tc.turn2 },
+        })
+      ).json<LessonInterviewResponse>();
+      expect(r2.completed).toBe(false);
+
+      hist.push({ role: 'learner', text: tc.turn2 }, { role: 'coach', text: r2.coachReply });
+      const r3 = (
+        await built.app.inject({
+          method: 'POST',
+          url: '/api/ai/lesson-interview',
+          headers: { cookie, [CSRF_HEADER]: csrfToken },
+          payload: { lessonId: tc.lessonId, history: hist, learnerReply: tc.turn3 },
+        })
+      ).json<LessonInterviewResponse>();
+      expect(r3.metrics.goalSatisfied, `${tc.lessonId} turn 3 metrics not satisfied: ${JSON.stringify(r3.metrics)}`).toBe(true);
+      expect(r3.completed).toBe(true);
+      expect(r3.coachReply).toContain(tc.closing);
+    }
   });
 });

@@ -12,6 +12,7 @@ import { matchesAny } from '../lib/lessonCheck';
 import { useLessonState, type SaveStatus } from '../lib/useLessonState';
 import { IconArrowLeft, IconCheck, IconPlus } from '../components/Icons';
 import { renderGrammarVisualW46 } from '../components/GrammarDiagramsW46';
+import { renderGrammarVisualW710 } from '../components/GrammarDiagramsW710';
 import { LessonInterviewSection, type LessonInterviewState } from '../components/LessonInterviewSection';
 
 export type { InterviewMessage, LessonInterviewState } from '../components/LessonInterviewSection';
@@ -537,6 +538,8 @@ function useWordAudio(lesson: LessonDefinition) {
 function GrammarVisual({ visual }: { visual: LessonDefinition['grammar']['visual'] }) {
   const w46Diagram = renderGrammarVisualW46(visual);
   if (w46Diagram) return w46Diagram;
+  const w710Diagram = renderGrammarVisualW710(visual);
+  if (w710Diagram) return w710Diagram;
 
   if (visual.kind === 'frequency_scale') {
     return (

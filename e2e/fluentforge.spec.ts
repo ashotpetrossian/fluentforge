@@ -77,7 +77,7 @@ test.describe.serial('FluentForge E2E — Profile Charts, Day 1 & Day 2', () => 
 
     // Course Home shows ONLY the Weeks (7 lessons + 1 quiz inside each Week)
     await expect(page.getByTestId('dashboard-page')).toBeVisible();
-    for (let w = 1; w <= 6; w++) {
+    for (let w = 1; w <= 10; w++) {
       await expect(page.getByTestId(`week-${w}-card`)).toContainText(`Week ${w}`);
     }
     await expect(page.getByTestId('day1-card')).toHaveCount(0);
@@ -255,7 +255,7 @@ test.describe.serial('FluentForge E2E — Profile Charts, Day 1 & Day 2', () => 
     for (let d = 1; d <= 42; d++) {
       await expect(page.getByTestId(`profile-lesson-day-${d}`)).toBeVisible();
     }
-    await expect(page.getByTestId('metric-sections')).toContainText('6 / 210');
+    await expect(page.getByTestId('metric-sections')).toContainText('6 / 350');
     await expect(page.getByTestId('metric-words')).toHaveText('2');
     await expect(page.getByTestId('profile-word-notebook')).toContainText('night owl');
     await expect(page.getByTestId('profile-word-notebook')).toContainText('book a flight');

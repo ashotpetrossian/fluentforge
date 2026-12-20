@@ -49,6 +49,26 @@ const WEEK_METADATA: Readonly<Record<number, WeekMetadata>> = {
     title: 'Upper-B1 Fluency & Emphasis',
     focus: 'Despite/unless/in case, be/get used to, so/such & too/enough, double comparatives, had better & would rather, extended passive, and cleft emphasis.',
   },
+  7: {
+    stage: 'B1 Essentials',
+    title: 'Everyday B1 Precision',
+    focus: 'Future time clauses, indefinite pronouns, both/either/neither, time prepositions, tricky adverbs, zero conditional, and reference words.',
+  },
+  8: {
+    stage: 'B1 Natural',
+    title: 'Collocations & Spoken Grammar',
+    focus: 'Make vs. do, adjective & verb prepositions, place & movement prepositions, tricky verb objects, whole-group determiners, and polite requests.',
+  },
+  9: {
+    stage: 'B1 Discourse',
+    title: 'Real-World Communication',
+    focus: 'Purpose & result linkers, opinions & polite disagreement, weighing options, numbers & trends, clarifying problems, social phrasal verbs, and storytelling flow.',
+  },
+  10: {
+    stage: 'B1 Graduation',
+    title: 'A2 → B1 Consolidation & Mastery',
+    focus: 'Tense mixing lab, real-world travel, work/study, health, and culture scenarios, B1 fossil-error detox clinic, and graduation showcase.',
+  },
 };
 
 export function getWeekForDay(day: number): number {

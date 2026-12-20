@@ -447,6 +447,34 @@ export const LESSON_IDS = [
   'day-40',
   'day-41',
   'day-42',
+  'day-43',
+  'day-44',
+  'day-45',
+  'day-46',
+  'day-47',
+  'day-48',
+  'day-49',
+  'day-50',
+  'day-51',
+  'day-52',
+  'day-53',
+  'day-54',
+  'day-55',
+  'day-56',
+  'day-57',
+  'day-58',
+  'day-59',
+  'day-60',
+  'day-61',
+  'day-62',
+  'day-63',
+  'day-64',
+  'day-65',
+  'day-66',
+  'day-67',
+  'day-68',
+  'day-69',
+  'day-70',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 export const LESSON_SECTION_COUNT = 5;
@@ -580,7 +608,19 @@ export interface RecapPromptSeenResponse {
 // Weekly Checkpoint Quizzes (triggered after every 7-day cycle)
 // ---------------------------------------------------------------------------
 
-export const QUIZ_IDS = ['week-1', 'week-2', 'week-3', 'week-4', 'week-5', 'week-6'] as const;
+export const QUIZ_IDS = [
+  'week-1',
+  'week-2',
+  'week-3',
+  'week-4',
+  'week-5',
+  'week-6',
+  'week-7',
+  'week-8',
+  'week-9',
+  'week-10',
+  'final-exam',
+] as const;
 export type QuizId = (typeof QUIZ_IDS)[number];
 export const QUIZ_PART_COUNT = 4;
 export const QUIZ_PASS_PCT = 70;
@@ -604,7 +644,7 @@ export const QuizAttemptRecordSchema = z.object({
   total: z.number().int().min(1).max(200),
   pct: z.number().int().min(0).max(100),
   passed: z.boolean(),
-  perDay: z.array(QuizDayBreakdownSchema).max(14),
+  perDay: z.array(QuizDayBreakdownSchema).max(90),
   wrongIds: z.array(z.string().min(1).max(40)).max(200),
 });
 export type QuizAttemptRecord = z.infer<typeof QuizAttemptRecordSchema>;
@@ -641,7 +681,7 @@ export const QuizSubmitSchema = z
     answers: QuizAnswersSchema,
     score: z.number().int().min(0).max(200),
     total: z.number().int().min(1).max(200),
-    perDay: z.array(QuizDayBreakdownSchema).max(14).default([]),
+    perDay: z.array(QuizDayBreakdownSchema).max(90).default([]),
     missedItems: z.array(QuizMissedRecapItemSchema).max(200).default([]),
     correctItems: z.array(QuizCorrectRecapItemSchema).max(200).default([]),
     /** Learner's local calendar date (YYYY-MM-DD) for Daily Recap scheduling. */

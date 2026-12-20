@@ -75,6 +75,8 @@ function AppRoutes() {
               <Route path="/week/:week" element={<WeekPage />} />
               <Route path="/day/:day" element={<DayPlayerPage />} />
               <Route path="/quiz/:week" element={<QuizPlayerPage />} />
+              <Route path="/quiz/final" element={<Navigate to="/exam" replace />} />
+              <Route path="/exam" element={<QuizPlayerPage isFinalExam />} />
               <Route path="/recap" element={<RecapPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/settings" element={<SettingsPage />} />

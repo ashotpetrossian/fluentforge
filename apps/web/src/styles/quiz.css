@@ -267,6 +267,7 @@
 .ffq-day-tile:hover {
   border-color: var(--ff-cloth);
   transform: translateY(-1px);
+  text-decoration: none;
 }
 
 .ffq-day-tile.needs-review {
@@ -597,4 +598,65 @@
   gap: 12px;
   padding-top: 16px;
   border-top: 1px solid var(--ff-border);
+}
+
+/* Final 10-Week B1 Graduation Exam — Capstone Card & 10-Week Diagnostic */
+
+.ff-exam-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 30px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #eef4fc 0%, #f8fafd 55%, #ffffff 100%);
+  border: 1.5px solid #9db7e0;
+  border-top: 4px solid var(--ff-cloth);
+  box-shadow: 0 6px 22px rgba(24, 59, 126, 0.08);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ff-exam-card:hover {
+  border-color: var(--ff-cloth);
+  box-shadow: 0 8px 26px rgba(24, 59, 126, 0.12);
+}
+
+.ff-exam-card.passed {
+  background: linear-gradient(155deg, #ebf6f0 0%, #f6fbf8 60%, #ffffff 100%);
+  border-color: var(--ff-emerald-border);
+  border-top-color: var(--ff-emerald);
+}
+
+.ff-week-status-pill.capstone {
+  background: var(--ff-cloth);
+  color: #ffffff;
+  border: 1px solid var(--ff-cloth);
+}
+
+.ff-exam-week-strip {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 780px) {
+  .ff-exam-week-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.ffq-week-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .ffq-week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ffp-exam-row {
+  border-color: #9db7e0;
+  background: linear-gradient(180deg, #f3f7fd 0%, #ffffff 100%);
 }

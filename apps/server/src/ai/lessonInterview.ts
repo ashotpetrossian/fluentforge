@@ -27,6 +27,13 @@ import {
   isW46LessonId,
   W46_INTERVIEW_CONFIGS,
 } from './lessonInterviewW46';
+import {
+  buildW710OfflineInterviewResponse,
+  detectW710LocalMistakes,
+  evaluateW710InterviewMetrics,
+  isW710LessonId,
+  W710_INTERVIEW_CONFIGS,
+} from './lessonInterviewW710';
 
 export interface LessonInterviewConfig {
   lessonId: LessonId;
@@ -1095,6 +1102,7 @@ export const INTERVIEW_CONFIGS: Record<LessonId, LessonInterviewConfig> = {
     closingSignOff: 'Amazing job finishing Week 3! See you in the Week 3 Checkpoint Quiz!',
   },
   ...W46_INTERVIEW_CONFIGS,
+  ...W710_INTERVIEW_CONFIGS,
 };
 
 export interface EvaluatedProgress {
@@ -1261,6 +1269,11 @@ export function evaluateInterviewProgress(
     grammarUsed = w46.grammarUsed;
     grammarExtraMet = w46.grammarExtraMet;
     vocabUsed = w46.vocabUsed;
+  } else if (isW710LessonId(lessonId)) {
+    const w710 = evaluateW710InterviewMetrics(lessonId, combined);
+    grammarUsed = w710.grammarUsed;
+    grammarExtraMet = w710.grammarExtraMet;
+    vocabUsed = w710.vocabUsed;
   } else {
     const found = (combined.match(DAY21_ALL_RX) ?? [])
       .map((w) => w.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim())
@@ -1896,6 +1909,8 @@ export function detectLessonMistakes(
     }
   } else if (isW46LessonId(lessonId)) {
     detectW46LocalMistakes(lessonId, latestReply, push);
+  } else if (isW710LessonId(lessonId)) {
+    detectW710LocalMistakes(lessonId, latestReply, push);
   }
 
   // Merge high-signal grammar & known misspelling checks from LocalDeterministicCoach
@@ -2018,6 +2033,15 @@ export function buildOfflineInterviewResponse(params: {
 }): LessonInterviewResponse {
   if (isW46LessonId(params.lessonId)) {
     return buildW46OfflineInterviewResponse({
+      lessonId: params.lessonId,
+      learnerInterests: params.learnerInterests,
+      progress: params.progress,
+      localCorrections: params.localCorrections,
+      offlineReason: params.offlineReason,
+    });
+  }
+  if (isW710LessonId(params.lessonId)) {
+    return buildW710OfflineInterviewResponse({
       lessonId: params.lessonId,
       learnerInterests: params.learnerInterests,
       progress: params.progress,

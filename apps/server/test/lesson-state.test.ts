@@ -94,7 +94,7 @@ describe('Lesson state autosave (REQ-03: progress is never lost)', () => {
     const list = (await restarted.app.inject({ method: 'GET', url: '/api/profiles' })).json<ProfileListResponse>();
     expect(list.profiles[0]?.lesson).toMatchObject({ lessonId: 'day-1', currentSection: 3, sectionsDone: 2 });
 
-    // Saving Day 2 keeps both lessons available via GET /api/lesson-states
+    // Saving Day 2, Day 43 (Week 7 start), and Day 70 (Week 10 graduation) keeps all 70 lessons available via GET /api/lesson-states
     const saveDay2 = await restarted.app.inject({
       method: 'POST',
       url: '/api/lesson-state',
@@ -102,13 +102,39 @@ describe('Lesson state autosave (REQ-03: progress is never lost)', () => {
       payload: { lessonId: 'day-2', currentSection: 2, sectionsDone: [1], state: { matched: ['cancel'] } },
     });
     expect(saveDay2.statusCode).toBe(200);
+    const saveDay43 = await restarted.app.inject({
+      method: 'POST',
+      url: '/api/lesson-state',
+      headers: { cookie: alex.cookie, [CSRF_HEADER]: alex.csrf },
+      payload: { lessonId: 'day-43', currentSection: 4, sectionsDone: [1, 2, 3], state: { matched: ['land', 'terminal'] } },
+    });
+    expect(saveDay43.statusCode).toBe(200);
+    const saveDay70 = await restarted.app.inject({
+      method: 'POST',
+      url: '/api/lesson-state',
+      headers: { cookie: alex.cookie, [CSRF_HEADER]: alex.csrf },
+      payload: { lessonId: 'day-70', currentSection: 5, sectionsDone: [1, 2, 3, 4, 5], state: { aiCompleted: true } },
+    });
+    expect(saveDay70.statusCode).toBe(200);
+
+    const day43Res = await restarted.app.inject({ method: 'GET', url: '/api/lesson-state/day-43', headers: { cookie: alex.cookie } });
+    expect(day43Res.statusCode).toBe(200);
+    expect(day43Res.json<LessonStateResponse>()).toMatchObject({ lessonId: 'day-43', currentSection: 4, sectionsDone: [1, 2, 3] });
+
+    const day70Res = await restarted.app.inject({ method: 'GET', url: '/api/lesson-state/day-70', headers: { cookie: alex.cookie } });
+    expect(day70Res.statusCode).toBe(200);
+    expect(day70Res.json<LessonStateResponse>()).toMatchObject({ lessonId: 'day-70', currentSection: 5, sectionsDone: [1, 2, 3, 4, 5] });
+
     const allRes = await restarted.app.inject({ method: 'GET', url: '/api/lesson-states', headers: { cookie: alex.cookie } });
     expect(allRes.statusCode).toBe(200);
     const all = allRes.json<LessonStatesListResponse>();
-    expect(all.lessons.map((l) => l.lessonId)).toEqual(Array.from({ length: 42 }, (_, i) => `day-${i + 1}`));
+    expect(all.lessons.map((l) => l.lessonId)).toEqual(Array.from({ length: 70 }, (_, i) => `day-${i + 1}`));
     expect(all.lessons[0]?.sectionsDone).toEqual([1, 2]);
     expect(all.lessons[1]?.sectionsDone).toEqual([1]);
-    for (let i = 2; i < 42; i++) {
+    expect(all.lessons[42]?.sectionsDone).toEqual([1, 2, 3]);
+    expect(all.lessons[69]?.sectionsDone).toEqual([1, 2, 3, 4, 5]);
+    for (let i = 2; i < 70; i++) {
+      if (i === 42 || i === 69) continue;
       expect(all.lessons[i]?.sectionsDone).toEqual([]);
     }
 
@@ -116,7 +142,7 @@ describe('Lesson state autosave (REQ-03: progress is never lost)', () => {
     const expRes = await restarted.app.inject({ method: 'GET', url: '/api/backup/export', headers: { cookie: alex.cookie } });
     expect(expRes.statusCode).toBe(200);
     const exported = expRes.json<{ lessonStates?: unknown[] }>();
-    expect(exported.lessonStates).toHaveLength(2);
+    expect(exported.lessonStates).toHaveLength(4);
     const impRes = await restarted.app.inject({
       method: 'POST',
       url: '/api/backup/import',
@@ -127,6 +153,8 @@ describe('Lesson state autosave (REQ-03: progress is never lost)', () => {
     const afterImp = (await restarted.app.inject({ method: 'GET', url: '/api/lesson-states', headers: { cookie: alex.cookie } })).json<LessonStatesListResponse>();
     expect(afterImp.lessons[0]?.sectionsDone).toEqual([1, 2]);
     expect(afterImp.lessons[1]?.sectionsDone).toEqual([1]);
+    expect(afterImp.lessons[42]?.sectionsDone).toEqual([1, 2, 3]);
+    expect(afterImp.lessons[69]?.sectionsDone).toEqual([1, 2, 3, 4, 5]);
   });
 
   it('keeps each learner’s progress separate', async () => {
