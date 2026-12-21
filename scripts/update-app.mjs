@@ -19,7 +19,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -201,15 +201,21 @@ async function main() {
     process.exit(1);
   }
 
-  // 2. Safety backup of local SQLite database & encrypted key before changing anything
+  // 2. Safety backup of local SQLite database & .ff_secret key before changing anything
+  const secretPath = join(dataDir, '.ff_secret');
   let backupDir = null;
   let dbSizeBefore = null;
+  let secretSizeBefore = null;
   if (existsSync(dataDir)) {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-    backupDir = join(tmpdir(), `fluentforge-data-backup-${stamp}`);
+    backupDir = join(homedir(), 'fluentforge-backups', `data-${stamp}`);
+    mkdirSync(dirname(backupDir), { recursive: true });
     cpSync(dataDir, backupDir, { recursive: true });
     if (existsSync(dbPath)) {
       dbSizeBefore = statSync(dbPath).size;
+    }
+    if (existsSync(secretPath)) {
+      secretSizeBefore = statSync(secretPath).size;
     }
     console.log(`[2/5] Backed up your saved progress & key safely to: ${backupDir}`);
   } else {
@@ -243,10 +249,13 @@ async function main() {
       `      Updated ${stats.copiedFiles} files (protected ${stats.skippedProtected}, cleaned ${stats.prunedEntries}).`,
     );
 
-    // Verify local SQLite database survived untouched; auto-restore if anything happened
-    if (backupDir && dbSizeBefore !== null) {
-      if (!existsSync(dbPath) || readFileSync(dbPath).length !== dbSizeBefore) {
-        console.warn('      Restoring saved progress from safety backup...');
+    // Verify local SQLite database AND .ff_secret key survived untouched; auto-restore if anything happened
+    if (backupDir && (dbSizeBefore !== null || secretSizeBefore !== null)) {
+      const dbOk = dbSizeBefore === null || (existsSync(dbPath) && readFileSync(dbPath).length === dbSizeBefore);
+      const secretOk =
+        secretSizeBefore === null || (existsSync(secretPath) && readFileSync(secretPath).length === secretSizeBefore);
+      if (!dbOk || !secretOk) {
+        console.warn('      Restoring saved progress & encryption key from safety backup...');
         cpSync(backupDir, dataDir, { recursive: true, force: true });
       }
       console.log('      Verified: your learner profiles, progress, and Gemini API key are 100% intact.');

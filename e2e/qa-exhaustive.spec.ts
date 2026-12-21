@@ -1140,7 +1140,7 @@ test.describe('FluentForge Exhaustive QA Audit', () => {
     await page.goto('/');
     await expect(page.getByTestId('onboarding-form')).toBeVisible();
     await expect(page.getByTestId('level-card-pre-int-to-int')).toContainText('Selected · Ready Now');
-    await expect(page.getByTestId('level-card-kids')).toContainText('Planned Next');
+    await expect(page.getByTestId('level-card-kids')).toHaveCount(0);
     await maybeShot(page, '01-onboarding');
 
     // Validation: whitespace-only name bypasses native required and triggers in-app validation error

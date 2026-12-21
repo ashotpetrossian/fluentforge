@@ -2450,19 +2450,26 @@ export function LessonPage({ lesson }: { lesson: LessonDefinition }) {
               <p className="ffl-hint">Tap a word, then tap its meaning.</p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20 }}>
                 <div className="ffl-stack">
-                  {lesson.match.map((w) => {
+                  {lesson.match.map((w, pairIndex) => {
                     const isMatched = s.matched.includes(w);
+                    const pairClass = isMatched ? ` right ffl-match-pair-${pairIndex % 8}` : picked === w ? ' picked' : '';
                     return (
                       <button
                         key={w}
                         type="button"
-                        className={`ffl-opt${isMatched ? ' right' : picked === w ? ' picked' : ''}`}
+                        className={`ffl-opt ffl-match-opt${pairClass}`}
                         style={{ fontWeight: 600 }}
                         disabled={isMatched}
                         onClick={() => setPicked(w)}
                         data-testid={`match-word-${w}`}
+                        data-match-pair={isMatched ? pairIndex : undefined}
                       >
-                        {w}
+                        <span>{w}</span>
+                        {isMatched && (
+                          <span className="ffl-match-badge" aria-label={`Match ${pairIndex + 1}`}>
+                            {pairIndex + 1}
+                          </span>
+                        )}
                       </button>
                     );
                   })}
@@ -2470,12 +2477,14 @@ export function LessonPage({ lesson }: { lesson: LessonDefinition }) {
                 <div className="ffl-stack">
                   {lesson.matchMeaningOrder.map((w) => {
                     const isMatched = s.matched.includes(w);
+                    const pairIndex = lesson.match.indexOf(w);
+                    const pairClass = isMatched && pairIndex >= 0 ? ` right ffl-match-pair-${pairIndex % 8}` : '';
                     const meaning = lesson.vocab.find((v) => v.word === w)?.meaning ?? '';
                     return (
                       <button
                         key={w}
                         type="button"
-                        className={`ffl-opt${isMatched ? ' right' : ''}`}
+                        className={`ffl-opt ffl-match-opt${pairClass}`}
                         disabled={isMatched}
                         onClick={() => {
                           if (!picked) {
@@ -2496,8 +2505,14 @@ export function LessonPage({ lesson }: { lesson: LessonDefinition }) {
                           }
                         }}
                         data-testid={`match-meaning-${w}`}
+                        data-match-pair={isMatched && pairIndex >= 0 ? pairIndex : undefined}
                       >
-                        {meaning}
+                        <span>{meaning}</span>
+                        {isMatched && pairIndex >= 0 && (
+                          <span className="ffl-match-badge" aria-label={`Match ${pairIndex + 1}`}>
+                            {pairIndex + 1}
+                          </span>
+                        )}
                       </button>
                     );
                   })}

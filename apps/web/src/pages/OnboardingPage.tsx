@@ -11,7 +11,6 @@ import {
   IconPlus,
   IconShield,
   IconSpark,
-  IconStar,
   IconUsers,
 } from '../components/Icons';
 
@@ -414,8 +413,7 @@ export function OnboardingPage() {
               style={{ paddingTop: 18, borderTop: '1px solid var(--ff-border)', fontSize: '0.82rem' }}
             >
               <span className="ff-muted">
-                Courses: <strong style={{ color: 'var(--ff-ink)' }}>Pre-Intermediate → Intermediate (A2 → B1)</strong>{' '}
-                · Kids Learning Path (planned next)
+                Course: <strong style={{ color: 'var(--ff-ink)' }}>Pre-Intermediate → Intermediate (A2 → B1)</strong>
               </span>
               <button
                 type="button"
@@ -442,63 +440,33 @@ export function OnboardingPage() {
               </p>
             </div>
 
-            {/* 1. Choose Your Course (2 Clean Architectural Options) */}
+            {/* 1. Course Overview */}
             <div className="ff-stack-sm">
-              <h2 style={{ fontSize: '0.98rem' }}>1. Choose your course</h2>
-              <div className="ff-grid-2">
-                <div className="ff-course-choice selected" data-testid="level-card-pre-int-to-int">
-                  <div className="ff-row-between">
-                    <span
-                      className="ff-cloth-mark"
-                      style={{ background: 'var(--ff-cloth)', color: '#ffffff' }}
-                      aria-hidden="true"
-                    >
-                      <IconBook size={17} />
-                    </span>
-                    <span className="ff-badge ff-badge-emerald">
-                      <IconCheck size={13} /> Selected · Ready Now
-                    </span>
-                  </div>
-                  <div>
-                    <strong style={{ fontSize: '1.05rem', display: 'block', color: 'var(--ff-ink)' }}>
-                      Pre-Intermediate → Intermediate
-                    </strong>
-                    <span style={{ fontSize: '0.82rem', color: 'var(--ff-cloth)', fontWeight: 600 }}>
-                      CEFR A2 → B1 · Structured English Course
-                    </span>
-                  </div>
-                  <p className="ff-muted" style={{ fontSize: '0.86rem', lineHeight: 1.55 }}>
-                    Structured units with clear grammar, listening &amp; reading practice, guided writing, and your personal AI Tutor.
-                  </p>
+              <h2 style={{ fontSize: '0.98rem' }}>1. Your course</h2>
+              <div className="ff-course-choice selected" data-testid="level-card-pre-int-to-int">
+                <div className="ff-row-between">
+                  <span
+                    className="ff-cloth-mark"
+                    style={{ background: 'var(--ff-cloth)', color: '#ffffff' }}
+                    aria-hidden="true"
+                  >
+                    <IconBook size={17} />
+                  </span>
+                  <span className="ff-badge ff-badge-emerald">
+                    <IconCheck size={13} /> Selected · Ready Now
+                  </span>
                 </div>
-
-                <div className="ff-course-choice planned" data-testid="level-card-kids">
-                  <div className="ff-row-between">
-                    <span
-                      className="ff-cloth-mark"
-                      style={{
-                        background: 'var(--ff-card)',
-                        color: 'var(--ff-muted)',
-                        border: '1px solid var(--ff-border)',
-                      }}
-                      aria-hidden="true"
-                    >
-                      <IconStar size={17} />
-                    </span>
-                    <span className="ff-badge">Planned Next</span>
-                  </div>
-                  <div>
-                    <strong style={{ fontSize: '1.05rem', display: 'block', color: 'var(--ff-ink)' }}>
-                      Kids Learning Path
-                    </strong>
-                    <span className="ff-muted" style={{ fontSize: '0.82rem' }}>
-                      Reserved slot · Separate young-learner track
-                    </span>
-                  </div>
-                  <p className="ff-muted" style={{ fontSize: '0.86rem', lineHeight: 1.55 }}>
-                    Dedicated space for a playful, picture-first kids course we will design together once our main course is ready.
-                  </p>
+                <div>
+                  <strong style={{ fontSize: '1.05rem', display: 'block', color: 'var(--ff-ink)' }}>
+                    Pre-Intermediate → Intermediate
+                  </strong>
+                  <span style={{ fontSize: '0.82rem', color: 'var(--ff-cloth)', fontWeight: 600 }}>
+                    CEFR A2 → B1 · 10-Week Structured English Course
+                  </span>
                 </div>
+                <p className="ff-muted" style={{ fontSize: '0.86rem', lineHeight: 1.55 }}>
+                  Structured Cambridge-style units with clear grammar, listening &amp; reading practice, guided writing, weekly quizzes, and your personal AI Tutor.
+                </p>
               </div>
             </div>
 

@@ -24,6 +24,9 @@ test-results/
 blob-report/
 coverage/
 
+# Local-only personal setup notes — never push to GitHub
+docs/windows-setup-guide.md
+
 # Local agent / editor tooling — never commit
 .agents/
 skills-lock.json

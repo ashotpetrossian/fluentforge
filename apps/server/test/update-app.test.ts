@@ -21,7 +21,7 @@ describe('Zero-Git safe in-place updater (scripts/update-app.mjs)', () => {
   it('strictly protects local SQLite data, secrets, node_modules, .git, and .env paths', () => {
     expect(isProtectedRelativePath('apps/server/.data')).toBe(true);
     expect(isProtectedRelativePath('apps/server/.data/fluentforge.db')).toBe(true);
-    expect(isProtectedRelativePath('apps\\server\\.data\\secret.key')).toBe(true);
+    expect(isProtectedRelativePath('apps\\server\\.data\\.ff_secret')).toBe(true);
     expect(isProtectedRelativePath('apps/server/.data-e2e/fluentforge.db')).toBe(true);
     expect(isProtectedRelativePath('node_modules/fastify/index.js')).toBe(true);
     expect(isProtectedRelativePath('apps/web/node_modules/react/index.js')).toBe(true);
@@ -43,7 +43,7 @@ describe('Zero-Git safe in-place updater (scripts/update-app.mjs)', () => {
     // Existing learner installation with saved SQLite DB, AES secret, node_modules, and a stale audio file
     mkdirSync(join(dst, 'apps/server/.data'), { recursive: true });
     writeFileSync(join(dst, 'apps/server/.data/fluentforge.db'), 'LEARNER-PROGRESS-BYTES-123');
-    writeFileSync(join(dst, 'apps/server/.data/secret.key'), 'LOCAL-AES-KEY');
+    writeFileSync(join(dst, 'apps/server/.data/.ff_secret'), 'LOCAL-AES-KEY');
     mkdirSync(join(dst, 'node_modules/pkg'), { recursive: true });
     writeFileSync(join(dst, 'node_modules/pkg/index.js'), 'installed-dep');
     mkdirSync(join(dst, '.git'), { recursive: true });
@@ -68,7 +68,7 @@ describe('Zero-Git safe in-place updater (scripts/update-app.mjs)', () => {
 
     // Learner data, node_modules, and .git untouched!
     expect(readFileSync(join(dst, 'apps/server/.data/fluentforge.db'), 'utf-8')).toBe('LEARNER-PROGRESS-BYTES-123');
-    expect(readFileSync(join(dst, 'apps/server/.data/secret.key'), 'utf-8')).toBe('LOCAL-AES-KEY');
+    expect(readFileSync(join(dst, 'apps/server/.data/.ff_secret'), 'utf-8')).toBe('LOCAL-AES-KEY');
     expect(readFileSync(join(dst, 'node_modules/pkg/index.js'), 'utf-8')).toBe('installed-dep');
     expect(readFileSync(join(dst, '.git/HEAD'), 'utf-8')).toBe('ref: refs/heads/main\n');
 

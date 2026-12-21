@@ -159,6 +159,56 @@
 .ffl-opt.right { border-color: var(--ff-emerald); background: var(--ff-emerald-soft); color: #0e5a37; font-weight: 600; }
 .ffl-opt.wrong { border-color: var(--ff-coral); background: var(--ff-coral-soft); color: #8f261b; }
 
+/* Distinct soft pair colors for word-to-meaning matching so learners can review every match */
+.ffl-opt.ffl-match-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ffl-opt.ffl-match-opt:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.ffl-match-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.ffl-opt.right.ffl-match-pair-0 { background: #EBF7F0; border-color: #8CCAA8; color: #145235; }
+.ffl-opt.right.ffl-match-pair-0 .ffl-match-badge { background: #D2EFE0; color: #145235; }
+
+.ffl-opt.right.ffl-match-pair-1 { background: #EAF2FE; border-color: #8CB4EC; color: #1A417D; }
+.ffl-opt.right.ffl-match-pair-1 .ffl-match-badge { background: #D5E6FC; color: #1A417D; }
+
+.ffl-opt.right.ffl-match-pair-2 { background: #FEF6E4; border-color: #E3BD72; color: #6E4606; }
+.ffl-opt.right.ffl-match-pair-2 .ffl-match-badge { background: #FBE9BF; color: #6E4606; }
+
+.ffl-opt.right.ffl-match-pair-3 { background: #F3EEFD; border-color: #B79CE8; color: #47287D; }
+.ffl-opt.right.ffl-match-pair-3 .ffl-match-badge { background: #E5DAFA; color: #47287D; }
+
+.ffl-opt.right.ffl-match-pair-4 { background: #FDF0EA; border-color: #E4A488; color: #7A341A; }
+.ffl-opt.right.ffl-match-pair-4 .ffl-match-badge { background: #FADDD0; color: #7A341A; }
+
+.ffl-opt.right.ffl-match-pair-5 { background: #FCEEF4; border-color: #DF9AB9; color: #752548; }
+.ffl-opt.right.ffl-match-pair-5 .ffl-match-badge { background: #F8D8E6; color: #752548; }
+
+.ffl-opt.right.ffl-match-pair-6 { background: #E8F6F7; border-color: #81C5CA; color: #114E54; }
+.ffl-opt.right.ffl-match-pair-6 .ffl-match-badge { background: #CFECEF; color: #114E54; }
+
+.ffl-opt.right.ffl-match-pair-7 { background: #F4F5E6; border-color: #BDC482; color: #454D14; }
+.ffl-opt.right.ffl-match-pair-7 .ffl-match-badge { background: #E6E8C8; color: #454D14; }
+
 .ffl-chip {
   display: inline-flex;
   align-items: center;
